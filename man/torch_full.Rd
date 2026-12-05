@@ -20,7 +20,8 @@ torch_full(
 
 \item{fill_value}{NA the number to fill the output tensor with.}
 
-\item{names}{optional names of the dimensions}
+\item{names}{Must be \code{NULL}. Named tensors were removed in LibTorch 2.13;
+use integer dimension indices instead.}
 
 \item{dtype}{(\code{torch.dtype}, optional) the desired data type of returned tensor.        Default: if \code{NULL}, uses a global default (see \code{torch_set_default_tensor_type}).}
 

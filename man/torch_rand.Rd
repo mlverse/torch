@@ -17,7 +17,8 @@ torch_rand(
 \arguments{
 \item{...}{(int...) a sequence of integers defining the shape of the output tensor.        Can be a variable number of arguments or a collection like a list or tuple.}
 
-\item{names}{optional dimension names}
+\item{names}{Must be \code{NULL}. Named tensors were removed in LibTorch 2.13;
+use integer dimension indices instead.}
 
 \item{dtype}{(\code{torch.dtype}, optional) the desired data type of returned tensor.        Default: if \code{NULL}, uses a global default (see \code{torch_set_default_tensor_type}).}
 
