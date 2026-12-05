@@ -38,7 +38,7 @@ struct LanternAutogradContext {
   // save_for_backward(). Before returning them to the user, a check is made to
   // ensure that they were not modified by any in-place operations.
   variable_list get_saved_variables() const;
-  const std::unordered_set<at::TensorImpl *> &get_dirty() const;
+  const std::unordered_set<at::TensorImpl *> &get_and_bump_dirty() const;
   const std::unordered_set<at::TensorImpl *> &get_non_differentiable() const;
 
   void set_arguments(std::vector<std::string> names,
@@ -58,10 +58,10 @@ struct LanternAutogradContext {
   std::vector<std::string> saved_variables_names_;
 
   // The CppNode in the autograd graph that owns this AutogradContext. We need a
-  // weak_ptr to avoid a refcycle. Since grad_fn_ owns this AutogradContext, it
-  // will always be alive when we want to use it.
-  std::weak_ptr<Node> grad_fn_;
-  bool has_freed_buffers_;
+  // weak reference to avoid a refcycle. Since grad_fn_ owns this context, it will
+  // always be alive when we want to use it.
+  c10::weak_intrusive_ptr<Node> grad_fn_{c10::intrusive_ptr<Node>()};
+  bool has_freed_buffers_{false};
 
   void save_variables();
 
@@ -81,8 +81,9 @@ struct LanternNode : public Node {
   std::shared_ptr<LanternLambdaFunction> backward_;
 
   void release_variables() override;
+  void release_resources() override;
 
-  void set_ctx_grad_fn(const std::shared_ptr<Node> &node);
+  void set_ctx_grad_fn(c10::intrusive_ptr<Node> node);
   void save_variables_to_ctx();
 };
 

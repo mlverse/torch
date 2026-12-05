@@ -30,7 +30,7 @@ torch_ones <- function(..., names = NULL, dtype = NULL, layout = NULL,
     )
   )
   args$size <- resolve_size(...)
-  if (!is.null(names)) args$names <- names
+  check_no_dimension_names(names)
   do.call(.torch_ones, args)
 }
 
@@ -63,7 +63,7 @@ torch_rand <- function(..., names = NULL, dtype = NULL, layout = NULL,
     )
   )
   args$size <- resolve_size(...)
-  if (!is.null(names)) args$names <- names
+  check_no_dimension_names(names)
   do.call(.torch_rand, args)
 }
 
@@ -135,7 +135,7 @@ torch_randn <- function(..., names = NULL, dtype = NULL, layout = NULL,
     )
   )
   args$size <- resolve_size(...)
-  if (!is.null(names)) args$names <- names
+  check_no_dimension_names(names)
   do.call(.torch_randn, args)
 }
 
@@ -183,7 +183,7 @@ torch_zeros <- function(..., names = NULL, dtype = NULL, layout = NULL,
     )
   )
   args$size <- resolve_size(...)
-  if (!is.null(names)) args$names <- names
+  check_no_dimension_names(names)
   do.call(.torch_zeros, args)
 }
 
@@ -216,7 +216,7 @@ torch_empty <- function(..., names = NULL, dtype = NULL, layout = NULL,
     )
   )
   args$size <- resolve_size(...)
-  if (!is.null(names)) args$names <- names
+  check_no_dimension_names(names)
   do.call(.torch_empty, args)
 }
 
@@ -357,7 +357,7 @@ torch_full <- function(size, fill_value, names = NULL, dtype = NULL, layout = NU
       requires_grad = requires_grad
     )
   )
-  if (!is.null(names)) args$names <- names
+  check_no_dimension_names(names)
   args$size <- size
   args$fill_value <- fill_value
   do.call(.torch_full, args)

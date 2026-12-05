@@ -62,8 +62,6 @@ void* Scalar(const torch::Scalar& x);
 void* TensorOptions(const torch::TensorOptions& x);
 void* Device(const torch::Device& x);
 void* Dtype(const torch::Dtype& x);
-void* Dimname(const torch::Dimname& x);
-void* DimnameList(const torch::DimnameList& x);
 void* Generator(const torch::Generator& x);
 void* MemoryFormat(const torch::MemoryFormat& x);
 void* IntArrayRef(const torch::IntArrayRef& x);
@@ -113,7 +111,6 @@ void* DoubleArrayRef(const c10::optional<torch::ArrayRef<double>>& x);
 void* Scalar(const c10::optional<torch::Scalar>& x);
 void* double_t(const c10::optional<double>& x);
 void* int64_t(const c10::optional<std::int64_t>& x);
-void* DimnameList(const c10::optional<torch::DimnameList>& x);
 void* Generator(const c10::optional<torch::Generator>& x);
 void* Tensor(const c10::optional<torch::Tensor>& x);
 void* ScalarType(const c10::optional<torch::ScalarType>& x);
@@ -140,8 +137,6 @@ LANTERN_FROM_RAW_DECL(Scalar, torch::Scalar)
 LANTERN_FROM_RAW_DECL(TensorOptions, torch::TensorOptions)
 LANTERN_FROM_RAW_DECL(Device, torch::Device)
 LANTERN_FROM_RAW_DECL(Dtype, torch::Dtype)
-LANTERN_FROM_RAW_DECL(Dimname, torch::Dimname)
-LANTERN_FROM_RAW_DECL(DimnameList, torch::DimnameList)
 LANTERN_FROM_RAW_DECL(Generator, torch::Generator)
 LANTERN_FROM_RAW_DECL(MemoryFormat, torch::MemoryFormat)
 LANTERN_FROM_RAW_DECL(IntArrayRef, torch::IntArrayRef)
@@ -165,7 +160,6 @@ LANTERN_FROM_RAW_DECL(Argument, c10::Argument)
 LANTERN_FROM_RAW_DECL(DeviceIndex, at::DeviceIndex)
 
 namespace optional {
-LANTERN_FROM_RAW_DECL(DimnameList, c10::optional<torch::DimnameList>)
 LANTERN_FROM_RAW_DECL(Generator, c10::optional<torch::Generator>)
 LANTERN_FROM_RAW_DECL(Tensor, c10::optional<torch::Tensor>)
 LANTERN_FROM_RAW_DECL(double_t, c10::optional<double>)
@@ -335,8 +329,6 @@ namespace self_contained {
 
 using TensorList = ArrayBox<torch::Tensor>;
 using Device = Box<torch::Device>;
-using Dimname = Box<torch::Dimname>;
-using DimnameList = ArrayBox<torch::Dimname>;
 using IntArrayRef = ArrayBox<std::int64_t>;
 using SymIntArrayRef = ArrayBox<std::int64_t>;
 
@@ -357,30 +349,6 @@ using int64_t = ArrayBox<std::int64_t>;
 }
 
 namespace optional {
-
-class DimnameList {
- public:
-  std::vector<torch::Dimname> vec_;
-  c10::optional<torch::DimnameList> x_;
-  DimnameList(const c10::optional<torch::DimnameList>& x);
-  DimnameList(const DimnameList& other) : vec_(other.vec_) {
-    if (other.x_.has_value()) {
-      x_ = torch::DimnameList(vec_);
-    } else {
-      x_ = c10::nullopt;
-    }
-  }
-  DimnameList(DimnameList&& other) noexcept : vec_(std::move(other.vec_)) {
-    if (other.x_.has_value()) {
-      x_ = torch::DimnameList(vec_);
-    } else {
-      x_ = c10::nullopt;
-    }
-  }
-  DimnameList& operator=(const DimnameList&) = delete;
-  DimnameList& operator=(DimnameList&&) = delete;
-  operator c10::optional<torch::DimnameList> &();
-};
 
 class string_view {
  public:
@@ -437,17 +405,6 @@ string_view::operator c10::string_view &() { return s_view_; }
 
 namespace optional {
 
-DimnameList::DimnameList(const c10::optional<torch::DimnameList>& x) {
-  if (x.has_value()) {
-    vec_ = x.value().vec();
-    x_ = torch::DimnameList(vec_);
-  } else {
-    x_ = c10::nullopt;
-  }
-}
-
-DimnameList::operator c10::optional<torch::DimnameList> &() { return x_; }
-
 string_view::string_view(const c10::optional<c10::string_view>& x) {
   if (x.has_value()) {
     s_ = std::string(x.value().data(), x.value().size());
@@ -476,12 +433,6 @@ void* TensorOptions(const torch::TensorOptions& x) {
 }
 void* Device(const torch::Device& x) { return make_ptr<self_contained::Device>(x); }
 void* Dtype(const torch::Dtype& x) { return make_ptr<torch::Dtype>(x); }
-void* Dimname(const torch::Dimname& x) {
-  return make_ptr<self_contained::Dimname>(x);
-}
-void* DimnameList(const torch::DimnameList& x) {
-  return make_ptr<self_contained::DimnameList>(x.vec());
-}
 void* Generator(const torch::Generator& x) {
   return make_ptr<torch::Generator>(x);
 }
@@ -568,10 +519,6 @@ void* Scalar(const c10::optional<torch::Scalar>& x) {
   return make_ptr<self_contained::optional::Scalar>(x);
 }
 
-void* DimnameList(const c10::optional<torch::DimnameList>& x) {
-  return make_ptr<self_contained::optional::DimnameList>(x);
-}
-
 void* Generator(const c10::optional<torch::Generator>& x) {
   return make_ptr<self_contained::optional::Generator>(x);
 }
@@ -627,9 +574,6 @@ LANTERN_FROM_RAW(Scalar, torch::Scalar)
 LANTERN_FROM_RAW(TensorOptions, torch::TensorOptions)
 LANTERN_FROM_RAW_WRAPPED(Device, self_contained::Device, torch::Device)
 LANTERN_FROM_RAW(Dtype, torch::Dtype)
-LANTERN_FROM_RAW_WRAPPED(Dimname, self_contained::Dimname, torch::Dimname)
-LANTERN_FROM_RAW_WRAPPED(DimnameList, self_contained::DimnameList,
-                         torch::DimnameList)
 LANTERN_FROM_RAW(Generator, torch::Generator)
 LANTERN_FROM_RAW(MemoryFormat, torch::MemoryFormat)
 LANTERN_FROM_RAW_WRAPPED(IntArrayRef, self_contained::IntArrayRef,
@@ -655,8 +599,6 @@ LANTERN_FROM_RAW(Argument, c10::Argument)
 LANTERN_FROM_RAW(DeviceIndex, at::DeviceIndex)
 
 namespace optional {
-LANTERN_FROM_RAW_WRAPPED(DimnameList, self_contained::optional::DimnameList,
-                         c10::optional<torch::DimnameList>)
 LANTERN_FROM_RAW_WRAPPED(Generator, self_contained::optional::Generator,
                          c10::optional<torch::Generator>)
 LANTERN_FROM_RAW_WRAPPED(Tensor, self_contained::optional::Tensor,

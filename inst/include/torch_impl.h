@@ -131,30 +131,6 @@ XPtrTorchLayout::operator SEXP() const { return operator_sexp_layout(this); }
 XPtrTorchLayout::XPtrTorchLayout(SEXP x) : XPtrTorch{from_sexp_layout(x)} {}
 
 
-// dimname
-
-XPtrTorchDimname::operator SEXP() const { return operator_sexp_dimname(this); }
-
-XPtrTorchDimname::XPtrTorchDimname(SEXP x) : XPtrTorch{from_sexp_dimname(x)} {}
-
-// dimname_list
-
-XPtrTorchDimnameList::operator SEXP() const {
-  return operator_sexp_dimname_list(this);
-}
-
-XPtrTorchDimnameList::XPtrTorchDimnameList(SEXP x)
-    : XPtrTorch{from_sexp_dimname_list(x)} {}
-
-// Optional dimame list
-
-XPtrTorchOptionalDimnameList::operator SEXP() const {
-  return operator_sexp_optional_dimname_list(this);
-}
-
-XPtrTorchOptionalDimnameList::XPtrTorchOptionalDimnameList(SEXP x)
-    : XPtrTorch{from_sexp_optional_dimname_list(x)} {}
-
 // generator
 
 XPtrTorchGenerator::operator SEXP() const {

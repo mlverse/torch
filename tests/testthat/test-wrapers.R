@@ -146,14 +146,13 @@ test_that("norm", {
   expect_tensor_shape(torch_norm(x, dim = 2), 2)
   expect_tensor_shape(torch_norm(x, dim = 2, dtype = torch_float64()), 2)
 
-  x <- torch_rand(2, 3, names = c("W", "H"))
   expect_error(
     torch_norm(x, dim = "W"),
-    regexp = "not yet supported with named tensors"
+    regexp = "Named tensors are no longer supported"
   )
   expect_error(
     torch_norm(x, dim = "H"),
-    regexp = "not yet supported with named tensors"
+    regexp = "Named tensors are no longer supported"
   )
 
   x <- torch_rand(2, 3)

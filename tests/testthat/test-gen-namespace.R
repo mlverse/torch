@@ -139,13 +139,7 @@ test_that("torch_cat works as expected", {
     c(2, 7, 4)
   )
   
-  x <- torch_randn(2,3,4, names = c("A", "B", "C"))
-  y <- torch_randn(2,4,4, names = c("A", "B", "C"))
-  
-  expect_tensor_shape(
-    torch_cat(list(x, y), dim = "B"),
-    c(2, 7, 4)
-  )
+  expect_error(torch_cat(list(x, y), dim = "B"))
 })
 
 test_that("diff works", {
@@ -335,25 +329,25 @@ test_that("upsample_trilinear3d_out", {
 })
 
 test_that("var", {
-  x <- torch_rand(100, names = "a")
+  x <- torch_rand(100)
   expect_tensor(torch_var(x))
   expect_tensor(torch_var(x, dim = 1))
-  expect_tensor(torch_var(x, dim = "a"))
+  expect_error(torch_var(x, dim = "a"))
 })
 
 test_that("var_mean", {
-  x <- torch_rand(100, names = "a")
+  x <- torch_rand(100)
   lapply(torch_var_mean(x), expect_tensor)
   lapply(torch_var_mean(x, dim = 1), expect_tensor)
-  lapply(torch_var_mean(x, dim = "a"), expect_tensor)
+  expect_error(torch_var_mean(x, dim = "a"))
 })
 
 test_that("var_out", {
   skip("TODO: see https://github.com/pytorch/pytorch/issues/33303")
-  x <- torch_rand(100, names = "a")
+  x <- torch_rand(100)
   y <- torch_zeros(1)
   expect_tensor(torch_var_out(y, x, dim = 0))
-  expect_tensor(torch_var_out(y, x, dim = "a"))
+  expect_error(torch_var_out(y, x, dim = "a"))
 })
 
 test_that("where", {
@@ -380,7 +374,7 @@ test_that("zero_", {
 test_that("zeros", {
   expect_tensor(torch_zeros(c(2)))
   expect_equal_to_tensor(torch_zeros(2), torch_tensor(c(0, 0)))
-  torch_zeros(2, names = "hello")
+  expect_error(torch_zeros(2, names = "hello"), "Named tensors are no longer supported")
 })
 
 test_that("zeros_like", {

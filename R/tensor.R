@@ -176,16 +176,20 @@ Tensor <- R7Class(
         private$`_scatter_`(dim, index, value = src)
       }
     },
+    cholesky = function(upper = FALSE) {
+      torch_cholesky(self, upper = upper)
+    },
+    qr = function(some = TRUE) {
+      torch_qr(self, some = some)
+    },
     has_names = function() {
-      cpp_tensor_has_names(self$ptr)
+      FALSE
     },
     rename = function(...) {
-      nms <- prep_names(..., self = self)
-      private$`_rename`(nms)
+      named_tensors_removed()
     },
     rename_ = function(...) {
-      nms <- prep_names(..., self = self)
-      private$`_rename_`(nms)
+      named_tensors_removed()
     },
     narrow = function(dim, start, length) {
       start <- torch_scalar_tensor(start, dtype = torch_int64())
@@ -335,12 +339,7 @@ Tensor <- R7Class(
       self$dim()
     },
     names = function() {
-      if (!self$has_names()) {
-        return(NULL)
-      }
-
-      p <- cpp_tensor_names(self$ptr)
-      DimnameList$new(ptr = p)$to_r()
+      NULL
     },
     is_leaf = function() {
       private$`_is_leaf`()
@@ -355,22 +354,6 @@ Tensor <- R7Class(
     }
   )
 )
-
-prep_names <- function(..., self) {
-  new_nms <- unlist(rlang::list2(...))
-
-  if (rlang::is_named(new_nms)) {
-    if (!self$has_names()) {
-      runtime_error("The tensor doesn't have names so you can't rename a dimension.")
-    }
-
-    nms <- self$names
-    nms[which(nms == names(new_nms))] <- new_nms
-  } else {
-    nms <- new_nms
-  }
-  nms
-}
 
 #' Converts R objects to a torch tensor
 #'

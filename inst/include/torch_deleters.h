@@ -13,8 +13,6 @@ void delete_tensor_options(void* x);
 void delete_device(void* x);
 void delete_optional_device(void* x);
 void delete_dtype(void* x);
-void delete_dimname(void* x);
-void delete_dimname_list(void* x);
 void delete_jit_named_parameter_list(void* x);
 void delete_jit_named_buffer_list(void* x);
 void delete_jit_named_module_list(void* x);
@@ -57,7 +55,6 @@ void delete_traceable_function(void* x);
 void delete_vector_void(void* x);
 void delete_optional_bool(void* x);
 void delete_optional_double_array_ref(void* x);
-void delete_optional_dimname_list(void* x);
 void delete_optional_generator(void* x);
 void delete_optional_double(void* x);
 void delete_optional_scalar_type(void* x);
@@ -73,6 +70,5 @@ void delete_optim_rmsprop(void* x);
 void delete_optim_adagrad(void* x);
 
 void* fixme_new_string(const char* x, int size);
-void* fixme_new_dimname(const char* x);
 
 #endif  // TORCH_DELETERS
