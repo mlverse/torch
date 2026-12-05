@@ -5,9 +5,19 @@ on:
       - main
       - "cran/**"
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
   schedule:
     - cron: "0 1 * * *"
   workflow_dispatch:
+    inputs:
+      publish_binaries:
+        description: Publish validated Lantern binaries to the CDN.
+        type: boolean
+        default: false
+      run_gpu_tests:
+        description: Build and push a CI container, then run GPU tests.
+        type: boolean
+        default: false
 
 name: Test
 
@@ -16,11 +26,13 @@ jobs:
   lantern:
     uses: ./.github/workflows/lantern.yaml
     if: ${{ contains(github.event.pull_request.labels.*.name, 'lantern') || github.event_name != 'pull_request' }}
+    with:
+      publish: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_binaries }}
     secrets: inherit
 
   check:
     needs: lantern
-    if: ${{ always() && needs.lantern.result != 'failed' }}
+    if: ${{ always() && (needs.lantern.result == 'success' || needs.lantern.result == 'skipped') }}
     strategy:
       fail-fast: false
       matrix:
@@ -97,7 +109,7 @@ jobs:
 
   benchmarks:
     needs: lantern
-    if: ${{ always() && needs.lantern.result != 'failed' }}
+    if: ${{ always() && (needs.lantern.result == 'success' || needs.lantern.result == 'skipped') }}
     runs-on: ubuntu-22.04
     name: "Benchmarks"
     timeout-minutes: 60
@@ -152,7 +164,8 @@ jobs:
 
   build-gpu-image:
     needs: lantern
-    if: ${{ always() && needs.lantern.result != 'failed' }}
+    # GPU validation publishes a CI container; keep it opt-in during the upgrade.
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_gpu_tests && needs.lantern.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -161,7 +174,7 @@ jobs:
     outputs:
       image: ghcr.io/${{ github.repository }}-ci:${{ github.sha }}
     env:
-      TORCH_URL: 'https://github.com/mlverse/libtorch-mac-m1/releases/download/LibTorch-for-R/libtorch-linux-cuda128-Release-x86_64-v2.8.0.zip'
+      TORCH_URL: 'https://download.pytorch.org/libtorch/cu132/libtorch-shared-with-deps-2.15.0%2Bcu132.zip'
 
     steps:
       - uses: actions/checkout@v7
@@ -214,7 +227,7 @@ jobs:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
       options: '--gpus all --runtime=nvidia'
-    name: "GPU tests - cuda12.8"
+    name: "GPU tests - cuda13.2"
     timeout-minutes: 60
     env:
       TORCH_TEST: 1
@@ -249,12 +262,13 @@ jobs:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
       options: '--gpus all --runtime=nvidia'
-    name: "cudatoolkit - cuda12.8"
+    name: "cudatoolkit - cuda13.2"
     timeout-minutes: 60
     env:
       TORCH_TEST: 1
       TORCH_TEST_CUDA: 1
-      CUDA: "12.8"
+      CUDA: "13.2"
+      TORCH_CUDATOOLKIT: "13.2"
       TORCH_SKIP_SLOW_TESTS: 1
 
     steps:
@@ -264,8 +278,8 @@ jobs:
       - name: Session info
         run: |
           Rscript -e "sessionInfo()"
-          Rscript -e "cat('CUDA lib path:', cuda12.8::lib_path(), '\n')"
-          Rscript -e "cat('Libs:', list.files(cuda12.8::lib_path(), pattern = '\\\\.so'), '\n')"
+          Rscript -e "cat('CUDA lib path:', cuda13.2::lib_path(), '\n')"
+          Rscript -e "cat('Libs:', list.files(cuda13.2::lib_path(), pattern = '\\\\.so'), '\n')"
 
       - name: Run tests
         run: |

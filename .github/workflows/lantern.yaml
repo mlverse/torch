@@ -2,6 +2,11 @@ name: Lantern
 
 on:
   workflow_call:
+    inputs:
+      publish:
+        description: Publish validated Lantern binaries to the CDN.
+        type: boolean
+        default: false
 
 jobs:
   build:
@@ -22,24 +27,18 @@ jobs:
           - {os: macOS, version: cpu-m1, runner: macos-15}
           
           - {os: ubuntu, version: cpu, runner: ubuntu-latest}
-          - {os: ubuntu, version: cu12.6, runner: ubuntu-22.04}
-          - {os: ubuntu, version: cu12.8, runner: ubuntu-22.04}
+          - {os: ubuntu, version: cu13.2, runner: ubuntu-22.04}
 
           - {os: windows, version: cpu, runner: windows-2022}
-          - {os: windows, version: cu12.6, runner: windows-2022}
-          - {os: windows, version: cu12.8, runner: windows-2022}
+          - {os: windows, version: cu13.2, runner: windows-2022}
 
         include:
           - config: {os: ubuntu}
-            container: ubuntu:20.04
+            container: ubuntu:22.04
           
-          - config: {version: cu12.6}
-            cuda: 12.6
-            cuda_patch: 3
-          
-          - config: {version: cu12.8}
-            cuda: 12.8
-            cuda_patch: 1
+          - config: {version: cu13.2}
+            cuda: "13.2"
+            cuda_patch: 2
         
     env:
       CUDA: ${{ matrix.cuda }}
@@ -59,11 +58,11 @@ jobs:
       - name: Setup cmake
         uses: jwlawson/actions-setup-cmake@v2
         with:
-          cmake-version: "3.25.1"
+          cmake-version: "3.30.5"
 
       - name: Install CUDA
         if: ${{matrix.cuda != ''}}
-        uses: Jimver/cuda-toolkit@v0.2.24
+        uses: Jimver/cuda-toolkit@v0.2.36
         id: cuda-toolkit
         with:
           cuda: "${{matrix.cuda}}.${{matrix.cuda_patch}}"
@@ -80,7 +79,7 @@ jobs:
           cd src/lantern/
           mkdir build
           cd build
-          cmake .. ${{ matrix.config.cmake }}
+          cmake ..
 
       - name: Build libs
         id: build
@@ -92,14 +91,13 @@ jobs:
         shell: bash
 
       - id: artifact
-        if: ${{ github.workflow == 'Test' }}
         uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.build.outputs.fname }}
           path: 'src/lantern/build/${{ steps.build.outputs.fname }}'
       
       - id: 's3'
-        if: ${{ github.workflow != 'Test' || github.event_name != 'pull_request'}}
+        if: ${{ inputs.publish && github.event_name != 'pull_request' }}
         uses: ./.github/actions/upload-s3
         with:
           fname: ${{ steps.build.outputs.fname }}
