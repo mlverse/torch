@@ -219,7 +219,8 @@ bool isSupported(YAML::Node node) {
     return false;
   }
 
-  if (name == "sym_size" || name == "sym_numel" || name == "sym_stride" || name == "sym_storage_offset") {
+  if (name == "sym_size" || name == "sym_numel" || name == "sym_stride" ||
+      name == "sym_storage_offset" || name == "sym_is_contiguous") {
     return false;
   }
 

@@ -54,42 +54,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_rename__self_Tensor_names_DimnameList (XPtrTorchTensor self, XPtrTorchOptionalDimnameList names) {
-  auto r_out = lantern_Tensor_rename__tensor_dimnamelist(self.get(), names.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_rename_self_Tensor_names_DimnameList (XPtrTorchTensor self, XPtrTorchOptionalDimnameList names) {
-  auto r_out = lantern_Tensor_rename_tensor_dimnamelist(self.get(), names.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_align_to_self_Tensor_names_DimnameList (XPtrTorchTensor self, XPtrTorchDimnameList names) {
-  auto r_out = lantern_Tensor_align_to_tensor_dimnamelist(self.get(), names.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_align_to_self_Tensor_order_DimnameList_ellipsis_idx_int64_t (XPtrTorchTensor self, XPtrTorchDimnameList order, XPtrTorchint64_t ellipsis_idx) {
-  auto r_out = lantern_Tensor_align_to_tensor_dimnamelist_intt(self.get(), order.get(), ellipsis_idx.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_align_as_self_Tensor_other_Tensor (XPtrTorchTensor self, XPtrTorchTensor other) {
-  auto r_out = lantern_Tensor_align_as_tensor_tensor(self.get(), other.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_refine_names_self_Tensor_names_DimnameList (XPtrTorchTensor self, XPtrTorchDimnameList names) {
-  auto r_out = lantern_Tensor_refine_names_tensor_dimnamelist(self.get(), names.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_abs_self_Tensor (XPtrTorchTensor self) {
   auto r_out = lantern_Tensor_abs_tensor(self.get());
 return XPtrTorchTensor(r_out);
@@ -282,12 +246,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_all_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_Tensor_all_tensor_dimname_bool(self.get(), dim.get(), keepdim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchbool cpp_torch_method_allclose_self_Tensor_other_Tensor (XPtrTorchTensor self, XPtrTorchTensor other, XPtrTorchdouble rtol, XPtrTorchdouble atol, XPtrTorchbool equal_nan) {
   auto r_out = lantern_Tensor_allclose_tensor_tensor_double_double_bool(self.get(), other.get(), rtol.get(), atol.get(), equal_nan.get());
 return XPtrTorchbool(r_out);
@@ -302,12 +260,6 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_any_self_Tensor_dim_IntArrayRef (XPtrTorchTensor self, XPtrTorchOptionalIndexIntArrayRef dim, XPtrTorchbool keepdim) {
   auto r_out = lantern_Tensor_any_tensor_intarrayref_bool(self.get(), dim.get(), keepdim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_any_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_Tensor_any_tensor_dimname_bool(self.get(), dim.get(), keepdim.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -805,22 +757,8 @@ return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPt
 }
 
 // [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_method_cummax_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim) {
-  auto r_out = lantern_Tensor_cummax_tensor_dimname(self.get(), dim.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
 Rcpp::List cpp_torch_method_cummin_self_Tensor_dim_int64_t (XPtrTorchTensor self, XPtrTorchindex_int64_t dim) {
   auto r_out = lantern_Tensor_cummin_tensor_intt(self.get(), dim.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_method_cummin_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim) {
-  auto r_out = lantern_Tensor_cummin_tensor_dimname(self.get(), dim.get());
 auto wrap = XPtrTorchvector_void(r_out);
 return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
 }
@@ -838,18 +776,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_cumprod_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchoptional_scalar_type dtype) {
-  auto r_out = lantern_Tensor_cumprod_tensor_dimname_scalartype(self.get(), dim.get(), dtype.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_cumprod__self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchoptional_scalar_type dtype) {
-  auto r_out = lantern_Tensor_cumprod__tensor_dimname_scalartype(self.get(), dim.get(), dtype.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_cumsum_self_Tensor_dim_int64_t (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchoptional_scalar_type dtype) {
   auto r_out = lantern_Tensor_cumsum_tensor_intt_scalartype(self.get(), dim.get(), dtype.get());
 return XPtrTorchTensor(r_out);
@@ -858,18 +784,6 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_cumsum__self_Tensor_dim_int64_t (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchoptional_scalar_type dtype) {
   auto r_out = lantern_Tensor_cumsum__tensor_intt_scalartype(self.get(), dim.get(), dtype.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_cumsum_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchoptional_scalar_type dtype) {
-  auto r_out = lantern_Tensor_cumsum_tensor_dimname_scalartype(self.get(), dim.get(), dtype.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_cumsum__self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchoptional_scalar_type dtype) {
-  auto r_out = lantern_Tensor_cumsum__tensor_dimname_scalartype(self.get(), dim.get(), dtype.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -886,14 +800,8 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_diagonal_self_Tensor_dim1_int64_t_dim2_int64_t (XPtrTorchTensor self, XPtrTorchint64_t offset, XPtrTorchindex_int64_t dim1, XPtrTorchindex_int64_t dim2) {
+XPtrTorchTensor cpp_torch_method_diagonal_self_Tensor (XPtrTorchTensor self, XPtrTorchint64_t offset, XPtrTorchindex_int64_t dim1, XPtrTorchindex_int64_t dim2) {
   auto r_out = lantern_Tensor_diagonal_tensor_intt_intt_intt(self.get(), offset.get(), dim1.get(), dim2.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_diagonal_self_Tensor_outdim_Dimname_dim1_Dimname_dim2_Dimname (XPtrTorchTensor self, XPtrTorchDimname outdim, XPtrTorchDimname dim1, XPtrTorchDimname dim2, XPtrTorchint64_t offset) {
-  auto r_out = lantern_Tensor_diagonal_tensor_dimname_dimname_dimname_intt(self.get(), outdim.get(), dim1.get(), dim2.get(), offset.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -1150,38 +1058,14 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_flatten_self_Tensor_start_dim_int64_t_end_dim_int64_t (XPtrTorchTensor self, XPtrTorchindex_int64_t start_dim, XPtrTorchindex_int64_t end_dim) {
+XPtrTorchTensor cpp_torch_method_flatten_self_Tensor (XPtrTorchTensor self, XPtrTorchindex_int64_t start_dim, XPtrTorchindex_int64_t end_dim) {
   auto r_out = lantern_Tensor_flatten_tensor_intt_intt(self.get(), start_dim.get(), end_dim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_flatten_self_Tensor_start_dim_int64_t_end_dim_int64_t_out_dim_Dimname (XPtrTorchTensor self, XPtrTorchindex_int64_t start_dim, XPtrTorchindex_int64_t end_dim, XPtrTorchDimname out_dim) {
-  auto r_out = lantern_Tensor_flatten_tensor_intt_intt_dimname(self.get(), start_dim.get(), end_dim.get(), out_dim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_flatten_self_Tensor_start_dim_Dimname_end_dim_Dimname_out_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname start_dim, XPtrTorchDimname end_dim, XPtrTorchDimname out_dim) {
-  auto r_out = lantern_Tensor_flatten_tensor_dimname_dimname_dimname(self.get(), start_dim.get(), end_dim.get(), out_dim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_flatten_self_Tensor_dims_DimnameList_out_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimnameList dims, XPtrTorchDimname out_dim) {
-  auto r_out = lantern_Tensor_flatten_tensor_dimnamelist_dimname(self.get(), dims.get(), out_dim.get());
 return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_unflatten_self_Tensor_dim_int64_t_sizes_IntArrayRef (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIntArrayRef sizes) {
   auto r_out = lantern_Tensor_unflatten_tensor_intt_intarrayref(self.get(), dim.get(), sizes.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_unflatten_self_Tensor_dim_Dimname_sizes_IntArrayRef_names_DimnameList (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchIntArrayRef sizes, XPtrTorchDimnameList names) {
-  auto r_out = lantern_Tensor_unflatten_tensor_dimname_intarrayref_dimnamelist(self.get(), dim.get(), sizes.get(), names.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -1288,18 +1172,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_index_copy__self_Tensor_dim_Dimname_index_Tensor_source_Tensor (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchIndexTensor index, XPtrTorchTensor source) {
-  auto r_out = lantern_Tensor_index_copy__tensor_dimname_tensor_tensor(self.get(), dim.get(), index.get(), source.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_index_copy_self_Tensor_dim_Dimname_index_Tensor_source_Tensor (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchIndexTensor index, XPtrTorchTensor source) {
-  auto r_out = lantern_Tensor_index_copy_tensor_dimname_tensor_tensor(self.get(), dim.get(), index.get(), source.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_index_put__self_Tensor_indices_constc10ListstdoptionalTensor_values_Tensor (XPtrTorchTensor self, XPtrTorchOptionalIndexTensorList indices, XPtrTorchTensor values, XPtrTorchbool accumulate) {
   auto r_out = lantern_Tensor_index_put__tensor_constcliststdoptionaltensor_tensor_bool(self.get(), indices.get(), values.get(), accumulate.get());
 return XPtrTorchTensor(r_out);
@@ -1390,21 +1262,50 @@ return XPtrTorchbool(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
+XPtrTorchint64_t cpp_torch_method_numel_self_Tensor (XPtrTorchTensor self) {
+  auto r_out = lantern_Tensor_numel_tensor(self.get());
+return XPtrTorchint64_t(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchint64_t cpp_torch_method_dim_self_Tensor (XPtrTorchTensor self) {
+  auto r_out = lantern_Tensor_dim_tensor(self.get());
+return XPtrTorchint64_t(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchint64_t cpp_torch_method_get_device_self_Tensor (XPtrTorchTensor self) {
+  auto r_out = lantern_Tensor_get_device_tensor(self.get());
+return XPtrTorchint64_t(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchint64_t cpp_torch_method_storage_offset_self_Tensor (XPtrTorchTensor self) {
+  auto r_out = lantern_Tensor_storage_offset_tensor(self.get());
+return XPtrTorchint64_t(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchbool cpp_torch_method_is_contiguous_self_Tensor (XPtrTorchTensor self) {
+  auto r_out = lantern_Tensor_is_contiguous_tensor(self.get());
+return XPtrTorchbool(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchbool cpp_torch_method_is_contiguous_self_Tensor_memory_format_MemoryFormat (XPtrTorchTensor self, XPtrTorchMemoryFormat memory_format) {
+  auto r_out = lantern_Tensor_is_contiguous_tensor_memoryformat(self.get(), memory_format.get());
+return XPtrTorchbool(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_kron_self_Tensor_other_Tensor (XPtrTorchTensor self, XPtrTorchTensor other) {
   auto r_out = lantern_Tensor_kron_tensor_tensor(self.get(), other.get());
 return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_method_kthvalue_self_Tensor_k_int64_t_dim_int64_t (XPtrTorchTensor self, XPtrTorchint64_t k, XPtrTorchindex_int64_t dim, XPtrTorchbool keepdim) {
+Rcpp::List cpp_torch_method_kthvalue_self_Tensor_k_int64_t (XPtrTorchTensor self, XPtrTorchint64_t k, XPtrTorchindex_int64_t dim, XPtrTorchbool keepdim) {
   auto r_out = lantern_Tensor_kthvalue_tensor_intt_intt_bool(self.get(), k.get(), dim.get(), keepdim.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_method_kthvalue_self_Tensor_k_int64_t_dim_Dimname (XPtrTorchTensor self, XPtrTorchint64_t k, XPtrTorchDimname dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_Tensor_kthvalue_tensor_intt_dimname_bool(self.get(), k.get(), dim.get(), keepdim.get());
 auto wrap = XPtrTorchvector_void(r_out);
 return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
 }
@@ -1524,32 +1425,14 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_log_softmax_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchoptional_scalar_type dtype) {
-  auto r_out = lantern_Tensor_log_softmax_tensor_dimname_scalartype(self.get(), dim.get(), dtype.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_logcumsumexp_self_Tensor_dim_int64_t (XPtrTorchTensor self, XPtrTorchindex_int64_t dim) {
   auto r_out = lantern_Tensor_logcumsumexp_tensor_intt(self.get(), dim.get());
 return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_logcumsumexp_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim) {
-  auto r_out = lantern_Tensor_logcumsumexp_tensor_dimname(self.get(), dim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_logsumexp_self_Tensor_dim_IntArrayRef (XPtrTorchTensor self, XPtrTorchIndexIntArrayRef dim, XPtrTorchbool keepdim) {
   auto r_out = lantern_Tensor_logsumexp_tensor_intarrayref_bool(self.get(), dim.get(), keepdim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_logsumexp_self_Tensor_dim_DimnameList (XPtrTorchTensor self, XPtrTorchDimnameList dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_Tensor_logsumexp_tensor_dimnamelist_bool(self.get(), dim.get(), keepdim.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -1586,13 +1469,6 @@ return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPt
 }
 
 // [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_method_max_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_Tensor_max_tensor_dimname_bool(self.get(), dim.get(), keepdim.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_amax_self_Tensor (XPtrTorchTensor self, XPtrTorchIndexIntArrayRef dim, XPtrTorchbool keepdim) {
   auto r_out = lantern_Tensor_amax_tensor_intarrayref_bool(self.get(), dim.get(), keepdim.get());
 return XPtrTorchTensor(r_out);
@@ -1607,12 +1483,6 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_mean_self_Tensor_dim_IntArrayRef (XPtrTorchTensor self, XPtrTorchOptionalIndexIntArrayRef dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype) {
   auto r_out = lantern_Tensor_mean_tensor_intarrayref_bool_scalartype(self.get(), dim.get(), keepdim.get(), dtype.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_mean_self_Tensor_dim_DimnameList (XPtrTorchTensor self, XPtrTorchDimnameList dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype) {
-  auto r_out = lantern_Tensor_mean_tensor_dimnamelist_bool_scalartype(self.get(), dim.get(), keepdim.get(), dtype.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -1636,13 +1506,6 @@ return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPt
 }
 
 // [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_method_median_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_Tensor_median_tensor_dimname_bool(self.get(), dim.get(), keepdim.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_nanmedian_self_Tensor (XPtrTorchTensor self) {
   auto r_out = lantern_Tensor_nanmedian_tensor(self.get());
 return XPtrTorchTensor(r_out);
@@ -1656,22 +1519,8 @@ return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPt
 }
 
 // [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_method_nanmedian_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_Tensor_nanmedian_tensor_dimname_bool(self.get(), dim.get(), keepdim.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
 Rcpp::List cpp_torch_method_min_self_Tensor_dim_int64_t (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchbool keepdim) {
   auto r_out = lantern_Tensor_min_tensor_intt_bool(self.get(), dim.get(), keepdim.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_method_min_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_Tensor_min_tensor_dimname_bool(self.get(), dim.get(), keepdim.get());
 auto wrap = XPtrTorchvector_void(r_out);
 return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
 }
@@ -1689,15 +1538,8 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_method_mode_self_Tensor_dim_int64_t (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchbool keepdim) {
+Rcpp::List cpp_torch_method_mode_self_Tensor (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchbool keepdim) {
   auto r_out = lantern_Tensor_mode_tensor_intt_bool(self.get(), dim.get(), keepdim.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_method_mode_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_Tensor_mode_tensor_dimname_bool(self.get(), dim.get(), keepdim.get());
 auto wrap = XPtrTorchvector_void(r_out);
 return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
 }
@@ -2033,12 +1875,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_select_self_Tensor_dim_Dimname_index_int64_t (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchindex_int64_t index) {
-  auto r_out = lantern_Tensor_select_tensor_dimname_intt(self.get(), dim.get(), index.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_select_self_Tensor_dim_int64_t_index_int64_t (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchindex_int64_t index) {
   auto r_out = lantern_Tensor_select_tensor_intt_intt(self.get(), dim.get(), index.get());
 return XPtrTorchTensor(r_out);
@@ -2117,12 +1953,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchint64_t cpp_torch_method_size_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim) {
-  auto r_out = lantern_Tensor_size_tensor_dimname(self.get(), dim.get());
-return XPtrTorchint64_t(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_slice_self_Tensor (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchoptional_int64_t start, XPtrTorchoptional_int64_t end, XPtrTorchint64_t step) {
   auto r_out = lantern_Tensor_slice_tensor_intt_intt_intt_intt(self.get(), dim.get(), start.get(), end.get(), step.get());
 return XPtrTorchTensor(r_out);
@@ -2167,12 +1997,6 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_softmax_self_Tensor_dim_int64_t (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchoptional_scalar_type dtype) {
   auto r_out = lantern_Tensor_softmax_tensor_intt_scalartype(self.get(), dim.get(), dtype.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_softmax_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchoptional_scalar_type dtype) {
-  auto r_out = lantern_Tensor_softmax_tensor_dimname_scalartype(self.get(), dim.get(), dtype.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -2255,12 +2079,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_squeeze_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim) {
-  auto r_out = lantern_Tensor_squeeze_tensor_dimname(self.get(), dim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_squeeze_self_Tensor_dim_IntArrayRef (XPtrTorchTensor self, XPtrTorchIndexIntArrayRef dim) {
   auto r_out = lantern_Tensor_squeeze_tensor_intarrayref(self.get(), dim.get());
 return XPtrTorchTensor(r_out);
@@ -2281,12 +2099,6 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_squeeze__self_Tensor_dim_IntArrayRef (XPtrTorchTensor self, XPtrTorchIndexIntArrayRef dim) {
   auto r_out = lantern_Tensor_squeeze__tensor_intarrayref(self.get(), dim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_squeeze__self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim) {
-  auto r_out = lantern_Tensor_squeeze__tensor_dimname(self.get(), dim.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -2315,12 +2127,6 @@ return XPtrTorchint64_t(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchint64_t cpp_torch_method_stride_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim) {
-  auto r_out = lantern_Tensor_stride_tensor_dimname(self.get(), dim.get());
-return XPtrTorchint64_t(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_sum_self_Tensor (XPtrTorchTensor self, XPtrTorchoptional_scalar_type dtype) {
   auto r_out = lantern_Tensor_sum_tensor_scalartype(self.get(), dtype.get());
 return XPtrTorchTensor(r_out);
@@ -2333,14 +2139,14 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_sum_self_Tensor_dim_DimnameList (XPtrTorchTensor self, XPtrTorchDimnameList dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype) {
-  auto r_out = lantern_Tensor_sum_tensor_dimnamelist_bool_scalartype(self.get(), dim.get(), keepdim.get(), dtype.get());
+XPtrTorchTensor cpp_torch_method_nansum_self_Tensor (XPtrTorchTensor self, XPtrTorchOptionalIndexIntArrayRef dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype) {
+  auto r_out = lantern_Tensor_nansum_tensor_intarrayref_bool_scalartype(self.get(), dim.get(), keepdim.get(), dtype.get());
 return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_nansum_self_Tensor (XPtrTorchTensor self, XPtrTorchOptionalIndexIntArrayRef dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype) {
-  auto r_out = lantern_Tensor_nansum_tensor_intarrayref_bool_scalartype(self.get(), dim.get(), keepdim.get(), dtype.get());
+XPtrTorchTensor cpp_torch_method_hash_tensor_self_Tensor (XPtrTorchTensor self, XPtrTorchIndexIntArrayRef dim, XPtrTorchbool keepdim, XPtrTorchint64_t mode) {
+  auto r_out = lantern_Tensor_hash_tensor_tensor_intarrayref_bool_intt(self.get(), dim.get(), keepdim.get(), mode.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -2387,12 +2193,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_std_self_Tensor_dim_DimnameList (XPtrTorchTensor self, XPtrTorchDimnameList dim, XPtrTorchbool unbiased, XPtrTorchbool keepdim) {
-  auto r_out = lantern_Tensor_std_tensor_dimnamelist_bool_bool(self.get(), dim.get(), unbiased.get(), keepdim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_prod_self_Tensor (XPtrTorchTensor self, XPtrTorchoptional_scalar_type dtype) {
   auto r_out = lantern_Tensor_prod_tensor_scalartype(self.get(), dtype.get());
 return XPtrTorchTensor(r_out);
@@ -2401,12 +2201,6 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_prod_self_Tensor_dim_int64_t (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype) {
   auto r_out = lantern_Tensor_prod_tensor_intt_bool_scalartype(self.get(), dim.get(), keepdim.get(), dtype.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_prod_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype) {
-  auto r_out = lantern_Tensor_prod_tensor_dimname_bool_scalartype(self.get(), dim.get(), keepdim.get(), dtype.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -2455,12 +2249,6 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_transpose_self_Tensor_dim0_int64_t_dim1_int64_t (XPtrTorchTensor self, XPtrTorchindex_int64_t dim0, XPtrTorchindex_int64_t dim1) {
   auto r_out = lantern_Tensor_transpose_tensor_intt_intt(self.get(), dim0.get(), dim1.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_transpose_self_Tensor_dim0_Dimname_dim1_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim0, XPtrTorchDimname dim1) {
-  auto r_out = lantern_Tensor_transpose_tensor_dimname_dimname(self.get(), dim0.get(), dim1.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -2573,12 +2361,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_var_self_Tensor_dim_DimnameList (XPtrTorchTensor self, XPtrTorchDimnameList dim, XPtrTorchbool unbiased, XPtrTorchbool keepdim) {
-  auto r_out = lantern_Tensor_var_tensor_dimnamelist_bool_bool(self.get(), dim.get(), unbiased.get(), keepdim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_view_as_self_Tensor_other_Tensor (XPtrTorchTensor self, XPtrTorchTensor other) {
   auto r_out = lantern_Tensor_view_as_tensor_tensor(self.get(), other.get());
 return XPtrTorchTensor(r_out);
@@ -2593,6 +2375,24 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_where_condition_Tensor_self_Tensor_other_Scalar (XPtrTorchTensor condition, XPtrTorchTensor self, XPtrTorchScalar other) {
   auto r_out = lantern_Tensor_where_tensor_tensor_scalar(condition.get(), self.get(), other.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_method__philox_normal__self_Tensor_key_Tensor (XPtrTorchTensor self, XPtrTorchTensor key, XPtrTorchdouble mean, XPtrTorchdouble std) {
+  auto r_out = lantern_Tensor__philox_normal__tensor_tensor_double_double(self.get(), key.get(), mean.get(), std.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_method__philox_uniform__self_Tensor_key_Tensor (XPtrTorchTensor self, XPtrTorchTensor key, XPtrTorchdouble low, XPtrTorchdouble high) {
+  auto r_out = lantern_Tensor__philox_uniform__tensor_tensor_double_double(self.get(), key.get(), low.get(), high.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_method__philox_randint__self_Tensor_key_Tensor (XPtrTorchTensor self, XPtrTorchTensor key, XPtrTorchoptional_int64_t low, XPtrTorchoptional_int64_t high) {
+  auto r_out = lantern_Tensor__philox_randint__tensor_tensor_intt_intt(self.get(), key.get(), low.get(), high.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -2617,18 +2417,6 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_norm_self_Tensor_p_Scalar_dim_IntArrayRef_keepdim_bool (XPtrTorchTensor self, XPtrTorchoptional_scalar p, XPtrTorchIndexIntArrayRef dim, XPtrTorchbool keepdim) {
   auto r_out = lantern_Tensor_norm_tensor_scalar_intarrayref_bool(self.get(), p.get(), dim.get(), keepdim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_norm_self_Tensor_p_Scalar_dim_DimnameList_keepdim_bool_dtype_ScalarType (XPtrTorchTensor self, XPtrTorchoptional_scalar p, XPtrTorchDimnameList dim, XPtrTorchbool keepdim, XPtrTorchDtype dtype) {
-  auto r_out = lantern_Tensor_norm_tensor_scalar_dimnamelist_bool_scalartype(self.get(), p.get(), dim.get(), keepdim.get(), dtype.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_norm_self_Tensor_p_Scalar_dim_DimnameList_keepdim_bool (XPtrTorchTensor self, XPtrTorchoptional_scalar p, XPtrTorchDimnameList dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_Tensor_norm_tensor_scalar_dimnamelist_bool(self.get(), p.get(), dim.get(), keepdim.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -2880,14 +2668,8 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensorList cpp_torch_method_unbind_self_Tensor_dim_int64_t (XPtrTorchTensor self, XPtrTorchindex_int64_t dim) {
+XPtrTorchTensorList cpp_torch_method_unbind_self_Tensor (XPtrTorchTensor self, XPtrTorchindex_int64_t dim) {
   auto r_out = lantern_Tensor_unbind_tensor_intt(self.get(), dim.get());
-return XPtrTorchTensorList(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensorList cpp_torch_method_unbind_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim) {
-  auto r_out = lantern_Tensor_unbind_tensor_dimname(self.get(), dim.get());
 return XPtrTorchTensorList(r_out);
 }
 
@@ -3168,12 +2950,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_index_add_self_Tensor_dim_Dimname_index_Tensor_source_Tensor (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchIndexTensor index, XPtrTorchTensor source, XPtrTorchScalar alpha) {
-  auto r_out = lantern_Tensor_index_add_tensor_dimname_tensor_tensor_scalar(self.get(), dim.get(), index.get(), source.get(), alpha.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_index_reduce__self_Tensor_dim_int64_t_index_Tensor_source_Tensor_reduce_c10string_view (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchTensor source, XPtrTorchstring_view reduce, XPtrTorchbool include_self) {
   auto r_out = lantern_Tensor_index_reduce__tensor_intt_tensor_tensor_cstringview_bool(self.get(), dim.get(), index.get(), source.get(), reduce.get(), include_self.get());
 return XPtrTorchTensor(r_out);
@@ -3206,30 +2982,6 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_index_fill_self_Tensor_dim_int64_t_index_Tensor_value_Tensor (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchTensor value) {
   auto r_out = lantern_Tensor_index_fill_tensor_intt_tensor_tensor(self.get(), dim.get(), index.get(), value.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_index_fill__self_Tensor_dim_Dimname_index_Tensor_value_Scalar (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchIndexTensor index, XPtrTorchScalar value) {
-  auto r_out = lantern_Tensor_index_fill__tensor_dimname_tensor_scalar(self.get(), dim.get(), index.get(), value.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_index_fill__self_Tensor_dim_Dimname_index_Tensor_value_Tensor (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchIndexTensor index, XPtrTorchTensor value) {
-  auto r_out = lantern_Tensor_index_fill__tensor_dimname_tensor_tensor(self.get(), dim.get(), index.get(), value.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_index_fill_self_Tensor_dim_Dimname_index_Tensor_value_Scalar (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchIndexTensor index, XPtrTorchScalar value) {
-  auto r_out = lantern_Tensor_index_fill_tensor_dimname_tensor_scalar(self.get(), dim.get(), index.get(), value.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_index_fill_self_Tensor_dim_Dimname_index_Tensor_value_Tensor (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchIndexTensor index, XPtrTorchTensor value) {
-  auto r_out = lantern_Tensor_index_fill_tensor_dimname_tensor_tensor(self.get(), dim.get(), index.get(), value.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -3282,18 +3034,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_scatter_self_Tensor_dim_Dimname_index_Tensor_src_Tensor (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchIndexTensor index, XPtrTorchTensor src) {
-  auto r_out = lantern_Tensor_scatter_tensor_dimname_tensor_tensor(self.get(), dim.get(), index.get(), src.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_scatter_self_Tensor_dim_Dimname_index_Tensor_value_Scalar (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchIndexTensor index, XPtrTorchScalar value) {
-  auto r_out = lantern_Tensor_scatter_tensor_dimname_tensor_scalar(self.get(), dim.get(), index.get(), value.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_scatter_add_self_Tensor_dim_int64_t_index_Tensor_src_Tensor (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchTensor src) {
   auto r_out = lantern_Tensor_scatter_add_tensor_intt_tensor_tensor(self.get(), dim.get(), index.get(), src.get());
 return XPtrTorchTensor(r_out);
@@ -3302,12 +3042,6 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_scatter_add__self_Tensor_dim_int64_t_index_Tensor_src_Tensor (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchTensor src) {
   auto r_out = lantern_Tensor_scatter_add__tensor_intt_tensor_tensor(self.get(), dim.get(), index.get(), src.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_scatter_add_self_Tensor_dim_Dimname_index_Tensor_src_Tensor (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchIndexTensor index, XPtrTorchTensor src) {
-  auto r_out = lantern_Tensor_scatter_add_tensor_dimname_tensor_tensor(self.get(), dim.get(), index.get(), src.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -3966,12 +3700,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_index_select_self_Tensor_dim_Dimname_index_Tensor (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchIndexTensor index) {
-  auto r_out = lantern_Tensor_index_select_tensor_dimname_tensor(self.get(), dim.get(), index.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_masked_select_self_Tensor_mask_Tensor (XPtrTorchTensor self, XPtrTorchTensor mask) {
   auto r_out = lantern_Tensor_masked_select_tensor_tensor(self.get(), mask.get());
 return XPtrTorchTensor(r_out);
@@ -4004,12 +3732,6 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_gather_self_Tensor_dim_int64_t_index_Tensor (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchbool sparse_grad) {
   auto r_out = lantern_Tensor_gather_tensor_intt_tensor_bool(self.get(), dim.get(), index.get(), sparse_grad.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_gather_self_Tensor_dim_Dimname_index_Tensor (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchIndexTensor index, XPtrTorchbool sparse_grad) {
-  auto r_out = lantern_Tensor_gather_tensor_dimname_tensor_bool(self.get(), dim.get(), index.get(), sparse_grad.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -4076,12 +3798,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_cholesky_self_Tensor (XPtrTorchTensor self, XPtrTorchbool upper) {
-  auto r_out = lantern_Tensor_cholesky_tensor_bool(self.get(), upper.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_method_cholesky_solve_self_Tensor_input2_Tensor (XPtrTorchTensor self, XPtrTorchTensor input2, XPtrTorchbool upper) {
   auto r_out = lantern_Tensor_cholesky_solve_tensor_tensor_bool(self.get(), input2.get(), upper.get());
 return XPtrTorchTensor(r_out);
@@ -4091,13 +3807,6 @@ return XPtrTorchTensor(r_out);
 XPtrTorchTensor cpp_torch_method_cholesky_inverse_self_Tensor (XPtrTorchTensor self, XPtrTorchbool upper) {
   auto r_out = lantern_Tensor_cholesky_inverse_tensor_bool(self.get(), upper.get());
 return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_method_qr_self_Tensor (XPtrTorchTensor self, XPtrTorchbool some) {
-  auto r_out = lantern_Tensor_qr_tensor_bool(self.get(), some.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
 }
 
 // [[Rcpp::export(rng=false)]]
@@ -4428,29 +4137,15 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_method_sort_self_Tensor_dim_int64_t (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchbool descending) {
+Rcpp::List cpp_torch_method_sort_self_Tensor (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchbool descending) {
   auto r_out = lantern_Tensor_sort_tensor_intt_bool(self.get(), dim.get(), descending.get());
 auto wrap = XPtrTorchvector_void(r_out);
 return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
 }
 
 // [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_method_sort_self_Tensor_dim_int64_t_stable_bool (XPtrTorchTensor self, XPtrTorchoptional_bool stable, XPtrTorchindex_int64_t dim, XPtrTorchbool descending) {
+Rcpp::List cpp_torch_method_sort_self_Tensor_stable_bool (XPtrTorchTensor self, XPtrTorchoptional_bool stable, XPtrTorchindex_int64_t dim, XPtrTorchbool descending) {
   auto r_out = lantern_Tensor_sort_tensor_bool_intt_bool(self.get(), stable.get(), dim.get(), descending.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_method_sort_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool descending) {
-  auto r_out = lantern_Tensor_sort_tensor_dimname_bool(self.get(), dim.get(), descending.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_method_sort_self_Tensor_dim_Dimname_stable_bool (XPtrTorchTensor self, XPtrTorchoptional_bool stable, XPtrTorchDimname dim, XPtrTorchbool descending) {
-  auto r_out = lantern_Tensor_sort_tensor_bool_dimname_bool(self.get(), stable.get(), dim.get(), descending.get());
 auto wrap = XPtrTorchvector_void(r_out);
 return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
 }
@@ -4462,20 +4157,14 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_argsort_self_Tensor_dim_int64_t (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchbool descending) {
+XPtrTorchTensor cpp_torch_method_argsort_self_Tensor (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchbool descending) {
   auto r_out = lantern_Tensor_argsort_tensor_intt_bool(self.get(), dim.get(), descending.get());
 return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_argsort_self_Tensor_stable_bool_dim_int64_t (XPtrTorchTensor self, XPtrTorchbool stable, XPtrTorchindex_int64_t dim, XPtrTorchbool descending) {
+XPtrTorchTensor cpp_torch_method_argsort_self_Tensor_stable_bool (XPtrTorchTensor self, XPtrTorchbool stable, XPtrTorchindex_int64_t dim, XPtrTorchbool descending) {
   auto r_out = lantern_Tensor_argsort_tensor_bool_intt_bool(self.get(), stable.get(), dim.get(), descending.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_method_argsort_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool descending) {
-  auto r_out = lantern_Tensor_argsort_tensor_dimname_bool(self.get(), dim.get(), descending.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -4731,12 +4420,6 @@ return XPtrTorchTensor(r_out);
 XPtrTorchbool cpp_torch_namespace__has_same_storage_numel_self_Tensor_other_Tensor (XPtrTorchTensor self, XPtrTorchTensor other) {
   auto r_out = lantern__has_same_storage_numel_tensor_tensor(self.get(), other.get());
 return XPtrTorchbool(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensorList cpp_torch_namespace_align_tensors_tensors_TensorList (XPtrTorchTensorList tensors) {
-  auto r_out = lantern_align_tensors_tensorlist(tensors.get());
-return XPtrTorchTensorList(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
@@ -5293,18 +4976,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_all_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_all_tensor_dimname_bool(self.get(), dim.get(), keepdim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_all_out_out_Tensor_self_Tensor_dim_Dimname (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_all_out_tensor_tensor_dimname_bool(out.get(), self.get(), dim.get(), keepdim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchbool cpp_torch_namespace_allclose_self_Tensor_other_Tensor (XPtrTorchTensor self, XPtrTorchTensor other, XPtrTorchdouble rtol, XPtrTorchdouble atol, XPtrTorchbool equal_nan) {
   auto r_out = lantern_allclose_tensor_tensor_double_double_bool(self.get(), other.get(), rtol.get(), atol.get(), equal_nan.get());
 return XPtrTorchbool(r_out);
@@ -5331,18 +5002,6 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_any_out_out_Tensor_self_Tensor_dim_IntArrayRef (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchOptionalIndexIntArrayRef dim, XPtrTorchbool keepdim) {
   auto r_out = lantern_any_out_tensor_tensor_intarrayref_bool(out.get(), self.get(), dim.get(), keepdim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_any_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_any_tensor_dimname_bool(self.get(), dim.get(), keepdim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_any_out_out_Tensor_self_Tensor_dim_Dimname (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_any_out_tensor_tensor_dimname_bool(out.get(), self.get(), dim.get(), keepdim.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -5895,74 +5554,38 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_cat_tensors_TensorList_dim_int64_t (XPtrTorchTensorList tensors, XPtrTorchindex_int64_t dim) {
+XPtrTorchTensor cpp_torch_namespace_cat_tensors_TensorList (XPtrTorchTensorList tensors, XPtrTorchindex_int64_t dim) {
   auto r_out = lantern_cat_constitensorlistref_intt(tensors.get(), dim.get());
 return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_cat_out_out_Tensor_tensors_TensorList_dim_int64_t (XPtrTorchTensor out, XPtrTorchTensorList tensors, XPtrTorchindex_int64_t dim) {
+XPtrTorchTensor cpp_torch_namespace_cat_out_out_Tensor_tensors_TensorList (XPtrTorchTensor out, XPtrTorchTensorList tensors, XPtrTorchindex_int64_t dim) {
   auto r_out = lantern_cat_out_tensor_constitensorlistref_intt(out.get(), tensors.get(), dim.get());
 return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_cat_tensors_TensorList_dim_Dimname (XPtrTorchTensorList tensors, XPtrTorchDimname dim) {
-  auto r_out = lantern_cat_tensorlist_dimname(tensors.get(), dim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_cat_out_out_Tensor_tensors_TensorList_dim_Dimname (XPtrTorchTensor out, XPtrTorchTensorList tensors, XPtrTorchDimname dim) {
-  auto r_out = lantern_cat_out_tensor_tensorlist_dimname(out.get(), tensors.get(), dim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_concat_tensors_TensorList_dim_int64_t (XPtrTorchTensorList tensors, XPtrTorchindex_int64_t dim) {
+XPtrTorchTensor cpp_torch_namespace_concat_tensors_TensorList (XPtrTorchTensorList tensors, XPtrTorchindex_int64_t dim) {
   auto r_out = lantern_concat_tensorlist_intt(tensors.get(), dim.get());
 return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_concat_out_out_Tensor_tensors_TensorList_dim_int64_t (XPtrTorchTensor out, XPtrTorchTensorList tensors, XPtrTorchindex_int64_t dim) {
+XPtrTorchTensor cpp_torch_namespace_concat_out_out_Tensor_tensors_TensorList (XPtrTorchTensor out, XPtrTorchTensorList tensors, XPtrTorchindex_int64_t dim) {
   auto r_out = lantern_concat_out_tensor_tensorlist_intt(out.get(), tensors.get(), dim.get());
 return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_concat_tensors_TensorList_dim_Dimname (XPtrTorchTensorList tensors, XPtrTorchDimname dim) {
-  auto r_out = lantern_concat_tensorlist_dimname(tensors.get(), dim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_concat_out_out_Tensor_tensors_TensorList_dim_Dimname (XPtrTorchTensor out, XPtrTorchTensorList tensors, XPtrTorchDimname dim) {
-  auto r_out = lantern_concat_out_tensor_tensorlist_dimname(out.get(), tensors.get(), dim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_concatenate_tensors_TensorList_dim_int64_t (XPtrTorchTensorList tensors, XPtrTorchindex_int64_t dim) {
+XPtrTorchTensor cpp_torch_namespace_concatenate_tensors_TensorList (XPtrTorchTensorList tensors, XPtrTorchindex_int64_t dim) {
   auto r_out = lantern_concatenate_tensorlist_intt(tensors.get(), dim.get());
 return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_concatenate_out_out_Tensor_tensors_TensorList_dim_int64_t (XPtrTorchTensor out, XPtrTorchTensorList tensors, XPtrTorchindex_int64_t dim) {
+XPtrTorchTensor cpp_torch_namespace_concatenate_out_out_Tensor_tensors_TensorList (XPtrTorchTensor out, XPtrTorchTensorList tensors, XPtrTorchindex_int64_t dim) {
   auto r_out = lantern_concatenate_out_tensor_tensorlist_intt(out.get(), tensors.get(), dim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_concatenate_tensors_TensorList_dim_Dimname (XPtrTorchTensorList tensors, XPtrTorchDimname dim) {
-  auto r_out = lantern_concatenate_tensorlist_dimname(tensors.get(), dim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_concatenate_out_out_Tensor_tensors_TensorList_dim_Dimname (XPtrTorchTensor out, XPtrTorchTensorList tensors, XPtrTorchDimname dim) {
-  auto r_out = lantern_concatenate_out_tensor_tensorlist_dimname(out.get(), tensors.get(), dim.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -6434,6 +6057,13 @@ return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPt
 }
 
 // [[Rcpp::export(rng=false)]]
+Rcpp::List cpp_torch_namespace_cudnn_batch_norm_out_out0_Tensor_out1_Tensor_out2_Tensor_out3_Tensor_input_Tensor_weight_Tensor_bias_Tensor_running_mean_Tensor_running_var_Tensor_training_bool_exponential_average_factor_double_epsilon_double (XPtrTorchTensor out0, XPtrTorchTensor out1, XPtrTorchTensor out2, XPtrTorchTensor out3, XPtrTorchTensor input, XPtrTorchTensor weight, XPtrTorchOptionalTensor bias, XPtrTorchOptionalTensor running_mean, XPtrTorchOptionalTensor running_var, XPtrTorchbool training, XPtrTorchdouble exponential_average_factor, XPtrTorchdouble epsilon) {
+  auto r_out = lantern_cudnn_batch_norm_out_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_bool_double_double(out0.get(), out1.get(), out2.get(), out3.get(), input.get(), weight.get(), bias.get(), running_mean.get(), running_var.get(), training.get(), exponential_average_factor.get(), epsilon.get());
+auto wrap = XPtrTorchvector_void(r_out);
+return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 2)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 3)));
+}
+
+// [[Rcpp::export(rng=false)]]
 Rcpp::List cpp_torch_namespace_cudnn_batch_norm_backward_input_Tensor_grad_output_Tensor_weight_Tensor_running_mean_Tensor_running_var_Tensor_save_mean_Tensor_save_var_Tensor_epsilon_double_reserveSpace_Tensor (XPtrTorchTensor input, XPtrTorchTensor grad_output, XPtrTorchTensor weight, XPtrTorchOptionalTensor running_mean, XPtrTorchOptionalTensor running_var, XPtrTorchOptionalTensor save_mean, XPtrTorchOptionalTensor save_var, XPtrTorchdouble epsilon, XPtrTorchTensor reserveSpace) {
   auto r_out = lantern_cudnn_batch_norm_backward_tensor_tensor_tensor_tensor_tensor_tensor_tensor_double_tensor(input.get(), grad_output.get(), weight.get(), running_mean.get(), running_var.get(), save_mean.get(), save_var.get(), epsilon.get(), reserveSpace.get());
 auto wrap = XPtrTorchvector_void(r_out);
@@ -6511,20 +6141,6 @@ return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPt
 }
 
 // [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_cummax_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim) {
-  auto r_out = lantern_cummax_tensor_dimname(self.get(), dim.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_cummax_out_values_Tensor_indices_Tensor_self_Tensor_dim_Dimname (XPtrTorchTensor values, XPtrTorchIndexTensor indices, XPtrTorchTensor self, XPtrTorchDimname dim) {
-  auto r_out = lantern_cummax_out_tensor_tensor_tensor_dimname(values.get(), indices.get(), self.get(), dim.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
 void cpp_torch_namespace__cummax_helper_self_Tensor_values_Tensor_indices_Tensor_dim_int64_t (XPtrTorchTensor self, XPtrTorchTensor values, XPtrTorchIndexTensor indices, XPtrTorchindex_int64_t dim) {
   lantern__cummax_helper_tensor_tensor_tensor_intt(self.get(), values.get(), indices.get(), dim.get());
 }
@@ -6539,20 +6155,6 @@ return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPt
 // [[Rcpp::export(rng=false)]]
 Rcpp::List cpp_torch_namespace_cummin_out_values_Tensor_indices_Tensor_self_Tensor_dim_int64_t (XPtrTorchTensor values, XPtrTorchIndexTensor indices, XPtrTorchTensor self, XPtrTorchindex_int64_t dim) {
   auto r_out = lantern_cummin_out_tensor_tensor_tensor_intt(values.get(), indices.get(), self.get(), dim.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_cummin_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim) {
-  auto r_out = lantern_cummin_tensor_dimname(self.get(), dim.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_cummin_out_values_Tensor_indices_Tensor_self_Tensor_dim_Dimname (XPtrTorchTensor values, XPtrTorchIndexTensor indices, XPtrTorchTensor self, XPtrTorchDimname dim) {
-  auto r_out = lantern_cummin_out_tensor_tensor_tensor_dimname(values.get(), indices.get(), self.get(), dim.get());
 auto wrap = XPtrTorchvector_void(r_out);
 return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
 }
@@ -6581,18 +6183,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_cumprod_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchoptional_scalar_type dtype) {
-  auto r_out = lantern_cumprod_tensor_dimname_scalartype(self.get(), dim.get(), dtype.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_cumprod_out_out_Tensor_self_Tensor_dim_Dimname (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchoptional_scalar_type dtype) {
-  auto r_out = lantern_cumprod_out_tensor_tensor_dimname_scalartype(out.get(), self.get(), dim.get(), dtype.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_cumprod_backward_grad_Tensor_input_Tensor_dim_int64_t_output_Tensor (XPtrTorchTensor grad, XPtrTorchTensor input, XPtrTorchindex_int64_t dim, XPtrTorchTensor output) {
   auto r_out = lantern_cumprod_backward_tensor_tensor_intt_tensor(grad.get(), input.get(), dim.get(), output.get());
 return XPtrTorchTensor(r_out);
@@ -6607,18 +6197,6 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_cumsum_out_out_Tensor_self_Tensor_dim_int64_t (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchoptional_scalar_type dtype) {
   auto r_out = lantern_cumsum_out_tensor_tensor_intt_scalartype(out.get(), self.get(), dim.get(), dtype.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_cumsum_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchoptional_scalar_type dtype) {
-  auto r_out = lantern_cumsum_tensor_dimname_scalartype(self.get(), dim.get(), dtype.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_cumsum_out_out_Tensor_self_Tensor_dim_Dimname (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchoptional_scalar_type dtype) {
-  auto r_out = lantern_cumsum_out_tensor_tensor_dimname_scalartype(out.get(), self.get(), dim.get(), dtype.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -6685,7 +6263,7 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_diagonal_self_Tensor_dim1_int64_t_dim2_int64_t (XPtrTorchTensor self, XPtrTorchint64_t offset, XPtrTorchindex_int64_t dim1, XPtrTorchindex_int64_t dim2) {
+XPtrTorchTensor cpp_torch_namespace_diagonal_self_Tensor (XPtrTorchTensor self, XPtrTorchint64_t offset, XPtrTorchindex_int64_t dim1, XPtrTorchindex_int64_t dim2) {
   auto r_out = lantern_diagonal_tensor_intt_intt_intt(self.get(), offset.get(), dim1.get(), dim2.get());
 return XPtrTorchTensor(r_out);
 }
@@ -6693,12 +6271,6 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_linalg_diagonal_A_Tensor (XPtrTorchTensor A, XPtrTorchint64_t offset, XPtrTorchindex_int64_t dim1, XPtrTorchindex_int64_t dim2) {
   auto r_out = lantern_linalg_diagonal_tensor_intt_intt_intt(A.get(), offset.get(), dim1.get(), dim2.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_diagonal_self_Tensor_outdim_Dimname_dim1_Dimname_dim2_Dimname (XPtrTorchTensor self, XPtrTorchDimname outdim, XPtrTorchDimname dim1, XPtrTorchDimname dim2, XPtrTorchint64_t offset) {
-  auto r_out = lantern_diagonal_tensor_dimname_dimname_dimname_intt(self.get(), outdim.get(), dim1.get(), dim2.get(), offset.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -6984,12 +6556,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_empty_size_IntArrayRef_names_DimnameList (XPtrTorchIntArrayRef size, XPtrTorchOptionalDimnameList names, XPtrTorchTensorOptions options, XPtrTorchoptional_memory_format memory_format) {
-  auto r_out = lantern_empty_intarrayref_dimnamelist_tensoroptions_memoryformat(size.get(), names.get(), options.get(), memory_format.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_empty_size_IntArrayRef (XPtrTorchIntArrayRef size, XPtrTorchTensorOptions options, XPtrTorchoptional_memory_format memory_format) {
   auto r_out = lantern_empty_intarrayref_tensoroptions_memoryformat(size.get(), options.get(), memory_format.get());
 return XPtrTorchTensor(r_out);
@@ -7158,38 +6724,14 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_flatten_self_Tensor_start_dim_int64_t_end_dim_int64_t (XPtrTorchTensor self, XPtrTorchindex_int64_t start_dim, XPtrTorchindex_int64_t end_dim) {
+XPtrTorchTensor cpp_torch_namespace_flatten_self_Tensor (XPtrTorchTensor self, XPtrTorchindex_int64_t start_dim, XPtrTorchindex_int64_t end_dim) {
   auto r_out = lantern_flatten_tensor_intt_intt(self.get(), start_dim.get(), end_dim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_flatten_self_Tensor_start_dim_int64_t_end_dim_int64_t_out_dim_Dimname (XPtrTorchTensor self, XPtrTorchindex_int64_t start_dim, XPtrTorchindex_int64_t end_dim, XPtrTorchDimname out_dim) {
-  auto r_out = lantern_flatten_tensor_intt_intt_dimname(self.get(), start_dim.get(), end_dim.get(), out_dim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_flatten_self_Tensor_start_dim_Dimname_end_dim_Dimname_out_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname start_dim, XPtrTorchDimname end_dim, XPtrTorchDimname out_dim) {
-  auto r_out = lantern_flatten_tensor_dimname_dimname_dimname(self.get(), start_dim.get(), end_dim.get(), out_dim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_flatten_self_Tensor_dims_DimnameList_out_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimnameList dims, XPtrTorchDimname out_dim) {
-  auto r_out = lantern_flatten_tensor_dimnamelist_dimname(self.get(), dims.get(), out_dim.get());
 return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_unflatten_self_Tensor_dim_int64_t_sizes_IntArrayRef (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIntArrayRef sizes) {
   auto r_out = lantern_unflatten_tensor_intt_intarrayref(self.get(), dim.get(), sizes.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_unflatten_self_Tensor_dim_Dimname_sizes_IntArrayRef_names_DimnameList (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchIntArrayRef sizes, XPtrTorchDimnameList names) {
-  auto r_out = lantern_unflatten_tensor_dimname_intarrayref_dimnamelist(self.get(), dim.get(), sizes.get(), names.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -7268,12 +6810,6 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_frac_out_out_Tensor_self_Tensor (XPtrTorchTensor out, XPtrTorchTensor self) {
   auto r_out = lantern_frac_out_tensor_tensor(out.get(), self.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_full_size_IntArrayRef_fill_value_Scalar_names_DimnameList (XPtrTorchIntArrayRef size, XPtrTorchScalar fill_value, XPtrTorchOptionalDimnameList names, XPtrTorchTensorOptions options) {
-  auto r_out = lantern_full_intarrayref_scalar_dimnamelist_tensoroptions(size.get(), fill_value.get(), names.get(), options.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -7546,12 +7082,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_index_copy_self_Tensor_dim_Dimname_index_Tensor_source_Tensor (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchIndexTensor index, XPtrTorchTensor source) {
-  auto r_out = lantern_index_copy_tensor_dimname_tensor_tensor(self.get(), dim.get(), index.get(), source.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_index_put__self_Tensor_indices_constc10ListstdoptionalTensor_values_Tensor (XPtrTorchTensor self, XPtrTorchOptionalIndexTensorList indices, XPtrTorchTensor values, XPtrTorchbool accumulate) {
   auto r_out = lantern_index_put__tensor_constcliststdoptionaltensor_tensor_bool(self.get(), indices.get(), values.get(), accumulate.get());
 return XPtrTorchTensor(r_out);
@@ -7714,29 +7244,15 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_kthvalue_self_Tensor_k_int64_t_dim_int64_t (XPtrTorchTensor self, XPtrTorchint64_t k, XPtrTorchindex_int64_t dim, XPtrTorchbool keepdim) {
+Rcpp::List cpp_torch_namespace_kthvalue_self_Tensor_k_int64_t (XPtrTorchTensor self, XPtrTorchint64_t k, XPtrTorchindex_int64_t dim, XPtrTorchbool keepdim) {
   auto r_out = lantern_kthvalue_tensor_intt_intt_bool(self.get(), k.get(), dim.get(), keepdim.get());
 auto wrap = XPtrTorchvector_void(r_out);
 return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
 }
 
 // [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_kthvalue_out_values_Tensor_indices_Tensor_self_Tensor_k_int64_t_dim_int64_t (XPtrTorchTensor values, XPtrTorchIndexTensor indices, XPtrTorchTensor self, XPtrTorchint64_t k, XPtrTorchindex_int64_t dim, XPtrTorchbool keepdim) {
+Rcpp::List cpp_torch_namespace_kthvalue_out_values_Tensor_indices_Tensor_self_Tensor_k_int64_t (XPtrTorchTensor values, XPtrTorchIndexTensor indices, XPtrTorchTensor self, XPtrTorchint64_t k, XPtrTorchindex_int64_t dim, XPtrTorchbool keepdim) {
   auto r_out = lantern_kthvalue_out_tensor_tensor_tensor_intt_intt_bool(values.get(), indices.get(), self.get(), k.get(), dim.get(), keepdim.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_kthvalue_self_Tensor_k_int64_t_dim_Dimname (XPtrTorchTensor self, XPtrTorchint64_t k, XPtrTorchDimname dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_kthvalue_tensor_intt_dimname_bool(self.get(), k.get(), dim.get(), keepdim.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_kthvalue_out_values_Tensor_indices_Tensor_self_Tensor_k_int64_t_dim_Dimname (XPtrTorchTensor values, XPtrTorchIndexTensor indices, XPtrTorchTensor self, XPtrTorchint64_t k, XPtrTorchDimname dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_kthvalue_out_tensor_tensor_tensor_intt_dimname_bool(values.get(), indices.get(), self.get(), k.get(), dim.get(), keepdim.get());
 auto wrap = XPtrTorchvector_void(r_out);
 return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
 }
@@ -7768,9 +7284,17 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace__fused_rms_norm_input_Tensor_normalized_shape_ndim_int64_t_weight_Tensor_eps_double (XPtrTorchTensor input, XPtrTorchint64_t normalized_shape_ndim, XPtrTorchTensor weight, XPtrTorchdouble eps) {
-  auto r_out = lantern__fused_rms_norm_tensor_intt_tensor_double(input.get(), normalized_shape_ndim.get(), weight.get(), eps.get());
-return XPtrTorchTensor(r_out);
+Rcpp::List cpp_torch_namespace__fused_rms_norm_input_Tensor_normalized_shape_IntArrayRef_weight_Tensor_eps_double (XPtrTorchTensor input, XPtrTorchIntArrayRef normalized_shape, XPtrTorchOptionalTensor weight, XPtrTorchOptionaldouble eps) {
+  auto r_out = lantern__fused_rms_norm_tensor_intarrayref_tensor_double(input.get(), normalized_shape.get(), weight.get(), eps.get());
+auto wrap = XPtrTorchvector_void(r_out);
+return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
+}
+
+// [[Rcpp::export(rng=false)]]
+Rcpp::List cpp_torch_namespace__fused_rms_norm_backward_grad_out_Tensor_input_Tensor_normalized_shape_IntArrayRef_rstd_Tensor_weight_Tensor_output_mask_stdarraybool2 (XPtrTorchTensor grad_out, XPtrTorchTensor input, XPtrTorchIntArrayRef normalized_shape, XPtrTorchTensor rstd, XPtrTorchOptionalTensor weight, std::vector<bool> output_mask) {
+  auto r_out = lantern__fused_rms_norm_backward_tensor_tensor_intarrayref_tensor_tensor_stdarraybool(grad_out.get(), input.get(), normalized_shape.get(), rstd.get(), weight.get(), reinterpret_cast<void*>(&output_mask));
+auto wrap = XPtrTorchvector_void(r_out);
+return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
 }
 
 // [[Rcpp::export(rng=false)]]
@@ -7936,14 +7460,26 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_fbgemm_linear_fp16_weight_fp32_activation_input_Tensor_packed_weight_Tensor_bias_Tensor (XPtrTorchTensor input, XPtrTorchTensor packed_weight, XPtrTorchTensor bias) {
+XPtrTorchTensor cpp_torch_namespace_fbgemm_linear_fp16_weight_fp32_activation_input_Tensor_packed_weight_Tensor_bias_Tensor (XPtrTorchTensor input, XPtrTorchTensor packed_weight, XPtrTorchOptionalTensor bias) {
   auto r_out = lantern_fbgemm_linear_fp16_weight_fp32_activation_tensor_tensor_tensor(input.get(), packed_weight.get(), bias.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace_fbgemm_linear_fp16_weight_fp32_activation_input_Tensor_packed_weight_Tensor_bias_Tensor_output_Tensor (XPtrTorchTensor input, XPtrTorchTensor packed_weight, XPtrTorchOptionalTensor bias, XPtrTorchTensor output) {
+  auto r_out = lantern_fbgemm_linear_fp16_weight_fp32_activation_tensor_tensor_tensor_tensor(input.get(), packed_weight.get(), bias.get(), output.get());
 return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_fbgemm_linear_fp16_weight_input_Tensor_packed_weight_Tensor_bias_Tensor (XPtrTorchTensor input, XPtrTorchTensor packed_weight, XPtrTorchTensor bias) {
   auto r_out = lantern_fbgemm_linear_fp16_weight_tensor_tensor_tensor(input.get(), packed_weight.get(), bias.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace_fbgemm_linear_fp16_weight_input_Tensor_packed_weight_Tensor_bias_Tensor_output_Tensor (XPtrTorchTensor input, XPtrTorchTensor packed_weight, XPtrTorchTensor bias, XPtrTorchTensor output) {
+  auto r_out = lantern_fbgemm_linear_fp16_weight_tensor_tensor_tensor_tensor(input.get(), packed_weight.get(), bias.get(), output.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -8230,12 +7766,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_log_softmax_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchoptional_scalar_type dtype) {
-  auto r_out = lantern_log_softmax_tensor_dimname_scalartype(self.get(), dim.get(), dtype.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace__log_softmax_self_Tensor_dim_int64_t_half_to_float_bool (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchbool half_to_float) {
   auto r_out = lantern__log_softmax_tensor_intt_bool(self.get(), dim.get(), half_to_float.get());
 return XPtrTorchTensor(r_out);
@@ -8284,18 +7814,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_logcumsumexp_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim) {
-  auto r_out = lantern_logcumsumexp_tensor_dimname(self.get(), dim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_logcumsumexp_out_out_Tensor_self_Tensor_dim_Dimname (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchDimname dim) {
-  auto r_out = lantern_logcumsumexp_out_tensor_tensor_dimname(out.get(), self.get(), dim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_logsumexp_self_Tensor_dim_IntArrayRef (XPtrTorchTensor self, XPtrTorchIndexIntArrayRef dim, XPtrTorchbool keepdim) {
   auto r_out = lantern_logsumexp_tensor_intarrayref_bool(self.get(), dim.get(), keepdim.get());
 return XPtrTorchTensor(r_out);
@@ -8304,18 +7822,6 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_logsumexp_out_out_Tensor_self_Tensor_dim_IntArrayRef (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchIndexIntArrayRef dim, XPtrTorchbool keepdim) {
   auto r_out = lantern_logsumexp_out_tensor_tensor_intarrayref_bool(out.get(), self.get(), dim.get(), keepdim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_logsumexp_self_Tensor_dim_DimnameList (XPtrTorchTensor self, XPtrTorchDimnameList dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_logsumexp_tensor_dimnamelist_bool(self.get(), dim.get(), keepdim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_logsumexp_out_out_Tensor_self_Tensor_dim_DimnameList (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchDimnameList dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_logsumexp_out_tensor_tensor_dimnamelist_bool(out.get(), self.get(), dim.get(), keepdim.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -8418,20 +7924,6 @@ return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPt
 // [[Rcpp::export(rng=false)]]
 Rcpp::List cpp_torch_namespace_max_out_max_Tensor_max_values_Tensor_self_Tensor_dim_int64_t (XPtrTorchTensor max, XPtrTorchTensor max_values, XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchbool keepdim) {
   auto r_out = lantern_max_out_tensor_tensor_tensor_intt_bool(max.get(), max_values.get(), self.get(), dim.get(), keepdim.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_max_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_max_tensor_dimname_bool(self.get(), dim.get(), keepdim.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_max_out_max_Tensor_max_values_Tensor_self_Tensor_dim_Dimname (XPtrTorchTensor max, XPtrTorchTensor max_values, XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_max_out_tensor_tensor_tensor_dimname_bool(max.get(), max_values.get(), self.get(), dim.get(), keepdim.get());
 auto wrap = XPtrTorchvector_void(r_out);
 return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
 }
@@ -8552,18 +8044,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_mean_self_Tensor_dim_DimnameList (XPtrTorchTensor self, XPtrTorchDimnameList dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype) {
-  auto r_out = lantern_mean_tensor_dimnamelist_bool_scalartype(self.get(), dim.get(), keepdim.get(), dtype.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_mean_out_out_Tensor_self_Tensor_dim_DimnameList (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchDimnameList dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype) {
-  auto r_out = lantern_mean_out_tensor_tensor_dimnamelist_bool_scalartype(out.get(), self.get(), dim.get(), keepdim.get(), dtype.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_nanmean_self_Tensor (XPtrTorchTensor self, XPtrTorchOptionalIndexIntArrayRef dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype) {
   auto r_out = lantern_nanmean_tensor_intarrayref_bool_scalartype(self.get(), dim.get(), keepdim.get(), dtype.get());
 return XPtrTorchTensor(r_out);
@@ -8596,20 +8076,6 @@ return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPt
 }
 
 // [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_median_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_median_tensor_dimname_bool(self.get(), dim.get(), keepdim.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_median_out_values_Tensor_indices_Tensor_self_Tensor_dim_Dimname (XPtrTorchTensor values, XPtrTorchIndexTensor indices, XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_median_out_tensor_tensor_tensor_dimname_bool(values.get(), indices.get(), self.get(), dim.get(), keepdim.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_nanmedian_self_Tensor (XPtrTorchTensor self) {
   auto r_out = lantern_nanmedian_tensor(self.get());
 return XPtrTorchTensor(r_out);
@@ -8630,20 +8096,6 @@ return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPt
 }
 
 // [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_nanmedian_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_nanmedian_tensor_dimname_bool(self.get(), dim.get(), keepdim.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_nanmedian_out_values_Tensor_indices_Tensor_self_Tensor_dim_Dimname (XPtrTorchTensor values, XPtrTorchIndexTensor indices, XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_nanmedian_out_tensor_tensor_tensor_dimname_bool(values.get(), indices.get(), self.get(), dim.get(), keepdim.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
 Rcpp::List cpp_torch_namespace_min_self_Tensor_dim_int64_t (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchbool keepdim) {
   auto r_out = lantern_min_tensor_intt_bool(self.get(), dim.get(), keepdim.get());
 auto wrap = XPtrTorchvector_void(r_out);
@@ -8653,20 +8105,6 @@ return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPt
 // [[Rcpp::export(rng=false)]]
 Rcpp::List cpp_torch_namespace_min_out_min_Tensor_min_indices_Tensor_self_Tensor_dim_int64_t (XPtrTorchTensor min, XPtrTorchTensor min_indices, XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchbool keepdim) {
   auto r_out = lantern_min_out_tensor_tensor_tensor_intt_bool(min.get(), min_indices.get(), self.get(), dim.get(), keepdim.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_min_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_min_tensor_dimname_bool(self.get(), dim.get(), keepdim.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_min_out_min_Tensor_min_indices_Tensor_self_Tensor_dim_Dimname (XPtrTorchTensor min, XPtrTorchTensor min_indices, XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_min_out_tensor_tensor_tensor_dimname_bool(min.get(), min_indices.get(), self.get(), dim.get(), keepdim.get());
 auto wrap = XPtrTorchvector_void(r_out);
 return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
 }
@@ -8775,6 +8213,32 @@ return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPt
 }
 
 // [[Rcpp::export(rng=false)]]
+XPtrTorchbool cpp_torch_namespace__use_miopen_ctc_loss_log_probs_Tensor_targets_Tensor_input_lengths_IntArrayRef_target_lengths_IntArrayRef_blank_int64_t (XPtrTorchTensor log_probs, XPtrTorchTensor targets, XPtrTorchIntArrayRef input_lengths, XPtrTorchIntArrayRef target_lengths, XPtrTorchint64_t blank) {
+  auto r_out = lantern__use_miopen_ctc_loss_tensor_tensor_intarrayref_intarrayref_intt(log_probs.get(), targets.get(), input_lengths.get(), target_lengths.get(), blank.get());
+return XPtrTorchbool(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchbool cpp_torch_namespace__use_miopen_ctc_loss_log_probs_Tensor_targets_Tensor_input_lengths_Tensor_target_lengths_Tensor_blank_int64_t (XPtrTorchTensor log_probs, XPtrTorchTensor targets, XPtrTorchTensor input_lengths, XPtrTorchTensor target_lengths, XPtrTorchint64_t blank) {
+  auto r_out = lantern__use_miopen_ctc_loss_tensor_tensor_tensor_tensor_intt(log_probs.get(), targets.get(), input_lengths.get(), target_lengths.get(), blank.get());
+return XPtrTorchbool(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+Rcpp::List cpp_torch_namespace_miopen_ctc_loss_log_probs_Tensor_targets_Tensor_input_lengths_IntArrayRef_target_lengths_IntArrayRef_blank_int64_t_deterministic_bool_zero_infinity_bool (XPtrTorchTensor log_probs, XPtrTorchTensor targets, XPtrTorchIntArrayRef input_lengths, XPtrTorchIntArrayRef target_lengths, XPtrTorchint64_t blank, XPtrTorchbool deterministic, XPtrTorchbool zero_infinity) {
+  auto r_out = lantern_miopen_ctc_loss_tensor_tensor_intarrayref_intarrayref_intt_bool_bool(log_probs.get(), targets.get(), input_lengths.get(), target_lengths.get(), blank.get(), deterministic.get(), zero_infinity.get());
+auto wrap = XPtrTorchvector_void(r_out);
+return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
+}
+
+// [[Rcpp::export(rng=false)]]
+Rcpp::List cpp_torch_namespace_miopen_ctc_loss_log_probs_Tensor_targets_Tensor_input_lengths_Tensor_target_lengths_Tensor_blank_int64_t_deterministic_bool_zero_infinity_bool (XPtrTorchTensor log_probs, XPtrTorchTensor targets, XPtrTorchTensor input_lengths, XPtrTorchTensor target_lengths, XPtrTorchint64_t blank, XPtrTorchbool deterministic, XPtrTorchbool zero_infinity) {
+  auto r_out = lantern_miopen_ctc_loss_tensor_tensor_tensor_tensor_intt_bool_bool(log_probs.get(), targets.get(), input_lengths.get(), target_lengths.get(), blank.get(), deterministic.get(), zero_infinity.get());
+auto wrap = XPtrTorchvector_void(r_out);
+return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
+}
+
+// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_mm_self_Tensor_mat2_Tensor (XPtrTorchTensor self, XPtrTorchTensor mat2) {
   auto r_out = lantern_mm_tensor_tensor(self.get(), mat2.get());
 return XPtrTorchTensor(r_out);
@@ -8877,29 +8341,15 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_mode_self_Tensor_dim_int64_t (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchbool keepdim) {
+Rcpp::List cpp_torch_namespace_mode_self_Tensor (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchbool keepdim) {
   auto r_out = lantern_mode_tensor_intt_bool(self.get(), dim.get(), keepdim.get());
 auto wrap = XPtrTorchvector_void(r_out);
 return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
 }
 
 // [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_mode_out_values_Tensor_indices_Tensor_self_Tensor_dim_int64_t (XPtrTorchTensor values, XPtrTorchIndexTensor indices, XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchbool keepdim) {
+Rcpp::List cpp_torch_namespace_mode_out_values_Tensor_indices_Tensor_self_Tensor (XPtrTorchTensor values, XPtrTorchIndexTensor indices, XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchbool keepdim) {
   auto r_out = lantern_mode_out_tensor_tensor_tensor_intt_bool(values.get(), indices.get(), self.get(), dim.get(), keepdim.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_mode_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_mode_tensor_dimname_bool(self.get(), dim.get(), keepdim.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_mode_out_values_Tensor_indices_Tensor_self_Tensor_dim_Dimname (XPtrTorchTensor values, XPtrTorchIndexTensor indices, XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_mode_out_tensor_tensor_tensor_dimname_bool(values.get(), indices.get(), self.get(), dim.get(), keepdim.get());
 auto wrap = XPtrTorchvector_void(r_out);
 return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
 }
@@ -9104,12 +8554,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_ones_size_IntArrayRef_names_DimnameList (XPtrTorchIntArrayRef size, XPtrTorchOptionalDimnameList names, XPtrTorchTensorOptions options) {
-  auto r_out = lantern_ones_intarrayref_dimnamelist_tensoroptions(size.get(), names.get(), options.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_ones_size_IntArrayRef (XPtrTorchIntArrayRef size, XPtrTorchTensorOptions options) {
   auto r_out = lantern_ones_intarrayref_tensoroptions(size.get(), options.get());
 return XPtrTorchTensor(r_out);
@@ -9152,8 +8596,8 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace__cdist_backward_grad_Tensor_x1_Tensor_x2_Tensor_p_double_cdist_Tensor (XPtrTorchTensor grad, XPtrTorchTensor x1, XPtrTorchTensor x2, XPtrTorchdouble p, XPtrTorchTensor cdist) {
-  auto r_out = lantern__cdist_backward_tensor_tensor_tensor_double_tensor(grad.get(), x1.get(), x2.get(), p.get(), cdist.get());
+XPtrTorchTensor cpp_torch_namespace__cdist_backward_grad_output_Tensor_x1_Tensor_x2_Tensor_p_double_cdist_Tensor (XPtrTorchTensor grad_output, XPtrTorchTensor x1, XPtrTorchTensor x2, XPtrTorchdouble p, XPtrTorchTensor cdist) {
+  auto r_out = lantern__cdist_backward_tensor_tensor_tensor_double_tensor(grad_output.get(), x1.get(), x2.get(), p.get(), cdist.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -9170,8 +8614,8 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace__pdist_backward_grad_Tensor_self_Tensor_p_double_pdist_Tensor (XPtrTorchTensor grad, XPtrTorchTensor self, XPtrTorchdouble p, XPtrTorchTensor pdist) {
-  auto r_out = lantern__pdist_backward_tensor_tensor_double_tensor(grad.get(), self.get(), p.get(), pdist.get());
+XPtrTorchTensor cpp_torch_namespace__pdist_backward_grad_output_Tensor_self_Tensor_p_double_pdist_Tensor (XPtrTorchTensor grad_output, XPtrTorchTensor self, XPtrTorchdouble p, XPtrTorchTensor pdist) {
+  auto r_out = lantern__pdist_backward_tensor_tensor_double_tensor(grad_output.get(), self.get(), p.get(), pdist.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -9302,18 +8746,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_rand_size_IntArrayRef_names_DimnameList (XPtrTorchIntArrayRef size, XPtrTorchOptionalDimnameList names, XPtrTorchTensorOptions options) {
-  auto r_out = lantern_rand_intarrayref_dimnamelist_tensoroptions(size.get(), names.get(), options.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_rand_size_IntArrayRef_generator_Generator_names_DimnameList (XPtrTorchIntArrayRef size, XPtrTorchOptionalGenerator generator, XPtrTorchOptionalDimnameList names, XPtrTorchTensorOptions options) {
-  auto r_out = lantern_rand_intarrayref_generator_dimnamelist_tensoroptions(size.get(), generator.get(), names.get(), options.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_rand_size_IntArrayRef (XPtrTorchIntArrayRef size, XPtrTorchTensorOptions options) {
   auto r_out = lantern_rand_intarrayref_tensoroptions(size.get(), options.get());
 return XPtrTorchTensor(r_out);
@@ -9340,6 +8772,12 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_rand_like_self_Tensor (XPtrTorchTensor self, XPtrTorchTensorOptions options, XPtrTorchoptional_memory_format memory_format) {
   auto r_out = lantern_rand_like_tensor_tensoroptions_memoryformat(self.get(), options.get(), memory_format.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace_rand_like_self_Tensor_generator_Generator (XPtrTorchTensor self, XPtrTorchOptionalGenerator generator, XPtrTorchTensorOptions options, XPtrTorchoptional_memory_format memory_format) {
+  auto r_out = lantern_rand_like_tensor_generator_tensoroptions_memoryformat(self.get(), generator.get(), options.get(), memory_format.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -9398,14 +8836,32 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace_randint_like_self_Tensor_high_int64_t_generator_Generator (XPtrTorchTensor self, XPtrTorchint64_t high, XPtrTorchOptionalGenerator generator, XPtrTorchTensorOptions options, XPtrTorchoptional_memory_format memory_format) {
+  auto r_out = lantern_randint_like_tensor_intt_generator_tensoroptions_memoryformat(self.get(), high.get(), generator.get(), options.get(), memory_format.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_randint_like_self_Tensor_high_Tensor (XPtrTorchTensor self, XPtrTorchTensor high, XPtrTorchTensorOptions options, XPtrTorchoptional_memory_format memory_format) {
   auto r_out = lantern_randint_like_tensor_tensor_tensoroptions_memoryformat(self.get(), high.get(), options.get(), memory_format.get());
 return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace_randint_like_self_Tensor_high_Tensor_generator_Generator (XPtrTorchTensor self, XPtrTorchTensor high, XPtrTorchOptionalGenerator generator, XPtrTorchTensorOptions options, XPtrTorchoptional_memory_format memory_format) {
+  auto r_out = lantern_randint_like_tensor_tensor_generator_tensoroptions_memoryformat(self.get(), high.get(), generator.get(), options.get(), memory_format.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_randint_like_self_Tensor_low_int64_t_high_int64_t (XPtrTorchTensor self, XPtrTorchint64_t low, XPtrTorchint64_t high, XPtrTorchTensorOptions options, XPtrTorchoptional_memory_format memory_format) {
   auto r_out = lantern_randint_like_tensor_intt_intt_tensoroptions_memoryformat(self.get(), low.get(), high.get(), options.get(), memory_format.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace_randint_like_self_Tensor_low_int64_t_high_int64_t_generator_Generator (XPtrTorchTensor self, XPtrTorchint64_t low, XPtrTorchint64_t high, XPtrTorchOptionalGenerator generator, XPtrTorchTensorOptions options, XPtrTorchoptional_memory_format memory_format) {
+  auto r_out = lantern_randint_like_tensor_intt_intt_generator_tensoroptions_memoryformat(self.get(), low.get(), high.get(), generator.get(), options.get(), memory_format.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -9418,18 +8874,6 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_randn_size_IntArrayRef_generator_Generator (XPtrTorchIntArrayRef size, XPtrTorchOptionalGenerator generator, XPtrTorchTensorOptions options) {
   auto r_out = lantern_randn_intarrayref_generator_tensoroptions(size.get(), generator.get(), options.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_randn_size_IntArrayRef_names_DimnameList (XPtrTorchIntArrayRef size, XPtrTorchOptionalDimnameList names, XPtrTorchTensorOptions options) {
-  auto r_out = lantern_randn_intarrayref_dimnamelist_tensoroptions(size.get(), names.get(), options.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_randn_size_IntArrayRef_generator_Generator_names_DimnameList (XPtrTorchIntArrayRef size, XPtrTorchOptionalGenerator generator, XPtrTorchOptionalDimnameList names, XPtrTorchTensorOptions options) {
-  auto r_out = lantern_randn_intarrayref_generator_dimnamelist_tensoroptions(size.get(), generator.get(), names.get(), options.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -9448,6 +8892,12 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_randn_like_self_Tensor (XPtrTorchTensor self, XPtrTorchTensorOptions options, XPtrTorchoptional_memory_format memory_format) {
   auto r_out = lantern_randn_like_tensor_tensoroptions_memoryformat(self.get(), options.get(), memory_format.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace_randn_like_self_Tensor_generator_Generator (XPtrTorchTensor self, XPtrTorchOptionalGenerator generator, XPtrTorchTensorOptions options, XPtrTorchoptional_memory_format memory_format) {
+  auto r_out = lantern_randn_like_tensor_generator_tensoroptions_memoryformat(self.get(), generator.get(), options.get(), memory_format.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -9759,12 +9209,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_select_self_Tensor_dim_Dimname_index_int64_t (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchindex_int64_t index) {
-  auto r_out = lantern_select_tensor_dimname_intt(self.get(), dim.get(), index.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_select_self_Tensor_dim_int64_t_index_int64_t (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchindex_int64_t index) {
   auto r_out = lantern_select_tensor_intt_intt(self.get(), dim.get(), index.get());
 return XPtrTorchTensor(r_out);
@@ -9969,12 +9413,6 @@ return XPtrTorchint64_t(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchint64_t cpp_torch_namespace_size_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim) {
-  auto r_out = lantern_size_tensor_dimname(self.get(), dim.get());
-return XPtrTorchint64_t(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_slice_self_Tensor (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchoptional_int64_t start, XPtrTorchoptional_int64_t end, XPtrTorchint64_t step) {
   auto r_out = lantern_slice_tensor_intt_intt_intt_intt(self.get(), dim.get(), start.get(), end.get(), step.get());
 return XPtrTorchTensor(r_out);
@@ -10031,12 +9469,6 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_softmax_out_out_Tensor_self_Tensor_dim_int64_t (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchoptional_scalar_type dtype) {
   auto r_out = lantern_softmax_out_tensor_tensor_intt_scalartype(out.get(), self.get(), dim.get(), dtype.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_softmax_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchoptional_scalar_type dtype) {
-  auto r_out = lantern_softmax_tensor_dimname_scalartype(self.get(), dim.get(), dtype.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -10139,12 +9571,6 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_squeeze_self_Tensor_dim_int64_t (XPtrTorchTensor self, XPtrTorchindex_int64_t dim) {
   auto r_out = lantern_squeeze_tensor_intt(self.get(), dim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_squeeze_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim) {
-  auto r_out = lantern_squeeze_tensor_dimname(self.get(), dim.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -10257,12 +9683,6 @@ return XPtrTorchint64_t(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchint64_t cpp_torch_namespace_stride_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim) {
-  auto r_out = lantern_stride_tensor_dimname(self.get(), dim.get());
-return XPtrTorchint64_t(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_sum_self_Tensor (XPtrTorchTensor self, XPtrTorchoptional_scalar_type dtype) {
   auto r_out = lantern_sum_tensor_scalartype(self.get(), dtype.get());
 return XPtrTorchTensor(r_out);
@@ -10275,20 +9695,8 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_sum_self_Tensor_dim_DimnameList (XPtrTorchTensor self, XPtrTorchDimnameList dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype) {
-  auto r_out = lantern_sum_tensor_dimnamelist_bool_scalartype(self.get(), dim.get(), keepdim.get(), dtype.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_sum_out_out_Tensor_self_Tensor_dim_IntArrayRef (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchOptionalIndexIntArrayRef dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype) {
   auto r_out = lantern_sum_out_tensor_tensor_intarrayref_bool_scalartype(out.get(), self.get(), dim.get(), keepdim.get(), dtype.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_sum_out_out_Tensor_self_Tensor_dim_DimnameList (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchDimnameList dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype) {
-  auto r_out = lantern_sum_out_tensor_tensor_dimnamelist_bool_scalartype(out.get(), self.get(), dim.get(), keepdim.get(), dtype.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -10307,6 +9715,18 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_nansum_out_out_Tensor_self_Tensor (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchOptionalIndexIntArrayRef dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype) {
   auto r_out = lantern_nansum_out_tensor_tensor_intarrayref_bool_scalartype(out.get(), self.get(), dim.get(), keepdim.get(), dtype.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace_hash_tensor_self_Tensor (XPtrTorchTensor self, XPtrTorchIndexIntArrayRef dim, XPtrTorchbool keepdim, XPtrTorchint64_t mode) {
+  auto r_out = lantern_hash_tensor_tensor_intarrayref_bool_intt(self.get(), dim.get(), keepdim.get(), mode.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace_hash_tensor_out_out_Tensor_self_Tensor (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchIndexIntArrayRef dim, XPtrTorchbool keepdim, XPtrTorchint64_t mode) {
+  auto r_out = lantern_hash_tensor_out_tensor_tensor_intarrayref_bool_intt(out.get(), self.get(), dim.get(), keepdim.get(), mode.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -10373,27 +9793,8 @@ return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPt
 }
 
 // [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_std_mean_self_Tensor_dim_DimnameList (XPtrTorchTensor self, XPtrTorchDimnameList dim, XPtrTorchbool unbiased, XPtrTorchbool keepdim) {
-  auto r_out = lantern_std_mean_tensor_dimnamelist_bool_bool(self.get(), dim.get(), unbiased.get(), keepdim.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_std_out_out_Tensor_self_Tensor_dim_IntArrayRef (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchOptionalIndexIntArrayRef dim, XPtrTorchbool unbiased, XPtrTorchbool keepdim) {
   auto r_out = lantern_std_out_tensor_tensor_intarrayref_bool_bool(out.get(), self.get(), dim.get(), unbiased.get(), keepdim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_std_self_Tensor_dim_DimnameList (XPtrTorchTensor self, XPtrTorchDimnameList dim, XPtrTorchbool unbiased, XPtrTorchbool keepdim) {
-  auto r_out = lantern_std_tensor_dimnamelist_bool_bool(self.get(), dim.get(), unbiased.get(), keepdim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_std_out_out_Tensor_self_Tensor_dim_DimnameList (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchDimnameList dim, XPtrTorchbool unbiased, XPtrTorchbool keepdim) {
-  auto r_out = lantern_std_out_tensor_tensor_dimnamelist_bool_bool(out.get(), self.get(), dim.get(), unbiased.get(), keepdim.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -10412,18 +9813,6 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_prod_out_out_Tensor_self_Tensor_dim_int64_t (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype) {
   auto r_out = lantern_prod_out_tensor_tensor_intt_bool_scalartype(out.get(), self.get(), dim.get(), keepdim.get(), dtype.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_prod_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype) {
-  auto r_out = lantern_prod_tensor_dimname_bool_scalartype(self.get(), dim.get(), keepdim.get(), dtype.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_prod_out_out_Tensor_self_Tensor_dim_Dimname (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype) {
-  auto r_out = lantern_prod_out_tensor_tensor_dimname_bool_scalartype(out.get(), self.get(), dim.get(), keepdim.get(), dtype.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -10520,12 +9909,6 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_transpose_self_Tensor_dim0_int64_t_dim1_int64_t (XPtrTorchTensor self, XPtrTorchindex_int64_t dim0, XPtrTorchindex_int64_t dim1) {
   auto r_out = lantern_transpose_tensor_intt_intt(self.get(), dim0.get(), dim1.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_transpose_self_Tensor_dim0_Dimname_dim1_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim0, XPtrTorchDimname dim1) {
-  auto r_out = lantern_transpose_tensor_dimname_dimname(self.get(), dim0.get(), dim1.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -10837,18 +10220,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_var_self_Tensor_dim_DimnameList (XPtrTorchTensor self, XPtrTorchDimnameList dim, XPtrTorchbool unbiased, XPtrTorchbool keepdim) {
-  auto r_out = lantern_var_tensor_dimnamelist_bool_bool(self.get(), dim.get(), unbiased.get(), keepdim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_var_out_out_Tensor_self_Tensor_dim_DimnameList (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchDimnameList dim, XPtrTorchbool unbiased, XPtrTorchbool keepdim) {
-  auto r_out = lantern_var_out_tensor_tensor_dimnamelist_bool_bool(out.get(), self.get(), dim.get(), unbiased.get(), keepdim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 Rcpp::List cpp_torch_namespace_var_mean_self_Tensor (XPtrTorchTensor self, XPtrTorchbool unbiased) {
   auto r_out = lantern_var_mean_tensor_bool(self.get(), unbiased.get());
 auto wrap = XPtrTorchvector_void(r_out);
@@ -10858,13 +10229,6 @@ return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPt
 // [[Rcpp::export(rng=false)]]
 Rcpp::List cpp_torch_namespace_var_mean_self_Tensor_dim_IntArrayRef (XPtrTorchTensor self, XPtrTorchOptionalIndexIntArrayRef dim, XPtrTorchbool unbiased, XPtrTorchbool keepdim) {
   auto r_out = lantern_var_mean_tensor_intarrayref_bool_bool(self.get(), dim.get(), unbiased.get(), keepdim.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_var_mean_self_Tensor_dim_DimnameList (XPtrTorchTensor self, XPtrTorchDimnameList dim, XPtrTorchbool unbiased, XPtrTorchbool keepdim) {
-  auto r_out = lantern_var_mean_tensor_dimnamelist_bool_bool(self.get(), dim.get(), unbiased.get(), keepdim.get());
 auto wrap = XPtrTorchvector_void(r_out);
 return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
 }
@@ -10939,12 +10303,6 @@ return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPt
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_zeros_size_IntArrayRef_names_DimnameList (XPtrTorchIntArrayRef size, XPtrTorchOptionalDimnameList names, XPtrTorchTensorOptions options) {
-  auto r_out = lantern_zeros_intarrayref_dimnamelist_tensoroptions(size.get(), names.get(), options.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace__efficientzerotensor_size_IntArrayRef (XPtrTorchIntArrayRef size, XPtrTorchTensorOptions options) {
   auto r_out = lantern__efficientzerotensor_intarrayref_tensoroptions(size.get(), options.get());
 return XPtrTorchTensor(r_out);
@@ -10977,6 +10335,42 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace__standard_gamma_self_Tensor (XPtrTorchTensor self, XPtrTorchOptionalGenerator generator) {
   auto r_out = lantern__standard_gamma_tensor_generator(self.get(), generator.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace__philox_key_split_key_Tensor_num_splits_int64_t (XPtrTorchTensor key, XPtrTorchint64_t num_splits) {
+  auto r_out = lantern__philox_key_split_tensor_intt(key.get(), num_splits.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace__philox_key_fold_in_key_Tensor_data_int64_t (XPtrTorchTensor key, XPtrTorchint64_t data) {
+  auto r_out = lantern__philox_key_fold_in_tensor_intt(key.get(), data.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace__philox_key_fold_in_key_Tensor_data_Tensor (XPtrTorchTensor key, XPtrTorchTensor data) {
+  auto r_out = lantern__philox_key_fold_in_tensor_tensor(key.get(), data.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace__philox_normal__self_Tensor_key_Tensor (XPtrTorchTensor self, XPtrTorchTensor key, XPtrTorchdouble mean, XPtrTorchdouble std) {
+  auto r_out = lantern__philox_normal__tensor_tensor_double_double(self.get(), key.get(), mean.get(), std.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace__philox_uniform__self_Tensor_key_Tensor (XPtrTorchTensor self, XPtrTorchTensor key, XPtrTorchdouble low, XPtrTorchdouble high) {
+  auto r_out = lantern__philox_uniform__tensor_tensor_double_double(self.get(), key.get(), low.get(), high.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace__philox_randint__self_Tensor_key_Tensor (XPtrTorchTensor self, XPtrTorchTensor key, XPtrTorchoptional_int64_t low, XPtrTorchoptional_int64_t high) {
+  auto r_out = lantern__philox_randint__tensor_tensor_intt_intt(self.get(), key.get(), low.get(), high.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -11093,12 +10487,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace__sparse_softmax_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchoptional_scalar_type dtype) {
-  auto r_out = lantern__sparse_softmax_tensor_dimname_scalartype(self.get(), dim.get(), dtype.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace__sparse_softmax_self_Tensor_dim_int64_t_half_to_float_bool (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchbool half_to_float) {
   auto r_out = lantern__sparse_softmax_tensor_intt_bool(self.get(), dim.get(), half_to_float.get());
 return XPtrTorchTensor(r_out);
@@ -11113,12 +10501,6 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace__sparse_log_softmax_self_Tensor_dim_int64_t (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchoptional_scalar_type dtype) {
   auto r_out = lantern__sparse_log_softmax_tensor_intt_scalartype(self.get(), dim.get(), dtype.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace__sparse_log_softmax_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchoptional_scalar_type dtype) {
-  auto r_out = lantern__sparse_log_softmax_tensor_dimname_scalartype(self.get(), dim.get(), dtype.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -11173,30 +10555,6 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_norm_out_out_Tensor_self_Tensor_p_Scalar_dim_IntArrayRef_keepdim_bool (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchoptional_scalar p, XPtrTorchIndexIntArrayRef dim, XPtrTorchbool keepdim) {
   auto r_out = lantern_norm_out_tensor_tensor_scalar_intarrayref_bool(out.get(), self.get(), p.get(), dim.get(), keepdim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_norm_self_Tensor_p_Scalar_dim_DimnameList_keepdim_bool_dtype_ScalarType (XPtrTorchTensor self, XPtrTorchoptional_scalar p, XPtrTorchDimnameList dim, XPtrTorchbool keepdim, XPtrTorchDtype dtype) {
-  auto r_out = lantern_norm_tensor_scalar_dimnamelist_bool_scalartype(self.get(), p.get(), dim.get(), keepdim.get(), dtype.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_norm_self_Tensor_p_Scalar_dim_DimnameList_keepdim_bool (XPtrTorchTensor self, XPtrTorchoptional_scalar p, XPtrTorchDimnameList dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_norm_tensor_scalar_dimnamelist_bool(self.get(), p.get(), dim.get(), keepdim.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_norm_out_out_Tensor_self_Tensor_p_Scalar_dim_DimnameList_keepdim_bool_dtype_ScalarType (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchoptional_scalar p, XPtrTorchDimnameList dim, XPtrTorchbool keepdim, XPtrTorchDtype dtype) {
-  auto r_out = lantern_norm_out_tensor_tensor_scalar_dimnamelist_bool_scalartype(out.get(), self.get(), p.get(), dim.get(), keepdim.get(), dtype.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_norm_out_out_Tensor_self_Tensor_p_Scalar_dim_DimnameList_keepdim_bool (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchoptional_scalar p, XPtrTorchDimnameList dim, XPtrTorchbool keepdim) {
-  auto r_out = lantern_norm_out_tensor_tensor_scalar_dimnamelist_bool(out.get(), self.get(), p.get(), dim.get(), keepdim.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -11421,8 +10779,50 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace__scaled_mm_v2_self_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef_bias_Tensor_out_dtype_ScalarType (XPtrTorchTensor self, XPtrTorchTensor mat2, XPtrTorchTensorList scale_a, XPtrTorchIntArrayRef recipe_a, XPtrTorchIntArrayRef swizzle_a, XPtrTorchTensorList scale_b, XPtrTorchIntArrayRef recipe_b, XPtrTorchIntArrayRef swizzle_b, XPtrTorchOptionalTensor bias, XPtrTorchoptional_scalar_type out_dtype, XPtrTorchIntArrayRef contraction_dim, XPtrTorchbool use_fast_accum) {
+  auto r_out = lantern__scaled_mm_v2_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_tensor_scalartype_intarrayref_bool(self.get(), mat2.get(), scale_a.get(), recipe_a.get(), swizzle_a.get(), scale_b.get(), recipe_b.get(), swizzle_b.get(), bias.get(), out_dtype.get(), contraction_dim.get(), use_fast_accum.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace__scaled_mm_v2_out_out_Tensor_self_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef_bias_Tensor_out_dtype_ScalarType (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor mat2, XPtrTorchTensorList scale_a, XPtrTorchIntArrayRef recipe_a, XPtrTorchIntArrayRef swizzle_a, XPtrTorchTensorList scale_b, XPtrTorchIntArrayRef recipe_b, XPtrTorchIntArrayRef swizzle_b, XPtrTorchOptionalTensor bias, XPtrTorchoptional_scalar_type out_dtype, XPtrTorchIntArrayRef contraction_dim, XPtrTorchbool use_fast_accum) {
+  auto r_out = lantern__scaled_mm_v2_out_tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_tensor_scalartype_intarrayref_bool(out.get(), self.get(), mat2.get(), scale_a.get(), recipe_a.get(), swizzle_a.get(), scale_b.get(), recipe_b.get(), swizzle_b.get(), bias.get(), out_dtype.get(), contraction_dim.get(), use_fast_accum.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace__scaled_addmm_self_Tensor_mat1_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef (XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, XPtrTorchTensorList scale_a, XPtrTorchIntArrayRef recipe_a, XPtrTorchIntArrayRef swizzle_a, XPtrTorchTensorList scale_b, XPtrTorchIntArrayRef recipe_b, XPtrTorchIntArrayRef swizzle_b, XPtrTorchIntArrayRef contraction_dim, XPtrTorchScalar beta, XPtrTorchScalar alpha, XPtrTorchbool use_fast_accum) {
+  auto r_out = lantern__scaled_addmm_tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_intarrayref_scalar_scalar_bool(self.get(), mat1.get(), mat2.get(), scale_a.get(), recipe_a.get(), swizzle_a.get(), scale_b.get(), recipe_b.get(), swizzle_b.get(), contraction_dim.get(), beta.get(), alpha.get(), use_fast_accum.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace__scaled_addmm__self_Tensor_mat1_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef (XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, XPtrTorchTensorList scale_a, XPtrTorchIntArrayRef recipe_a, XPtrTorchIntArrayRef swizzle_a, XPtrTorchTensorList scale_b, XPtrTorchIntArrayRef recipe_b, XPtrTorchIntArrayRef swizzle_b, XPtrTorchIntArrayRef contraction_dim, XPtrTorchScalar beta, XPtrTorchScalar alpha, XPtrTorchbool use_fast_accum) {
+  auto r_out = lantern__scaled_addmm__tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_intarrayref_scalar_scalar_bool(self.get(), mat1.get(), mat2.get(), scale_a.get(), recipe_a.get(), swizzle_a.get(), scale_b.get(), recipe_b.get(), swizzle_b.get(), contraction_dim.get(), beta.get(), alpha.get(), use_fast_accum.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace__scaled_addmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, XPtrTorchTensorList scale_a, XPtrTorchIntArrayRef recipe_a, XPtrTorchIntArrayRef swizzle_a, XPtrTorchTensorList scale_b, XPtrTorchIntArrayRef recipe_b, XPtrTorchIntArrayRef swizzle_b, XPtrTorchIntArrayRef contraction_dim, XPtrTorchScalar beta, XPtrTorchScalar alpha, XPtrTorchbool use_fast_accum) {
+  auto r_out = lantern__scaled_addmm_out_tensor_tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_intarrayref_scalar_scalar_bool(out.get(), self.get(), mat1.get(), mat2.get(), scale_a.get(), recipe_a.get(), swizzle_a.get(), scale_b.get(), recipe_b.get(), swizzle_b.get(), contraction_dim.get(), beta.get(), alpha.get(), use_fast_accum.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace__scaled_grouped_mm_self_Tensor_mat2_Tensor_scale_a_Tensor_scale_b_Tensor (XPtrTorchTensor self, XPtrTorchTensor mat2, XPtrTorchTensor scale_a, XPtrTorchTensor scale_b, XPtrTorchOptionalTensor offs, XPtrTorchOptionalTensor bias, XPtrTorchOptionalTensor scale_result, XPtrTorchoptional_scalar_type out_dtype, XPtrTorchbool use_fast_accum) {
   auto r_out = lantern__scaled_grouped_mm_tensor_tensor_tensor_tensor_tensor_tensor_tensor_scalartype_bool(self.get(), mat2.get(), scale_a.get(), scale_b.get(), offs.get(), bias.get(), scale_result.get(), out_dtype.get(), use_fast_accum.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace__scaled_grouped_mm_v2_self_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef (XPtrTorchTensor self, XPtrTorchTensor mat2, XPtrTorchTensorList scale_a, XPtrTorchIntArrayRef recipe_a, XPtrTorchIntArrayRef swizzle_a, XPtrTorchTensorList scale_b, XPtrTorchIntArrayRef recipe_b, XPtrTorchIntArrayRef swizzle_b, XPtrTorchOptionalTensor offs, XPtrTorchOptionalTensor bias, XPtrTorchoptional_scalar_type out_dtype, XPtrTorchIntArrayRef contraction_dim, XPtrTorchbool use_fast_accum) {
+  auto r_out = lantern__scaled_grouped_mm_v2_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_tensor_tensor_scalartype_intarrayref_bool(self.get(), mat2.get(), scale_a.get(), recipe_a.get(), swizzle_a.get(), scale_b.get(), recipe_b.get(), swizzle_b.get(), offs.get(), bias.get(), out_dtype.get(), contraction_dim.get(), use_fast_accum.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace__scaled_grouped_mm_v2_out_out_Tensor_self_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor mat2, XPtrTorchTensorList scale_a, XPtrTorchIntArrayRef recipe_a, XPtrTorchIntArrayRef swizzle_a, XPtrTorchTensorList scale_b, XPtrTorchIntArrayRef recipe_b, XPtrTorchIntArrayRef swizzle_b, XPtrTorchOptionalTensor offs, XPtrTorchOptionalTensor bias, XPtrTorchoptional_scalar_type out_dtype, XPtrTorchIntArrayRef contraction_dim, XPtrTorchbool use_fast_accum) {
+  auto r_out = lantern__scaled_grouped_mm_v2_out_tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_tensor_tensor_scalartype_intarrayref_bool(out.get(), self.get(), mat2.get(), scale_a.get(), recipe_a.get(), swizzle_a.get(), scale_b.get(), recipe_b.get(), swizzle_b.get(), offs.get(), bias.get(), out_dtype.get(), contraction_dim.get(), use_fast_accum.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -11631,14 +11031,8 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensorList cpp_torch_namespace_unbind_self_Tensor_dim_int64_t (XPtrTorchTensor self, XPtrTorchindex_int64_t dim) {
+XPtrTorchTensorList cpp_torch_namespace_unbind_self_Tensor (XPtrTorchTensor self, XPtrTorchindex_int64_t dim) {
   auto r_out = lantern_unbind_tensor_intt(self.get(), dim.get());
-return XPtrTorchTensorList(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensorList cpp_torch_namespace_unbind_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim) {
-  auto r_out = lantern_unbind_tensor_dimname(self.get(), dim.get());
 return XPtrTorchTensorList(r_out);
 }
 
@@ -12201,12 +11595,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_index_add_self_Tensor_dim_Dimname_index_Tensor_source_Tensor (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchIndexTensor index, XPtrTorchTensor source, XPtrTorchScalar alpha) {
-  auto r_out = lantern_index_add_tensor_dimname_tensor_tensor_scalar(self.get(), dim.get(), index.get(), source.get(), alpha.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_index_reduce_out_out_Tensor_self_Tensor_dim_int64_t_index_Tensor_source_Tensor_reduce_c10string_view (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchTensor source, XPtrTorchstring_view reduce, XPtrTorchbool include_self) {
   auto r_out = lantern_index_reduce_out_tensor_tensor_intt_tensor_tensor_cstringview_bool(out.get(), self.get(), dim.get(), index.get(), source.get(), reduce.get(), include_self.get());
 return XPtrTorchTensor(r_out);
@@ -12227,18 +11615,6 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_index_fill_self_Tensor_dim_int64_t_index_Tensor_value_Tensor (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchTensor value) {
   auto r_out = lantern_index_fill_tensor_intt_tensor_tensor(self.get(), dim.get(), index.get(), value.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_index_fill_self_Tensor_dim_Dimname_index_Tensor_value_Scalar (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchIndexTensor index, XPtrTorchScalar value) {
-  auto r_out = lantern_index_fill_tensor_dimname_tensor_scalar(self.get(), dim.get(), index.get(), value.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_index_fill_self_Tensor_dim_Dimname_index_Tensor_value_Tensor (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchIndexTensor index, XPtrTorchTensor value) {
-  auto r_out = lantern_index_fill_tensor_dimname_tensor_tensor(self.get(), dim.get(), index.get(), value.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -12291,18 +11667,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_scatter_self_Tensor_dim_Dimname_index_Tensor_src_Tensor (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchIndexTensor index, XPtrTorchTensor src) {
-  auto r_out = lantern_scatter_tensor_dimname_tensor_tensor(self.get(), dim.get(), index.get(), src.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_scatter_self_Tensor_dim_Dimname_index_Tensor_value_Scalar (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchIndexTensor index, XPtrTorchScalar value) {
-  auto r_out = lantern_scatter_tensor_dimname_tensor_scalar(self.get(), dim.get(), index.get(), value.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_scatter_add_self_Tensor_dim_int64_t_index_Tensor_src_Tensor (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchTensor src) {
   auto r_out = lantern_scatter_add_tensor_intt_tensor_tensor(self.get(), dim.get(), index.get(), src.get());
 return XPtrTorchTensor(r_out);
@@ -12311,12 +11675,6 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_scatter_add_out_out_Tensor_self_Tensor_dim_int64_t_index_Tensor_src_Tensor (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchTensor src) {
   auto r_out = lantern_scatter_add_out_tensor_tensor_intt_tensor_tensor(out.get(), self.get(), dim.get(), index.get(), src.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_scatter_add_self_Tensor_dim_Dimname_index_Tensor_src_Tensor (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchIndexTensor index, XPtrTorchTensor src) {
-  auto r_out = lantern_scatter_add_tensor_dimname_tensor_tensor(self.get(), dim.get(), index.get(), src.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -12927,18 +12285,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_index_select_out_out_Tensor_self_Tensor_dim_Dimname_index_Tensor (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchIndexTensor index) {
-  auto r_out = lantern_index_select_out_tensor_tensor_dimname_tensor(out.get(), self.get(), dim.get(), index.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_index_select_self_Tensor_dim_Dimname_index_Tensor (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchIndexTensor index) {
-  auto r_out = lantern_index_select_tensor_dimname_tensor(self.get(), dim.get(), index.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_index_select_backward_grad_Tensor_self_sizes_IntArrayRef_dim_int64_t_index_Tensor (XPtrTorchTensor grad, XPtrTorchIntArrayRef self_sizes, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index) {
   auto r_out = lantern_index_select_backward_tensor_intarrayref_intt_tensor(grad.get(), self_sizes.get(), dim.get(), index.get());
 return XPtrTorchTensor(r_out);
@@ -13013,18 +12359,6 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_gather_backward_grad_Tensor_self_Tensor_dim_int64_t_index_Tensor_sparse_grad_bool (XPtrTorchTensor grad, XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchbool sparse_grad) {
   auto r_out = lantern_gather_backward_tensor_tensor_intt_tensor_bool(grad.get(), self.get(), dim.get(), index.get(), sparse_grad.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_gather_out_out_Tensor_self_Tensor_dim_Dimname_index_Tensor (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchIndexTensor index, XPtrTorchbool sparse_grad) {
-  auto r_out = lantern_gather_out_tensor_tensor_dimname_tensor_bool(out.get(), self.get(), dim.get(), index.get(), sparse_grad.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_gather_self_Tensor_dim_Dimname_index_Tensor (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchIndexTensor index, XPtrTorchbool sparse_grad) {
-  auto r_out = lantern_gather_tensor_dimname_tensor_bool(self.get(), dim.get(), index.get(), sparse_grad.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -13128,18 +12462,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_cholesky_out_out_Tensor_self_Tensor (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchbool upper) {
-  auto r_out = lantern_cholesky_out_tensor_tensor_bool(out.get(), self.get(), upper.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_cholesky_self_Tensor (XPtrTorchTensor self, XPtrTorchbool upper) {
-  auto r_out = lantern_cholesky_tensor_bool(self.get(), upper.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_cholesky_solve_out_out_Tensor_self_Tensor_input2_Tensor (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor input2, XPtrTorchbool upper) {
   auto r_out = lantern_cholesky_solve_out_tensor_tensor_tensor_bool(out.get(), self.get(), input2.get(), upper.get());
 return XPtrTorchTensor(r_out);
@@ -13167,20 +12489,6 @@ return XPtrTorchTensor(r_out);
 XPtrTorchTensor cpp_torch_namespace_cholesky_inverse_out_out_Tensor_self_Tensor (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchbool upper) {
   auto r_out = lantern_cholesky_inverse_out_tensor_tensor_bool(out.get(), self.get(), upper.get());
 return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_qr_out_Q_Tensor_R_Tensor_self_Tensor (XPtrTorchTensor Q, XPtrTorchTensor R, XPtrTorchTensor self, XPtrTorchbool some) {
-  auto r_out = lantern_qr_out_tensor_tensor_tensor_bool(Q.get(), R.get(), self.get(), some.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_qr_self_Tensor (XPtrTorchTensor self, XPtrTorchbool some) {
-  auto r_out = lantern_qr_tensor_bool(self.get(), some.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
 }
 
 // [[Rcpp::export(rng=false)]]
@@ -13730,57 +13038,29 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_sort_out_values_Tensor_indices_Tensor_self_Tensor_dim_int64_t (XPtrTorchTensor values, XPtrTorchIndexTensor indices, XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchbool descending) {
+Rcpp::List cpp_torch_namespace_sort_out_values_Tensor_indices_Tensor_self_Tensor (XPtrTorchTensor values, XPtrTorchIndexTensor indices, XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchbool descending) {
   auto r_out = lantern_sort_out_tensor_tensor_tensor_intt_bool(values.get(), indices.get(), self.get(), dim.get(), descending.get());
 auto wrap = XPtrTorchvector_void(r_out);
 return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
 }
 
 // [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_sort_out_values_Tensor_indices_Tensor_self_Tensor_stable_bool_dim_int64_t (XPtrTorchTensor values, XPtrTorchIndexTensor indices, XPtrTorchTensor self, XPtrTorchoptional_bool stable, XPtrTorchindex_int64_t dim, XPtrTorchbool descending) {
+Rcpp::List cpp_torch_namespace_sort_out_values_Tensor_indices_Tensor_self_Tensor_stable_bool (XPtrTorchTensor values, XPtrTorchIndexTensor indices, XPtrTorchTensor self, XPtrTorchoptional_bool stable, XPtrTorchindex_int64_t dim, XPtrTorchbool descending) {
   auto r_out = lantern_sort_out_tensor_tensor_tensor_bool_intt_bool(values.get(), indices.get(), self.get(), stable.get(), dim.get(), descending.get());
 auto wrap = XPtrTorchvector_void(r_out);
 return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
 }
 
 // [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_sort_self_Tensor_dim_int64_t (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchbool descending) {
+Rcpp::List cpp_torch_namespace_sort_self_Tensor (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchbool descending) {
   auto r_out = lantern_sort_tensor_intt_bool(self.get(), dim.get(), descending.get());
 auto wrap = XPtrTorchvector_void(r_out);
 return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
 }
 
 // [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_sort_self_Tensor_dim_int64_t_stable_bool (XPtrTorchTensor self, XPtrTorchoptional_bool stable, XPtrTorchindex_int64_t dim, XPtrTorchbool descending) {
+Rcpp::List cpp_torch_namespace_sort_self_Tensor_stable_bool (XPtrTorchTensor self, XPtrTorchoptional_bool stable, XPtrTorchindex_int64_t dim, XPtrTorchbool descending) {
   auto r_out = lantern_sort_tensor_bool_intt_bool(self.get(), stable.get(), dim.get(), descending.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_sort_out_values_Tensor_indices_Tensor_self_Tensor_dim_Dimname (XPtrTorchTensor values, XPtrTorchIndexTensor indices, XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool descending) {
-  auto r_out = lantern_sort_out_tensor_tensor_tensor_dimname_bool(values.get(), indices.get(), self.get(), dim.get(), descending.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_sort_out_values_Tensor_indices_Tensor_self_Tensor_stable_bool_dim_Dimname (XPtrTorchTensor values, XPtrTorchIndexTensor indices, XPtrTorchTensor self, XPtrTorchoptional_bool stable, XPtrTorchDimname dim, XPtrTorchbool descending) {
-  auto r_out = lantern_sort_out_tensor_tensor_tensor_bool_dimname_bool(values.get(), indices.get(), self.get(), stable.get(), dim.get(), descending.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_sort_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool descending) {
-  auto r_out = lantern_sort_tensor_dimname_bool(self.get(), dim.get(), descending.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
-}
-
-// [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_sort_self_Tensor_dim_Dimname_stable_bool (XPtrTorchTensor self, XPtrTorchoptional_bool stable, XPtrTorchDimname dim, XPtrTorchbool descending) {
-  auto r_out = lantern_sort_tensor_bool_dimname_bool(self.get(), stable.get(), dim.get(), descending.get());
 auto wrap = XPtrTorchvector_void(r_out);
 return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
 }
@@ -13798,13 +13078,13 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_argsort_self_Tensor_dim_int64_t (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchbool descending) {
+XPtrTorchTensor cpp_torch_namespace_argsort_self_Tensor (XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchbool descending) {
   auto r_out = lantern_argsort_tensor_intt_bool(self.get(), dim.get(), descending.get());
 return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_argsort_self_Tensor_stable_bool_dim_int64_t (XPtrTorchTensor self, XPtrTorchbool stable, XPtrTorchindex_int64_t dim, XPtrTorchbool descending) {
+XPtrTorchTensor cpp_torch_namespace_argsort_self_Tensor_stable_bool (XPtrTorchTensor self, XPtrTorchbool stable, XPtrTorchindex_int64_t dim, XPtrTorchbool descending) {
   auto r_out = lantern_argsort_tensor_bool_intt_bool(self.get(), stable.get(), dim.get(), descending.get());
 return XPtrTorchTensor(r_out);
 }
@@ -13812,12 +13092,6 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_argsort_out_out_Tensor_self_Tensor_stable_bool (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchbool stable, XPtrTorchindex_int64_t dim, XPtrTorchbool descending) {
   auto r_out = lantern_argsort_out_tensor_tensor_bool_intt_bool(out.get(), self.get(), stable.get(), dim.get(), descending.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_argsort_self_Tensor_dim_Dimname (XPtrTorchTensor self, XPtrTorchDimname dim, XPtrTorchbool descending) {
-  auto r_out = lantern_argsort_tensor_dimname_bool(self.get(), dim.get(), descending.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -14620,6 +13894,12 @@ return XPtrTorchTensorList(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
+XPtrTorchTensorList cpp_torch_namespace__foreach_powsum_self_TensorList (XPtrTorchTensorList self, XPtrTorchScalar ord, XPtrTorchoptional_scalar_type dtype) {
+  auto r_out = lantern__foreach_powsum_tensorlist_scalar_scalartype(self.get(), ord.get(), dtype.get());
+return XPtrTorchTensorList(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
 XPtrTorchTensorList cpp_torch_namespace__foreach_pow_self_TensorList_exponent_TensorList (XPtrTorchTensorList self, XPtrTorchTensorList exponent) {
   auto r_out = lantern__foreach_pow_tensorlist_tensorlist(self.get(), exponent.get());
 return XPtrTorchTensorList(r_out);
@@ -14785,6 +14065,12 @@ void cpp_torch_namespace__foreach_zero__self_TensorList (XPtrTorchTensorList sel
 }
 
 // [[Rcpp::export(rng=false)]]
+XPtrTorchTensorList cpp_torch_namespace__foreach_clone_self_TensorList (XPtrTorchTensorList self, XPtrTorchoptional_memory_format memory_format) {
+  auto r_out = lantern__foreach_clone_tensorlist_memoryformat(self.get(), memory_format.get());
+return XPtrTorchTensorList(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
 void cpp_torch_namespace__foreach_copy__self_TensorList_src_TensorList (XPtrTorchTensorList self, XPtrTorchTensorList src, XPtrTorchbool non_blocking) {
   lantern__foreach_copy__tensorlist_tensorlist_bool(self.get(), src.get(), non_blocking.get());
 }
@@ -14792,6 +14078,12 @@ void cpp_torch_namespace__foreach_copy__self_TensorList_src_TensorList (XPtrTorc
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensorList cpp_torch_namespace__foreach_copy_self_TensorList_src_TensorList (XPtrTorchTensorList self, XPtrTorchTensorList src, XPtrTorchbool non_blocking) {
   auto r_out = lantern__foreach_copy_tensorlist_tensorlist_bool(self.get(), src.get(), non_blocking.get());
+return XPtrTorchTensorList(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensorList cpp_torch_namespace__foreach_mm_self_TensorList_mat2_TensorList (XPtrTorchTensorList self, XPtrTorchTensorList mat2) {
+  auto r_out = lantern__foreach_mm_tensorlist_tensorlist(self.get(), mat2.get());
 return XPtrTorchTensorList(r_out);
 }
 
@@ -15896,6 +15188,12 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace__upsample_lanczos2d_aa_input_Tensor_output_size_IntArrayRef_align_corners_bool_scale_factors_ArrayRefdouble (XPtrTorchTensor input, XPtrTorchOptionalIntArrayRef output_size, XPtrTorchbool align_corners, XPtrTorchOptionalDoubleArrayRef scale_factors) {
+  auto r_out = lantern__upsample_lanczos2d_aa_tensor_intarrayref_bool_arrayrefdouble(input.get(), output_size.get(), align_corners.get(), scale_factors.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_upsample_nearest1d_input_Tensor_output_size_IntArrayRef_scale_factors_ArrayRefdouble (XPtrTorchTensor input, XPtrTorchOptionalIntArrayRef output_size, XPtrTorchOptionalDoubleArrayRef scale_factors) {
   auto r_out = lantern_upsample_nearest1d_tensor_intarrayref_arrayrefdouble(input.get(), output_size.get(), scale_factors.get());
 return XPtrTorchTensor(r_out);
@@ -16048,6 +15346,30 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace__upsample_bicubic2d_aa_backward_grad_output_Tensor_output_size_IntArrayRef_input_size_IntArrayRef_align_corners_bool (XPtrTorchTensor grad_output, XPtrTorchIntArrayRef output_size, XPtrTorchIntArrayRef input_size, XPtrTorchbool align_corners, XPtrTorchOptionaldouble scales_h, XPtrTorchOptionaldouble scales_w) {
   auto r_out = lantern__upsample_bicubic2d_aa_backward_tensor_intarrayref_intarrayref_bool_double_double(grad_output.get(), output_size.get(), input_size.get(), align_corners.get(), scales_h.get(), scales_w.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace__upsample_lanczos2d_aa_out_out_Tensor_self_Tensor_output_size_IntArrayRef_align_corners_bool (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchIntArrayRef output_size, XPtrTorchbool align_corners, XPtrTorchOptionaldouble scales_h, XPtrTorchOptionaldouble scales_w) {
+  auto r_out = lantern__upsample_lanczos2d_aa_out_tensor_tensor_intarrayref_bool_double_double(out.get(), self.get(), output_size.get(), align_corners.get(), scales_h.get(), scales_w.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace__upsample_lanczos2d_aa_self_Tensor_output_size_IntArrayRef_align_corners_bool (XPtrTorchTensor self, XPtrTorchIntArrayRef output_size, XPtrTorchbool align_corners, XPtrTorchOptionaldouble scales_h, XPtrTorchOptionaldouble scales_w) {
+  auto r_out = lantern__upsample_lanczos2d_aa_tensor_intarrayref_bool_double_double(self.get(), output_size.get(), align_corners.get(), scales_h.get(), scales_w.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace__upsample_lanczos2d_aa_backward_out_grad_input_Tensor_grad_output_Tensor_output_size_IntArrayRef_input_size_IntArrayRef_align_corners_bool (XPtrTorchTensor grad_input, XPtrTorchTensor grad_output, XPtrTorchIntArrayRef output_size, XPtrTorchIntArrayRef input_size, XPtrTorchbool align_corners, XPtrTorchOptionaldouble scales_h, XPtrTorchOptionaldouble scales_w) {
+  auto r_out = lantern__upsample_lanczos2d_aa_backward_out_tensor_tensor_intarrayref_intarrayref_bool_double_double(grad_input.get(), grad_output.get(), output_size.get(), input_size.get(), align_corners.get(), scales_h.get(), scales_w.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace__upsample_lanczos2d_aa_backward_grad_output_Tensor_output_size_IntArrayRef_input_size_IntArrayRef_align_corners_bool (XPtrTorchTensor grad_output, XPtrTorchIntArrayRef output_size, XPtrTorchIntArrayRef input_size, XPtrTorchbool align_corners, XPtrTorchOptionaldouble scales_h, XPtrTorchOptionaldouble scales_w) {
+  auto r_out = lantern__upsample_lanczos2d_aa_backward_tensor_intarrayref_intarrayref_bool_double_double(grad_output.get(), output_size.get(), input_size.get(), align_corners.get(), scales_h.get(), scales_w.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -17354,6 +16676,12 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace_linalg_matrix_sqrth_self_Tensor (XPtrTorchTensor self) {
+  auto r_out = lantern_linalg_matrix_sqrth_tensor(self.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
 Rcpp::List cpp_torch_namespace__linalg_slogdet_A_Tensor (XPtrTorchTensor A) {
   auto r_out = lantern__linalg_slogdet_tensor(A.get());
 auto wrap = XPtrTorchvector_void(r_out);
@@ -17596,6 +16924,12 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace_linalg__powsum_self_Tensor (XPtrTorchTensor self, XPtrTorchScalar ord, XPtrTorchOptionalIndexIntArrayRef dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype) {
+  auto r_out = lantern_linalg__powsum_tensor_scalar_intarrayref_bool_scalartype(self.get(), ord.get(), dim.get(), keepdim.get(), dtype.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_linalg_matrix_norm_self_Tensor_ord_Scalar (XPtrTorchTensor self, XPtrTorchScalar ord, XPtrTorchIndexIntArrayRef dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype) {
   auto r_out = lantern_linalg_matrix_norm_tensor_scalar_intarrayref_bool_scalartype(self.get(), ord.get(), dim.get(), keepdim.get(), dtype.get());
 return XPtrTorchTensor(r_out);
@@ -17811,6 +17145,20 @@ return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPt
 // [[Rcpp::export(rng=false)]]
 Rcpp::List cpp_torch_namespace_linalg_qr_out_Q_Tensor_R_Tensor_A_Tensor (XPtrTorchTensor Q, XPtrTorchTensor R, XPtrTorchTensor A, XPtrTorchstring_view mode) {
   auto r_out = lantern_linalg_qr_out_tensor_tensor_tensor_cstringview(Q.get(), R.get(), A.get(), mode.get());
+auto wrap = XPtrTorchvector_void(r_out);
+return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
+}
+
+// [[Rcpp::export(rng=false)]]
+Rcpp::List cpp_torch_namespace_linalg_polar_A_Tensor (XPtrTorchTensor A) {
+  auto r_out = lantern_linalg_polar_tensor(A.get());
+auto wrap = XPtrTorchvector_void(r_out);
+return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
+}
+
+// [[Rcpp::export(rng=false)]]
+Rcpp::List cpp_torch_namespace_linalg_polar_out_U_Tensor_H_Tensor_A_Tensor (XPtrTorchTensor U, XPtrTorchTensor H, XPtrTorchTensor A) {
+  auto r_out = lantern_linalg_polar_out_tensor_tensor_tensor(U.get(), H.get(), A.get());
 auto wrap = XPtrTorchvector_void(r_out);
 return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
 }
@@ -18283,8 +17631,8 @@ return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPt
 }
 
 // [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace__scaled_dot_product_attention_math_for_mps_query_Tensor_key_Tensor_value_Tensor (XPtrTorchTensor query, XPtrTorchTensor key, XPtrTorchTensor value, XPtrTorchOptionalTensor attn_mask, XPtrTorchdouble dropout_p, XPtrTorchbool is_causal, XPtrTorchOptionalTensor dropout_mask, XPtrTorchOptionaldouble scale) {
-  auto r_out = lantern__scaled_dot_product_attention_math_for_mps_tensor_tensor_tensor_tensor_double_bool_tensor_double(query.get(), key.get(), value.get(), attn_mask.get(), dropout_p.get(), is_causal.get(), dropout_mask.get(), scale.get());
+Rcpp::List cpp_torch_namespace__scaled_dot_product_attention_math_for_mps_query_Tensor_key_Tensor_value_Tensor (XPtrTorchTensor query, XPtrTorchTensor key, XPtrTorchTensor value, XPtrTorchOptionalTensor attn_mask, XPtrTorchdouble dropout_p, XPtrTorchbool is_causal, XPtrTorchOptionalTensor dropout_mask, XPtrTorchOptionaldouble scale, XPtrTorchbool enable_gqa) {
+  auto r_out = lantern__scaled_dot_product_attention_math_for_mps_tensor_tensor_tensor_tensor_double_bool_tensor_double_bool(query.get(), key.get(), value.get(), attn_mask.get(), dropout_p.get(), is_causal.get(), dropout_mask.get(), scale.get(), enable_gqa.get());
 auto wrap = XPtrTorchvector_void(r_out);
 return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
 }
@@ -18292,6 +17640,13 @@ return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPt
 // [[Rcpp::export(rng=false)]]
 Rcpp::List cpp_torch_namespace__scaled_dot_product_flash_attention_query_Tensor_key_Tensor_value_Tensor (XPtrTorchTensor query, XPtrTorchTensor key, XPtrTorchTensor value, XPtrTorchdouble dropout_p, XPtrTorchbool is_causal, XPtrTorchbool return_debug_mask, XPtrTorchOptionaldouble scale) {
   auto r_out = lantern__scaled_dot_product_flash_attention_tensor_tensor_tensor_double_bool_bool_double(query.get(), key.get(), value.get(), dropout_p.get(), is_causal.get(), return_debug_mask.get(), scale.get());
+auto wrap = XPtrTorchvector_void(r_out);
+return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 2)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 3)),XPtrTorchint64_t(lantern_vector_get(wrap.get(), 4)),XPtrTorchint64_t(lantern_vector_get(wrap.get(), 5)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 6)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 7)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 8)));
+}
+
+// [[Rcpp::export(rng=false)]]
+Rcpp::List cpp_torch_namespace__scaled_dot_product_flash_attention_query_Tensor_key_Tensor_value_Tensor_q_descale_Tensor_k_descale_Tensor_v_descale_Tensor (XPtrTorchTensor query, XPtrTorchTensor key, XPtrTorchTensor value, XPtrTorchOptionalTensor q_descale, XPtrTorchOptionalTensor k_descale, XPtrTorchOptionalTensor v_descale, XPtrTorchdouble dropout_p, XPtrTorchbool is_causal, XPtrTorchbool return_debug_mask, XPtrTorchOptionaldouble scale) {
+  auto r_out = lantern__scaled_dot_product_flash_attention_tensor_tensor_tensor_tensor_tensor_tensor_double_bool_bool_double(query.get(), key.get(), value.get(), q_descale.get(), k_descale.get(), v_descale.get(), dropout_p.get(), is_causal.get(), return_debug_mask.get(), scale.get());
 auto wrap = XPtrTorchvector_void(r_out);
 return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 2)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 3)),XPtrTorchint64_t(lantern_vector_get(wrap.get(), 4)),XPtrTorchint64_t(lantern_vector_get(wrap.get(), 5)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 6)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 7)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 8)));
 }
@@ -18360,8 +17715,21 @@ return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPt
 }
 
 // [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace__flash_attention_forward_query_Tensor_key_Tensor_value_Tensor_cum_seq_q_Tensor_cum_seq_k_Tensor_max_q_int64_t_max_k_int64_t_dropout_p_double_is_causal_bool_return_debug_mask_bool (XPtrTorchTensor query, XPtrTorchTensor key, XPtrTorchTensor value, XPtrTorchOptionalTensor cum_seq_q, XPtrTorchOptionalTensor cum_seq_k, XPtrTorchint64_t max_q, XPtrTorchint64_t max_k, XPtrTorchdouble dropout_p, XPtrTorchbool is_causal, XPtrTorchbool return_debug_mask, XPtrTorchOptionaldouble scale, XPtrTorchoptional_int64_t window_size_left, XPtrTorchoptional_int64_t window_size_right, XPtrTorchOptionalTensor seqused_k, XPtrTorchOptionalTensor alibi_slopes) {
-  auto r_out = lantern__flash_attention_forward_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_bool_double_intt_intt_tensor_tensor(query.get(), key.get(), value.get(), cum_seq_q.get(), cum_seq_k.get(), max_q.get(), max_k.get(), dropout_p.get(), is_causal.get(), return_debug_mask.get(), scale.get(), window_size_left.get(), window_size_right.get(), seqused_k.get(), alibi_slopes.get());
+Rcpp::List cpp_torch_namespace__flash_attention_forward_query_Tensor_key_Tensor_value_Tensor_cum_seq_q_Tensor_cum_seq_k_Tensor_max_q_int64_t_max_k_int64_t_dropout_p_double_is_causal_bool_return_debug_mask_bool (XPtrTorchTensor query, XPtrTorchTensor key, XPtrTorchTensor value, XPtrTorchOptionalTensor cum_seq_q, XPtrTorchOptionalTensor cum_seq_k, XPtrTorchint64_t max_q, XPtrTorchint64_t max_k, XPtrTorchdouble dropout_p, XPtrTorchbool is_causal, XPtrTorchbool return_debug_mask, XPtrTorchOptionaldouble scale, XPtrTorchoptional_int64_t window_size_left, XPtrTorchoptional_int64_t window_size_right, XPtrTorchOptionalTensor seqused_k, XPtrTorchOptionalTensor alibi_slopes, XPtrTorchOptionalTensor block_table, XPtrTorchoptional_int64_t num_splits) {
+  auto r_out = lantern__flash_attention_forward_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_bool_double_intt_intt_tensor_tensor_tensor_intt(query.get(), key.get(), value.get(), cum_seq_q.get(), cum_seq_k.get(), max_q.get(), max_k.get(), dropout_p.get(), is_causal.get(), return_debug_mask.get(), scale.get(), window_size_left.get(), window_size_right.get(), seqused_k.get(), alibi_slopes.get(), block_table.get(), num_splits.get());
+auto wrap = XPtrTorchvector_void(r_out);
+return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 2)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 3)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 4)));
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace__flash_attention_forward_no_dropout_inplace_out_Tensor_query_Tensor_key_Tensor_value_Tensor_cum_seq_q_Tensor_cum_seq_k_Tensor_max_q_int64_t_max_k_int64_t_dropout_p_double_is_causal_bool_return_debug_mask_bool (XPtrTorchTensor out, XPtrTorchTensor query, XPtrTorchTensor key, XPtrTorchTensor value, XPtrTorchOptionalTensor cum_seq_q, XPtrTorchOptionalTensor cum_seq_k, XPtrTorchint64_t max_q, XPtrTorchint64_t max_k, XPtrTorchdouble dropout_p, XPtrTorchbool is_causal, XPtrTorchbool return_debug_mask, XPtrTorchOptionaldouble scale, XPtrTorchoptional_int64_t window_size_left, XPtrTorchoptional_int64_t window_size_right, XPtrTorchOptionalTensor seqused_k, XPtrTorchOptionalTensor alibi_slopes, XPtrTorchOptionalTensor block_table, XPtrTorchoptional_int64_t num_splits) {
+  auto r_out = lantern__flash_attention_forward_no_dropout_inplace_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_bool_double_intt_intt_tensor_tensor_tensor_intt(out.get(), query.get(), key.get(), value.get(), cum_seq_q.get(), cum_seq_k.get(), max_q.get(), max_k.get(), dropout_p.get(), is_causal.get(), return_debug_mask.get(), scale.get(), window_size_left.get(), window_size_right.get(), seqused_k.get(), alibi_slopes.get(), block_table.get(), num_splits.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+Rcpp::List cpp_torch_namespace__flash_attention_forward_query_Tensor_key_Tensor_value_Tensor_cum_seq_q_Tensor_cum_seq_k_Tensor_max_q_int64_t_max_k_int64_t_dropout_p_double_is_causal_bool_return_debug_mask_bool_q_descale_Tensor_k_descale_Tensor_v_descale_Tensor (XPtrTorchTensor query, XPtrTorchTensor key, XPtrTorchTensor value, XPtrTorchOptionalTensor cum_seq_q, XPtrTorchOptionalTensor cum_seq_k, XPtrTorchint64_t max_q, XPtrTorchint64_t max_k, XPtrTorchdouble dropout_p, XPtrTorchbool is_causal, XPtrTorchbool return_debug_mask, XPtrTorchOptionalTensor q_descale, XPtrTorchOptionalTensor k_descale, XPtrTorchOptionalTensor v_descale, XPtrTorchOptionaldouble scale, XPtrTorchoptional_int64_t window_size_left, XPtrTorchoptional_int64_t window_size_right, XPtrTorchOptionalTensor seqused_k, XPtrTorchOptionalTensor alibi_slopes) {
+  auto r_out = lantern__flash_attention_forward_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_bool_tensor_tensor_tensor_double_intt_intt_tensor_tensor(query.get(), key.get(), value.get(), cum_seq_q.get(), cum_seq_k.get(), max_q.get(), max_k.get(), dropout_p.get(), is_causal.get(), return_debug_mask.get(), q_descale.get(), k_descale.get(), v_descale.get(), scale.get(), window_size_left.get(), window_size_right.get(), seqused_k.get(), alibi_slopes.get());
 auto wrap = XPtrTorchvector_void(r_out);
 return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 2)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 3)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 4)));
 }
@@ -18388,10 +17756,23 @@ return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPt
 }
 
 // [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace__cudnn_attention_forward_query_Tensor_key_Tensor_value_Tensor_attn_bias_Tensor_cum_seq_q_Tensor_cum_seq_k_Tensor_max_q_int64_t_max_k_int64_t_compute_log_sumexp_bool (XPtrTorchTensor query, XPtrTorchTensor key, XPtrTorchTensor value, XPtrTorchOptionalTensor attn_bias, XPtrTorchOptionalTensor cum_seq_q, XPtrTorchOptionalTensor cum_seq_k, XPtrTorchint64_t max_q, XPtrTorchint64_t max_k, XPtrTorchbool compute_log_sumexp, XPtrTorchdouble dropout_p, XPtrTorchbool is_causal, XPtrTorchbool return_debug_mask, XPtrTorchOptionaldouble scale) {
-  auto r_out = lantern__cudnn_attention_forward_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_bool_double_bool_bool_double(query.get(), key.get(), value.get(), attn_bias.get(), cum_seq_q.get(), cum_seq_k.get(), max_q.get(), max_k.get(), compute_log_sumexp.get(), dropout_p.get(), is_causal.get(), return_debug_mask.get(), scale.get());
+Rcpp::List cpp_torch_namespace__cudnn_attention_forward_query_Tensor_key_Tensor_value_Tensor_attn_bias_Tensor_cum_seq_q_Tensor_cum_seq_k_Tensor_max_q_int64_t_max_k_int64_t_compute_log_sumexp_bool (XPtrTorchTensor query, XPtrTorchTensor key, XPtrTorchTensor value, XPtrTorchOptionalTensor attn_bias, XPtrTorchOptionalTensor cum_seq_q, XPtrTorchOptionalTensor cum_seq_k, XPtrTorchint64_t max_q, XPtrTorchint64_t max_k, XPtrTorchbool compute_log_sumexp, XPtrTorchdouble dropout_p, XPtrTorchbool is_causal, XPtrTorchbool return_debug_mask, XPtrTorchOptionaldouble scale, XPtrTorchOptionalTensor seqused_k, XPtrTorchOptionalTensor block_table) {
+  auto r_out = lantern__cudnn_attention_forward_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_bool_double_bool_bool_double_tensor_tensor(query.get(), key.get(), value.get(), attn_bias.get(), cum_seq_q.get(), cum_seq_k.get(), max_q.get(), max_k.get(), compute_log_sumexp.get(), dropout_p.get(), is_causal.get(), return_debug_mask.get(), scale.get(), seqused_k.get(), block_table.get());
 auto wrap = XPtrTorchvector_void(r_out);
 return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 2)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 3)),XPtrTorchint64_t(lantern_vector_get(wrap.get(), 4)),XPtrTorchint64_t(lantern_vector_get(wrap.get(), 5)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 6)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 7)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 8)));
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace__cudnn_attention_forward_no_dropout_inplace_out_Tensor_query_Tensor_key_Tensor_value_Tensor_cum_seq_q_Tensor_cum_seq_k_Tensor_max_q_int64_t_max_k_int64_t (XPtrTorchTensor out, XPtrTorchTensor query, XPtrTorchTensor key, XPtrTorchTensor value, XPtrTorchTensor cum_seq_q, XPtrTorchOptionalTensor cum_seq_k, XPtrTorchint64_t max_q, XPtrTorchint64_t max_k, XPtrTorchbool is_causal, XPtrTorchOptionaldouble scale, XPtrTorchOptionalTensor seqused_k, XPtrTorchOptionalTensor block_table) {
+  auto r_out = lantern__cudnn_attention_forward_no_dropout_inplace_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_bool_double_tensor_tensor(out.get(), query.get(), key.get(), value.get(), cum_seq_q.get(), cum_seq_k.get(), max_q.get(), max_k.get(), is_causal.get(), scale.get(), seqused_k.get(), block_table.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+Rcpp::List cpp_torch_namespace__cudnn_attention_backward_grad_out_Tensor_query_Tensor_key_Tensor_value_Tensor_out_Tensor_logsumexp_Tensor_philox_seed_Tensor_philox_offset_Tensor_attn_bias_Tensor_cum_seq_q_Tensor_cum_seq_k_Tensor_max_q_int64_t_max_k_int64_t_dropout_p_double_is_causal_bool (XPtrTorchTensor grad_out, XPtrTorchTensor query, XPtrTorchTensor key, XPtrTorchTensor value, XPtrTorchTensor out, XPtrTorchTensor logsumexp, XPtrTorchTensor philox_seed, XPtrTorchTensor philox_offset, XPtrTorchTensor attn_bias, XPtrTorchTensor cum_seq_q, XPtrTorchTensor cum_seq_k, XPtrTorchint64_t max_q, XPtrTorchint64_t max_k, XPtrTorchdouble dropout_p, XPtrTorchbool is_causal, XPtrTorchOptionaldouble scale) {
+  auto r_out = lantern__cudnn_attention_backward_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_double(grad_out.get(), query.get(), key.get(), value.get(), out.get(), logsumexp.get(), philox_seed.get(), philox_offset.get(), attn_bias.get(), cum_seq_q.get(), cum_seq_k.get(), max_q.get(), max_k.get(), dropout_p.get(), is_causal.get(), scale.get());
+auto wrap = XPtrTorchvector_void(r_out);
+return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 2)));
 }
 
 // [[Rcpp::export(rng=false)]]
@@ -19297,13 +18678,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-Rcpp::List cpp_torch_namespace_cudnn_batch_norm_out_out0_Tensor_out1_Tensor_out2_Tensor_out3_Tensor_input_Tensor_weight_Tensor_bias_Tensor_running_mean_Tensor_running_var_Tensor_training_bool_exponential_average_factor_double_epsilon_double (XPtrTorchTensor out0, XPtrTorchTensor out1, XPtrTorchTensor out2, XPtrTorchTensor out3, XPtrTorchTensor input, XPtrTorchTensor weight, XPtrTorchOptionalTensor bias, XPtrTorchOptionalTensor running_mean, XPtrTorchOptionalTensor running_var, XPtrTorchbool training, XPtrTorchdouble exponential_average_factor, XPtrTorchdouble epsilon) {
-  auto r_out = lantern_cudnn_batch_norm_out_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_bool_double_double(out0.get(), out1.get(), out2.get(), out3.get(), input.get(), weight.get(), bias.get(), running_mean.get(), running_var.get(), training.get(), exponential_average_factor.get(), epsilon.get());
-auto wrap = XPtrTorchvector_void(r_out);
-return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 2)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 3)));
-}
-
-// [[Rcpp::export(rng=false)]]
 Rcpp::List cpp_torch_namespace_cudnn_batch_norm_backward_out_out0_Tensor_out1_Tensor_out2_Tensor_input_Tensor_grad_output_Tensor_weight_Tensor_running_mean_Tensor_running_var_Tensor_save_mean_Tensor_save_var_Tensor_epsilon_double_reserveSpace_Tensor (XPtrTorchTensor out0, XPtrTorchTensor out1, XPtrTorchTensor out2, XPtrTorchTensor input, XPtrTorchTensor grad_output, XPtrTorchTensor weight, XPtrTorchOptionalTensor running_mean, XPtrTorchOptionalTensor running_var, XPtrTorchOptionalTensor save_mean, XPtrTorchOptionalTensor save_var, XPtrTorchdouble epsilon, XPtrTorchTensor reserveSpace) {
   auto r_out = lantern_cudnn_batch_norm_backward_out_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_double_tensor(out0.get(), out1.get(), out2.get(), input.get(), grad_output.get(), weight.get(), running_mean.get(), running_var.get(), save_mean.get(), save_var.get(), epsilon.get(), reserveSpace.get());
 auto wrap = XPtrTorchvector_void(r_out);
@@ -19449,12 +18823,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_empty_out_out_Tensor_size_IntArrayRef_names_DimnameList (XPtrTorchTensor out, XPtrTorchIntArrayRef size, XPtrTorchOptionalDimnameList names, XPtrTorchoptional_memory_format memory_format) {
-  auto r_out = lantern_empty_out_tensor_intarrayref_dimnamelist_memoryformat(out.get(), size.get(), names.get(), memory_format.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_empty_permuted_out_out_Tensor_size_IntArrayRef_physical_layout_IntArrayRef (XPtrTorchTensor out, XPtrTorchIntArrayRef size, XPtrTorchIntArrayRef physical_layout) {
   auto r_out = lantern_empty_permuted_out_tensor_intarrayref_intarrayref(out.get(), size.get(), physical_layout.get());
 return XPtrTorchTensor(r_out);
@@ -19559,12 +18927,6 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_floor_divide_out_out_Tensor_self_Tensor_other_Scalar (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other) {
   auto r_out = lantern_floor_divide_out_tensor_tensor_scalar(out.get(), self.get(), other.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_full_out_out_Tensor_size_IntArrayRef_fill_value_Scalar_names_DimnameList (XPtrTorchTensor out, XPtrTorchIntArrayRef size, XPtrTorchScalar fill_value, XPtrTorchOptionalDimnameList names) {
-  auto r_out = lantern_full_out_tensor_intarrayref_scalar_dimnamelist(out.get(), size.get(), fill_value.get(), names.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -19910,6 +19272,13 @@ void cpp_torch_namespace_miopen_rnn_backward_out_out0_Tensor_out1_Tensor_out2_Te
 }
 
 // [[Rcpp::export(rng=false)]]
+Rcpp::List cpp_torch_namespace_miopen_ctc_loss_out_out0_Tensor_out1_Tensor_log_probs_Tensor_targets_Tensor_input_lengths_IntArrayRef_target_lengths_IntArrayRef_blank_int64_t_deterministic_bool_zero_infinity_bool (XPtrTorchTensor out0, XPtrTorchTensor out1, XPtrTorchTensor log_probs, XPtrTorchTensor targets, XPtrTorchIntArrayRef input_lengths, XPtrTorchIntArrayRef target_lengths, XPtrTorchint64_t blank, XPtrTorchbool deterministic, XPtrTorchbool zero_infinity) {
+  auto r_out = lantern_miopen_ctc_loss_out_tensor_tensor_tensor_tensor_intarrayref_intarrayref_intt_bool_bool(out0.get(), out1.get(), log_probs.get(), targets.get(), input_lengths.get(), target_lengths.get(), blank.get(), deterministic.get(), zero_infinity.get());
+auto wrap = XPtrTorchvector_void(r_out);
+return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPtrTorchTensor(lantern_vector_get(wrap.get(), 1)));
+}
+
+// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace__sparse_sparse_matmul_out_out_Tensor_self_Tensor_other_Tensor (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor other) {
   auto r_out = lantern__sparse_sparse_matmul_out_tensor_tensor_tensor(out.get(), self.get(), other.get());
 return XPtrTorchTensor(r_out);
@@ -19990,12 +19359,6 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_ones_out_out_Tensor_size_IntArrayRef_names_DimnameList (XPtrTorchTensor out, XPtrTorchIntArrayRef size, XPtrTorchOptionalDimnameList names) {
-  auto r_out = lantern_ones_out_tensor_intarrayref_dimnamelist(out.get(), size.get(), names.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_ones_like_out_out_Tensor_self_Tensor (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchoptional_memory_format memory_format) {
   auto r_out = lantern_ones_like_out_tensor_tensor_memoryformat(out.get(), self.get(), memory_format.get());
 return XPtrTorchTensor(r_out);
@@ -20014,8 +19377,8 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace__cdist_backward_out_out_Tensor_grad_Tensor_x1_Tensor_x2_Tensor_p_double_cdist_Tensor (XPtrTorchTensor out, XPtrTorchTensor grad, XPtrTorchTensor x1, XPtrTorchTensor x2, XPtrTorchdouble p, XPtrTorchTensor cdist) {
-  auto r_out = lantern__cdist_backward_out_tensor_tensor_tensor_tensor_double_tensor(out.get(), grad.get(), x1.get(), x2.get(), p.get(), cdist.get());
+XPtrTorchTensor cpp_torch_namespace__cdist_backward_out_out_Tensor_grad_output_Tensor_x1_Tensor_x2_Tensor_p_double_cdist_Tensor (XPtrTorchTensor out, XPtrTorchTensor grad_output, XPtrTorchTensor x1, XPtrTorchTensor x2, XPtrTorchdouble p, XPtrTorchTensor cdist) {
+  auto r_out = lantern__cdist_backward_out_tensor_tensor_tensor_tensor_double_tensor(out.get(), grad_output.get(), x1.get(), x2.get(), p.get(), cdist.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -20026,8 +19389,8 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace__pdist_backward_out_out_Tensor_grad_Tensor_self_Tensor_p_double_pdist_Tensor (XPtrTorchTensor out, XPtrTorchTensor grad, XPtrTorchTensor self, XPtrTorchdouble p, XPtrTorchTensor pdist) {
-  auto r_out = lantern__pdist_backward_out_tensor_tensor_tensor_double_tensor(out.get(), grad.get(), self.get(), p.get(), pdist.get());
+XPtrTorchTensor cpp_torch_namespace__pdist_backward_out_out_Tensor_grad_output_Tensor_self_Tensor_p_double_pdist_Tensor (XPtrTorchTensor out, XPtrTorchTensor grad_output, XPtrTorchTensor self, XPtrTorchdouble p, XPtrTorchTensor pdist) {
+  auto r_out = lantern__pdist_backward_out_tensor_tensor_tensor_double_tensor(out.get(), grad_output.get(), self.get(), p.get(), pdist.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -20062,20 +19425,14 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_rand_out_out_Tensor_size_IntArrayRef_names_DimnameList (XPtrTorchTensor out, XPtrTorchIntArrayRef size, XPtrTorchOptionalDimnameList names) {
-  auto r_out = lantern_rand_out_tensor_intarrayref_dimnamelist(out.get(), size.get(), names.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_rand_out_out_Tensor_size_IntArrayRef_generator_Generator_names_DimnameList (XPtrTorchTensor out, XPtrTorchIntArrayRef size, XPtrTorchOptionalGenerator generator, XPtrTorchOptionalDimnameList names) {
-  auto r_out = lantern_rand_out_tensor_intarrayref_generator_dimnamelist(out.get(), size.get(), generator.get(), names.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_rand_like_out_out_Tensor_self_Tensor (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchoptional_memory_format memory_format) {
   auto r_out = lantern_rand_like_out_tensor_tensor_memoryformat(out.get(), self.get(), memory_format.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace_rand_like_out_out_Tensor_self_Tensor_generator_Generator (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchOptionalGenerator generator, XPtrTorchoptional_memory_format memory_format) {
+  auto r_out = lantern_rand_like_out_tensor_tensor_generator_memoryformat(out.get(), self.get(), generator.get(), memory_format.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -20086,8 +19443,20 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace_randint_like_out_out_Tensor_self_Tensor_high_int64_t_generator_Generator (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchint64_t high, XPtrTorchOptionalGenerator generator, XPtrTorchoptional_memory_format memory_format) {
+  auto r_out = lantern_randint_like_out_tensor_tensor_intt_generator_memoryformat(out.get(), self.get(), high.get(), generator.get(), memory_format.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_randint_like_out_out_Tensor_self_Tensor_high_Tensor (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor high, XPtrTorchoptional_memory_format memory_format) {
   auto r_out = lantern_randint_like_out_tensor_tensor_tensor_memoryformat(out.get(), self.get(), high.get(), memory_format.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace_randint_like_out_out_Tensor_self_Tensor_high_Tensor_generator_Generator (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor high, XPtrTorchOptionalGenerator generator, XPtrTorchoptional_memory_format memory_format) {
+  auto r_out = lantern_randint_like_out_tensor_tensor_tensor_generator_memoryformat(out.get(), self.get(), high.get(), generator.get(), memory_format.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -20098,20 +19467,20 @@ return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_randn_out_out_Tensor_size_IntArrayRef_names_DimnameList (XPtrTorchTensor out, XPtrTorchIntArrayRef size, XPtrTorchOptionalDimnameList names) {
-  auto r_out = lantern_randn_out_tensor_intarrayref_dimnamelist(out.get(), size.get(), names.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_randn_out_out_Tensor_size_IntArrayRef_generator_Generator_names_DimnameList (XPtrTorchTensor out, XPtrTorchIntArrayRef size, XPtrTorchOptionalGenerator generator, XPtrTorchOptionalDimnameList names) {
-  auto r_out = lantern_randn_out_tensor_intarrayref_generator_dimnamelist(out.get(), size.get(), generator.get(), names.get());
+XPtrTorchTensor cpp_torch_namespace_randint_like_out_out_Tensor_self_Tensor_low_int64_t_high_int64_t_generator_Generator (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchint64_t low, XPtrTorchint64_t high, XPtrTorchOptionalGenerator generator, XPtrTorchoptional_memory_format memory_format) {
+  auto r_out = lantern_randint_like_out_tensor_tensor_intt_intt_generator_memoryformat(out.get(), self.get(), low.get(), high.get(), generator.get(), memory_format.get());
 return XPtrTorchTensor(r_out);
 }
 
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_randn_like_out_out_Tensor_self_Tensor (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchoptional_memory_format memory_format) {
   auto r_out = lantern_randn_like_out_tensor_tensor_memoryformat(out.get(), self.get(), memory_format.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace_randn_like_out_out_Tensor_self_Tensor_generator_Generator (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchOptionalGenerator generator, XPtrTorchoptional_memory_format memory_format) {
+  auto r_out = lantern_randn_like_out_tensor_tensor_generator_memoryformat(out.get(), self.get(), generator.get(), memory_format.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -20350,12 +19719,6 @@ return Rcpp::List::create(XPtrTorchTensor(lantern_vector_get(wrap.get(), 0)),XPt
 }
 
 // [[Rcpp::export(rng=false)]]
-XPtrTorchTensor cpp_torch_namespace_zeros_out_out_Tensor_size_IntArrayRef_names_DimnameList (XPtrTorchTensor out, XPtrTorchIntArrayRef size, XPtrTorchOptionalDimnameList names) {
-  auto r_out = lantern_zeros_out_tensor_intarrayref_dimnamelist(out.get(), size.get(), names.get());
-return XPtrTorchTensor(r_out);
-}
-
-// [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace__efficientzerotensor_out_out_Tensor_size_IntArrayRef (XPtrTorchTensor out, XPtrTorchIntArrayRef size) {
   auto r_out = lantern__efficientzerotensor_out_tensor_intarrayref(out.get(), size.get());
 return XPtrTorchTensor(r_out);
@@ -20376,6 +19739,42 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace__standard_gamma_out_out_Tensor_self_Tensor (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchOptionalGenerator generator) {
   auto r_out = lantern__standard_gamma_out_tensor_tensor_generator(out.get(), self.get(), generator.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace__philox_normal_out_out_Tensor_self_Tensor_key_Tensor (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor key, XPtrTorchdouble mean, XPtrTorchdouble std) {
+  auto r_out = lantern__philox_normal_out_tensor_tensor_tensor_double_double(out.get(), self.get(), key.get(), mean.get(), std.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace__philox_normal_self_Tensor_key_Tensor (XPtrTorchTensor self, XPtrTorchTensor key, XPtrTorchdouble mean, XPtrTorchdouble std) {
+  auto r_out = lantern__philox_normal_tensor_tensor_double_double(self.get(), key.get(), mean.get(), std.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace__philox_uniform_out_out_Tensor_self_Tensor_key_Tensor (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor key, XPtrTorchdouble low, XPtrTorchdouble high) {
+  auto r_out = lantern__philox_uniform_out_tensor_tensor_tensor_double_double(out.get(), self.get(), key.get(), low.get(), high.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace__philox_uniform_self_Tensor_key_Tensor (XPtrTorchTensor self, XPtrTorchTensor key, XPtrTorchdouble low, XPtrTorchdouble high) {
+  auto r_out = lantern__philox_uniform_tensor_tensor_double_double(self.get(), key.get(), low.get(), high.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace__philox_randint_out_out_Tensor_self_Tensor_key_Tensor (XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor key, XPtrTorchoptional_int64_t low, XPtrTorchoptional_int64_t high) {
+  auto r_out = lantern__philox_randint_out_tensor_tensor_tensor_intt_intt(out.get(), self.get(), key.get(), low.get(), high.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace__philox_randint_self_Tensor_key_Tensor (XPtrTorchTensor self, XPtrTorchTensor key, XPtrTorchoptional_int64_t low, XPtrTorchoptional_int64_t high) {
+  auto r_out = lantern__philox_randint_tensor_tensor_intt_intt(self.get(), key.get(), low.get(), high.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -21509,6 +20908,11 @@ void cpp_torch_namespace__foreach_norm_out_out_TensorList_self_TensorList (XPtrT
 }
 
 // [[Rcpp::export(rng=false)]]
+void cpp_torch_namespace__foreach_powsum_out_out_TensorList_self_TensorList (XPtrTorchTensorList out, XPtrTorchTensorList self, XPtrTorchScalar ord, XPtrTorchoptional_scalar_type dtype) {
+  lantern__foreach_powsum_out_tensorlist_tensorlist_scalar_scalartype(out.get(), self.get(), ord.get(), dtype.get());
+}
+
+// [[Rcpp::export(rng=false)]]
 void cpp_torch_namespace__foreach_pow_out_out_TensorList_self_TensorList_exponent_TensorList (XPtrTorchTensorList out, XPtrTorchTensorList self, XPtrTorchTensorList exponent) {
   lantern__foreach_pow_out_tensorlist_tensorlist_tensorlist(out.get(), self.get(), exponent.get());
 }
@@ -21587,6 +20991,11 @@ void cpp_torch_namespace__foreach_zero_out_out_TensorList_self_TensorList (XPtrT
 XPtrTorchTensorList cpp_torch_namespace__foreach_zero_self_TensorList (XPtrTorchTensorList self) {
   auto r_out = lantern__foreach_zero_tensorlist(self.get());
 return XPtrTorchTensorList(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+void cpp_torch_namespace__foreach_clone_out_out_TensorList_self_TensorList (XPtrTorchTensorList out, XPtrTorchTensorList self, XPtrTorchoptional_memory_format memory_format) {
+  lantern__foreach_clone_out_tensorlist_tensorlist_memoryformat(out.get(), self.get(), memory_format.get());
 }
 
 // [[Rcpp::export(rng=false)]]
@@ -21707,6 +21116,12 @@ return XPtrTorchTensor(r_out);
 // [[Rcpp::export(rng=false)]]
 XPtrTorchTensor cpp_torch_namespace_linalg_matrix_exp_out_out_Tensor_self_Tensor (XPtrTorchTensor out, XPtrTorchTensor self) {
   auto r_out = lantern_linalg_matrix_exp_out_tensor_tensor(out.get(), self.get());
+return XPtrTorchTensor(r_out);
+}
+
+// [[Rcpp::export(rng=false)]]
+XPtrTorchTensor cpp_torch_namespace_linalg_matrix_sqrth_out_out_Tensor_self_Tensor (XPtrTorchTensor out, XPtrTorchTensor self) {
+  auto r_out = lantern_linalg_matrix_sqrth_out_tensor_tensor(out.get(), self.get());
 return XPtrTorchTensor(r_out);
 }
 
@@ -22276,6 +21691,42 @@ if (log_probs_type == "Tensor" && targets_type == "Tensor" && input_lengths_type
   return Rcpp::wrap(cpp_torch_namespace__cudnn_ctc_loss_log_probs_Tensor_targets_Tensor_input_lengths_Tensor_target_lengths_Tensor_blank_int64_t_deterministic_bool_zero_infinity_bool(Rcpp::as<XPtrTorchTensor>(args["log_probs"]), Rcpp::as<XPtrTorchTensor>(args["targets"]), Rcpp::as<XPtrTorchTensor>(args["input_lengths"]), Rcpp::as<XPtrTorchTensor>(args["target_lengths"]), Rcpp::as<XPtrTorchint64_t>(args["blank"]), Rcpp::as<XPtrTorchbool>(args["deterministic"]), Rcpp::as<XPtrTorchbool>(args["zero_infinity"])));
 }
   Rcpp::stop("No matching overload for _cudnn_ctc_loss");
+}
+// [[Rcpp::export(rng=false)]]
+SEXP cpp_torch_dispatch_namespace__flash_attention_forward (Rcpp::List args) {
+  static const std::vector<std::string> query_expected = {"Tensor"};
+  static const std::vector<std::string> key_expected = {"Tensor"};
+  static const std::vector<std::string> value_expected = {"Tensor"};
+  static const std::vector<std::string> cum_seq_q_expected = {"Tensor"};
+  static const std::vector<std::string> cum_seq_k_expected = {"Tensor"};
+  static const std::vector<std::string> max_q_expected = {"int64_t"};
+  static const std::vector<std::string> max_k_expected = {"int64_t"};
+  static const std::vector<std::string> dropout_p_expected = {"double"};
+  static const std::vector<std::string> is_causal_expected = {"bool"};
+  static const std::vector<std::string> return_debug_mask_expected = {"bool"};
+  static const std::vector<std::string> q_descale_expected = {"Tensor"};
+  static const std::vector<std::string> k_descale_expected = {"Tensor"};
+  static const std::vector<std::string> v_descale_expected = {"Tensor"};
+  auto query_type = cpp_arg_to_torch_type(args["query"], query_expected, "query");
+  auto key_type = cpp_arg_to_torch_type(args["key"], key_expected, "key");
+  auto value_type = cpp_arg_to_torch_type(args["value"], value_expected, "value");
+  auto cum_seq_q_type = cpp_arg_to_torch_type(args["cum_seq_q"], cum_seq_q_expected, "cum_seq_q");
+  auto cum_seq_k_type = cpp_arg_to_torch_type(args["cum_seq_k"], cum_seq_k_expected, "cum_seq_k");
+  auto max_q_type = cpp_arg_to_torch_type(args["max_q"], max_q_expected, "max_q");
+  auto max_k_type = cpp_arg_to_torch_type(args["max_k"], max_k_expected, "max_k");
+  auto dropout_p_type = cpp_arg_to_torch_type(args["dropout_p"], dropout_p_expected, "dropout_p");
+  auto is_causal_type = cpp_arg_to_torch_type(args["is_causal"], is_causal_expected, "is_causal");
+  auto return_debug_mask_type = cpp_arg_to_torch_type(args["return_debug_mask"], return_debug_mask_expected, "return_debug_mask");
+  auto q_descale_type = cpp_arg_to_torch_type(args["q_descale"], q_descale_expected, "q_descale");
+  auto k_descale_type = cpp_arg_to_torch_type(args["k_descale"], k_descale_expected, "k_descale");
+  auto v_descale_type = cpp_arg_to_torch_type(args["v_descale"], v_descale_expected, "v_descale");
+if (query_type == "Tensor" && key_type == "Tensor" && value_type == "Tensor" && cum_seq_q_type == "Tensor" && cum_seq_k_type == "Tensor" && max_q_type == "int64_t" && max_k_type == "int64_t" && dropout_p_type == "double" && is_causal_type == "bool" && return_debug_mask_type == "bool" && q_descale_type == "Missing" && k_descale_type == "Missing" && v_descale_type == "Missing") {
+  return Rcpp::wrap(cpp_torch_namespace__flash_attention_forward_query_Tensor_key_Tensor_value_Tensor_cum_seq_q_Tensor_cum_seq_k_Tensor_max_q_int64_t_max_k_int64_t_dropout_p_double_is_causal_bool_return_debug_mask_bool(Rcpp::as<XPtrTorchTensor>(args["query"]), Rcpp::as<XPtrTorchTensor>(args["key"]), Rcpp::as<XPtrTorchTensor>(args["value"]), Rcpp::as<XPtrTorchOptionalTensor>(args["cum_seq_q"]), Rcpp::as<XPtrTorchOptionalTensor>(args["cum_seq_k"]), Rcpp::as<XPtrTorchint64_t>(args["max_q"]), Rcpp::as<XPtrTorchint64_t>(args["max_k"]), Rcpp::as<XPtrTorchdouble>(args["dropout_p"]), Rcpp::as<XPtrTorchbool>(args["is_causal"]), Rcpp::as<XPtrTorchbool>(args["return_debug_mask"]), Rcpp::as<XPtrTorchOptionaldouble>(args["scale"]), Rcpp::as<XPtrTorchoptional_int64_t>(args["window_size_left"]), Rcpp::as<XPtrTorchoptional_int64_t>(args["window_size_right"]), Rcpp::as<XPtrTorchOptionalTensor>(args["seqused_k"]), Rcpp::as<XPtrTorchOptionalTensor>(args["alibi_slopes"]), Rcpp::as<XPtrTorchOptionalTensor>(args["block_table"]), Rcpp::as<XPtrTorchoptional_int64_t>(args["num_splits"])));
+}
+if (query_type == "Tensor" && key_type == "Tensor" && value_type == "Tensor" && cum_seq_q_type == "Tensor" && cum_seq_k_type == "Tensor" && max_q_type == "int64_t" && max_k_type == "int64_t" && dropout_p_type == "double" && is_causal_type == "bool" && return_debug_mask_type == "bool" && q_descale_type == "Tensor" && k_descale_type == "Tensor" && v_descale_type == "Tensor") {
+  return Rcpp::wrap(cpp_torch_namespace__flash_attention_forward_query_Tensor_key_Tensor_value_Tensor_cum_seq_q_Tensor_cum_seq_k_Tensor_max_q_int64_t_max_k_int64_t_dropout_p_double_is_causal_bool_return_debug_mask_bool_q_descale_Tensor_k_descale_Tensor_v_descale_Tensor(Rcpp::as<XPtrTorchTensor>(args["query"]), Rcpp::as<XPtrTorchTensor>(args["key"]), Rcpp::as<XPtrTorchTensor>(args["value"]), Rcpp::as<XPtrTorchOptionalTensor>(args["cum_seq_q"]), Rcpp::as<XPtrTorchOptionalTensor>(args["cum_seq_k"]), Rcpp::as<XPtrTorchint64_t>(args["max_q"]), Rcpp::as<XPtrTorchint64_t>(args["max_k"]), Rcpp::as<XPtrTorchdouble>(args["dropout_p"]), Rcpp::as<XPtrTorchbool>(args["is_causal"]), Rcpp::as<XPtrTorchbool>(args["return_debug_mask"]), Rcpp::as<XPtrTorchOptionalTensor>(args["q_descale"]), Rcpp::as<XPtrTorchOptionalTensor>(args["k_descale"]), Rcpp::as<XPtrTorchOptionalTensor>(args["v_descale"]), Rcpp::as<XPtrTorchOptionaldouble>(args["scale"]), Rcpp::as<XPtrTorchoptional_int64_t>(args["window_size_left"]), Rcpp::as<XPtrTorchoptional_int64_t>(args["window_size_right"]), Rcpp::as<XPtrTorchOptionalTensor>(args["seqused_k"]), Rcpp::as<XPtrTorchOptionalTensor>(args["alibi_slopes"])));
+}
+  Rcpp::stop("No matching overload for _flash_attention_forward");
 }
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace__foreach_add (Rcpp::List args) {
@@ -23626,6 +23077,42 @@ if (out_type == "Tensor" && save_mean_type == "Tensor" && save_invstd_type == "T
   Rcpp::stop("No matching overload for _native_batch_norm_legit_out");
 }
 // [[Rcpp::export(rng=false)]]
+SEXP cpp_torch_dispatch_namespace__philox_key_fold_in (Rcpp::List args) {
+  static const std::vector<std::string> key_expected = {"Tensor"};
+  static const std::vector<std::string> data_expected = {"int64_t", "Tensor"};
+  auto key_type = cpp_arg_to_torch_type(args["key"], key_expected, "key");
+  auto data_type = cpp_arg_to_torch_type(args["data"], data_expected, "data");
+if (key_type == "Tensor" && data_type == "int64_t") {
+  return Rcpp::wrap(cpp_torch_namespace__philox_key_fold_in_key_Tensor_data_int64_t(Rcpp::as<XPtrTorchTensor>(args["key"]), Rcpp::as<XPtrTorchint64_t>(args["data"])));
+}
+if (key_type == "Tensor" && data_type == "Tensor") {
+  return Rcpp::wrap(cpp_torch_namespace__philox_key_fold_in_key_Tensor_data_Tensor(Rcpp::as<XPtrTorchTensor>(args["key"]), Rcpp::as<XPtrTorchTensor>(args["data"])));
+}
+  Rcpp::stop("No matching overload for _philox_key_fold_in");
+}
+// [[Rcpp::export(rng=false)]]
+SEXP cpp_torch_dispatch_namespace__scaled_dot_product_flash_attention (Rcpp::List args) {
+  static const std::vector<std::string> query_expected = {"Tensor"};
+  static const std::vector<std::string> key_expected = {"Tensor"};
+  static const std::vector<std::string> value_expected = {"Tensor"};
+  static const std::vector<std::string> q_descale_expected = {"Tensor"};
+  static const std::vector<std::string> k_descale_expected = {"Tensor"};
+  static const std::vector<std::string> v_descale_expected = {"Tensor"};
+  auto query_type = cpp_arg_to_torch_type(args["query"], query_expected, "query");
+  auto key_type = cpp_arg_to_torch_type(args["key"], key_expected, "key");
+  auto value_type = cpp_arg_to_torch_type(args["value"], value_expected, "value");
+  auto q_descale_type = cpp_arg_to_torch_type(args["q_descale"], q_descale_expected, "q_descale");
+  auto k_descale_type = cpp_arg_to_torch_type(args["k_descale"], k_descale_expected, "k_descale");
+  auto v_descale_type = cpp_arg_to_torch_type(args["v_descale"], v_descale_expected, "v_descale");
+if (query_type == "Tensor" && key_type == "Tensor" && value_type == "Tensor" && q_descale_type == "Missing" && k_descale_type == "Missing" && v_descale_type == "Missing") {
+  return Rcpp::wrap(cpp_torch_namespace__scaled_dot_product_flash_attention_query_Tensor_key_Tensor_value_Tensor(Rcpp::as<XPtrTorchTensor>(args["query"]), Rcpp::as<XPtrTorchTensor>(args["key"]), Rcpp::as<XPtrTorchTensor>(args["value"]), Rcpp::as<XPtrTorchdouble>(args["dropout_p"]), Rcpp::as<XPtrTorchbool>(args["is_causal"]), Rcpp::as<XPtrTorchbool>(args["return_debug_mask"]), Rcpp::as<XPtrTorchOptionaldouble>(args["scale"])));
+}
+if (query_type == "Tensor" && key_type == "Tensor" && value_type == "Tensor" && q_descale_type == "Tensor" && k_descale_type == "Tensor" && v_descale_type == "Tensor") {
+  return Rcpp::wrap(cpp_torch_namespace__scaled_dot_product_flash_attention_query_Tensor_key_Tensor_value_Tensor_q_descale_Tensor_k_descale_Tensor_v_descale_Tensor(Rcpp::as<XPtrTorchTensor>(args["query"]), Rcpp::as<XPtrTorchTensor>(args["key"]), Rcpp::as<XPtrTorchTensor>(args["value"]), Rcpp::as<XPtrTorchOptionalTensor>(args["q_descale"]), Rcpp::as<XPtrTorchOptionalTensor>(args["k_descale"]), Rcpp::as<XPtrTorchOptionalTensor>(args["v_descale"]), Rcpp::as<XPtrTorchdouble>(args["dropout_p"]), Rcpp::as<XPtrTorchbool>(args["is_causal"]), Rcpp::as<XPtrTorchbool>(args["return_debug_mask"]), Rcpp::as<XPtrTorchOptionaldouble>(args["scale"])));
+}
+  Rcpp::stop("No matching overload for _scaled_dot_product_flash_attention");
+}
+// [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace__slow_conv2d_backward_out (Rcpp::List args) {
   static const std::vector<std::string> grad_input_expected = {"Tensor"};
   static const std::vector<std::string> out0_expected = {"Tensor"};
@@ -23664,16 +23151,13 @@ if (grad_input_type == "Missing" && out0_type == "Tensor" && grad_weight_type ==
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace__sparse_log_softmax (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname"};
+  static const std::vector<std::string> dim_expected = {"int64_t"};
   static const std::vector<std::string> half_to_float_expected = {"bool"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
   auto half_to_float_type = cpp_arg_to_torch_type(args["half_to_float"], half_to_float_expected, "half_to_float");
 if (self_type == "Tensor" && dim_type == "int64_t" && half_to_float_type == "Missing") {
   return Rcpp::wrap(cpp_torch_namespace__sparse_log_softmax_self_Tensor_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchoptional_scalar_type>(args["dtype"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname" && half_to_float_type == "Missing") {
-  return Rcpp::wrap(cpp_torch_namespace__sparse_log_softmax_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchoptional_scalar_type>(args["dtype"])));
 }
 if (self_type == "Tensor" && dim_type == "int64_t" && half_to_float_type == "bool") {
   return Rcpp::wrap(cpp_torch_namespace__sparse_log_softmax_self_Tensor_dim_int64_t_half_to_float_bool(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["half_to_float"])));
@@ -23699,16 +23183,13 @@ if (sparse_type == "Tensor" && dense_type == "Tensor" && reduce_type == "c10::st
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace__sparse_softmax (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname"};
+  static const std::vector<std::string> dim_expected = {"int64_t"};
   static const std::vector<std::string> half_to_float_expected = {"bool"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
   auto half_to_float_type = cpp_arg_to_torch_type(args["half_to_float"], half_to_float_expected, "half_to_float");
 if (self_type == "Tensor" && dim_type == "int64_t" && half_to_float_type == "Missing") {
   return Rcpp::wrap(cpp_torch_namespace__sparse_softmax_self_Tensor_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchoptional_scalar_type>(args["dtype"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname" && half_to_float_type == "Missing") {
-  return Rcpp::wrap(cpp_torch_namespace__sparse_softmax_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchoptional_scalar_type>(args["dtype"])));
 }
 if (self_type == "Tensor" && dim_type == "int64_t" && half_to_float_type == "bool") {
   return Rcpp::wrap(cpp_torch_namespace__sparse_softmax_self_Tensor_dim_int64_t_half_to_float_bool(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["half_to_float"])));
@@ -23808,6 +23289,26 @@ if (input_type == "Missing" && self_type == "Tensor" && output_size_type == "Int
   Rcpp::stop("No matching overload for _upsample_bilinear2d_aa");
 }
 // [[Rcpp::export(rng=false)]]
+SEXP cpp_torch_dispatch_namespace__upsample_lanczos2d_aa (Rcpp::List args) {
+  static const std::vector<std::string> input_expected = {"Tensor"};
+  static const std::vector<std::string> self_expected = {"Tensor"};
+  static const std::vector<std::string> output_size_expected = {"IntArrayRef"};
+  static const std::vector<std::string> align_corners_expected = {"bool"};
+  static const std::vector<std::string> scale_factors_expected = {"ArrayRef<double>"};
+  auto input_type = cpp_arg_to_torch_type(args["input"], input_expected, "input");
+  auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
+  auto output_size_type = cpp_arg_to_torch_type(args["output_size"], output_size_expected, "output_size");
+  auto align_corners_type = cpp_arg_to_torch_type(args["align_corners"], align_corners_expected, "align_corners");
+  auto scale_factors_type = cpp_arg_to_torch_type(args["scale_factors"], scale_factors_expected, "scale_factors");
+if (input_type == "Tensor" && self_type == "Missing" && output_size_type == "IntArrayRef" && align_corners_type == "bool" && scale_factors_type == "ArrayRef<double>") {
+  return Rcpp::wrap(cpp_torch_namespace__upsample_lanczos2d_aa_input_Tensor_output_size_IntArrayRef_align_corners_bool_scale_factors_ArrayRefdouble(Rcpp::as<XPtrTorchTensor>(args["input"]), Rcpp::as<XPtrTorchOptionalIntArrayRef>(args["output_size"]), Rcpp::as<XPtrTorchbool>(args["align_corners"]), Rcpp::as<XPtrTorchOptionalDoubleArrayRef>(args["scale_factors"])));
+}
+if (input_type == "Missing" && self_type == "Tensor" && output_size_type == "IntArrayRef" && align_corners_type == "bool" && scale_factors_type == "Missing") {
+  return Rcpp::wrap(cpp_torch_namespace__upsample_lanczos2d_aa_self_Tensor_output_size_IntArrayRef_align_corners_bool(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchIntArrayRef>(args["output_size"]), Rcpp::as<XPtrTorchbool>(args["align_corners"]), Rcpp::as<XPtrTorchOptionaldouble>(args["scales_h"]), Rcpp::as<XPtrTorchOptionaldouble>(args["scales_w"])));
+}
+  Rcpp::stop("No matching overload for _upsample_lanczos2d_aa");
+}
+// [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace__upsample_nearest_exact1d (Rcpp::List args) {
   static const std::vector<std::string> input_expected = {"Tensor"};
   static const std::vector<std::string> self_expected = {"Tensor"};
@@ -23882,6 +23383,26 @@ if (log_probs_type == "Tensor" && targets_type == "Tensor" && input_lengths_type
   Rcpp::stop("No matching overload for _use_cudnn_ctc_loss");
 }
 // [[Rcpp::export(rng=false)]]
+SEXP cpp_torch_dispatch_namespace__use_miopen_ctc_loss (Rcpp::List args) {
+  static const std::vector<std::string> log_probs_expected = {"Tensor"};
+  static const std::vector<std::string> targets_expected = {"Tensor"};
+  static const std::vector<std::string> input_lengths_expected = {"IntArrayRef", "Tensor"};
+  static const std::vector<std::string> target_lengths_expected = {"IntArrayRef", "Tensor"};
+  static const std::vector<std::string> blank_expected = {"int64_t"};
+  auto log_probs_type = cpp_arg_to_torch_type(args["log_probs"], log_probs_expected, "log_probs");
+  auto targets_type = cpp_arg_to_torch_type(args["targets"], targets_expected, "targets");
+  auto input_lengths_type = cpp_arg_to_torch_type(args["input_lengths"], input_lengths_expected, "input_lengths");
+  auto target_lengths_type = cpp_arg_to_torch_type(args["target_lengths"], target_lengths_expected, "target_lengths");
+  auto blank_type = cpp_arg_to_torch_type(args["blank"], blank_expected, "blank");
+if (log_probs_type == "Tensor" && targets_type == "Tensor" && input_lengths_type == "IntArrayRef" && target_lengths_type == "IntArrayRef" && blank_type == "int64_t") {
+  return Rcpp::wrap(cpp_torch_namespace__use_miopen_ctc_loss_log_probs_Tensor_targets_Tensor_input_lengths_IntArrayRef_target_lengths_IntArrayRef_blank_int64_t(Rcpp::as<XPtrTorchTensor>(args["log_probs"]), Rcpp::as<XPtrTorchTensor>(args["targets"]), Rcpp::as<XPtrTorchIntArrayRef>(args["input_lengths"]), Rcpp::as<XPtrTorchIntArrayRef>(args["target_lengths"]), Rcpp::as<XPtrTorchint64_t>(args["blank"])));
+}
+if (log_probs_type == "Tensor" && targets_type == "Tensor" && input_lengths_type == "Tensor" && target_lengths_type == "Tensor" && blank_type == "int64_t") {
+  return Rcpp::wrap(cpp_torch_namespace__use_miopen_ctc_loss_log_probs_Tensor_targets_Tensor_input_lengths_Tensor_target_lengths_Tensor_blank_int64_t(Rcpp::as<XPtrTorchTensor>(args["log_probs"]), Rcpp::as<XPtrTorchTensor>(args["targets"]), Rcpp::as<XPtrTorchTensor>(args["input_lengths"]), Rcpp::as<XPtrTorchTensor>(args["target_lengths"]), Rcpp::as<XPtrTorchint64_t>(args["blank"])));
+}
+  Rcpp::stop("No matching overload for _use_miopen_ctc_loss");
+}
+// [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_addmm (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
   static const std::vector<std::string> mat1_expected = {"Tensor"};
@@ -23922,7 +23443,7 @@ if (out_type == "Tensor" && self_type == "Tensor" && mat1_type == "Tensor" && ma
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_all (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "IntArrayRef", "Dimname"};
+  static const std::vector<std::string> dim_expected = {"int64_t", "IntArrayRef"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
 if (self_type == "Tensor" && dim_type == "int64_t") {
@@ -23930,9 +23451,6 @@ if (self_type == "Tensor" && dim_type == "int64_t") {
 }
 if (self_type == "Tensor" && dim_type == "IntArrayRef") {
   return Rcpp::wrap(cpp_torch_namespace_all_self_Tensor_dim_IntArrayRef(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchOptionalIndexIntArrayRef>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_namespace_all_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
 }
 if (self_type == "Tensor" && dim_type == "Missing") {
   return Rcpp::wrap(cpp_torch_namespace_all_self_Tensor(Rcpp::as<XPtrTorchTensor>(args["self"])));
@@ -23943,7 +23461,7 @@ if (self_type == "Tensor" && dim_type == "Missing") {
 SEXP cpp_torch_dispatch_namespace_all_out (Rcpp::List args) {
   static const std::vector<std::string> out_expected = {"Tensor"};
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "IntArrayRef", "Dimname"};
+  static const std::vector<std::string> dim_expected = {"int64_t", "IntArrayRef"};
   auto out_type = cpp_arg_to_torch_type(args["out"], out_expected, "out");
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
@@ -23953,9 +23471,6 @@ if (out_type == "Tensor" && self_type == "Tensor" && dim_type == "int64_t") {
 if (out_type == "Tensor" && self_type == "Tensor" && dim_type == "IntArrayRef") {
   return Rcpp::wrap(cpp_torch_namespace_all_out_out_Tensor_self_Tensor_dim_IntArrayRef(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchOptionalIndexIntArrayRef>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
 }
-if (out_type == "Tensor" && self_type == "Tensor" && dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_namespace_all_out_out_Tensor_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
-}
 if (out_type == "Tensor" && self_type == "Tensor" && dim_type == "Missing") {
   return Rcpp::wrap(cpp_torch_namespace_all_out_out_Tensor_self_Tensor(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"])));
 }
@@ -23964,7 +23479,7 @@ if (out_type == "Tensor" && self_type == "Tensor" && dim_type == "Missing") {
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_any (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "IntArrayRef", "Dimname"};
+  static const std::vector<std::string> dim_expected = {"int64_t", "IntArrayRef"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
 if (self_type == "Tensor" && dim_type == "int64_t") {
@@ -23972,9 +23487,6 @@ if (self_type == "Tensor" && dim_type == "int64_t") {
 }
 if (self_type == "Tensor" && dim_type == "IntArrayRef") {
   return Rcpp::wrap(cpp_torch_namespace_any_self_Tensor_dim_IntArrayRef(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchOptionalIndexIntArrayRef>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_namespace_any_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
 }
 if (self_type == "Tensor" && dim_type == "Missing") {
   return Rcpp::wrap(cpp_torch_namespace_any_self_Tensor(Rcpp::as<XPtrTorchTensor>(args["self"])));
@@ -23985,7 +23497,7 @@ if (self_type == "Tensor" && dim_type == "Missing") {
 SEXP cpp_torch_dispatch_namespace_any_out (Rcpp::List args) {
   static const std::vector<std::string> out_expected = {"Tensor"};
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "IntArrayRef", "Dimname"};
+  static const std::vector<std::string> dim_expected = {"int64_t", "IntArrayRef"};
   auto out_type = cpp_arg_to_torch_type(args["out"], out_expected, "out");
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
@@ -23994,9 +23506,6 @@ if (out_type == "Tensor" && self_type == "Tensor" && dim_type == "int64_t") {
 }
 if (out_type == "Tensor" && self_type == "Tensor" && dim_type == "IntArrayRef") {
   return Rcpp::wrap(cpp_torch_namespace_any_out_out_Tensor_self_Tensor_dim_IntArrayRef(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchOptionalIndexIntArrayRef>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
-}
-if (out_type == "Tensor" && self_type == "Tensor" && dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_namespace_any_out_out_Tensor_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
 }
 if (out_type == "Tensor" && self_type == "Tensor" && dim_type == "Missing") {
   return Rcpp::wrap(cpp_torch_namespace_any_out_out_Tensor_self_Tensor(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"])));
@@ -24037,18 +23546,13 @@ if (out_type == "Tensor" && start_type == "Scalar" && end_type == "Scalar") {
 SEXP cpp_torch_dispatch_namespace_argsort (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
   static const std::vector<std::string> stable_expected = {"bool"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto stable_type = cpp_arg_to_torch_type(args["stable"], stable_expected, "stable");
-  auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
-if (self_type == "Tensor" && stable_type == "Missing" && dim_type == "int64_t") {
-  return Rcpp::wrap(cpp_torch_namespace_argsort_self_Tensor_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["descending"])));
+if (self_type == "Tensor" && stable_type == "Missing") {
+  return Rcpp::wrap(cpp_torch_namespace_argsort_self_Tensor(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["descending"])));
 }
-if (self_type == "Tensor" && stable_type == "bool" && dim_type == "int64_t") {
-  return Rcpp::wrap(cpp_torch_namespace_argsort_self_Tensor_stable_bool_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchbool>(args["stable"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["descending"])));
-}
-if (self_type == "Tensor" && stable_type == "Missing" && dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_namespace_argsort_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["descending"])));
+if (self_type == "Tensor" && stable_type == "bool") {
+  return Rcpp::wrap(cpp_torch_namespace_argsort_self_Tensor_stable_bool(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchbool>(args["stable"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["descending"])));
 }
   Rcpp::stop("No matching overload for argsort");
 }
@@ -24667,24 +24171,6 @@ if (self_type == "Missing" && tensors_type == "TensorList") {
   Rcpp::stop("No matching overload for dequantize");
 }
 // [[Rcpp::export(rng=false)]]
-SEXP cpp_torch_dispatch_namespace_diagonal (Rcpp::List args) {
-  static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> outdim_expected = {"Dimname"};
-  static const std::vector<std::string> dim1_expected = {"int64_t", "Dimname"};
-  static const std::vector<std::string> dim2_expected = {"int64_t", "Dimname"};
-  auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
-  auto outdim_type = cpp_arg_to_torch_type(args["outdim"], outdim_expected, "outdim");
-  auto dim1_type = cpp_arg_to_torch_type(args["dim1"], dim1_expected, "dim1");
-  auto dim2_type = cpp_arg_to_torch_type(args["dim2"], dim2_expected, "dim2");
-if (self_type == "Tensor" && outdim_type == "Missing" && dim1_type == "int64_t" && dim2_type == "int64_t") {
-  return Rcpp::wrap(cpp_torch_namespace_diagonal_self_Tensor_dim1_int64_t_dim2_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchint64_t>(args["offset"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim1"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim2"])));
-}
-if (self_type == "Tensor" && outdim_type == "Dimname" && dim1_type == "Dimname" && dim2_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_namespace_diagonal_self_Tensor_outdim_Dimname_dim1_Dimname_dim2_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["outdim"]), Rcpp::as<XPtrTorchDimname>(args["dim1"]), Rcpp::as<XPtrTorchDimname>(args["dim2"]), Rcpp::as<XPtrTorchint64_t>(args["offset"])));
-}
-  Rcpp::stop("No matching overload for diagonal");
-}
-// [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_div (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
   static const std::vector<std::string> other_expected = {"Tensor", "Scalar"};
@@ -24815,36 +24301,6 @@ if (weight_type == "Tensor" && indices_type == "Tensor" && offsets_type == "Tens
   Rcpp::stop("No matching overload for embedding_bag");
 }
 // [[Rcpp::export(rng=false)]]
-SEXP cpp_torch_dispatch_namespace_empty (Rcpp::List args) {
-  static const std::vector<std::string> size_expected = {"IntArrayRef"};
-  static const std::vector<std::string> names_expected = {"DimnameList"};
-  auto size_type = cpp_arg_to_torch_type(args["size"], size_expected, "size");
-  auto names_type = cpp_arg_to_torch_type(args["names"], names_expected, "names");
-if (size_type == "IntArrayRef" && names_type == "DimnameList") {
-  return Rcpp::wrap(cpp_torch_namespace_empty_size_IntArrayRef_names_DimnameList(Rcpp::as<XPtrTorchIntArrayRef>(args["size"]), Rcpp::as<XPtrTorchOptionalDimnameList>(args["names"]), Rcpp::as<XPtrTorchTensorOptions>(args["options"]), Rcpp::as<XPtrTorchoptional_memory_format>(args["memory_format"])));
-}
-if (size_type == "IntArrayRef" && names_type == "Missing") {
-  return Rcpp::wrap(cpp_torch_namespace_empty_size_IntArrayRef(Rcpp::as<XPtrTorchIntArrayRef>(args["size"]), Rcpp::as<XPtrTorchTensorOptions>(args["options"]), Rcpp::as<XPtrTorchoptional_memory_format>(args["memory_format"])));
-}
-  Rcpp::stop("No matching overload for empty");
-}
-// [[Rcpp::export(rng=false)]]
-SEXP cpp_torch_dispatch_namespace_empty_out (Rcpp::List args) {
-  static const std::vector<std::string> out_expected = {"Tensor"};
-  static const std::vector<std::string> size_expected = {"IntArrayRef"};
-  static const std::vector<std::string> names_expected = {"DimnameList"};
-  auto out_type = cpp_arg_to_torch_type(args["out"], out_expected, "out");
-  auto size_type = cpp_arg_to_torch_type(args["size"], size_expected, "size");
-  auto names_type = cpp_arg_to_torch_type(args["names"], names_expected, "names");
-if (out_type == "Tensor" && size_type == "IntArrayRef" && names_type == "Missing") {
-  return Rcpp::wrap(cpp_torch_namespace_empty_out_out_Tensor_size_IntArrayRef(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchIntArrayRef>(args["size"]), Rcpp::as<XPtrTorchoptional_memory_format>(args["memory_format"])));
-}
-if (out_type == "Tensor" && size_type == "IntArrayRef" && names_type == "DimnameList") {
-  return Rcpp::wrap(cpp_torch_namespace_empty_out_out_Tensor_size_IntArrayRef_names_DimnameList(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchIntArrayRef>(args["size"]), Rcpp::as<XPtrTorchOptionalDimnameList>(args["names"]), Rcpp::as<XPtrTorchoptional_memory_format>(args["memory_format"])));
-}
-  Rcpp::stop("No matching overload for empty_out");
-}
-// [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_eye (Rcpp::List args) {
   static const std::vector<std::string> n_expected = {"int64_t"};
   static const std::vector<std::string> m_expected = {"int64_t"};
@@ -24895,6 +24351,42 @@ if (self_type == "Tensor" && scale_type == "Tensor" && zero_point_type == "Tenso
   Rcpp::stop("No matching overload for fake_quantize_per_tensor_affine");
 }
 // [[Rcpp::export(rng=false)]]
+SEXP cpp_torch_dispatch_namespace_fbgemm_linear_fp16_weight (Rcpp::List args) {
+  static const std::vector<std::string> input_expected = {"Tensor"};
+  static const std::vector<std::string> packed_weight_expected = {"Tensor"};
+  static const std::vector<std::string> bias_expected = {"Tensor"};
+  static const std::vector<std::string> output_expected = {"Tensor"};
+  auto input_type = cpp_arg_to_torch_type(args["input"], input_expected, "input");
+  auto packed_weight_type = cpp_arg_to_torch_type(args["packed_weight"], packed_weight_expected, "packed_weight");
+  auto bias_type = cpp_arg_to_torch_type(args["bias"], bias_expected, "bias");
+  auto output_type = cpp_arg_to_torch_type(args["output"], output_expected, "output");
+if (input_type == "Tensor" && packed_weight_type == "Tensor" && bias_type == "Tensor" && output_type == "Missing") {
+  return Rcpp::wrap(cpp_torch_namespace_fbgemm_linear_fp16_weight_input_Tensor_packed_weight_Tensor_bias_Tensor(Rcpp::as<XPtrTorchTensor>(args["input"]), Rcpp::as<XPtrTorchTensor>(args["packed_weight"]), Rcpp::as<XPtrTorchTensor>(args["bias"])));
+}
+if (input_type == "Tensor" && packed_weight_type == "Tensor" && bias_type == "Tensor" && output_type == "Tensor") {
+  return Rcpp::wrap(cpp_torch_namespace_fbgemm_linear_fp16_weight_input_Tensor_packed_weight_Tensor_bias_Tensor_output_Tensor(Rcpp::as<XPtrTorchTensor>(args["input"]), Rcpp::as<XPtrTorchTensor>(args["packed_weight"]), Rcpp::as<XPtrTorchTensor>(args["bias"]), Rcpp::as<XPtrTorchTensor>(args["output"])));
+}
+  Rcpp::stop("No matching overload for fbgemm_linear_fp16_weight");
+}
+// [[Rcpp::export(rng=false)]]
+SEXP cpp_torch_dispatch_namespace_fbgemm_linear_fp16_weight_fp32_activation (Rcpp::List args) {
+  static const std::vector<std::string> input_expected = {"Tensor"};
+  static const std::vector<std::string> packed_weight_expected = {"Tensor"};
+  static const std::vector<std::string> bias_expected = {"Tensor"};
+  static const std::vector<std::string> output_expected = {"Tensor"};
+  auto input_type = cpp_arg_to_torch_type(args["input"], input_expected, "input");
+  auto packed_weight_type = cpp_arg_to_torch_type(args["packed_weight"], packed_weight_expected, "packed_weight");
+  auto bias_type = cpp_arg_to_torch_type(args["bias"], bias_expected, "bias");
+  auto output_type = cpp_arg_to_torch_type(args["output"], output_expected, "output");
+if (input_type == "Tensor" && packed_weight_type == "Tensor" && bias_type == "Tensor" && output_type == "Missing") {
+  return Rcpp::wrap(cpp_torch_namespace_fbgemm_linear_fp16_weight_fp32_activation_input_Tensor_packed_weight_Tensor_bias_Tensor(Rcpp::as<XPtrTorchTensor>(args["input"]), Rcpp::as<XPtrTorchTensor>(args["packed_weight"]), Rcpp::as<XPtrTorchOptionalTensor>(args["bias"])));
+}
+if (input_type == "Tensor" && packed_weight_type == "Tensor" && bias_type == "Tensor" && output_type == "Tensor") {
+  return Rcpp::wrap(cpp_torch_namespace_fbgemm_linear_fp16_weight_fp32_activation_input_Tensor_packed_weight_Tensor_bias_Tensor_output_Tensor(Rcpp::as<XPtrTorchTensor>(args["input"]), Rcpp::as<XPtrTorchTensor>(args["packed_weight"]), Rcpp::as<XPtrTorchOptionalTensor>(args["bias"]), Rcpp::as<XPtrTorchTensor>(args["output"])));
+}
+  Rcpp::stop("No matching overload for fbgemm_linear_fp16_weight_fp32_activation");
+}
+// [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_fbgemm_pack_quantized_matrix (Rcpp::List args) {
   static const std::vector<std::string> input_expected = {"Tensor"};
   static const std::vector<std::string> K_expected = {"int64_t"};
@@ -24909,32 +24401,6 @@ if (input_type == "Tensor" && K_type == "int64_t" && N_type == "int64_t") {
   return Rcpp::wrap(cpp_torch_namespace_fbgemm_pack_quantized_matrix_input_Tensor_K_int64_t_N_int64_t(Rcpp::as<XPtrTorchTensor>(args["input"]), Rcpp::as<XPtrTorchint64_t>(args["K"]), Rcpp::as<XPtrTorchint64_t>(args["N"])));
 }
   Rcpp::stop("No matching overload for fbgemm_pack_quantized_matrix");
-}
-// [[Rcpp::export(rng=false)]]
-SEXP cpp_torch_dispatch_namespace_flatten (Rcpp::List args) {
-  static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dims_expected = {"DimnameList"};
-  static const std::vector<std::string> start_dim_expected = {"int64_t", "Dimname"};
-  static const std::vector<std::string> end_dim_expected = {"int64_t", "Dimname"};
-  static const std::vector<std::string> out_dim_expected = {"Dimname"};
-  auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
-  auto dims_type = cpp_arg_to_torch_type(args["dims"], dims_expected, "dims");
-  auto start_dim_type = cpp_arg_to_torch_type(args["start_dim"], start_dim_expected, "start_dim");
-  auto end_dim_type = cpp_arg_to_torch_type(args["end_dim"], end_dim_expected, "end_dim");
-  auto out_dim_type = cpp_arg_to_torch_type(args["out_dim"], out_dim_expected, "out_dim");
-if (self_type == "Tensor" && dims_type == "Missing" && start_dim_type == "int64_t" && end_dim_type == "int64_t" && out_dim_type == "Missing") {
-  return Rcpp::wrap(cpp_torch_namespace_flatten_self_Tensor_start_dim_int64_t_end_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["start_dim"]), Rcpp::as<XPtrTorchindex_int64_t>(args["end_dim"])));
-}
-if (self_type == "Tensor" && dims_type == "Missing" && start_dim_type == "int64_t" && end_dim_type == "int64_t" && out_dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_namespace_flatten_self_Tensor_start_dim_int64_t_end_dim_int64_t_out_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["start_dim"]), Rcpp::as<XPtrTorchindex_int64_t>(args["end_dim"]), Rcpp::as<XPtrTorchDimname>(args["out_dim"])));
-}
-if (self_type == "Tensor" && dims_type == "Missing" && start_dim_type == "Dimname" && end_dim_type == "Dimname" && out_dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_namespace_flatten_self_Tensor_start_dim_Dimname_end_dim_Dimname_out_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["start_dim"]), Rcpp::as<XPtrTorchDimname>(args["end_dim"]), Rcpp::as<XPtrTorchDimname>(args["out_dim"])));
-}
-if (self_type == "Tensor" && dims_type == "DimnameList" && start_dim_type == "Missing" && end_dim_type == "Missing" && out_dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_namespace_flatten_self_Tensor_dims_DimnameList_out_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimnameList>(args["dims"]), Rcpp::as<XPtrTorchDimname>(args["out_dim"])));
-}
-  Rcpp::stop("No matching overload for flatten");
 }
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_float_power (Rcpp::List args) {
@@ -24971,40 +24437,6 @@ if (out_type == "Tensor" && self_type == "Tensor" && exponent_type == "Scalar") 
   return Rcpp::wrap(cpp_torch_namespace_float_power_out_out_Tensor_self_Tensor_exponent_Scalar(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchScalar>(args["exponent"])));
 }
   Rcpp::stop("No matching overload for float_power_out");
-}
-// [[Rcpp::export(rng=false)]]
-SEXP cpp_torch_dispatch_namespace_full (Rcpp::List args) {
-  static const std::vector<std::string> size_expected = {"IntArrayRef"};
-  static const std::vector<std::string> fill_value_expected = {"Scalar"};
-  static const std::vector<std::string> names_expected = {"DimnameList"};
-  auto size_type = cpp_arg_to_torch_type(args["size"], size_expected, "size");
-  auto fill_value_type = cpp_arg_to_torch_type(args["fill_value"], fill_value_expected, "fill_value");
-  auto names_type = cpp_arg_to_torch_type(args["names"], names_expected, "names");
-if (size_type == "IntArrayRef" && fill_value_type == "Scalar" && names_type == "DimnameList") {
-  return Rcpp::wrap(cpp_torch_namespace_full_size_IntArrayRef_fill_value_Scalar_names_DimnameList(Rcpp::as<XPtrTorchIntArrayRef>(args["size"]), Rcpp::as<XPtrTorchScalar>(args["fill_value"]), Rcpp::as<XPtrTorchOptionalDimnameList>(args["names"]), Rcpp::as<XPtrTorchTensorOptions>(args["options"])));
-}
-if (size_type == "IntArrayRef" && fill_value_type == "Scalar" && names_type == "Missing") {
-  return Rcpp::wrap(cpp_torch_namespace_full_size_IntArrayRef_fill_value_Scalar(Rcpp::as<XPtrTorchIntArrayRef>(args["size"]), Rcpp::as<XPtrTorchScalar>(args["fill_value"]), Rcpp::as<XPtrTorchTensorOptions>(args["options"])));
-}
-  Rcpp::stop("No matching overload for full");
-}
-// [[Rcpp::export(rng=false)]]
-SEXP cpp_torch_dispatch_namespace_full_out (Rcpp::List args) {
-  static const std::vector<std::string> out_expected = {"Tensor"};
-  static const std::vector<std::string> size_expected = {"IntArrayRef"};
-  static const std::vector<std::string> fill_value_expected = {"Scalar"};
-  static const std::vector<std::string> names_expected = {"DimnameList"};
-  auto out_type = cpp_arg_to_torch_type(args["out"], out_expected, "out");
-  auto size_type = cpp_arg_to_torch_type(args["size"], size_expected, "size");
-  auto fill_value_type = cpp_arg_to_torch_type(args["fill_value"], fill_value_expected, "fill_value");
-  auto names_type = cpp_arg_to_torch_type(args["names"], names_expected, "names");
-if (out_type == "Tensor" && size_type == "IntArrayRef" && fill_value_type == "Scalar" && names_type == "Missing") {
-  return Rcpp::wrap(cpp_torch_namespace_full_out_out_Tensor_size_IntArrayRef_fill_value_Scalar(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchIntArrayRef>(args["size"]), Rcpp::as<XPtrTorchScalar>(args["fill_value"])));
-}
-if (out_type == "Tensor" && size_type == "IntArrayRef" && fill_value_type == "Scalar" && names_type == "DimnameList") {
-  return Rcpp::wrap(cpp_torch_namespace_full_out_out_Tensor_size_IntArrayRef_fill_value_Scalar_names_DimnameList(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchIntArrayRef>(args["size"]), Rcpp::as<XPtrTorchScalar>(args["fill_value"]), Rcpp::as<XPtrTorchOptionalDimnameList>(args["names"])));
-}
-  Rcpp::stop("No matching overload for full_out");
 }
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_gradient (Rcpp::List args) {
@@ -25213,30 +24645,6 @@ if (self_type == "Tensor" && indices_type == "IntArrayRef" && sections_type == "
   return Rcpp::wrap(cpp_torch_namespace_hsplit_self_Tensor_indices_IntArrayRef(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchIntArrayRef>(args["indices"])));
 }
   Rcpp::stop("No matching overload for hsplit");
-}
-// [[Rcpp::export(rng=false)]]
-SEXP cpp_torch_dispatch_namespace_index_fill (Rcpp::List args) {
-  static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname"};
-  static const std::vector<std::string> index_expected = {"Tensor"};
-  static const std::vector<std::string> value_expected = {"Scalar", "Tensor"};
-  auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
-  auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
-  auto index_type = cpp_arg_to_torch_type(args["index"], index_expected, "index");
-  auto value_type = cpp_arg_to_torch_type(args["value"], value_expected, "value");
-if (self_type == "Tensor" && dim_type == "int64_t" && index_type == "Tensor" && value_type == "Scalar") {
-  return Rcpp::wrap(cpp_torch_namespace_index_fill_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchIndexTensor>(args["index"]), Rcpp::as<XPtrTorchScalar>(args["value"])));
-}
-if (self_type == "Tensor" && dim_type == "int64_t" && index_type == "Tensor" && value_type == "Tensor") {
-  return Rcpp::wrap(cpp_torch_namespace_index_fill_self_Tensor_dim_int64_t_index_Tensor_value_Tensor(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchIndexTensor>(args["index"]), Rcpp::as<XPtrTorchTensor>(args["value"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname" && index_type == "Tensor" && value_type == "Scalar") {
-  return Rcpp::wrap(cpp_torch_namespace_index_fill_self_Tensor_dim_Dimname_index_Tensor_value_Scalar(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchIndexTensor>(args["index"]), Rcpp::as<XPtrTorchScalar>(args["value"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname" && index_type == "Tensor" && value_type == "Tensor") {
-  return Rcpp::wrap(cpp_torch_namespace_index_fill_self_Tensor_dim_Dimname_index_Tensor_value_Tensor(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchIndexTensor>(args["index"]), Rcpp::as<XPtrTorchTensor>(args["value"])));
-}
-  Rcpp::stop("No matching overload for index_fill");
 }
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_isin (Rcpp::List args) {
@@ -25643,16 +25051,13 @@ if (data_type == "Tensor" && input_type == "Missing" && batch_sizes_type == "Ten
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_max (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname"};
+  static const std::vector<std::string> dim_expected = {"int64_t"};
   static const std::vector<std::string> other_expected = {"Tensor"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
   auto other_type = cpp_arg_to_torch_type(args["other"], other_expected, "other");
 if (self_type == "Tensor" && dim_type == "int64_t" && other_type == "Missing") {
   return Rcpp::wrap(cpp_torch_namespace_max_self_Tensor_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname" && other_type == "Missing") {
-  return Rcpp::wrap(cpp_torch_namespace_max_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
 }
 if (self_type == "Tensor" && dim_type == "Missing" && other_type == "Missing") {
   return Rcpp::wrap(cpp_torch_namespace_max_self_Tensor(Rcpp::as<XPtrTorchTensor>(args["self"])));
@@ -25669,7 +25074,7 @@ SEXP cpp_torch_dispatch_namespace_max_out (Rcpp::List args) {
   static const std::vector<std::string> max_values_expected = {"Tensor"};
   static const std::vector<std::string> other_expected = {"Tensor"};
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname"};
+  static const std::vector<std::string> dim_expected = {"int64_t"};
   auto max_type = cpp_arg_to_torch_type(args["max"], max_expected, "max");
   auto out_type = cpp_arg_to_torch_type(args["out"], out_expected, "out");
   auto max_values_type = cpp_arg_to_torch_type(args["max_values"], max_values_expected, "max_values");
@@ -25678,9 +25083,6 @@ SEXP cpp_torch_dispatch_namespace_max_out (Rcpp::List args) {
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
 if (max_type == "Tensor" && out_type == "Missing" && max_values_type == "Tensor" && other_type == "Missing" && self_type == "Tensor" && dim_type == "int64_t") {
   return Rcpp::wrap(cpp_torch_namespace_max_out_max_Tensor_max_values_Tensor_self_Tensor_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["max"]), Rcpp::as<XPtrTorchTensor>(args["max_values"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
-}
-if (max_type == "Tensor" && out_type == "Missing" && max_values_type == "Tensor" && other_type == "Missing" && self_type == "Tensor" && dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_namespace_max_out_max_Tensor_max_values_Tensor_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["max"]), Rcpp::as<XPtrTorchTensor>(args["max_values"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
 }
 if (max_type == "Missing" && out_type == "Tensor" && max_values_type == "Missing" && other_type == "Tensor" && self_type == "Tensor" && dim_type == "Missing") {
   return Rcpp::wrap(cpp_torch_namespace_max_out_out_Tensor_other_Tensor_self_Tensor(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchTensor>(args["other"])));
@@ -25693,7 +25095,7 @@ if (max_type == "Missing" && out_type == "Tensor" && max_values_type == "Missing
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_mean (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"IntArrayRef", "DimnameList"};
+  static const std::vector<std::string> dim_expected = {"IntArrayRef"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
 if (self_type == "Tensor" && dim_type == "Missing") {
@@ -25702,16 +25104,13 @@ if (self_type == "Tensor" && dim_type == "Missing") {
 if (self_type == "Tensor" && dim_type == "IntArrayRef") {
   return Rcpp::wrap(cpp_torch_namespace_mean_self_Tensor_dim_IntArrayRef(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchOptionalIndexIntArrayRef>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"]), Rcpp::as<XPtrTorchoptional_scalar_type>(args["dtype"])));
 }
-if (self_type == "Tensor" && dim_type == "DimnameList") {
-  return Rcpp::wrap(cpp_torch_namespace_mean_self_Tensor_dim_DimnameList(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimnameList>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"]), Rcpp::as<XPtrTorchoptional_scalar_type>(args["dtype"])));
-}
   Rcpp::stop("No matching overload for mean");
 }
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_mean_out (Rcpp::List args) {
   static const std::vector<std::string> out_expected = {"Tensor"};
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"IntArrayRef", "DimnameList"};
+  static const std::vector<std::string> dim_expected = {"IntArrayRef"};
   auto out_type = cpp_arg_to_torch_type(args["out"], out_expected, "out");
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
@@ -25721,15 +25120,12 @@ if (out_type == "Tensor" && self_type == "Tensor" && dim_type == "Missing") {
 if (out_type == "Tensor" && self_type == "Tensor" && dim_type == "IntArrayRef") {
   return Rcpp::wrap(cpp_torch_namespace_mean_out_out_Tensor_self_Tensor_dim_IntArrayRef(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchOptionalIndexIntArrayRef>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"]), Rcpp::as<XPtrTorchoptional_scalar_type>(args["dtype"])));
 }
-if (out_type == "Tensor" && self_type == "Tensor" && dim_type == "DimnameList") {
-  return Rcpp::wrap(cpp_torch_namespace_mean_out_out_Tensor_self_Tensor_dim_DimnameList(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimnameList>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"]), Rcpp::as<XPtrTorchoptional_scalar_type>(args["dtype"])));
-}
   Rcpp::stop("No matching overload for mean_out");
 }
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_median (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname"};
+  static const std::vector<std::string> dim_expected = {"int64_t"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
 if (self_type == "Tensor" && dim_type == "Missing") {
@@ -25737,9 +25133,6 @@ if (self_type == "Tensor" && dim_type == "Missing") {
 }
 if (self_type == "Tensor" && dim_type == "int64_t") {
   return Rcpp::wrap(cpp_torch_namespace_median_self_Tensor_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_namespace_median_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
 }
   Rcpp::stop("No matching overload for median");
 }
@@ -25749,7 +25142,7 @@ SEXP cpp_torch_dispatch_namespace_median_out (Rcpp::List args) {
   static const std::vector<std::string> values_expected = {"Tensor"};
   static const std::vector<std::string> indices_expected = {"Tensor"};
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname"};
+  static const std::vector<std::string> dim_expected = {"int64_t"};
   auto out_type = cpp_arg_to_torch_type(args["out"], out_expected, "out");
   auto values_type = cpp_arg_to_torch_type(args["values"], values_expected, "values");
   auto indices_type = cpp_arg_to_torch_type(args["indices"], indices_expected, "indices");
@@ -25757,9 +25150,6 @@ SEXP cpp_torch_dispatch_namespace_median_out (Rcpp::List args) {
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
 if (out_type == "Missing" && values_type == "Tensor" && indices_type == "Tensor" && self_type == "Tensor" && dim_type == "int64_t") {
   return Rcpp::wrap(cpp_torch_namespace_median_out_values_Tensor_indices_Tensor_self_Tensor_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["values"]), Rcpp::as<XPtrTorchIndexTensor>(args["indices"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
-}
-if (out_type == "Missing" && values_type == "Tensor" && indices_type == "Tensor" && self_type == "Tensor" && dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_namespace_median_out_values_Tensor_indices_Tensor_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["values"]), Rcpp::as<XPtrTorchIndexTensor>(args["indices"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
 }
 if (out_type == "Tensor" && values_type == "Missing" && indices_type == "Missing" && self_type == "Tensor" && dim_type == "Missing") {
   return Rcpp::wrap(cpp_torch_namespace_median_out_out_Tensor_self_Tensor(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"])));
@@ -25783,16 +25173,13 @@ if (tensors_type == "TensorList" && indexing_type == "c10::string_view") {
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_min (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname"};
+  static const std::vector<std::string> dim_expected = {"int64_t"};
   static const std::vector<std::string> other_expected = {"Tensor"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
   auto other_type = cpp_arg_to_torch_type(args["other"], other_expected, "other");
 if (self_type == "Tensor" && dim_type == "int64_t" && other_type == "Missing") {
   return Rcpp::wrap(cpp_torch_namespace_min_self_Tensor_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname" && other_type == "Missing") {
-  return Rcpp::wrap(cpp_torch_namespace_min_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
 }
 if (self_type == "Tensor" && dim_type == "Missing" && other_type == "Missing") {
   return Rcpp::wrap(cpp_torch_namespace_min_self_Tensor(Rcpp::as<XPtrTorchTensor>(args["self"])));
@@ -25809,7 +25196,7 @@ SEXP cpp_torch_dispatch_namespace_min_out (Rcpp::List args) {
   static const std::vector<std::string> min_indices_expected = {"Tensor"};
   static const std::vector<std::string> other_expected = {"Tensor"};
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname"};
+  static const std::vector<std::string> dim_expected = {"int64_t"};
   auto min_type = cpp_arg_to_torch_type(args["min"], min_expected, "min");
   auto out_type = cpp_arg_to_torch_type(args["out"], out_expected, "out");
   auto min_indices_type = cpp_arg_to_torch_type(args["min_indices"], min_indices_expected, "min_indices");
@@ -25819,9 +25206,6 @@ SEXP cpp_torch_dispatch_namespace_min_out (Rcpp::List args) {
 if (min_type == "Tensor" && out_type == "Missing" && min_indices_type == "Tensor" && other_type == "Missing" && self_type == "Tensor" && dim_type == "int64_t") {
   return Rcpp::wrap(cpp_torch_namespace_min_out_min_Tensor_min_indices_Tensor_self_Tensor_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["min"]), Rcpp::as<XPtrTorchTensor>(args["min_indices"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
 }
-if (min_type == "Tensor" && out_type == "Missing" && min_indices_type == "Tensor" && other_type == "Missing" && self_type == "Tensor" && dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_namespace_min_out_min_Tensor_min_indices_Tensor_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["min"]), Rcpp::as<XPtrTorchTensor>(args["min_indices"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
-}
 if (min_type == "Missing" && out_type == "Tensor" && min_indices_type == "Missing" && other_type == "Missing" && self_type == "Tensor" && dim_type == "Missing") {
   return Rcpp::wrap(cpp_torch_namespace_min_out_out_Tensor_self_Tensor(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"])));
 }
@@ -25829,6 +25213,30 @@ if (min_type == "Missing" && out_type == "Tensor" && min_indices_type == "Missin
   return Rcpp::wrap(cpp_torch_namespace_min_out_out_Tensor_other_Tensor_self_Tensor(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchTensor>(args["other"])));
 }
   Rcpp::stop("No matching overload for min_out");
+}
+// [[Rcpp::export(rng=false)]]
+SEXP cpp_torch_dispatch_namespace_miopen_ctc_loss (Rcpp::List args) {
+  static const std::vector<std::string> log_probs_expected = {"Tensor"};
+  static const std::vector<std::string> targets_expected = {"Tensor"};
+  static const std::vector<std::string> input_lengths_expected = {"IntArrayRef", "Tensor"};
+  static const std::vector<std::string> target_lengths_expected = {"IntArrayRef", "Tensor"};
+  static const std::vector<std::string> blank_expected = {"int64_t"};
+  static const std::vector<std::string> deterministic_expected = {"bool"};
+  static const std::vector<std::string> zero_infinity_expected = {"bool"};
+  auto log_probs_type = cpp_arg_to_torch_type(args["log_probs"], log_probs_expected, "log_probs");
+  auto targets_type = cpp_arg_to_torch_type(args["targets"], targets_expected, "targets");
+  auto input_lengths_type = cpp_arg_to_torch_type(args["input_lengths"], input_lengths_expected, "input_lengths");
+  auto target_lengths_type = cpp_arg_to_torch_type(args["target_lengths"], target_lengths_expected, "target_lengths");
+  auto blank_type = cpp_arg_to_torch_type(args["blank"], blank_expected, "blank");
+  auto deterministic_type = cpp_arg_to_torch_type(args["deterministic"], deterministic_expected, "deterministic");
+  auto zero_infinity_type = cpp_arg_to_torch_type(args["zero_infinity"], zero_infinity_expected, "zero_infinity");
+if (log_probs_type == "Tensor" && targets_type == "Tensor" && input_lengths_type == "IntArrayRef" && target_lengths_type == "IntArrayRef" && blank_type == "int64_t" && deterministic_type == "bool" && zero_infinity_type == "bool") {
+  return Rcpp::wrap(cpp_torch_namespace_miopen_ctc_loss_log_probs_Tensor_targets_Tensor_input_lengths_IntArrayRef_target_lengths_IntArrayRef_blank_int64_t_deterministic_bool_zero_infinity_bool(Rcpp::as<XPtrTorchTensor>(args["log_probs"]), Rcpp::as<XPtrTorchTensor>(args["targets"]), Rcpp::as<XPtrTorchIntArrayRef>(args["input_lengths"]), Rcpp::as<XPtrTorchIntArrayRef>(args["target_lengths"]), Rcpp::as<XPtrTorchint64_t>(args["blank"]), Rcpp::as<XPtrTorchbool>(args["deterministic"]), Rcpp::as<XPtrTorchbool>(args["zero_infinity"])));
+}
+if (log_probs_type == "Tensor" && targets_type == "Tensor" && input_lengths_type == "Tensor" && target_lengths_type == "Tensor" && blank_type == "int64_t" && deterministic_type == "bool" && zero_infinity_type == "bool") {
+  return Rcpp::wrap(cpp_torch_namespace_miopen_ctc_loss_log_probs_Tensor_targets_Tensor_input_lengths_Tensor_target_lengths_Tensor_blank_int64_t_deterministic_bool_zero_infinity_bool(Rcpp::as<XPtrTorchTensor>(args["log_probs"]), Rcpp::as<XPtrTorchTensor>(args["targets"]), Rcpp::as<XPtrTorchTensor>(args["input_lengths"]), Rcpp::as<XPtrTorchTensor>(args["target_lengths"]), Rcpp::as<XPtrTorchint64_t>(args["blank"]), Rcpp::as<XPtrTorchbool>(args["deterministic"]), Rcpp::as<XPtrTorchbool>(args["zero_infinity"])));
+}
+  Rcpp::stop("No matching overload for miopen_ctc_loss");
 }
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_mm (Rcpp::List args) {
@@ -25899,7 +25307,7 @@ if (self_type == "Tensor" && source_type == "int64_t" && destination_type == "in
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_nanmedian (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname"};
+  static const std::vector<std::string> dim_expected = {"int64_t"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
 if (self_type == "Tensor" && dim_type == "Missing") {
@@ -25907,9 +25315,6 @@ if (self_type == "Tensor" && dim_type == "Missing") {
 }
 if (self_type == "Tensor" && dim_type == "int64_t") {
   return Rcpp::wrap(cpp_torch_namespace_nanmedian_self_Tensor_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_namespace_nanmedian_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
 }
   Rcpp::stop("No matching overload for nanmedian");
 }
@@ -25919,7 +25324,7 @@ SEXP cpp_torch_dispatch_namespace_nanmedian_out (Rcpp::List args) {
   static const std::vector<std::string> values_expected = {"Tensor"};
   static const std::vector<std::string> indices_expected = {"Tensor"};
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname"};
+  static const std::vector<std::string> dim_expected = {"int64_t"};
   auto out_type = cpp_arg_to_torch_type(args["out"], out_expected, "out");
   auto values_type = cpp_arg_to_torch_type(args["values"], values_expected, "values");
   auto indices_type = cpp_arg_to_torch_type(args["indices"], indices_expected, "indices");
@@ -25927,9 +25332,6 @@ SEXP cpp_torch_dispatch_namespace_nanmedian_out (Rcpp::List args) {
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
 if (out_type == "Missing" && values_type == "Tensor" && indices_type == "Tensor" && self_type == "Tensor" && dim_type == "int64_t") {
   return Rcpp::wrap(cpp_torch_namespace_nanmedian_out_values_Tensor_indices_Tensor_self_Tensor_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["values"]), Rcpp::as<XPtrTorchIndexTensor>(args["indices"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
-}
-if (out_type == "Missing" && values_type == "Tensor" && indices_type == "Tensor" && self_type == "Tensor" && dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_namespace_nanmedian_out_values_Tensor_indices_Tensor_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["values"]), Rcpp::as<XPtrTorchIndexTensor>(args["indices"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
 }
 if (out_type == "Tensor" && values_type == "Missing" && indices_type == "Missing" && self_type == "Tensor" && dim_type == "Missing") {
   return Rcpp::wrap(cpp_torch_namespace_nanmedian_out_out_Tensor_self_Tensor(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"])));
@@ -26030,7 +25432,7 @@ if (out_type == "Tensor" && self_type == "Tensor" && p_type == "Scalar" && dim_t
 SEXP cpp_torch_dispatch_namespace_norm (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
   static const std::vector<std::string> p_expected = {"Scalar"};
-  static const std::vector<std::string> dim_expected = {"IntArrayRef", "DimnameList"};
+  static const std::vector<std::string> dim_expected = {"IntArrayRef"};
   static const std::vector<std::string> keepdim_expected = {"bool"};
   static const std::vector<std::string> dtype_expected = {"ScalarType"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
@@ -26050,12 +25452,6 @@ if (self_type == "Tensor" && p_type == "Scalar" && dim_type == "IntArrayRef" && 
 if (self_type == "Tensor" && p_type == "Scalar" && dim_type == "IntArrayRef" && keepdim_type == "bool" && dtype_type == "Missing") {
   return Rcpp::wrap(cpp_torch_namespace_norm_self_Tensor_p_Scalar_dim_IntArrayRef_keepdim_bool(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchoptional_scalar>(args["p"]), Rcpp::as<XPtrTorchIndexIntArrayRef>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
 }
-if (self_type == "Tensor" && p_type == "Scalar" && dim_type == "DimnameList" && keepdim_type == "bool" && dtype_type == "ScalarType") {
-  return Rcpp::wrap(cpp_torch_namespace_norm_self_Tensor_p_Scalar_dim_DimnameList_keepdim_bool_dtype_ScalarType(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchoptional_scalar>(args["p"]), Rcpp::as<XPtrTorchDimnameList>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"]), Rcpp::as<XPtrTorchDtype>(args["dtype"])));
-}
-if (self_type == "Tensor" && p_type == "Scalar" && dim_type == "DimnameList" && keepdim_type == "bool" && dtype_type == "Missing") {
-  return Rcpp::wrap(cpp_torch_namespace_norm_self_Tensor_p_Scalar_dim_DimnameList_keepdim_bool(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchoptional_scalar>(args["p"]), Rcpp::as<XPtrTorchDimnameList>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
-}
   Rcpp::stop("No matching overload for norm");
 }
 // [[Rcpp::export(rng=false)]]
@@ -26063,7 +25459,7 @@ SEXP cpp_torch_dispatch_namespace_norm_out (Rcpp::List args) {
   static const std::vector<std::string> out_expected = {"Tensor"};
   static const std::vector<std::string> self_expected = {"Tensor"};
   static const std::vector<std::string> p_expected = {"Scalar"};
-  static const std::vector<std::string> dim_expected = {"IntArrayRef", "DimnameList"};
+  static const std::vector<std::string> dim_expected = {"IntArrayRef"};
   static const std::vector<std::string> keepdim_expected = {"bool"};
   static const std::vector<std::string> dtype_expected = {"ScalarType"};
   auto out_type = cpp_arg_to_torch_type(args["out"], out_expected, "out");
@@ -26077,12 +25473,6 @@ if (out_type == "Tensor" && self_type == "Tensor" && p_type == "Scalar" && dim_t
 }
 if (out_type == "Tensor" && self_type == "Tensor" && p_type == "Scalar" && dim_type == "IntArrayRef" && keepdim_type == "bool" && dtype_type == "Missing") {
   return Rcpp::wrap(cpp_torch_namespace_norm_out_out_Tensor_self_Tensor_p_Scalar_dim_IntArrayRef_keepdim_bool(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchoptional_scalar>(args["p"]), Rcpp::as<XPtrTorchIndexIntArrayRef>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
-}
-if (out_type == "Tensor" && self_type == "Tensor" && p_type == "Scalar" && dim_type == "DimnameList" && keepdim_type == "bool" && dtype_type == "ScalarType") {
-  return Rcpp::wrap(cpp_torch_namespace_norm_out_out_Tensor_self_Tensor_p_Scalar_dim_DimnameList_keepdim_bool_dtype_ScalarType(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchoptional_scalar>(args["p"]), Rcpp::as<XPtrTorchDimnameList>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"]), Rcpp::as<XPtrTorchDtype>(args["dtype"])));
-}
-if (out_type == "Tensor" && self_type == "Tensor" && p_type == "Scalar" && dim_type == "DimnameList" && keepdim_type == "bool" && dtype_type == "Missing") {
-  return Rcpp::wrap(cpp_torch_namespace_norm_out_out_Tensor_self_Tensor_p_Scalar_dim_DimnameList_keepdim_bool(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchoptional_scalar>(args["p"]), Rcpp::as<XPtrTorchDimnameList>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
 }
 if (out_type == "Tensor" && self_type == "Tensor" && p_type == "Scalar" && dim_type == "Missing" && keepdim_type == "Missing" && dtype_type == "ScalarType") {
   return Rcpp::wrap(cpp_torch_namespace_norm_out_out_Tensor_self_Tensor_p_Scalar_dtype_ScalarType(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchoptional_scalar>(args["p"]), Rcpp::as<XPtrTorchDtype>(args["dtype"])));
@@ -26152,36 +25542,6 @@ if (out_type == "Tensor" && self_type == "Tensor" && dim_type == "IntArrayRef") 
   Rcpp::stop("No matching overload for nuclear_norm_out");
 }
 // [[Rcpp::export(rng=false)]]
-SEXP cpp_torch_dispatch_namespace_ones (Rcpp::List args) {
-  static const std::vector<std::string> size_expected = {"IntArrayRef"};
-  static const std::vector<std::string> names_expected = {"DimnameList"};
-  auto size_type = cpp_arg_to_torch_type(args["size"], size_expected, "size");
-  auto names_type = cpp_arg_to_torch_type(args["names"], names_expected, "names");
-if (size_type == "IntArrayRef" && names_type == "DimnameList") {
-  return Rcpp::wrap(cpp_torch_namespace_ones_size_IntArrayRef_names_DimnameList(Rcpp::as<XPtrTorchIntArrayRef>(args["size"]), Rcpp::as<XPtrTorchOptionalDimnameList>(args["names"]), Rcpp::as<XPtrTorchTensorOptions>(args["options"])));
-}
-if (size_type == "IntArrayRef" && names_type == "Missing") {
-  return Rcpp::wrap(cpp_torch_namespace_ones_size_IntArrayRef(Rcpp::as<XPtrTorchIntArrayRef>(args["size"]), Rcpp::as<XPtrTorchTensorOptions>(args["options"])));
-}
-  Rcpp::stop("No matching overload for ones");
-}
-// [[Rcpp::export(rng=false)]]
-SEXP cpp_torch_dispatch_namespace_ones_out (Rcpp::List args) {
-  static const std::vector<std::string> out_expected = {"Tensor"};
-  static const std::vector<std::string> size_expected = {"IntArrayRef"};
-  static const std::vector<std::string> names_expected = {"DimnameList"};
-  auto out_type = cpp_arg_to_torch_type(args["out"], out_expected, "out");
-  auto size_type = cpp_arg_to_torch_type(args["size"], size_expected, "size");
-  auto names_type = cpp_arg_to_torch_type(args["names"], names_expected, "names");
-if (out_type == "Tensor" && size_type == "IntArrayRef" && names_type == "Missing") {
-  return Rcpp::wrap(cpp_torch_namespace_ones_out_out_Tensor_size_IntArrayRef(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchIntArrayRef>(args["size"])));
-}
-if (out_type == "Tensor" && size_type == "IntArrayRef" && names_type == "DimnameList") {
-  return Rcpp::wrap(cpp_torch_namespace_ones_out_out_Tensor_size_IntArrayRef_names_DimnameList(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchIntArrayRef>(args["size"]), Rcpp::as<XPtrTorchOptionalDimnameList>(args["names"])));
-}
-  Rcpp::stop("No matching overload for ones_out");
-}
-// [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_pow (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor", "Scalar"};
   static const std::vector<std::string> exponent_expected = {"Tensor", "Scalar"};
@@ -26220,7 +25580,7 @@ if (out_type == "Tensor" && self_type == "Tensor" && exponent_type == "Scalar") 
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_prod (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname"};
+  static const std::vector<std::string> dim_expected = {"int64_t"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
 if (self_type == "Tensor" && dim_type == "Missing") {
@@ -26229,24 +25589,18 @@ if (self_type == "Tensor" && dim_type == "Missing") {
 if (self_type == "Tensor" && dim_type == "int64_t") {
   return Rcpp::wrap(cpp_torch_namespace_prod_self_Tensor_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"]), Rcpp::as<XPtrTorchoptional_scalar_type>(args["dtype"])));
 }
-if (self_type == "Tensor" && dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_namespace_prod_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"]), Rcpp::as<XPtrTorchoptional_scalar_type>(args["dtype"])));
-}
   Rcpp::stop("No matching overload for prod");
 }
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_prod_out (Rcpp::List args) {
   static const std::vector<std::string> out_expected = {"Tensor"};
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname"};
+  static const std::vector<std::string> dim_expected = {"int64_t"};
   auto out_type = cpp_arg_to_torch_type(args["out"], out_expected, "out");
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
 if (out_type == "Tensor" && self_type == "Tensor" && dim_type == "int64_t") {
   return Rcpp::wrap(cpp_torch_namespace_prod_out_out_Tensor_self_Tensor_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"]), Rcpp::as<XPtrTorchoptional_scalar_type>(args["dtype"])));
-}
-if (out_type == "Tensor" && self_type == "Tensor" && dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_namespace_prod_out_out_Tensor_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"]), Rcpp::as<XPtrTorchoptional_scalar_type>(args["dtype"])));
 }
 if (out_type == "Tensor" && self_type == "Tensor" && dim_type == "Missing") {
   return Rcpp::wrap(cpp_torch_namespace_prod_out_out_Tensor_self_Tensor(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchoptional_scalar_type>(args["dtype"])));
@@ -26344,45 +25698,59 @@ if (out_type == "TensorList" && self_type == "Missing" && tensors_type == "Tenso
 SEXP cpp_torch_dispatch_namespace_rand (Rcpp::List args) {
   static const std::vector<std::string> size_expected = {"IntArrayRef"};
   static const std::vector<std::string> generator_expected = {"Generator"};
-  static const std::vector<std::string> names_expected = {"DimnameList"};
   auto size_type = cpp_arg_to_torch_type(args["size"], size_expected, "size");
   auto generator_type = cpp_arg_to_torch_type(args["generator"], generator_expected, "generator");
-  auto names_type = cpp_arg_to_torch_type(args["names"], names_expected, "names");
-if (size_type == "IntArrayRef" && generator_type == "Missing" && names_type == "DimnameList") {
-  return Rcpp::wrap(cpp_torch_namespace_rand_size_IntArrayRef_names_DimnameList(Rcpp::as<XPtrTorchIntArrayRef>(args["size"]), Rcpp::as<XPtrTorchOptionalDimnameList>(args["names"]), Rcpp::as<XPtrTorchTensorOptions>(args["options"])));
-}
-if (size_type == "IntArrayRef" && generator_type == "Generator" && names_type == "DimnameList") {
-  return Rcpp::wrap(cpp_torch_namespace_rand_size_IntArrayRef_generator_Generator_names_DimnameList(Rcpp::as<XPtrTorchIntArrayRef>(args["size"]), Rcpp::as<XPtrTorchOptionalGenerator>(args["generator"]), Rcpp::as<XPtrTorchOptionalDimnameList>(args["names"]), Rcpp::as<XPtrTorchTensorOptions>(args["options"])));
-}
-if (size_type == "IntArrayRef" && generator_type == "Missing" && names_type == "Missing") {
+if (size_type == "IntArrayRef" && generator_type == "Missing") {
   return Rcpp::wrap(cpp_torch_namespace_rand_size_IntArrayRef(Rcpp::as<XPtrTorchIntArrayRef>(args["size"]), Rcpp::as<XPtrTorchTensorOptions>(args["options"])));
 }
-if (size_type == "IntArrayRef" && generator_type == "Generator" && names_type == "Missing") {
+if (size_type == "IntArrayRef" && generator_type == "Generator") {
   return Rcpp::wrap(cpp_torch_namespace_rand_size_IntArrayRef_generator_Generator(Rcpp::as<XPtrTorchIntArrayRef>(args["size"]), Rcpp::as<XPtrTorchOptionalGenerator>(args["generator"]), Rcpp::as<XPtrTorchTensorOptions>(args["options"])));
 }
   Rcpp::stop("No matching overload for rand");
+}
+// [[Rcpp::export(rng=false)]]
+SEXP cpp_torch_dispatch_namespace_rand_like (Rcpp::List args) {
+  static const std::vector<std::string> self_expected = {"Tensor"};
+  static const std::vector<std::string> generator_expected = {"Generator"};
+  auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
+  auto generator_type = cpp_arg_to_torch_type(args["generator"], generator_expected, "generator");
+if (self_type == "Tensor" && generator_type == "Missing") {
+  return Rcpp::wrap(cpp_torch_namespace_rand_like_self_Tensor(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchTensorOptions>(args["options"]), Rcpp::as<XPtrTorchoptional_memory_format>(args["memory_format"])));
+}
+if (self_type == "Tensor" && generator_type == "Generator") {
+  return Rcpp::wrap(cpp_torch_namespace_rand_like_self_Tensor_generator_Generator(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchOptionalGenerator>(args["generator"]), Rcpp::as<XPtrTorchTensorOptions>(args["options"]), Rcpp::as<XPtrTorchoptional_memory_format>(args["memory_format"])));
+}
+  Rcpp::stop("No matching overload for rand_like");
+}
+// [[Rcpp::export(rng=false)]]
+SEXP cpp_torch_dispatch_namespace_rand_like_out (Rcpp::List args) {
+  static const std::vector<std::string> out_expected = {"Tensor"};
+  static const std::vector<std::string> self_expected = {"Tensor"};
+  static const std::vector<std::string> generator_expected = {"Generator"};
+  auto out_type = cpp_arg_to_torch_type(args["out"], out_expected, "out");
+  auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
+  auto generator_type = cpp_arg_to_torch_type(args["generator"], generator_expected, "generator");
+if (out_type == "Tensor" && self_type == "Tensor" && generator_type == "Missing") {
+  return Rcpp::wrap(cpp_torch_namespace_rand_like_out_out_Tensor_self_Tensor(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchoptional_memory_format>(args["memory_format"])));
+}
+if (out_type == "Tensor" && self_type == "Tensor" && generator_type == "Generator") {
+  return Rcpp::wrap(cpp_torch_namespace_rand_like_out_out_Tensor_self_Tensor_generator_Generator(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchOptionalGenerator>(args["generator"]), Rcpp::as<XPtrTorchoptional_memory_format>(args["memory_format"])));
+}
+  Rcpp::stop("No matching overload for rand_like_out");
 }
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_rand_out (Rcpp::List args) {
   static const std::vector<std::string> out_expected = {"Tensor"};
   static const std::vector<std::string> size_expected = {"IntArrayRef"};
   static const std::vector<std::string> generator_expected = {"Generator"};
-  static const std::vector<std::string> names_expected = {"DimnameList"};
   auto out_type = cpp_arg_to_torch_type(args["out"], out_expected, "out");
   auto size_type = cpp_arg_to_torch_type(args["size"], size_expected, "size");
   auto generator_type = cpp_arg_to_torch_type(args["generator"], generator_expected, "generator");
-  auto names_type = cpp_arg_to_torch_type(args["names"], names_expected, "names");
-if (out_type == "Tensor" && size_type == "IntArrayRef" && generator_type == "Missing" && names_type == "Missing") {
+if (out_type == "Tensor" && size_type == "IntArrayRef" && generator_type == "Missing") {
   return Rcpp::wrap(cpp_torch_namespace_rand_out_out_Tensor_size_IntArrayRef(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchIntArrayRef>(args["size"])));
 }
-if (out_type == "Tensor" && size_type == "IntArrayRef" && generator_type == "Generator" && names_type == "Missing") {
+if (out_type == "Tensor" && size_type == "IntArrayRef" && generator_type == "Generator") {
   return Rcpp::wrap(cpp_torch_namespace_rand_out_out_Tensor_size_IntArrayRef_generator_Generator(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchIntArrayRef>(args["size"]), Rcpp::as<XPtrTorchOptionalGenerator>(args["generator"])));
-}
-if (out_type == "Tensor" && size_type == "IntArrayRef" && generator_type == "Missing" && names_type == "DimnameList") {
-  return Rcpp::wrap(cpp_torch_namespace_rand_out_out_Tensor_size_IntArrayRef_names_DimnameList(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchIntArrayRef>(args["size"]), Rcpp::as<XPtrTorchOptionalDimnameList>(args["names"])));
-}
-if (out_type == "Tensor" && size_type == "IntArrayRef" && generator_type == "Generator" && names_type == "DimnameList") {
-  return Rcpp::wrap(cpp_torch_namespace_rand_out_out_Tensor_size_IntArrayRef_generator_Generator_names_DimnameList(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchIntArrayRef>(args["size"]), Rcpp::as<XPtrTorchOptionalGenerator>(args["generator"]), Rcpp::as<XPtrTorchOptionalDimnameList>(args["names"])));
 }
   Rcpp::stop("No matching overload for rand_out");
 }
@@ -26415,17 +25783,28 @@ SEXP cpp_torch_dispatch_namespace_randint_like (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
   static const std::vector<std::string> low_expected = {"int64_t"};
   static const std::vector<std::string> high_expected = {"int64_t", "Tensor"};
+  static const std::vector<std::string> generator_expected = {"Generator"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto low_type = cpp_arg_to_torch_type(args["low"], low_expected, "low");
   auto high_type = cpp_arg_to_torch_type(args["high"], high_expected, "high");
-if (self_type == "Tensor" && low_type == "Missing" && high_type == "int64_t") {
+  auto generator_type = cpp_arg_to_torch_type(args["generator"], generator_expected, "generator");
+if (self_type == "Tensor" && low_type == "Missing" && high_type == "int64_t" && generator_type == "Missing") {
   return Rcpp::wrap(cpp_torch_namespace_randint_like_self_Tensor_high_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchint64_t>(args["high"]), Rcpp::as<XPtrTorchTensorOptions>(args["options"]), Rcpp::as<XPtrTorchoptional_memory_format>(args["memory_format"])));
 }
-if (self_type == "Tensor" && low_type == "Missing" && high_type == "Tensor") {
+if (self_type == "Tensor" && low_type == "Missing" && high_type == "int64_t" && generator_type == "Generator") {
+  return Rcpp::wrap(cpp_torch_namespace_randint_like_self_Tensor_high_int64_t_generator_Generator(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchint64_t>(args["high"]), Rcpp::as<XPtrTorchOptionalGenerator>(args["generator"]), Rcpp::as<XPtrTorchTensorOptions>(args["options"]), Rcpp::as<XPtrTorchoptional_memory_format>(args["memory_format"])));
+}
+if (self_type == "Tensor" && low_type == "Missing" && high_type == "Tensor" && generator_type == "Missing") {
   return Rcpp::wrap(cpp_torch_namespace_randint_like_self_Tensor_high_Tensor(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchTensor>(args["high"]), Rcpp::as<XPtrTorchTensorOptions>(args["options"]), Rcpp::as<XPtrTorchoptional_memory_format>(args["memory_format"])));
 }
-if (self_type == "Tensor" && low_type == "int64_t" && high_type == "int64_t") {
+if (self_type == "Tensor" && low_type == "Missing" && high_type == "Tensor" && generator_type == "Generator") {
+  return Rcpp::wrap(cpp_torch_namespace_randint_like_self_Tensor_high_Tensor_generator_Generator(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchTensor>(args["high"]), Rcpp::as<XPtrTorchOptionalGenerator>(args["generator"]), Rcpp::as<XPtrTorchTensorOptions>(args["options"]), Rcpp::as<XPtrTorchoptional_memory_format>(args["memory_format"])));
+}
+if (self_type == "Tensor" && low_type == "int64_t" && high_type == "int64_t" && generator_type == "Missing") {
   return Rcpp::wrap(cpp_torch_namespace_randint_like_self_Tensor_low_int64_t_high_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchint64_t>(args["low"]), Rcpp::as<XPtrTorchint64_t>(args["high"]), Rcpp::as<XPtrTorchTensorOptions>(args["options"]), Rcpp::as<XPtrTorchoptional_memory_format>(args["memory_format"])));
+}
+if (self_type == "Tensor" && low_type == "int64_t" && high_type == "int64_t" && generator_type == "Generator") {
+  return Rcpp::wrap(cpp_torch_namespace_randint_like_self_Tensor_low_int64_t_high_int64_t_generator_Generator(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchint64_t>(args["low"]), Rcpp::as<XPtrTorchint64_t>(args["high"]), Rcpp::as<XPtrTorchOptionalGenerator>(args["generator"]), Rcpp::as<XPtrTorchTensorOptions>(args["options"]), Rcpp::as<XPtrTorchoptional_memory_format>(args["memory_format"])));
 }
   Rcpp::stop("No matching overload for randint_like");
 }
@@ -26435,18 +25814,29 @@ SEXP cpp_torch_dispatch_namespace_randint_like_out (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
   static const std::vector<std::string> low_expected = {"int64_t"};
   static const std::vector<std::string> high_expected = {"int64_t", "Tensor"};
+  static const std::vector<std::string> generator_expected = {"Generator"};
   auto out_type = cpp_arg_to_torch_type(args["out"], out_expected, "out");
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto low_type = cpp_arg_to_torch_type(args["low"], low_expected, "low");
   auto high_type = cpp_arg_to_torch_type(args["high"], high_expected, "high");
-if (out_type == "Tensor" && self_type == "Tensor" && low_type == "Missing" && high_type == "int64_t") {
+  auto generator_type = cpp_arg_to_torch_type(args["generator"], generator_expected, "generator");
+if (out_type == "Tensor" && self_type == "Tensor" && low_type == "Missing" && high_type == "int64_t" && generator_type == "Missing") {
   return Rcpp::wrap(cpp_torch_namespace_randint_like_out_out_Tensor_self_Tensor_high_int64_t(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchint64_t>(args["high"]), Rcpp::as<XPtrTorchoptional_memory_format>(args["memory_format"])));
 }
-if (out_type == "Tensor" && self_type == "Tensor" && low_type == "Missing" && high_type == "Tensor") {
+if (out_type == "Tensor" && self_type == "Tensor" && low_type == "Missing" && high_type == "int64_t" && generator_type == "Generator") {
+  return Rcpp::wrap(cpp_torch_namespace_randint_like_out_out_Tensor_self_Tensor_high_int64_t_generator_Generator(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchint64_t>(args["high"]), Rcpp::as<XPtrTorchOptionalGenerator>(args["generator"]), Rcpp::as<XPtrTorchoptional_memory_format>(args["memory_format"])));
+}
+if (out_type == "Tensor" && self_type == "Tensor" && low_type == "Missing" && high_type == "Tensor" && generator_type == "Missing") {
   return Rcpp::wrap(cpp_torch_namespace_randint_like_out_out_Tensor_self_Tensor_high_Tensor(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchTensor>(args["high"]), Rcpp::as<XPtrTorchoptional_memory_format>(args["memory_format"])));
 }
-if (out_type == "Tensor" && self_type == "Tensor" && low_type == "int64_t" && high_type == "int64_t") {
+if (out_type == "Tensor" && self_type == "Tensor" && low_type == "Missing" && high_type == "Tensor" && generator_type == "Generator") {
+  return Rcpp::wrap(cpp_torch_namespace_randint_like_out_out_Tensor_self_Tensor_high_Tensor_generator_Generator(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchTensor>(args["high"]), Rcpp::as<XPtrTorchOptionalGenerator>(args["generator"]), Rcpp::as<XPtrTorchoptional_memory_format>(args["memory_format"])));
+}
+if (out_type == "Tensor" && self_type == "Tensor" && low_type == "int64_t" && high_type == "int64_t" && generator_type == "Missing") {
   return Rcpp::wrap(cpp_torch_namespace_randint_like_out_out_Tensor_self_Tensor_low_int64_t_high_int64_t(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchint64_t>(args["low"]), Rcpp::as<XPtrTorchint64_t>(args["high"]), Rcpp::as<XPtrTorchoptional_memory_format>(args["memory_format"])));
+}
+if (out_type == "Tensor" && self_type == "Tensor" && low_type == "int64_t" && high_type == "int64_t" && generator_type == "Generator") {
+  return Rcpp::wrap(cpp_torch_namespace_randint_like_out_out_Tensor_self_Tensor_low_int64_t_high_int64_t_generator_Generator(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchint64_t>(args["low"]), Rcpp::as<XPtrTorchint64_t>(args["high"]), Rcpp::as<XPtrTorchOptionalGenerator>(args["generator"]), Rcpp::as<XPtrTorchoptional_memory_format>(args["memory_format"])));
 }
   Rcpp::stop("No matching overload for randint_like_out");
 }
@@ -26480,45 +25870,59 @@ if (out_type == "Tensor" && low_type == "int64_t" && high_type == "int64_t" && s
 SEXP cpp_torch_dispatch_namespace_randn (Rcpp::List args) {
   static const std::vector<std::string> size_expected = {"IntArrayRef"};
   static const std::vector<std::string> generator_expected = {"Generator"};
-  static const std::vector<std::string> names_expected = {"DimnameList"};
   auto size_type = cpp_arg_to_torch_type(args["size"], size_expected, "size");
   auto generator_type = cpp_arg_to_torch_type(args["generator"], generator_expected, "generator");
-  auto names_type = cpp_arg_to_torch_type(args["names"], names_expected, "names");
-if (size_type == "IntArrayRef" && generator_type == "Missing" && names_type == "Missing") {
+if (size_type == "IntArrayRef" && generator_type == "Missing") {
   return Rcpp::wrap(cpp_torch_namespace_randn_size_IntArrayRef(Rcpp::as<XPtrTorchIntArrayRef>(args["size"]), Rcpp::as<XPtrTorchTensorOptions>(args["options"])));
 }
-if (size_type == "IntArrayRef" && generator_type == "Generator" && names_type == "Missing") {
+if (size_type == "IntArrayRef" && generator_type == "Generator") {
   return Rcpp::wrap(cpp_torch_namespace_randn_size_IntArrayRef_generator_Generator(Rcpp::as<XPtrTorchIntArrayRef>(args["size"]), Rcpp::as<XPtrTorchOptionalGenerator>(args["generator"]), Rcpp::as<XPtrTorchTensorOptions>(args["options"])));
 }
-if (size_type == "IntArrayRef" && generator_type == "Missing" && names_type == "DimnameList") {
-  return Rcpp::wrap(cpp_torch_namespace_randn_size_IntArrayRef_names_DimnameList(Rcpp::as<XPtrTorchIntArrayRef>(args["size"]), Rcpp::as<XPtrTorchOptionalDimnameList>(args["names"]), Rcpp::as<XPtrTorchTensorOptions>(args["options"])));
-}
-if (size_type == "IntArrayRef" && generator_type == "Generator" && names_type == "DimnameList") {
-  return Rcpp::wrap(cpp_torch_namespace_randn_size_IntArrayRef_generator_Generator_names_DimnameList(Rcpp::as<XPtrTorchIntArrayRef>(args["size"]), Rcpp::as<XPtrTorchOptionalGenerator>(args["generator"]), Rcpp::as<XPtrTorchOptionalDimnameList>(args["names"]), Rcpp::as<XPtrTorchTensorOptions>(args["options"])));
-}
   Rcpp::stop("No matching overload for randn");
+}
+// [[Rcpp::export(rng=false)]]
+SEXP cpp_torch_dispatch_namespace_randn_like (Rcpp::List args) {
+  static const std::vector<std::string> self_expected = {"Tensor"};
+  static const std::vector<std::string> generator_expected = {"Generator"};
+  auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
+  auto generator_type = cpp_arg_to_torch_type(args["generator"], generator_expected, "generator");
+if (self_type == "Tensor" && generator_type == "Missing") {
+  return Rcpp::wrap(cpp_torch_namespace_randn_like_self_Tensor(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchTensorOptions>(args["options"]), Rcpp::as<XPtrTorchoptional_memory_format>(args["memory_format"])));
+}
+if (self_type == "Tensor" && generator_type == "Generator") {
+  return Rcpp::wrap(cpp_torch_namespace_randn_like_self_Tensor_generator_Generator(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchOptionalGenerator>(args["generator"]), Rcpp::as<XPtrTorchTensorOptions>(args["options"]), Rcpp::as<XPtrTorchoptional_memory_format>(args["memory_format"])));
+}
+  Rcpp::stop("No matching overload for randn_like");
+}
+// [[Rcpp::export(rng=false)]]
+SEXP cpp_torch_dispatch_namespace_randn_like_out (Rcpp::List args) {
+  static const std::vector<std::string> out_expected = {"Tensor"};
+  static const std::vector<std::string> self_expected = {"Tensor"};
+  static const std::vector<std::string> generator_expected = {"Generator"};
+  auto out_type = cpp_arg_to_torch_type(args["out"], out_expected, "out");
+  auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
+  auto generator_type = cpp_arg_to_torch_type(args["generator"], generator_expected, "generator");
+if (out_type == "Tensor" && self_type == "Tensor" && generator_type == "Missing") {
+  return Rcpp::wrap(cpp_torch_namespace_randn_like_out_out_Tensor_self_Tensor(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchoptional_memory_format>(args["memory_format"])));
+}
+if (out_type == "Tensor" && self_type == "Tensor" && generator_type == "Generator") {
+  return Rcpp::wrap(cpp_torch_namespace_randn_like_out_out_Tensor_self_Tensor_generator_Generator(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchOptionalGenerator>(args["generator"]), Rcpp::as<XPtrTorchoptional_memory_format>(args["memory_format"])));
+}
+  Rcpp::stop("No matching overload for randn_like_out");
 }
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_randn_out (Rcpp::List args) {
   static const std::vector<std::string> out_expected = {"Tensor"};
   static const std::vector<std::string> size_expected = {"IntArrayRef"};
   static const std::vector<std::string> generator_expected = {"Generator"};
-  static const std::vector<std::string> names_expected = {"DimnameList"};
   auto out_type = cpp_arg_to_torch_type(args["out"], out_expected, "out");
   auto size_type = cpp_arg_to_torch_type(args["size"], size_expected, "size");
   auto generator_type = cpp_arg_to_torch_type(args["generator"], generator_expected, "generator");
-  auto names_type = cpp_arg_to_torch_type(args["names"], names_expected, "names");
-if (out_type == "Tensor" && size_type == "IntArrayRef" && generator_type == "Missing" && names_type == "Missing") {
+if (out_type == "Tensor" && size_type == "IntArrayRef" && generator_type == "Missing") {
   return Rcpp::wrap(cpp_torch_namespace_randn_out_out_Tensor_size_IntArrayRef(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchIntArrayRef>(args["size"])));
 }
-if (out_type == "Tensor" && size_type == "IntArrayRef" && generator_type == "Generator" && names_type == "Missing") {
+if (out_type == "Tensor" && size_type == "IntArrayRef" && generator_type == "Generator") {
   return Rcpp::wrap(cpp_torch_namespace_randn_out_out_Tensor_size_IntArrayRef_generator_Generator(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchIntArrayRef>(args["size"]), Rcpp::as<XPtrTorchOptionalGenerator>(args["generator"])));
-}
-if (out_type == "Tensor" && size_type == "IntArrayRef" && generator_type == "Missing" && names_type == "DimnameList") {
-  return Rcpp::wrap(cpp_torch_namespace_randn_out_out_Tensor_size_IntArrayRef_names_DimnameList(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchIntArrayRef>(args["size"]), Rcpp::as<XPtrTorchOptionalDimnameList>(args["names"])));
-}
-if (out_type == "Tensor" && size_type == "IntArrayRef" && generator_type == "Generator" && names_type == "DimnameList") {
-  return Rcpp::wrap(cpp_torch_namespace_randn_out_out_Tensor_size_IntArrayRef_generator_Generator_names_DimnameList(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchIntArrayRef>(args["size"]), Rcpp::as<XPtrTorchOptionalGenerator>(args["generator"]), Rcpp::as<XPtrTorchOptionalDimnameList>(args["names"])));
 }
   Rcpp::stop("No matching overload for randn_out");
 }
@@ -26782,7 +26186,7 @@ if (out_type == "Tensor" && self_type == "Tensor" && decimals_type == "int64_t")
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_scatter (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname"};
+  static const std::vector<std::string> dim_expected = {"int64_t"};
   static const std::vector<std::string> index_expected = {"Tensor"};
   static const std::vector<std::string> src_expected = {"Tensor"};
   static const std::vector<std::string> value_expected = {"Scalar"};
@@ -26804,12 +26208,6 @@ if (self_type == "Tensor" && dim_type == "int64_t" && index_type == "Tensor" && 
 }
 if (self_type == "Tensor" && dim_type == "int64_t" && index_type == "Tensor" && src_type == "Missing" && value_type == "Scalar" && reduce_type == "c10::string_view") {
   return Rcpp::wrap(cpp_torch_namespace_scatter_self_Tensor_dim_int64_t_index_Tensor_value_Scalar_reduce_c10string_view(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchIndexTensor>(args["index"]), Rcpp::as<XPtrTorchScalar>(args["value"]), Rcpp::as<XPtrTorchstring_view>(args["reduce"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname" && index_type == "Tensor" && src_type == "Tensor" && value_type == "Missing" && reduce_type == "Missing") {
-  return Rcpp::wrap(cpp_torch_namespace_scatter_self_Tensor_dim_Dimname_index_Tensor_src_Tensor(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchIndexTensor>(args["index"]), Rcpp::as<XPtrTorchTensor>(args["src"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname" && index_type == "Tensor" && src_type == "Missing" && value_type == "Scalar" && reduce_type == "Missing") {
-  return Rcpp::wrap(cpp_torch_namespace_scatter_self_Tensor_dim_Dimname_index_Tensor_value_Scalar(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchIndexTensor>(args["index"]), Rcpp::as<XPtrTorchScalar>(args["value"])));
 }
   Rcpp::stop("No matching overload for scatter");
 }
@@ -26896,22 +26294,14 @@ if (out_type == "Tensor" && self_type == "Tensor" && source_type == "Missing" &&
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_sort (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname"};
   static const std::vector<std::string> stable_expected = {"bool"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
-  auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
   auto stable_type = cpp_arg_to_torch_type(args["stable"], stable_expected, "stable");
-if (self_type == "Tensor" && dim_type == "int64_t" && stable_type == "Missing") {
-  return Rcpp::wrap(cpp_torch_namespace_sort_self_Tensor_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["descending"])));
+if (self_type == "Tensor" && stable_type == "Missing") {
+  return Rcpp::wrap(cpp_torch_namespace_sort_self_Tensor(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["descending"])));
 }
-if (self_type == "Tensor" && dim_type == "int64_t" && stable_type == "bool") {
-  return Rcpp::wrap(cpp_torch_namespace_sort_self_Tensor_dim_int64_t_stable_bool(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchoptional_bool>(args["stable"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["descending"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname" && stable_type == "Missing") {
-  return Rcpp::wrap(cpp_torch_namespace_sort_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["descending"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname" && stable_type == "bool") {
-  return Rcpp::wrap(cpp_torch_namespace_sort_self_Tensor_dim_Dimname_stable_bool(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchoptional_bool>(args["stable"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["descending"])));
+if (self_type == "Tensor" && stable_type == "bool") {
+  return Rcpp::wrap(cpp_torch_namespace_sort_self_Tensor_stable_bool(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchoptional_bool>(args["stable"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["descending"])));
 }
   Rcpp::stop("No matching overload for sort");
 }
@@ -26921,23 +26311,15 @@ SEXP cpp_torch_dispatch_namespace_sort_out (Rcpp::List args) {
   static const std::vector<std::string> indices_expected = {"Tensor"};
   static const std::vector<std::string> self_expected = {"Tensor"};
   static const std::vector<std::string> stable_expected = {"bool"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname"};
   auto values_type = cpp_arg_to_torch_type(args["values"], values_expected, "values");
   auto indices_type = cpp_arg_to_torch_type(args["indices"], indices_expected, "indices");
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto stable_type = cpp_arg_to_torch_type(args["stable"], stable_expected, "stable");
-  auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
-if (values_type == "Tensor" && indices_type == "Tensor" && self_type == "Tensor" && stable_type == "Missing" && dim_type == "int64_t") {
-  return Rcpp::wrap(cpp_torch_namespace_sort_out_values_Tensor_indices_Tensor_self_Tensor_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["values"]), Rcpp::as<XPtrTorchIndexTensor>(args["indices"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["descending"])));
+if (values_type == "Tensor" && indices_type == "Tensor" && self_type == "Tensor" && stable_type == "Missing") {
+  return Rcpp::wrap(cpp_torch_namespace_sort_out_values_Tensor_indices_Tensor_self_Tensor(Rcpp::as<XPtrTorchTensor>(args["values"]), Rcpp::as<XPtrTorchIndexTensor>(args["indices"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["descending"])));
 }
-if (values_type == "Tensor" && indices_type == "Tensor" && self_type == "Tensor" && stable_type == "bool" && dim_type == "int64_t") {
-  return Rcpp::wrap(cpp_torch_namespace_sort_out_values_Tensor_indices_Tensor_self_Tensor_stable_bool_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["values"]), Rcpp::as<XPtrTorchIndexTensor>(args["indices"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchoptional_bool>(args["stable"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["descending"])));
-}
-if (values_type == "Tensor" && indices_type == "Tensor" && self_type == "Tensor" && stable_type == "Missing" && dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_namespace_sort_out_values_Tensor_indices_Tensor_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["values"]), Rcpp::as<XPtrTorchIndexTensor>(args["indices"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["descending"])));
-}
-if (values_type == "Tensor" && indices_type == "Tensor" && self_type == "Tensor" && stable_type == "bool" && dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_namespace_sort_out_values_Tensor_indices_Tensor_self_Tensor_stable_bool_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["values"]), Rcpp::as<XPtrTorchIndexTensor>(args["indices"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchoptional_bool>(args["stable"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["descending"])));
+if (values_type == "Tensor" && indices_type == "Tensor" && self_type == "Tensor" && stable_type == "bool") {
+  return Rcpp::wrap(cpp_torch_namespace_sort_out_values_Tensor_indices_Tensor_self_Tensor_stable_bool(Rcpp::as<XPtrTorchTensor>(args["values"]), Rcpp::as<XPtrTorchIndexTensor>(args["indices"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchoptional_bool>(args["stable"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["descending"])));
 }
   Rcpp::stop("No matching overload for sort_out");
 }
@@ -27619,7 +27001,7 @@ if (self_type == "Tensor" && split_size_type == "IntArrayRef") {
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_squeeze (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname", "IntArrayRef"};
+  static const std::vector<std::string> dim_expected = {"int64_t", "IntArrayRef"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
 if (self_type == "Tensor" && dim_type == "Missing") {
@@ -27627,9 +27009,6 @@ if (self_type == "Tensor" && dim_type == "Missing") {
 }
 if (self_type == "Tensor" && dim_type == "int64_t") {
   return Rcpp::wrap(cpp_torch_namespace_squeeze_self_Tensor_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_namespace_squeeze_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"])));
 }
 if (self_type == "Tensor" && dim_type == "IntArrayRef") {
   return Rcpp::wrap(cpp_torch_namespace_squeeze_self_Tensor_dim_IntArrayRef(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchIndexIntArrayRef>(args["dim"])));
@@ -27675,7 +27054,7 @@ if (out_type == "Tensor" && self_type == "Tensor" && dim_type == "IntArrayRef") 
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_std (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"IntArrayRef", "DimnameList"};
+  static const std::vector<std::string> dim_expected = {"IntArrayRef"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
 if (self_type == "Tensor" && dim_type == "Missing") {
@@ -27684,15 +27063,12 @@ if (self_type == "Tensor" && dim_type == "Missing") {
 if (self_type == "Tensor" && dim_type == "IntArrayRef") {
   return Rcpp::wrap(cpp_torch_namespace_std_self_Tensor_dim_IntArrayRef(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchOptionalIndexIntArrayRef>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["unbiased"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
 }
-if (self_type == "Tensor" && dim_type == "DimnameList") {
-  return Rcpp::wrap(cpp_torch_namespace_std_self_Tensor_dim_DimnameList(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimnameList>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["unbiased"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
-}
   Rcpp::stop("No matching overload for std");
 }
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_std_mean (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"IntArrayRef", "DimnameList"};
+  static const std::vector<std::string> dim_expected = {"IntArrayRef"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
 if (self_type == "Tensor" && dim_type == "Missing") {
@@ -27701,15 +27077,12 @@ if (self_type == "Tensor" && dim_type == "Missing") {
 if (self_type == "Tensor" && dim_type == "IntArrayRef") {
   return Rcpp::wrap(cpp_torch_namespace_std_mean_self_Tensor_dim_IntArrayRef(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchOptionalIndexIntArrayRef>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["unbiased"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
 }
-if (self_type == "Tensor" && dim_type == "DimnameList") {
-  return Rcpp::wrap(cpp_torch_namespace_std_mean_self_Tensor_dim_DimnameList(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimnameList>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["unbiased"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
-}
   Rcpp::stop("No matching overload for std_mean");
 }
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_sum (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"IntArrayRef", "DimnameList"};
+  static const std::vector<std::string> dim_expected = {"IntArrayRef"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
 if (self_type == "Tensor" && dim_type == "Missing") {
@@ -27718,24 +27091,18 @@ if (self_type == "Tensor" && dim_type == "Missing") {
 if (self_type == "Tensor" && dim_type == "IntArrayRef") {
   return Rcpp::wrap(cpp_torch_namespace_sum_self_Tensor_dim_IntArrayRef(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchOptionalIndexIntArrayRef>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"]), Rcpp::as<XPtrTorchoptional_scalar_type>(args["dtype"])));
 }
-if (self_type == "Tensor" && dim_type == "DimnameList") {
-  return Rcpp::wrap(cpp_torch_namespace_sum_self_Tensor_dim_DimnameList(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimnameList>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"]), Rcpp::as<XPtrTorchoptional_scalar_type>(args["dtype"])));
-}
   Rcpp::stop("No matching overload for sum");
 }
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_sum_out (Rcpp::List args) {
   static const std::vector<std::string> out_expected = {"Tensor"};
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"IntArrayRef", "DimnameList"};
+  static const std::vector<std::string> dim_expected = {"IntArrayRef"};
   auto out_type = cpp_arg_to_torch_type(args["out"], out_expected, "out");
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
 if (out_type == "Tensor" && self_type == "Tensor" && dim_type == "IntArrayRef") {
   return Rcpp::wrap(cpp_torch_namespace_sum_out_out_Tensor_self_Tensor_dim_IntArrayRef(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchOptionalIndexIntArrayRef>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"]), Rcpp::as<XPtrTorchoptional_scalar_type>(args["dtype"])));
-}
-if (out_type == "Tensor" && self_type == "Tensor" && dim_type == "DimnameList") {
-  return Rcpp::wrap(cpp_torch_namespace_sum_out_out_Tensor_self_Tensor_dim_DimnameList(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimnameList>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"]), Rcpp::as<XPtrTorchoptional_scalar_type>(args["dtype"])));
 }
 if (out_type == "Tensor" && self_type == "Tensor" && dim_type == "Missing") {
   return Rcpp::wrap(cpp_torch_namespace_sum_out_out_Tensor_self_Tensor(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchoptional_scalar_type>(args["dtype"])));
@@ -27762,22 +27129,6 @@ if (self_type == "Tensor" && indices_type == "Missing" && sections_type == "Miss
   return Rcpp::wrap(cpp_torch_namespace_tensor_split_self_Tensor_tensor_indices_or_sections_Tensor(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchTensor>(args["tensor_indices_or_sections"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"])));
 }
   Rcpp::stop("No matching overload for tensor_split");
-}
-// [[Rcpp::export(rng=false)]]
-SEXP cpp_torch_dispatch_namespace_transpose (Rcpp::List args) {
-  static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim0_expected = {"int64_t", "Dimname"};
-  static const std::vector<std::string> dim1_expected = {"int64_t", "Dimname"};
-  auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
-  auto dim0_type = cpp_arg_to_torch_type(args["dim0"], dim0_expected, "dim0");
-  auto dim1_type = cpp_arg_to_torch_type(args["dim1"], dim1_expected, "dim1");
-if (self_type == "Tensor" && dim0_type == "int64_t" && dim1_type == "int64_t") {
-  return Rcpp::wrap(cpp_torch_namespace_transpose_self_Tensor_dim0_int64_t_dim1_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim0"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim1"])));
-}
-if (self_type == "Tensor" && dim0_type == "Dimname" && dim1_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_namespace_transpose_self_Tensor_dim0_Dimname_dim1_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim0"]), Rcpp::as<XPtrTorchDimname>(args["dim1"])));
-}
-  Rcpp::stop("No matching overload for transpose");
 }
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_trapezoid (Rcpp::List args) {
@@ -27986,7 +27337,7 @@ if (input_type == "Missing" && self_type == "Tensor" && output_size_type == "Int
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_var (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"IntArrayRef", "DimnameList"};
+  static const std::vector<std::string> dim_expected = {"IntArrayRef"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
 if (self_type == "Tensor" && dim_type == "Missing") {
@@ -27995,15 +27346,12 @@ if (self_type == "Tensor" && dim_type == "Missing") {
 if (self_type == "Tensor" && dim_type == "IntArrayRef") {
   return Rcpp::wrap(cpp_torch_namespace_var_self_Tensor_dim_IntArrayRef(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchOptionalIndexIntArrayRef>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["unbiased"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
 }
-if (self_type == "Tensor" && dim_type == "DimnameList") {
-  return Rcpp::wrap(cpp_torch_namespace_var_self_Tensor_dim_DimnameList(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimnameList>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["unbiased"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
-}
   Rcpp::stop("No matching overload for var");
 }
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_namespace_var_mean (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"IntArrayRef", "DimnameList"};
+  static const std::vector<std::string> dim_expected = {"IntArrayRef"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
 if (self_type == "Tensor" && dim_type == "Missing") {
@@ -28011,9 +27359,6 @@ if (self_type == "Tensor" && dim_type == "Missing") {
 }
 if (self_type == "Tensor" && dim_type == "IntArrayRef") {
   return Rcpp::wrap(cpp_torch_namespace_var_mean_self_Tensor_dim_IntArrayRef(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchOptionalIndexIntArrayRef>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["unbiased"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
-}
-if (self_type == "Tensor" && dim_type == "DimnameList") {
-  return Rcpp::wrap(cpp_torch_namespace_var_mean_self_Tensor_dim_DimnameList(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimnameList>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["unbiased"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
 }
   Rcpp::stop("No matching overload for var_mean");
 }
@@ -28129,36 +27474,6 @@ if (out_type == "Tensor" && self_type == "Tensor" && other_type == "Scalar") {
   Rcpp::stop("No matching overload for xlogy_out");
 }
 // [[Rcpp::export(rng=false)]]
-SEXP cpp_torch_dispatch_namespace_zeros (Rcpp::List args) {
-  static const std::vector<std::string> size_expected = {"IntArrayRef"};
-  static const std::vector<std::string> names_expected = {"DimnameList"};
-  auto size_type = cpp_arg_to_torch_type(args["size"], size_expected, "size");
-  auto names_type = cpp_arg_to_torch_type(args["names"], names_expected, "names");
-if (size_type == "IntArrayRef" && names_type == "DimnameList") {
-  return Rcpp::wrap(cpp_torch_namespace_zeros_size_IntArrayRef_names_DimnameList(Rcpp::as<XPtrTorchIntArrayRef>(args["size"]), Rcpp::as<XPtrTorchOptionalDimnameList>(args["names"]), Rcpp::as<XPtrTorchTensorOptions>(args["options"])));
-}
-if (size_type == "IntArrayRef" && names_type == "Missing") {
-  return Rcpp::wrap(cpp_torch_namespace_zeros_size_IntArrayRef(Rcpp::as<XPtrTorchIntArrayRef>(args["size"]), Rcpp::as<XPtrTorchTensorOptions>(args["options"])));
-}
-  Rcpp::stop("No matching overload for zeros");
-}
-// [[Rcpp::export(rng=false)]]
-SEXP cpp_torch_dispatch_namespace_zeros_out (Rcpp::List args) {
-  static const std::vector<std::string> out_expected = {"Tensor"};
-  static const std::vector<std::string> size_expected = {"IntArrayRef"};
-  static const std::vector<std::string> names_expected = {"DimnameList"};
-  auto out_type = cpp_arg_to_torch_type(args["out"], out_expected, "out");
-  auto size_type = cpp_arg_to_torch_type(args["size"], size_expected, "size");
-  auto names_type = cpp_arg_to_torch_type(args["names"], names_expected, "names");
-if (out_type == "Tensor" && size_type == "IntArrayRef" && names_type == "Missing") {
-  return Rcpp::wrap(cpp_torch_namespace_zeros_out_out_Tensor_size_IntArrayRef(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchIntArrayRef>(args["size"])));
-}
-if (out_type == "Tensor" && size_type == "IntArrayRef" && names_type == "DimnameList") {
-  return Rcpp::wrap(cpp_torch_namespace_zeros_out_out_Tensor_size_IntArrayRef_names_DimnameList(Rcpp::as<XPtrTorchTensor>(args["out"]), Rcpp::as<XPtrTorchIntArrayRef>(args["size"]), Rcpp::as<XPtrTorchOptionalDimnameList>(args["names"])));
-}
-  Rcpp::stop("No matching overload for zeros_out");
-}
-// [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_method__to_sparse (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
   static const std::vector<std::string> sparse_dim_expected = {"int64_t"};
@@ -28173,27 +27488,9 @@ if (self_type == "Tensor" && sparse_dim_type == "Missing") {
   Rcpp::stop("No matching overload for _to_sparse");
 }
 // [[Rcpp::export(rng=false)]]
-SEXP cpp_torch_dispatch_method_align_to (Rcpp::List args) {
-  static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> names_expected = {"DimnameList"};
-  static const std::vector<std::string> order_expected = {"DimnameList"};
-  static const std::vector<std::string> ellipsis_idx_expected = {"int64_t"};
-  auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
-  auto names_type = cpp_arg_to_torch_type(args["names"], names_expected, "names");
-  auto order_type = cpp_arg_to_torch_type(args["order"], order_expected, "order");
-  auto ellipsis_idx_type = cpp_arg_to_torch_type(args["ellipsis_idx"], ellipsis_idx_expected, "ellipsis_idx");
-if (self_type == "Tensor" && names_type == "DimnameList" && order_type == "Missing" && ellipsis_idx_type == "Missing") {
-  return Rcpp::wrap(cpp_torch_method_align_to_self_Tensor_names_DimnameList(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimnameList>(args["names"])));
-}
-if (self_type == "Tensor" && names_type == "Missing" && order_type == "DimnameList" && ellipsis_idx_type == "int64_t") {
-  return Rcpp::wrap(cpp_torch_method_align_to_self_Tensor_order_DimnameList_ellipsis_idx_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimnameList>(args["order"]), Rcpp::as<XPtrTorchint64_t>(args["ellipsis_idx"])));
-}
-  Rcpp::stop("No matching overload for align_to");
-}
-// [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_method_all (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "IntArrayRef", "Dimname"};
+  static const std::vector<std::string> dim_expected = {"int64_t", "IntArrayRef"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
 if (self_type == "Tensor" && dim_type == "int64_t") {
@@ -28201,9 +27498,6 @@ if (self_type == "Tensor" && dim_type == "int64_t") {
 }
 if (self_type == "Tensor" && dim_type == "IntArrayRef") {
   return Rcpp::wrap(cpp_torch_method_all_self_Tensor_dim_IntArrayRef(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchOptionalIndexIntArrayRef>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_method_all_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
 }
 if (self_type == "Tensor" && dim_type == "Missing") {
   return Rcpp::wrap(cpp_torch_method_all_self_Tensor(Rcpp::as<XPtrTorchTensor>(args["self"])));
@@ -28213,7 +27507,7 @@ if (self_type == "Tensor" && dim_type == "Missing") {
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_method_any (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "IntArrayRef", "Dimname"};
+  static const std::vector<std::string> dim_expected = {"int64_t", "IntArrayRef"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
 if (self_type == "Tensor" && dim_type == "int64_t") {
@@ -28221,9 +27515,6 @@ if (self_type == "Tensor" && dim_type == "int64_t") {
 }
 if (self_type == "Tensor" && dim_type == "IntArrayRef") {
   return Rcpp::wrap(cpp_torch_method_any_self_Tensor_dim_IntArrayRef(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchOptionalIndexIntArrayRef>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_method_any_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
 }
 if (self_type == "Tensor" && dim_type == "Missing") {
   return Rcpp::wrap(cpp_torch_method_any_self_Tensor(Rcpp::as<XPtrTorchTensor>(args["self"])));
@@ -28234,18 +27525,13 @@ if (self_type == "Tensor" && dim_type == "Missing") {
 SEXP cpp_torch_dispatch_method_argsort (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
   static const std::vector<std::string> stable_expected = {"bool"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto stable_type = cpp_arg_to_torch_type(args["stable"], stable_expected, "stable");
-  auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
-if (self_type == "Tensor" && stable_type == "Missing" && dim_type == "int64_t") {
-  return Rcpp::wrap(cpp_torch_method_argsort_self_Tensor_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["descending"])));
+if (self_type == "Tensor" && stable_type == "Missing") {
+  return Rcpp::wrap(cpp_torch_method_argsort_self_Tensor(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["descending"])));
 }
-if (self_type == "Tensor" && stable_type == "bool" && dim_type == "int64_t") {
-  return Rcpp::wrap(cpp_torch_method_argsort_self_Tensor_stable_bool_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchbool>(args["stable"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["descending"])));
-}
-if (self_type == "Tensor" && stable_type == "Missing" && dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_method_argsort_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["descending"])));
+if (self_type == "Tensor" && stable_type == "bool") {
+  return Rcpp::wrap(cpp_torch_method_argsort_self_Tensor_stable_bool(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchbool>(args["stable"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["descending"])));
 }
   Rcpp::stop("No matching overload for argsort");
 }
@@ -28356,24 +27642,6 @@ if (self_type == "Tensor" && dim_type == "int64_t") {
   Rcpp::stop("No matching overload for count_nonzero");
 }
 // [[Rcpp::export(rng=false)]]
-SEXP cpp_torch_dispatch_method_diagonal (Rcpp::List args) {
-  static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> outdim_expected = {"Dimname"};
-  static const std::vector<std::string> dim1_expected = {"int64_t", "Dimname"};
-  static const std::vector<std::string> dim2_expected = {"int64_t", "Dimname"};
-  auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
-  auto outdim_type = cpp_arg_to_torch_type(args["outdim"], outdim_expected, "outdim");
-  auto dim1_type = cpp_arg_to_torch_type(args["dim1"], dim1_expected, "dim1");
-  auto dim2_type = cpp_arg_to_torch_type(args["dim2"], dim2_expected, "dim2");
-if (self_type == "Tensor" && outdim_type == "Missing" && dim1_type == "int64_t" && dim2_type == "int64_t") {
-  return Rcpp::wrap(cpp_torch_method_diagonal_self_Tensor_dim1_int64_t_dim2_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchint64_t>(args["offset"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim1"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim2"])));
-}
-if (self_type == "Tensor" && outdim_type == "Dimname" && dim1_type == "Dimname" && dim2_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_method_diagonal_self_Tensor_outdim_Dimname_dim1_Dimname_dim2_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["outdim"]), Rcpp::as<XPtrTorchDimname>(args["dim1"]), Rcpp::as<XPtrTorchDimname>(args["dim2"]), Rcpp::as<XPtrTorchint64_t>(args["offset"])));
-}
-  Rcpp::stop("No matching overload for diagonal");
-}
-// [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_method_div (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
   static const std::vector<std::string> other_expected = {"Tensor", "Scalar"};
@@ -28478,32 +27746,6 @@ if (self_type == "Tensor" && indices_type == "IntArrayRef" && sections_type == "
   Rcpp::stop("No matching overload for dsplit");
 }
 // [[Rcpp::export(rng=false)]]
-SEXP cpp_torch_dispatch_method_flatten (Rcpp::List args) {
-  static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dims_expected = {"DimnameList"};
-  static const std::vector<std::string> start_dim_expected = {"int64_t", "Dimname"};
-  static const std::vector<std::string> end_dim_expected = {"int64_t", "Dimname"};
-  static const std::vector<std::string> out_dim_expected = {"Dimname"};
-  auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
-  auto dims_type = cpp_arg_to_torch_type(args["dims"], dims_expected, "dims");
-  auto start_dim_type = cpp_arg_to_torch_type(args["start_dim"], start_dim_expected, "start_dim");
-  auto end_dim_type = cpp_arg_to_torch_type(args["end_dim"], end_dim_expected, "end_dim");
-  auto out_dim_type = cpp_arg_to_torch_type(args["out_dim"], out_dim_expected, "out_dim");
-if (self_type == "Tensor" && dims_type == "Missing" && start_dim_type == "int64_t" && end_dim_type == "int64_t" && out_dim_type == "Missing") {
-  return Rcpp::wrap(cpp_torch_method_flatten_self_Tensor_start_dim_int64_t_end_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["start_dim"]), Rcpp::as<XPtrTorchindex_int64_t>(args["end_dim"])));
-}
-if (self_type == "Tensor" && dims_type == "Missing" && start_dim_type == "int64_t" && end_dim_type == "int64_t" && out_dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_method_flatten_self_Tensor_start_dim_int64_t_end_dim_int64_t_out_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["start_dim"]), Rcpp::as<XPtrTorchindex_int64_t>(args["end_dim"]), Rcpp::as<XPtrTorchDimname>(args["out_dim"])));
-}
-if (self_type == "Tensor" && dims_type == "Missing" && start_dim_type == "Dimname" && end_dim_type == "Dimname" && out_dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_method_flatten_self_Tensor_start_dim_Dimname_end_dim_Dimname_out_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["start_dim"]), Rcpp::as<XPtrTorchDimname>(args["end_dim"]), Rcpp::as<XPtrTorchDimname>(args["out_dim"])));
-}
-if (self_type == "Tensor" && dims_type == "DimnameList" && start_dim_type == "Missing" && end_dim_type == "Missing" && out_dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_method_flatten_self_Tensor_dims_DimnameList_out_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimnameList>(args["dims"]), Rcpp::as<XPtrTorchDimname>(args["out_dim"])));
-}
-  Rcpp::stop("No matching overload for flatten");
-}
-// [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_method_histogram (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
   static const std::vector<std::string> bins_expected = {"Tensor", "int64_t"};
@@ -28534,66 +27776,29 @@ if (self_type == "Tensor" && indices_type == "IntArrayRef" && sections_type == "
   Rcpp::stop("No matching overload for hsplit");
 }
 // [[Rcpp::export(rng=false)]]
-SEXP cpp_torch_dispatch_method_index_fill (Rcpp::List args) {
+SEXP cpp_torch_dispatch_method_is_contiguous (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname"};
-  static const std::vector<std::string> index_expected = {"Tensor"};
-  static const std::vector<std::string> value_expected = {"Scalar", "Tensor"};
+  static const std::vector<std::string> memory_format_expected = {"MemoryFormat"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
-  auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
-  auto index_type = cpp_arg_to_torch_type(args["index"], index_expected, "index");
-  auto value_type = cpp_arg_to_torch_type(args["value"], value_expected, "value");
-if (self_type == "Tensor" && dim_type == "int64_t" && index_type == "Tensor" && value_type == "Scalar") {
-  return Rcpp::wrap(cpp_torch_method_index_fill_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchIndexTensor>(args["index"]), Rcpp::as<XPtrTorchScalar>(args["value"])));
+  auto memory_format_type = cpp_arg_to_torch_type(args["memory_format"], memory_format_expected, "memory_format");
+if (self_type == "Tensor" && memory_format_type == "Missing") {
+  return Rcpp::wrap(cpp_torch_method_is_contiguous_self_Tensor(Rcpp::as<XPtrTorchTensor>(args["self"])));
 }
-if (self_type == "Tensor" && dim_type == "int64_t" && index_type == "Tensor" && value_type == "Tensor") {
-  return Rcpp::wrap(cpp_torch_method_index_fill_self_Tensor_dim_int64_t_index_Tensor_value_Tensor(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchIndexTensor>(args["index"]), Rcpp::as<XPtrTorchTensor>(args["value"])));
+if (self_type == "Tensor" && memory_format_type == "MemoryFormat") {
+  return Rcpp::wrap(cpp_torch_method_is_contiguous_self_Tensor_memory_format_MemoryFormat(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchMemoryFormat>(args["memory_format"])));
 }
-if (self_type == "Tensor" && dim_type == "Dimname" && index_type == "Tensor" && value_type == "Scalar") {
-  return Rcpp::wrap(cpp_torch_method_index_fill_self_Tensor_dim_Dimname_index_Tensor_value_Scalar(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchIndexTensor>(args["index"]), Rcpp::as<XPtrTorchScalar>(args["value"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname" && index_type == "Tensor" && value_type == "Tensor") {
-  return Rcpp::wrap(cpp_torch_method_index_fill_self_Tensor_dim_Dimname_index_Tensor_value_Tensor(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchIndexTensor>(args["index"]), Rcpp::as<XPtrTorchTensor>(args["value"])));
-}
-  Rcpp::stop("No matching overload for index_fill");
-}
-// [[Rcpp::export(rng=false)]]
-SEXP cpp_torch_dispatch_method_index_fill_ (Rcpp::List args) {
-  static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname"};
-  static const std::vector<std::string> index_expected = {"Tensor"};
-  static const std::vector<std::string> value_expected = {"Scalar", "Tensor"};
-  auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
-  auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
-  auto index_type = cpp_arg_to_torch_type(args["index"], index_expected, "index");
-  auto value_type = cpp_arg_to_torch_type(args["value"], value_expected, "value");
-if (self_type == "Tensor" && dim_type == "int64_t" && index_type == "Tensor" && value_type == "Scalar") {
-  return Rcpp::wrap(cpp_torch_method_index_fill__self_Tensor_dim_int64_t_index_Tensor_value_Scalar(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchIndexTensor>(args["index"]), Rcpp::as<XPtrTorchScalar>(args["value"])));
-}
-if (self_type == "Tensor" && dim_type == "int64_t" && index_type == "Tensor" && value_type == "Tensor") {
-  return Rcpp::wrap(cpp_torch_method_index_fill__self_Tensor_dim_int64_t_index_Tensor_value_Tensor(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchIndexTensor>(args["index"]), Rcpp::as<XPtrTorchTensor>(args["value"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname" && index_type == "Tensor" && value_type == "Scalar") {
-  return Rcpp::wrap(cpp_torch_method_index_fill__self_Tensor_dim_Dimname_index_Tensor_value_Scalar(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchIndexTensor>(args["index"]), Rcpp::as<XPtrTorchScalar>(args["value"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname" && index_type == "Tensor" && value_type == "Tensor") {
-  return Rcpp::wrap(cpp_torch_method_index_fill__self_Tensor_dim_Dimname_index_Tensor_value_Tensor(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchIndexTensor>(args["index"]), Rcpp::as<XPtrTorchTensor>(args["value"])));
-}
-  Rcpp::stop("No matching overload for index_fill_");
+  Rcpp::stop("No matching overload for is_contiguous");
 }
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_method_max (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname"};
+  static const std::vector<std::string> dim_expected = {"int64_t"};
   static const std::vector<std::string> other_expected = {"Tensor"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
   auto other_type = cpp_arg_to_torch_type(args["other"], other_expected, "other");
 if (self_type == "Tensor" && dim_type == "int64_t" && other_type == "Missing") {
   return Rcpp::wrap(cpp_torch_method_max_self_Tensor_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname" && other_type == "Missing") {
-  return Rcpp::wrap(cpp_torch_method_max_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
 }
 if (self_type == "Tensor" && dim_type == "Missing" && other_type == "Missing") {
   return Rcpp::wrap(cpp_torch_method_max_self_Tensor(Rcpp::as<XPtrTorchTensor>(args["self"])));
@@ -28606,7 +27811,7 @@ if (self_type == "Tensor" && dim_type == "Missing" && other_type == "Tensor") {
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_method_mean (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"IntArrayRef", "DimnameList"};
+  static const std::vector<std::string> dim_expected = {"IntArrayRef"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
 if (self_type == "Tensor" && dim_type == "Missing") {
@@ -28615,15 +27820,12 @@ if (self_type == "Tensor" && dim_type == "Missing") {
 if (self_type == "Tensor" && dim_type == "IntArrayRef") {
   return Rcpp::wrap(cpp_torch_method_mean_self_Tensor_dim_IntArrayRef(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchOptionalIndexIntArrayRef>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"]), Rcpp::as<XPtrTorchoptional_scalar_type>(args["dtype"])));
 }
-if (self_type == "Tensor" && dim_type == "DimnameList") {
-  return Rcpp::wrap(cpp_torch_method_mean_self_Tensor_dim_DimnameList(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimnameList>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"]), Rcpp::as<XPtrTorchoptional_scalar_type>(args["dtype"])));
-}
   Rcpp::stop("No matching overload for mean");
 }
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_method_median (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname"};
+  static const std::vector<std::string> dim_expected = {"int64_t"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
 if (self_type == "Tensor" && dim_type == "Missing") {
@@ -28632,24 +27834,18 @@ if (self_type == "Tensor" && dim_type == "Missing") {
 if (self_type == "Tensor" && dim_type == "int64_t") {
   return Rcpp::wrap(cpp_torch_method_median_self_Tensor_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
 }
-if (self_type == "Tensor" && dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_method_median_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
-}
   Rcpp::stop("No matching overload for median");
 }
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_method_min (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname"};
+  static const std::vector<std::string> dim_expected = {"int64_t"};
   static const std::vector<std::string> other_expected = {"Tensor"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
   auto other_type = cpp_arg_to_torch_type(args["other"], other_expected, "other");
 if (self_type == "Tensor" && dim_type == "int64_t" && other_type == "Missing") {
   return Rcpp::wrap(cpp_torch_method_min_self_Tensor_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname" && other_type == "Missing") {
-  return Rcpp::wrap(cpp_torch_method_min_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
 }
 if (self_type == "Tensor" && dim_type == "Missing" && other_type == "Missing") {
   return Rcpp::wrap(cpp_torch_method_min_self_Tensor(Rcpp::as<XPtrTorchTensor>(args["self"])));
@@ -28694,7 +27890,7 @@ if (self_type == "Tensor" && source_type == "int64_t" && destination_type == "in
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_method_nanmedian (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname"};
+  static const std::vector<std::string> dim_expected = {"int64_t"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
 if (self_type == "Tensor" && dim_type == "Missing") {
@@ -28702,9 +27898,6 @@ if (self_type == "Tensor" && dim_type == "Missing") {
 }
 if (self_type == "Tensor" && dim_type == "int64_t") {
   return Rcpp::wrap(cpp_torch_method_nanmedian_self_Tensor_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_method_nanmedian_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
 }
   Rcpp::stop("No matching overload for nanmedian");
 }
@@ -28744,7 +27937,7 @@ if (self_type == "Tensor" && dim_type == "int64_t" && start_type == "Tensor" && 
 SEXP cpp_torch_dispatch_method_norm (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
   static const std::vector<std::string> p_expected = {"Scalar"};
-  static const std::vector<std::string> dim_expected = {"IntArrayRef", "DimnameList"};
+  static const std::vector<std::string> dim_expected = {"IntArrayRef"};
   static const std::vector<std::string> keepdim_expected = {"bool"};
   static const std::vector<std::string> dtype_expected = {"ScalarType"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
@@ -28764,18 +27957,12 @@ if (self_type == "Tensor" && p_type == "Scalar" && dim_type == "IntArrayRef" && 
 if (self_type == "Tensor" && p_type == "Scalar" && dim_type == "IntArrayRef" && keepdim_type == "bool" && dtype_type == "Missing") {
   return Rcpp::wrap(cpp_torch_method_norm_self_Tensor_p_Scalar_dim_IntArrayRef_keepdim_bool(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchoptional_scalar>(args["p"]), Rcpp::as<XPtrTorchIndexIntArrayRef>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
 }
-if (self_type == "Tensor" && p_type == "Scalar" && dim_type == "DimnameList" && keepdim_type == "bool" && dtype_type == "ScalarType") {
-  return Rcpp::wrap(cpp_torch_method_norm_self_Tensor_p_Scalar_dim_DimnameList_keepdim_bool_dtype_ScalarType(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchoptional_scalar>(args["p"]), Rcpp::as<XPtrTorchDimnameList>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"]), Rcpp::as<XPtrTorchDtype>(args["dtype"])));
-}
-if (self_type == "Tensor" && p_type == "Scalar" && dim_type == "DimnameList" && keepdim_type == "bool" && dtype_type == "Missing") {
-  return Rcpp::wrap(cpp_torch_method_norm_self_Tensor_p_Scalar_dim_DimnameList_keepdim_bool(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchoptional_scalar>(args["p"]), Rcpp::as<XPtrTorchDimnameList>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
-}
   Rcpp::stop("No matching overload for norm");
 }
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_method_prod (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname"};
+  static const std::vector<std::string> dim_expected = {"int64_t"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
 if (self_type == "Tensor" && dim_type == "Missing") {
@@ -28783,9 +27970,6 @@ if (self_type == "Tensor" && dim_type == "Missing") {
 }
 if (self_type == "Tensor" && dim_type == "int64_t") {
   return Rcpp::wrap(cpp_torch_method_prod_self_Tensor_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"]), Rcpp::as<XPtrTorchoptional_scalar_type>(args["dtype"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_method_prod_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"]), Rcpp::as<XPtrTorchoptional_scalar_type>(args["dtype"])));
 }
   Rcpp::stop("No matching overload for prod");
 }
@@ -28867,7 +28051,7 @@ if (self_type == "Tensor" && decimals_type == "int64_t") {
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_method_scatter (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname"};
+  static const std::vector<std::string> dim_expected = {"int64_t"};
   static const std::vector<std::string> index_expected = {"Tensor"};
   static const std::vector<std::string> src_expected = {"Tensor"};
   static const std::vector<std::string> value_expected = {"Scalar"};
@@ -28889,12 +28073,6 @@ if (self_type == "Tensor" && dim_type == "int64_t" && index_type == "Tensor" && 
 }
 if (self_type == "Tensor" && dim_type == "int64_t" && index_type == "Tensor" && src_type == "Missing" && value_type == "Scalar" && reduce_type == "c10::string_view") {
   return Rcpp::wrap(cpp_torch_method_scatter_self_Tensor_dim_int64_t_index_Tensor_value_Scalar_reduce_c10string_view(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchIndexTensor>(args["index"]), Rcpp::as<XPtrTorchScalar>(args["value"]), Rcpp::as<XPtrTorchstring_view>(args["reduce"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname" && index_type == "Tensor" && src_type == "Tensor" && value_type == "Missing" && reduce_type == "Missing") {
-  return Rcpp::wrap(cpp_torch_method_scatter_self_Tensor_dim_Dimname_index_Tensor_src_Tensor(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchIndexTensor>(args["index"]), Rcpp::as<XPtrTorchTensor>(args["src"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname" && index_type == "Tensor" && src_type == "Missing" && value_type == "Scalar" && reduce_type == "Missing") {
-  return Rcpp::wrap(cpp_torch_method_scatter_self_Tensor_dim_Dimname_index_Tensor_value_Scalar(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchIndexTensor>(args["index"]), Rcpp::as<XPtrTorchScalar>(args["value"])));
 }
   Rcpp::stop("No matching overload for scatter");
 }
@@ -28956,22 +28134,14 @@ if (self_type == "Tensor" && source_type == "Missing" && storage_offset_type == 
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_method_sort (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname"};
   static const std::vector<std::string> stable_expected = {"bool"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
-  auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
   auto stable_type = cpp_arg_to_torch_type(args["stable"], stable_expected, "stable");
-if (self_type == "Tensor" && dim_type == "int64_t" && stable_type == "Missing") {
-  return Rcpp::wrap(cpp_torch_method_sort_self_Tensor_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["descending"])));
+if (self_type == "Tensor" && stable_type == "Missing") {
+  return Rcpp::wrap(cpp_torch_method_sort_self_Tensor(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["descending"])));
 }
-if (self_type == "Tensor" && dim_type == "int64_t" && stable_type == "bool") {
-  return Rcpp::wrap(cpp_torch_method_sort_self_Tensor_dim_int64_t_stable_bool(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchoptional_bool>(args["stable"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["descending"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname" && stable_type == "Missing") {
-  return Rcpp::wrap(cpp_torch_method_sort_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["descending"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname" && stable_type == "bool") {
-  return Rcpp::wrap(cpp_torch_method_sort_self_Tensor_dim_Dimname_stable_bool(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchoptional_bool>(args["stable"]), Rcpp::as<XPtrTorchDimname>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["descending"])));
+if (self_type == "Tensor" && stable_type == "bool") {
+  return Rcpp::wrap(cpp_torch_method_sort_self_Tensor_stable_bool(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchoptional_bool>(args["stable"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["descending"])));
 }
   Rcpp::stop("No matching overload for sort");
 }
@@ -28992,7 +28162,7 @@ if (self_type == "Tensor" && split_size_type == "IntArrayRef") {
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_method_squeeze (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "Dimname", "IntArrayRef"};
+  static const std::vector<std::string> dim_expected = {"int64_t", "IntArrayRef"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
 if (self_type == "Tensor" && dim_type == "Missing") {
@@ -29000,9 +28170,6 @@ if (self_type == "Tensor" && dim_type == "Missing") {
 }
 if (self_type == "Tensor" && dim_type == "int64_t") {
   return Rcpp::wrap(cpp_torch_method_squeeze_self_Tensor_dim_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim"])));
-}
-if (self_type == "Tensor" && dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_method_squeeze_self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"])));
 }
 if (self_type == "Tensor" && dim_type == "IntArrayRef") {
   return Rcpp::wrap(cpp_torch_method_squeeze_self_Tensor_dim_IntArrayRef(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchIndexIntArrayRef>(args["dim"])));
@@ -29012,7 +28179,7 @@ if (self_type == "Tensor" && dim_type == "IntArrayRef") {
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_method_squeeze_ (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"int64_t", "IntArrayRef", "Dimname"};
+  static const std::vector<std::string> dim_expected = {"int64_t", "IntArrayRef"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
 if (self_type == "Tensor" && dim_type == "Missing") {
@@ -29024,15 +28191,12 @@ if (self_type == "Tensor" && dim_type == "int64_t") {
 if (self_type == "Tensor" && dim_type == "IntArrayRef") {
   return Rcpp::wrap(cpp_torch_method_squeeze__self_Tensor_dim_IntArrayRef(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchIndexIntArrayRef>(args["dim"])));
 }
-if (self_type == "Tensor" && dim_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_method_squeeze__self_Tensor_dim_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim"])));
-}
   Rcpp::stop("No matching overload for squeeze_");
 }
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_method_std (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"IntArrayRef", "DimnameList"};
+  static const std::vector<std::string> dim_expected = {"IntArrayRef"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
 if (self_type == "Tensor" && dim_type == "Missing") {
@@ -29041,15 +28205,12 @@ if (self_type == "Tensor" && dim_type == "Missing") {
 if (self_type == "Tensor" && dim_type == "IntArrayRef") {
   return Rcpp::wrap(cpp_torch_method_std_self_Tensor_dim_IntArrayRef(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchOptionalIndexIntArrayRef>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["unbiased"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
 }
-if (self_type == "Tensor" && dim_type == "DimnameList") {
-  return Rcpp::wrap(cpp_torch_method_std_self_Tensor_dim_DimnameList(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimnameList>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["unbiased"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
-}
   Rcpp::stop("No matching overload for std");
 }
 // [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_method_sum (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"IntArrayRef", "DimnameList"};
+  static const std::vector<std::string> dim_expected = {"IntArrayRef"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
 if (self_type == "Tensor" && dim_type == "Missing") {
@@ -29057,9 +28218,6 @@ if (self_type == "Tensor" && dim_type == "Missing") {
 }
 if (self_type == "Tensor" && dim_type == "IntArrayRef") {
   return Rcpp::wrap(cpp_torch_method_sum_self_Tensor_dim_IntArrayRef(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchOptionalIndexIntArrayRef>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"]), Rcpp::as<XPtrTorchoptional_scalar_type>(args["dtype"])));
-}
-if (self_type == "Tensor" && dim_type == "DimnameList") {
-  return Rcpp::wrap(cpp_torch_method_sum_self_Tensor_dim_DimnameList(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimnameList>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["keepdim"]), Rcpp::as<XPtrTorchoptional_scalar_type>(args["dtype"])));
 }
   Rcpp::stop("No matching overload for sum");
 }
@@ -29123,25 +28281,9 @@ if (self_type == "Tensor" && sparse_dim_type == "Missing") {
   Rcpp::stop("No matching overload for to_sparse");
 }
 // [[Rcpp::export(rng=false)]]
-SEXP cpp_torch_dispatch_method_transpose (Rcpp::List args) {
-  static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim0_expected = {"int64_t", "Dimname"};
-  static const std::vector<std::string> dim1_expected = {"int64_t", "Dimname"};
-  auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
-  auto dim0_type = cpp_arg_to_torch_type(args["dim0"], dim0_expected, "dim0");
-  auto dim1_type = cpp_arg_to_torch_type(args["dim1"], dim1_expected, "dim1");
-if (self_type == "Tensor" && dim0_type == "int64_t" && dim1_type == "int64_t") {
-  return Rcpp::wrap(cpp_torch_method_transpose_self_Tensor_dim0_int64_t_dim1_int64_t(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim0"]), Rcpp::as<XPtrTorchindex_int64_t>(args["dim1"])));
-}
-if (self_type == "Tensor" && dim0_type == "Dimname" && dim1_type == "Dimname") {
-  return Rcpp::wrap(cpp_torch_method_transpose_self_Tensor_dim0_Dimname_dim1_Dimname(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimname>(args["dim0"]), Rcpp::as<XPtrTorchDimname>(args["dim1"])));
-}
-  Rcpp::stop("No matching overload for transpose");
-}
-// [[Rcpp::export(rng=false)]]
 SEXP cpp_torch_dispatch_method_var (Rcpp::List args) {
   static const std::vector<std::string> self_expected = {"Tensor"};
-  static const std::vector<std::string> dim_expected = {"IntArrayRef", "DimnameList"};
+  static const std::vector<std::string> dim_expected = {"IntArrayRef"};
   auto self_type = cpp_arg_to_torch_type(args["self"], self_expected, "self");
   auto dim_type = cpp_arg_to_torch_type(args["dim"], dim_expected, "dim");
 if (self_type == "Tensor" && dim_type == "Missing") {
@@ -29149,9 +28291,6 @@ if (self_type == "Tensor" && dim_type == "Missing") {
 }
 if (self_type == "Tensor" && dim_type == "IntArrayRef") {
   return Rcpp::wrap(cpp_torch_method_var_self_Tensor_dim_IntArrayRef(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchOptionalIndexIntArrayRef>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["unbiased"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
-}
-if (self_type == "Tensor" && dim_type == "DimnameList") {
-  return Rcpp::wrap(cpp_torch_method_var_self_Tensor_dim_DimnameList(Rcpp::as<XPtrTorchTensor>(args["self"]), Rcpp::as<XPtrTorchDimnameList>(args["dim"]), Rcpp::as<XPtrTorchbool>(args["unbiased"]), Rcpp::as<XPtrTorchbool>(args["keepdim"])));
 }
   Rcpp::stop("No matching overload for var");
 }
