@@ -1,5 +1,7 @@
 #include <iostream>
+#include <mutex>
 #include <regex>
+#include <unordered_map>
 
 #define LANTERN_BUILD
 
@@ -220,21 +222,6 @@ bool _lantern_Tensor_is_contiguous(void *self) {
   LANTERN_FUNCTION_END_RET(false)
 }
 
-bool _lantern_Tensor_has_names(void *self) {
-  LANTERN_FUNCTION_START
-  torch::Tensor x = from_raw::Tensor(self);
-  ;
-  return x.has_names();
-  LANTERN_FUNCTION_END_RET(false)
-}
-
-void *_lantern_Tensor_names(void *self) {
-  LANTERN_FUNCTION_START
-  torch::Tensor x = from_raw::Tensor(self);
-  return make_raw::DimnameList(x.names());
-  LANTERN_FUNCTION_END
-}
-
 // an utility function to quickly check if a tensor has any zeros
 bool _lantern_Tensor_has_any_zeros(void *self) {
   LANTERN_FUNCTION_START
@@ -285,133 +272,37 @@ void *_lantern_normal_tensor_double_generator(void *mean, double std,
   LANTERN_FUNCTION_END
 }
 
-// global interpreter definition.
-// unlike in python, we currently don't have behaviors where a tensor
-// can be owned by different interpreters.
+namespace {
+// Cache R wrapper identity without borrowing TensorImpl's PyObjectSlot. LibTorch
+// uses any non-null Python slot in autograd's gradient ownership checks, even
+// when the intrusive pointer's Python ownership flag is unset.
+//
+// Both pointers are non-owning. Each cached R wrapper holds a strong Tensor
+// reference, and its finalizer (or explicit release) erases this entry before
+// releasing that reference. Thus an entry cannot outlive its TensorImpl.
+std::mutex r_tensor_objects_mutex;
+std::unordered_map<const c10::TensorImpl *, void *> r_tensor_objects;
+}  // namespace
 
-namespace c10 {
-namespace impl {
-
-struct NoopPyInterpreterVTable final : public PyInterpreterVTable {
-  std::string name() const override {
-    return "<unloaded interpreter>";
-  }
-
-  void decref(PyObject* pyobj, bool is_tensor) const override {} // do nothing
-
-#define PANIC(m)              \
-  TORCH_INTERNAL_ASSERT(      \
-      0,                      \
-      "attempted to call " #m \
-      " on a Tensor with nontrivial PyObject after corresponding interpreter died")
-
-  c10::intrusive_ptr<TensorImpl> detach(const TensorImpl* self) const override {
-    PANIC(detach);
-  }
-
-  void dispatch(const c10::OperatorHandle& op, torch::jit::Stack* stack)
-      const override {
-    PANIC(dispatch);
-  }
-
-  void python_dispatcher(
-      const c10::OperatorHandle& op,
-      c10::DispatchKeySet,
-      torch::jit::Stack* stack) const override {
-    PANIC(python_dispatcher);
-  }
-
-  bool is_contiguous(const TensorImpl* self, at::MemoryFormat) const override {
-    PANIC(is_contiguous);
-  }
-  bool is_strides_like(const TensorImpl* self, at::MemoryFormat)
-      const override {
-    PANIC(is_strides_like);
-  }
-  bool is_non_overlapping_and_dense(const TensorImpl* self) const override {
-    PANIC(is_non_overlapping_and_dense);
-  }
-  c10::Device device(const TensorImpl* self) const override {
-    PANIC(device);
-  }
-  int64_t dim(const TensorImpl* self) const override {
-    PANIC(dim);
-  }
-  c10::IntArrayRef strides(const TensorImpl* self) const override {
-    PANIC(strides);
-  }
-  c10::IntArrayRef sizes(const TensorImpl* self) const override {
-    PANIC(sizes);
-  }
-  c10::SymIntArrayRef sym_sizes(const TensorImpl* self) const override {
-    PANIC(sym_sizes);
-  }
-  c10::Layout layout(const TensorImpl* self) const override {
-    PANIC(layout);
-  }
-  c10::SymInt sym_numel(const TensorImpl* self) const override {
-    PANIC(sym_numel);
-  }
-  c10::SymIntArrayRef sym_strides(const TensorImpl* self) const override {
-    PANIC(sym_strides);
-  }
-  c10::SymInt sym_storage_offset(const TensorImpl* self) const override {
-    PANIC(sym_storage_offset);
-  }
-
-  // Just swallow the event, don't do anything
-  void trace_gpu_event_creation(c10::DeviceType device_type, uintptr_t event) const override {}
-  void trace_gpu_event_deletion(c10::DeviceType device_type, uintptr_t event) const override {}
-  void trace_gpu_event_record(c10::DeviceType device_type, uintptr_t event, uintptr_t stream)
-      const override {}
-  void trace_gpu_event_wait(c10::DeviceType device_type, uintptr_t event, uintptr_t stream) const override {}
-  void trace_gpu_memory_allocation(c10::DeviceType device_type, uintptr_t ptr) const override {}
-  void trace_gpu_memory_deallocation(c10::DeviceType device_type, uintptr_t ptr) const override {}
-  void trace_gpu_stream_creation(c10::DeviceType device_type, uintptr_t stream) const override {}
-  void trace_gpu_device_synchronization(c10::DeviceType device_type) const override {}
-  void trace_gpu_stream_synchronization(c10::DeviceType device_type, uintptr_t stream) const override {}
-  void trace_gpu_event_synchronization(c10::DeviceType device_type, uintptr_t event) const override {}
-
-
-  void incref(PyObject* pyobj) const override {}
-  void reportErrorCallback(PyObject* callback, DispatchKey key) const override {}
-  void python_op_registration_trampoline(const c10::OperatorHandle& op,
-      c10::DispatchKey,
-      c10::DispatchKeySet keyset,
-      torch::jit::Stack* stack,
-      bool with_keyset,
-      bool with_op) const override {}
-  void throw_abstract_impl_not_imported_error(std::string opname,
-      const char* pymodule,
-      const char* context) const override {}
-  int64_t numel(const TensorImpl* self) const override {
-    return self->numel();
-  }
-  void reset_backward_hooks(const TensorImpl* self) const override {}
-  
-};
-
-} // namespace impl
-} // namespace c10
-
-c10::impl::NoopPyInterpreterVTable* lantern_vtable;
-c10::impl::PyInterpreter lantern_interpreter(lantern_vtable);
-
+// Keep the historical C API names for the R wrapper identity cache.
 void _lantern_tensor_set_pyobj(void *x, void *ptr) {
   LANTERN_FUNCTION_START
-  PyObject *ptr_ = reinterpret_cast<PyObject *>(ptr);
   auto t = from_raw::Tensor(x);
-  t.unsafeGetTensorImpl()->pyobj_slot()->init_pyobj(
-      nullptr, ptr_,
-      c10::impl::PyInterpreterStatus::DEFINITELY_UNINITIALIZED);
+  const std::lock_guard<std::mutex> lock(r_tensor_objects_mutex);
+  if (ptr) {
+    r_tensor_objects[t.unsafeGetTensorImpl()] = ptr;
+  } else {
+    r_tensor_objects.erase(t.unsafeGetTensorImpl());
+  }
   LANTERN_FUNCTION_END_VOID
 }
 
 void *_lantern_tensor_get_pyobj(void *x) {
   LANTERN_FUNCTION_START
   auto t = from_raw::Tensor(x);
-  auto pyobj = (void*) t.unsafeGetTensorImpl()->pyobj_slot()->_unchecked_untagged_pyobj();
-  return pyobj;
+  const std::lock_guard<std::mutex> lock(r_tensor_objects_mutex);
+  auto found = r_tensor_objects.find(t.unsafeGetTensorImpl());
+  return found == r_tensor_objects.end() ? nullptr : found->second;
   LANTERN_FUNCTION_END
 }
 

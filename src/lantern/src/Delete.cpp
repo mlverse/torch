@@ -119,24 +119,6 @@ void _lantern_Generator_delete(void *x) {
   LANTERN_FUNCTION_END_VOID
 }
 
-void _lantern_Dimname_delete(void *x) {
-  LANTERN_FUNCTION_START
-  lantern_delete<self_contained::Dimname>(x);
-  LANTERN_FUNCTION_END_VOID
-}
-
-void _lantern_DimnameList_delete(void *x) {
-  LANTERN_FUNCTION_START
-  lantern_delete<self_contained::DimnameList>(x);
-  LANTERN_FUNCTION_END_VOID
-}
-
-void _lantern_optional_dimname_list_delete(void *x) {
-  LANTERN_FUNCTION_START
-  lantern_delete<self_contained::optional::DimnameList>(x);
-  LANTERN_FUNCTION_END_VOID
-}
-
 void _lantern_optional_generator_delete(void *x) {
   LANTERN_FUNCTION_START
   lantern_delete<self_contained::optional::Generator>(x);

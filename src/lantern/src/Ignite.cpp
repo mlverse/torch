@@ -12,6 +12,25 @@ using optim_adamw = torch::optim::AdamW*;
 using optim_rmsprop = torch::optim::RMSprop*;
 using optim_sgd = torch::optim::SGD*;
 
+namespace {
+
+template <typename Options>
+void add_param_group_with_resolved_options(torch::optim::Optimizer& optim,
+                                          const torch::TensorList& params,
+                                          const Options& options) {
+  auto group = torch::optim::OptimizerParamGroup(
+      params.vec(), std::make_unique<Options>(options));
+  optim.add_param_group(group);
+
+  // R has already resolved every option, including explicit FALSE/zero/default
+  // values. LibTorch's constructor-default comparison would otherwise treat
+  // those values as unset and inherit options from the optimizer's first group.
+  // Keep add_param_group's validation, then restore the complete R options.
+  optim.param_groups().back().set_options(std::make_unique<Options>(options));
+}
+
+}  // namespace
+
 // functions that are common to all optimizers
 
 void* _ignite_optim_get_param_groups(void* opt) {
@@ -77,9 +96,7 @@ void _ignite_adagrad_add_param_group(void* optim, void* params, adagrad_options 
   auto params_ = from_raw::TensorList(params);
   auto options_ = _ignite_adagrad_options(options.lr, options.lr_decay, options.weight_decay, options.eps, options.initial_accumulator_value);
 
-  auto options_ptr = std::make_unique<torch::optim::AdagradOptions>(options_);
-  auto group = torch::optim::OptimizerParamGroup(params_.vec(), std::move(options_ptr));
-  optim_->add_param_group(group);
+  add_param_group_with_resolved_options(*optim_, params_, options_);
 }
 
 adagrad_options _ignite_adagrad_get_param_group_options(void* groups, int i) {
@@ -162,9 +179,7 @@ void _ignite_adam_add_param_group(void* optim, void* params, adam_options option
   auto optim_ = reinterpret_cast<torch::optim::Adam*>(optim);
   auto params_ = from_raw::TensorList(params);
   auto options_ = _ignite_adam_options(options.lr, options.betas[0], options.betas[1], options.eps, options.weight_decay, options.amsgrad);
-  auto options_ptr = std::make_unique<torch::optim::AdamOptions>(options_); 
-  auto group = torch::optim::OptimizerParamGroup(params_.vec(), std::move(options_ptr));
-  optim_->add_param_group(group);
+  add_param_group_with_resolved_options(*optim_, params_, options_);
 }
 
 adam_options _ignite_adam_get_param_group_options(void* groups, int i) {
@@ -259,12 +274,7 @@ void _ignite_adamw_add_param_group(void* optim, void* params, adamw_options opti
   auto optim_ = reinterpret_cast<torch::optim::AdamW*>(optim);
   auto params_ = from_raw::TensorList(params);
   auto options_ = _ignite_adamw_options(options.lr, options.betas[0], options.betas[1], options.eps, options.weight_decay, options.amsgrad);
-  // need to create an OptimizerParamGroup that is then added
-  // create a std::unique_ptr for the options
-  // create unique ptr for options
-  auto options_ptr = std::make_unique<torch::optim::AdamWOptions>(options_);
-  auto group = torch::optim::OptimizerParamGroup(params_.vec(), std::move(options_ptr));
-  optim_->add_param_group(group);
+  add_param_group_with_resolved_options(*optim_, params_, options_);
 }
 
 adamw_options _ignite_adamw_get_param_group_options(void* groups, int i) {
@@ -384,9 +394,7 @@ void _ignite_rmsprop_add_param_group(void* optim, void* params, rmsprop_options 
   auto optim_ = reinterpret_cast<torch::optim::RMSprop*>(optim);
   auto params_ = from_raw::TensorList(params);
   auto options_ = _ignite_rmsprop_options(options.lr, options.alpha, options.eps, options.weight_decay, options.momentum, options.centered);
-  auto options_ptr = std::make_unique<torch::optim::RMSpropOptions>(options_);
-  auto group = torch::optim::OptimizerParamGroup(params_.vec(), std::move(options_ptr));
-  optim_->add_param_group(group);
+  add_param_group_with_resolved_options(*optim_, params_, options_);
 }
 
 rmsprop_options _ignite_rmsprop_get_param_group_options(void* groups, int i) {
@@ -486,9 +494,7 @@ void _ignite_sgd_add_param_group(void* optim, void* params, sgd_options options)
   auto params_ = from_raw::TensorList(params);
   auto options_ = _ignite_sgd_options(options.lr, options.momentum, options.dampening, options.weight_decay, options.nesterov);
 
-  auto options_ptr = std::make_unique<torch::optim::SGDOptions>(options_);
-  auto group = torch::optim::OptimizerParamGroup(params_.vec(), std::move(options_ptr));
-  optim_->add_param_group(group);
+  add_param_group_with_resolved_options(*optim_, params_, options_);
 }
 
 sgd_options _ignite_sgd_get_param_group_options(void* groups, int i) {

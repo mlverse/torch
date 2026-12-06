@@ -5,18 +5,16 @@
 \alias{torch_diagonal}
 \title{Diagonal}
 \usage{
-torch_diagonal(self, outdim, dim1 = 1L, dim2 = 2L, offset = 0L)
+torch_diagonal(self, offset = 0L, dim1 = 1L, dim2 = 2L)
 }
 \arguments{
 \item{self}{(Tensor) the input tensor. Must be at least 2-dimensional.}
 
-\item{outdim}{dimension name if \code{self} is a named tensor.}
+\item{offset}{(int, optional) which diagonal to consider. Default: 0        (main diagonal).}
 
 \item{dim1}{(int, optional) first dimension with respect to which to        take diagonal. Default: 0.}
 
 \item{dim2}{(int, optional) second dimension with respect to which to        take diagonal. Default: 1.}
-
-\item{offset}{(int, optional) which diagonal to consider. Default: 0        (main diagonal).}
 }
 \description{
 Diagonal

@@ -183,28 +183,26 @@ test_that("scatter works", {
   expect_equal_to_tensor(z$scatter_(1, index, 1), expected_out)
 })
 
-test_that("names and has_names", {
+test_that("unnamed tensor queries remain available", {
   x <- torch_randn(2, 2)
-  expect_equal(x$has_names(), FALSE)
+  expect_false(x$has_names())
   expect_null(x$names)
-
-  x <- torch_randn(2, 2, names = c("W", "H"))
-  expect_equal(x$has_names(), TRUE)
-  expect_equal(x$names, c("W", "H"))
 })
 
-test_that("rename works", {
-  x <- torch_randn(2, 2, names = c("W", "H"))
-
-  expect_equal(x$rename(W = "a")$names, c("a", "H"))
-  expect_equal(x$rename(W = "a", H = "b")$names, c("a", "b"))
-  expect_equal(x$rename("a", "b")$names, c("a", "b"))
-  x$rename_(W = "a")
-  expect_equal(x$names, c("a", "H"))
-
+test_that("rename reports removal of named tensors", {
   x <- torch_randn(2, 2)
-  expect_error(x$rename(W = "a"), class = "runtime_error")
-  expect_equal(x$rename("a", "b")$names, c("a", "b"))
+  expect_error(
+    x$rename("W", "H"),
+    "Named tensors are no longer supported",
+    class = "runtime_error"
+  )
+  expect_error(
+    x$rename_(W = "a"),
+    "Named tensors are no longer supported",
+    class = "runtime_error"
+  )
+  expect_tensor_shape(x, c(2, 2))
+  expect_false(x$has_names())
 })
 
 test_that("is_leaf", {
@@ -366,6 +364,31 @@ test_that("tensor identity works as expected", {
   x <- y$abs_()
 
   expect_equal(rlang::obj_address(x), rlang::obj_address(y))
+})
+
+test_that("explicit release clears identity while a saved native tensor survives", {
+  saved <- NULL
+  capture <- autograd_function(
+    forward = function(ctx, input) {
+      ctx$save_for_backward(input)
+      input * 2
+    },
+    backward = function(ctx, grad_output) {
+      saved <<- ctx$saved_variables[[1]]
+      list(input = 2 * grad_output)
+    }
+  )
+  input <- torch_tensor(3, requires_grad = TRUE)
+  old_address <- rlang::obj_address(input)
+  output <- capture(input)
+  torch_tensor_free(input)
+
+  expect_no_error(output$backward())
+  expect_equal_to_r(saved, 3)
+  expect_false(identical(rlang::obj_address(saved), old_address))
+  with_no_grad({
+    expect_identical(saved, saved$abs_())
+  })
 })
 
 test_that("print tensors with grad_fn and requires_grad", {

@@ -1,5 +1,5 @@
 branch <- "main"
-torch_version <- "2.8.0"
+torch_version <- "2.15.0"
 
 #' Install Torch
 #'
@@ -420,13 +420,15 @@ installation_kind <- function() {
   }
 }
 
-supported_cuda_versions_windows <- c("12.6", "12.8", "12.9")
-supported_cuda_versions_linux <- c("12.6", "12.8", "12.9")
+# Keep these in sync with the Lantern and packaging workflow matrices.
+# Upstream also publishes cu134, but we do not build Lantern for it yet.
+supported_cuda_versions_windows <- c("13.2")
+supported_cuda_versions_linux <- c("13.2")
 
 # CUDA version detection priority:
 #
 # 1. TORCH_CUDATOOLKIT env var — explicit cudatoolkit R package selection.
-#    Set to a version (e.g. "12.8") to force that package, or "FALSE" to
+#    Set to a version (e.g. "13.2") to force that package, or "FALSE" to
 #    disable cudatoolkit detection entirely. If CUDA is also set, they must
 #    agree.
 #
@@ -464,6 +466,14 @@ cuda_version <- function() {
 
   # If CUDA is set but no cudatoolkit package matched, return it directly.
   if (nzchar(cuda_env)) {
+    if (cuda_env != "cpu") {
+      supported <- if (is_windows()) {
+        supported_cuda_versions_windows
+      } else {
+        supported_cuda_versions_linux
+      }
+      check_supported_version(cuda_env, supported)
+    }
     installer_message("{.envvar CUDA}={.val {cuda_env}} has been specified.")
     return(cuda_env)
   }
@@ -597,7 +607,9 @@ cuda_version_from_cudatoolkit <- function() {
   }
 
   # CUDA=<version> — look for matching cudatoolkit package
-  if (nzchar(cuda_env) && cuda_env != "cpu") {
+  if (cuda_env == "cpu") return(NULL)
+  if (nzchar(cuda_env)) {
+    check_supported_version(cuda_env, supported)
     pkg <- paste0("cuda", cuda_env)
     if (requireNamespace(pkg, quietly = TRUE)) return(cuda_env)
     return(NULL)

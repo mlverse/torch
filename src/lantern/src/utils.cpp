@@ -105,7 +105,6 @@ void *_lantern_optional_vector_int64_t(int64_t *x, size_t x_size,
     return make_raw::type(from_raw::optional::type(obj).value()); \
   }
 
-LANTERN_OPTIONAL(dimname_list, DimnameList)
 LANTERN_OPTIONAL(generator, Generator)
 LANTERN_OPTIONAL(tensor, Tensor)
 LANTERN_OPTIONAL(double, double_t)

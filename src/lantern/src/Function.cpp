@@ -3,6 +3,7 @@
 #include <c10/core/TensorImpl.h>
 #include <torch/csrc/autograd/functions/accumulate_grad.h>
 #include <torch/torch.h>
+#include <new>
 #include <unordered_set>
 
 #include "Autograd.h"
@@ -29,7 +30,7 @@ namespace autograd {
 
 variable_list LanternFunction::apply(variable_list args, void *forward_,
                                      void *backward_) {
-  std::shared_ptr<LanternNode> node(new LanternNode(), deleteNode);
+  auto node = c10::make_intrusive<LanternNode>();
 
   auto forward = reinterpret_cast<LanternLambdaFunction *>(forward_);
   auto backward = reinterpret_cast<LanternLambdaFunction *>(backward_);
@@ -47,7 +48,7 @@ variable_list LanternFunction::apply(variable_list args, void *forward_,
   bool is_executable =
       GradMode::is_enabled() && any_variable_requires_grad(args);
 
-  auto next_edges = collect_next_edges(args);
+  auto next_edges = is_executable ? collect_next_edges(args) : edge_list();
 
   node->set_ctx_grad_fn(node);
   node->set_next_edges(std::move(next_edges));
@@ -66,18 +67,19 @@ variable_list LanternFunction::apply(variable_list args, void *forward_,
     LANTERN_ERROR_HANDLE
   }
 
-  const std::unordered_set<TensorImpl *> set;
+  // The C++ custom-function API does not support forward-mode AD. Match its
+  // explicit error rather than returning an incorrect Jacobian-vector product.
+  _jvp_fn_t jvp_fn = [](variable_list, variable_list) -> variable_list {
+    TORCH_CHECK(false, "jvp is not implemented for R autograd functions.");
+  };
 
+  c10::intrusive_ptr<Node> attached_node;
   auto wrapped_outputs = _wrap_outputs(
-      args, node->ctx_.get_non_differentiable(), node->ctx_.get_dirty(),
-      to_optional(outputs), is_executable ? node : nullptr,
-      // TODO: not sure what this function should actually do. Seems to be
-      // related to functorch & co. Hopefully it's not used by the currrent
-      // code.
-      [](variable_list x, variable_list y) { return x; },
-      set,
-      [](torch::Tensor x) {return x;}
-    );
+      args, node->ctx_.get_non_differentiable(),
+      node->ctx_.get_and_bump_dirty(), to_optional(outputs),
+      is_executable ? node : nullptr, jvp_fn, {},
+      [](const torch::Tensor &x) { return x.view_as(x); },
+      false, attached_node);
 
   node->output_info_.reserve(wrapped_outputs.size());
   for (auto &output : wrapped_outputs) {
@@ -90,6 +92,9 @@ variable_list LanternFunction::apply(variable_list args, void *forward_,
 
   if (is_executable) {
     node->save_variables_to_ctx();
+    if (attached_node) {
+      fire_node_creation_hooks(attached_node);
+    }
   }
 
   // wrapped_outputs will be a variable_list so, convert it to the correct
@@ -100,6 +105,7 @@ variable_list LanternFunction::apply(variable_list args, void *forward_,
 // The logic here is the same as PyNode::apply, so changes to it should be done
 // in both the places
 variable_list LanternNode::apply(variable_list &&inputs) {
+  std::lock_guard<std::mutex> lock(mutex_);
   at::OptionalDeviceGuard _device_guard;
 
   int num_inputs = inputs.size();
@@ -174,14 +180,26 @@ variable_list LanternNode::apply(variable_list &&inputs) {
 }
 
 void LanternNode::release_variables() {
+  std::lock_guard<std::mutex> lock(mutex_);
   ctx_.saved_variables_.clear();
   ctx_.has_freed_buffers_ = true;
 }
 
+void LanternNode::release_resources() {
+  Node::release_resources();
+  backward_.reset();
+
+  // The context owns a weak reference to this node. Release it when the last
+  // strong reference disappears, even if another weak reference keeps the
+  // node's allocation alive. This follows upstream CppNode's lifecycle.
+  ctx_.~LanternAutogradContext();
+  new (&ctx_) LanternAutogradContext();
+}
+
 void LanternNode::save_variables_to_ctx() { ctx_.save_variables(); }
 
-void LanternNode::set_ctx_grad_fn(const std::shared_ptr<Node> &node) {
-  ctx_.grad_fn_ = node;
+void LanternNode::set_ctx_grad_fn(c10::intrusive_ptr<Node> node) {
+  ctx_.grad_fn_ = std::move(node);
 }
 
 void LanternAutogradContext::save_for_backward(variable_list to_save) {
@@ -235,8 +253,11 @@ void LanternAutogradContext::mark_non_differentiable(
   }
 }
 
-const std::unordered_set<at::TensorImpl *> &LanternAutogradContext::get_dirty()
-    const {
+const std::unordered_set<at::TensorImpl *> &
+LanternAutogradContext::get_and_bump_dirty() const {
+  for (auto *var : dirty_inputs_) {
+    var->bump_version();
+  }
   return dirty_inputs_;
 }
 

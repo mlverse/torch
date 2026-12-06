@@ -1,5 +1,15 @@
 # torch (development version)
 
+- Updated to LibTorch 2.15.0. GPU builds now target CUDA 13.2, and building
+  Lantern from source requires a C++20 compiler and CMake 3.27 or newer.
+- Named tensors are no longer supported, following their removal in LibTorch
+  2.13. Use integer dimension indices instead. Tensor creation still accepts
+  `names = NULL`; supplying dimension names or calling `$rename()` or
+  `$rename_()` now gives an explanatory error. `$has_names()` returns `FALSE`
+  and `$names` returns `NULL`. Native Dimname conversion APIs were removed.
+- `torch_qr()` and `torch_cholesky()`, including their tensor methods and out
+  variants, remain available through compatibility wrappers around the linalg
+  operators. Orthogonal initialization continues to use the supported QR API.
 - Fixed `torch_arange()` dropping the end point when an integer `dtype` was given as a string,
   e.g. `dtype = "long"`. (#1063)
 - The `as_array()` generic and its methods now take `...`, so other packages can define

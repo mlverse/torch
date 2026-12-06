@@ -2,6 +2,11 @@ name: Packaging
 
 on:
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish validated packages to the binary repository.
+        type: boolean
+        default: false
   push:
     branches:
       - cran/*
@@ -24,19 +29,19 @@ jobs:
           - {r_version: 'release', os: macOS, version: cpu-m1, runner: macos-latest}
           
           - {r_version: 'release', os: ubuntu, version: cpu, runner: [self-hosted, linux]}
-          - {r_version: 'release', os: ubuntu, version: cu128, runner: [self-hosted, linux]}
+          - {r_version: 'release', os: ubuntu, version: cu132, runner: [self-hosted, linux]}
           
           - {r_version: 'release', os: windows, version: cpu, runner: windows-2022}
-          - {r_version: 'release', os: windows, version: cu128, runner: windows-2022}
+          - {r_version: 'release', os: windows, version: cu132, runner: windows-2022}
           
         include:
           
-          - config: {version: cu128}
-            cuda: 12.8
-            cuda_patch: 0
+          - config: {version: cu132}
+            cuda: "13.2"
+            cuda_patch: 2
           
           - config: {os: ubuntu}
-            container: ubuntu:20.04
+            container: ubuntu:22.04
             type: 'source'
             r_install_tar: "tar"
             
@@ -68,11 +73,11 @@ jobs:
       - name: Setup cmake
         uses: jwlawson/actions-setup-cmake@v2
         with:
-          cmake-version: "3.25.1"
+          cmake-version: "3.30.5"
 
       - name: Install CUDA
         if: ${{matrix.cuda != ''}}
-        uses: Jimver/cuda-toolkit@v0.2.24
+        uses: Jimver/cuda-toolkit@v0.2.36
         id: cuda-toolkit
         with:
           cuda: "${{matrix.cuda}}.${{matrix.cuda_patch}}"
@@ -99,7 +104,14 @@ jobs:
           cat("pkg_version=", desc::desc_get("Version"), "\n", file = Sys.getenv("GITHUB_OUTPUT"), sep="")
         shell: Rscript {0}
         
+      - name: Upload packages for review
+        uses: actions/upload-artifact@v7
+        with:
+          name: packages-${{ matrix.config.os }}-${{ matrix.config.version }}
+          path: ../binaries
+
       - id: 'upload-s3'
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
         uses: ./.github/actions/upload-dir-to-s3
         with:
           path: "../binaries"

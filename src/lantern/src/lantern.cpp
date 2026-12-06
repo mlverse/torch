@@ -228,54 +228,6 @@ void* _lantern__has_same_storage_numel_tensor_tensor(void* self, void* other)
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_Tensor_rename__tensor_dimnamelist(void* self, void* names)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).rename_(
-        from_raw::optional::DimnameList(names)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_rename_tensor_dimnamelist(void* self, void* names)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).rename(
-        from_raw::optional::DimnameList(names)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_align_to_tensor_dimnamelist(void* self, void* names)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).align_to(
-        from_raw::DimnameList(names)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_align_to_tensor_dimnamelist_intt(void* self, void* order, void* ellipsis_idx)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).align_to(
-        from_raw::DimnameList(order), from_raw::int64_t(ellipsis_idx)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_align_as_tensor_tensor(void* self, void* other)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).align_as(
-        from_raw::Tensor(other)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_align_tensors_tensorlist(void* tensors)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::TensorList(torch::align_tensors(
-        from_raw::TensorList(tensors)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern__assert_async_tensor(void* self)
 {
   LANTERN_FUNCTION_START
@@ -369,14 +321,6 @@ void* _lantern__make_dep_token_tensoroptions_memoryformat(void* options, void* m
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::_make_dep_token(
         from_raw::TensorOptions(options), from_raw::optional::MemoryFormat(memory_format)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_refine_names_tensor_dimnamelist(void* self, void* names)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).refine_names(
-        from_raw::DimnameList(names)));
   LANTERN_FUNCTION_END
 }
 
@@ -1292,30 +1236,6 @@ void* _lantern_all_out_tensor_tensor_intarrayref_bool(void* out, void* self, voi
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_all_tensor_dimname_bool(void* self, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::all(
-        from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_all_tensor_dimname_bool(void* self, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).all(
-        from_raw::Dimname(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_all_out_tensor_tensor_dimname_bool(void* out, void* self, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::all_out(
-        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_allclose_tensor_tensor_double_double_bool(void* self, void* other, void* rtol, void* atol, void* equal_nan)
 {
   LANTERN_FUNCTION_START
@@ -1377,30 +1297,6 @@ void* _lantern_any_out_tensor_tensor_intarrayref_bool(void* out, void* self, voi
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::any_out(
         from_raw::Tensor(out), from_raw::Tensor(self), from_raw::optional::IntArrayRef(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_any_tensor_dimname_bool(void* self, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::any(
-        from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_any_tensor_dimname_bool(void* self, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).any(
-        from_raw::Dimname(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_any_out_tensor_tensor_dimname_bool(void* out, void* self, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::any_out(
-        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::bool_t(keepdim)));
   LANTERN_FUNCTION_END
 }
 
@@ -2540,22 +2436,6 @@ void* _lantern_cat_out_tensor_constitensorlistref_intt(void* out, void* tensors,
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_cat_tensorlist_dimname(void* tensors, void* dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::cat(
-        from_raw::TensorList(tensors), from_raw::Dimname(dim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_cat_out_tensor_tensorlist_dimname(void* out, void* tensors, void* dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::cat_out(
-        from_raw::Tensor(out), from_raw::TensorList(tensors), from_raw::Dimname(dim)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_concat_tensorlist_intt(void* tensors, void* dim)
 {
   LANTERN_FUNCTION_START
@@ -2572,22 +2452,6 @@ void* _lantern_concat_out_tensor_tensorlist_intt(void* out, void* tensors, void*
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_concat_tensorlist_dimname(void* tensors, void* dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::concat(
-        from_raw::TensorList(tensors), from_raw::Dimname(dim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_concat_out_tensor_tensorlist_dimname(void* out, void* tensors, void* dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::concat_out(
-        from_raw::Tensor(out), from_raw::TensorList(tensors), from_raw::Dimname(dim)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_concatenate_tensorlist_intt(void* tensors, void* dim)
 {
   LANTERN_FUNCTION_START
@@ -2601,22 +2465,6 @@ void* _lantern_concatenate_out_tensor_tensorlist_intt(void* out, void* tensors, 
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::concatenate_out(
         from_raw::Tensor(out), from_raw::TensorList(tensors), from_raw::int64_t(dim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_concatenate_tensorlist_dimname(void* tensors, void* dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::concatenate(
-        from_raw::TensorList(tensors), from_raw::Dimname(dim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_concatenate_out_tensor_tensorlist_dimname(void* out, void* tensors, void* dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::concatenate_out(
-        from_raw::Tensor(out), from_raw::TensorList(tensors), from_raw::Dimname(dim)));
   LANTERN_FUNCTION_END
 }
 
@@ -3500,6 +3348,14 @@ void* _lantern_cudnn_batch_norm_tensor_tensor_tensor_tensor_tensor_bool_double_d
   LANTERN_FUNCTION_END
 }
 
+void* _lantern_cudnn_batch_norm_out_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_bool_double_double(void* out0, void* out1, void* out2, void* out3, void* input, void* weight, void* bias, void* running_mean, void* running_var, void* training, void* exponential_average_factor, void* epsilon)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::tuple(torch::cudnn_batch_norm_out(
+        from_raw::Tensor(out0), from_raw::Tensor(out1), from_raw::Tensor(out2), from_raw::Tensor(out3), from_raw::Tensor(input), from_raw::Tensor(weight), from_raw::optional::Tensor(bias), from_raw::optional::Tensor(running_mean), from_raw::optional::Tensor(running_var), from_raw::bool_t(training), from_raw::double_t(exponential_average_factor), from_raw::double_t(epsilon)));
+  LANTERN_FUNCTION_END
+}
+
 void* _lantern_cudnn_batch_norm_backward_tensor_tensor_tensor_tensor_tensor_tensor_tensor_double_tensor(void* input, void* grad_output, void* weight, void* running_mean, void* running_var, void* save_mean, void* save_var, void* epsilon, void* reserveSpace)
 {
   LANTERN_FUNCTION_START
@@ -3604,30 +3460,6 @@ void* _lantern_cummax_out_tensor_tensor_tensor_intt(void* values, void* indices,
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_cummax_tensor_dimname(void* self, void* dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(torch::cummax(
-        from_raw::Tensor(self), from_raw::Dimname(dim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_cummax_tensor_dimname(void* self, void* dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(from_raw::Tensor(self).cummax(
-        from_raw::Dimname(dim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_cummax_out_tensor_tensor_tensor_dimname(void* values, void* indices, void* self, void* dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(torch::cummax_out(
-        from_raw::Tensor(values), from_raw::Tensor(indices), from_raw::Tensor(self), from_raw::Dimname(dim)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern__cummax_helper_tensor_tensor_tensor_intt(void* self, void* values, void* indices, void* dim)
 {
   LANTERN_FUNCTION_START
@@ -3657,30 +3489,6 @@ void* _lantern_cummin_out_tensor_tensor_tensor_intt(void* values, void* indices,
   LANTERN_FUNCTION_START
     return make_raw::tuple(torch::cummin_out(
         from_raw::Tensor(values), from_raw::Tensor(indices), from_raw::Tensor(self), from_raw::int64_t(dim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_cummin_tensor_dimname(void* self, void* dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(torch::cummin(
-        from_raw::Tensor(self), from_raw::Dimname(dim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_cummin_tensor_dimname(void* self, void* dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(from_raw::Tensor(self).cummin(
-        from_raw::Dimname(dim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_cummin_out_tensor_tensor_tensor_dimname(void* values, void* indices, void* self, void* dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(torch::cummin_out(
-        from_raw::Tensor(values), from_raw::Tensor(indices), from_raw::Tensor(self), from_raw::Dimname(dim)));
   LANTERN_FUNCTION_END
 }
 
@@ -3732,38 +3540,6 @@ void* _lantern_cumprod_out_tensor_tensor_intt_scalartype(void* out, void* self, 
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_cumprod_tensor_dimname_scalartype(void* self, void* dim, void* dtype)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::cumprod(
-        from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::optional::ScalarType(dtype)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_cumprod_tensor_dimname_scalartype(void* self, void* dim, void* dtype)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).cumprod(
-        from_raw::Dimname(dim), from_raw::optional::ScalarType(dtype)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_cumprod__tensor_dimname_scalartype(void* self, void* dim, void* dtype)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).cumprod_(
-        from_raw::Dimname(dim), from_raw::optional::ScalarType(dtype)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_cumprod_out_tensor_tensor_dimname_scalartype(void* out, void* self, void* dim, void* dtype)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::cumprod_out(
-        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::optional::ScalarType(dtype)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_cumprod_backward_tensor_tensor_intt_tensor(void* grad, void* input, void* dim, void* output)
 {
   LANTERN_FUNCTION_START
@@ -3801,38 +3577,6 @@ void* _lantern_cumsum_out_tensor_tensor_intt_scalartype(void* out, void* self, v
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::cumsum_out(
         from_raw::Tensor(out), from_raw::Tensor(self), from_raw::int64_t(dim), from_raw::optional::ScalarType(dtype)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_cumsum_tensor_dimname_scalartype(void* self, void* dim, void* dtype)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::cumsum(
-        from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::optional::ScalarType(dtype)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_cumsum_tensor_dimname_scalartype(void* self, void* dim, void* dtype)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).cumsum(
-        from_raw::Dimname(dim), from_raw::optional::ScalarType(dtype)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_cumsum__tensor_dimname_scalartype(void* self, void* dim, void* dtype)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).cumsum_(
-        from_raw::Dimname(dim), from_raw::optional::ScalarType(dtype)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_cumsum_out_tensor_tensor_dimname_scalartype(void* out, void* self, void* dim, void* dtype)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::cumsum_out(
-        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::optional::ScalarType(dtype)));
   LANTERN_FUNCTION_END
 }
 
@@ -3953,22 +3697,6 @@ void* _lantern_linalg_diagonal_tensor_intt_intt_intt(void* A, void* offset, void
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::linalg_diagonal(
         from_raw::Tensor(A), from_raw::int64_t(offset), from_raw::int64_t(dim1), from_raw::int64_t(dim2)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_diagonal_tensor_dimname_dimname_dimname_intt(void* self, void* outdim, void* dim1, void* dim2, void* offset)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::diagonal(
-        from_raw::Tensor(self), from_raw::Dimname(outdim), from_raw::Dimname(dim1), from_raw::Dimname(dim2), from_raw::int64_t(offset)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_diagonal_tensor_dimname_dimname_dimname_intt(void* self, void* outdim, void* dim1, void* dim2, void* offset)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).diagonal(
-        from_raw::Dimname(outdim), from_raw::Dimname(dim1), from_raw::Dimname(dim2), from_raw::int64_t(offset)));
   LANTERN_FUNCTION_END
 }
 
@@ -4548,14 +4276,6 @@ void* _lantern__embedding_bag_per_sample_weights_backward_tensor_tensor_tensor_t
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_empty_intarrayref_dimnamelist_tensoroptions_memoryformat(void* size, void* names, void* options, void* memory_format)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::empty(
-        from_raw::IntArrayRef(size), from_raw::optional::DimnameList(names), from_raw::TensorOptions(options), from_raw::optional::MemoryFormat(memory_format)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_empty_intarrayref_tensoroptions_memoryformat(void* size, void* options, void* memory_format)
 {
   LANTERN_FUNCTION_START
@@ -4940,54 +4660,6 @@ void* _lantern_Tensor_flatten_tensor_intt_intt(void* self, void* start_dim, void
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_flatten_tensor_intt_intt_dimname(void* self, void* start_dim, void* end_dim, void* out_dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::flatten(
-        from_raw::Tensor(self), from_raw::int64_t(start_dim), from_raw::int64_t(end_dim), from_raw::Dimname(out_dim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_flatten_tensor_intt_intt_dimname(void* self, void* start_dim, void* end_dim, void* out_dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).flatten(
-        from_raw::int64_t(start_dim), from_raw::int64_t(end_dim), from_raw::Dimname(out_dim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_flatten_tensor_dimname_dimname_dimname(void* self, void* start_dim, void* end_dim, void* out_dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::flatten(
-        from_raw::Tensor(self), from_raw::Dimname(start_dim), from_raw::Dimname(end_dim), from_raw::Dimname(out_dim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_flatten_tensor_dimname_dimname_dimname(void* self, void* start_dim, void* end_dim, void* out_dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).flatten(
-        from_raw::Dimname(start_dim), from_raw::Dimname(end_dim), from_raw::Dimname(out_dim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_flatten_tensor_dimnamelist_dimname(void* self, void* dims, void* out_dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::flatten(
-        from_raw::Tensor(self), from_raw::DimnameList(dims), from_raw::Dimname(out_dim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_flatten_tensor_dimnamelist_dimname(void* self, void* dims, void* out_dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).flatten(
-        from_raw::DimnameList(dims), from_raw::Dimname(out_dim)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_unflatten_tensor_intt_intarrayref(void* self, void* dim, void* sizes)
 {
   LANTERN_FUNCTION_START
@@ -5001,22 +4673,6 @@ void* _lantern_Tensor_unflatten_tensor_intt_intarrayref(void* self, void* dim, v
   LANTERN_FUNCTION_START
     return make_raw::Tensor(from_raw::Tensor(self).unflatten(
         from_raw::int64_t(dim), from_raw::IntArrayRef(sizes)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_unflatten_tensor_dimname_intarrayref_dimnamelist(void* self, void* dim, void* sizes, void* names)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::unflatten(
-        from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::IntArrayRef(sizes), from_raw::DimnameList(names)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_unflatten_tensor_dimname_intarrayref_dimnamelist(void* self, void* dim, void* sizes, void* names)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).unflatten(
-        from_raw::Dimname(dim), from_raw::IntArrayRef(sizes), from_raw::DimnameList(names)));
   LANTERN_FUNCTION_END
 }
 
@@ -5201,14 +4857,6 @@ void* _lantern_frac_out_tensor_tensor(void* out, void* self)
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::frac_out(
         from_raw::Tensor(out), from_raw::Tensor(self)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_full_intarrayref_scalar_dimnamelist_tensoroptions(void* size, void* fill_value, void* names, void* options)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::full(
-        from_raw::IntArrayRef(size), from_raw::Scalar(fill_value), from_raw::optional::DimnameList(names), from_raw::TensorOptions(options)));
   LANTERN_FUNCTION_END
 }
 
@@ -5652,30 +5300,6 @@ void* _lantern_Tensor_index_copy_tensor_intt_tensor_tensor(void* self, void* dim
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_Tensor_index_copy__tensor_dimname_tensor_tensor(void* self, void* dim, void* index, void* source)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).index_copy_(
-        from_raw::Dimname(dim), from_raw::Tensor(index), from_raw::Tensor(source)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_index_copy_tensor_dimname_tensor_tensor(void* self, void* dim, void* index, void* source)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::index_copy(
-        from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::Tensor(index), from_raw::Tensor(source)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_index_copy_tensor_dimname_tensor_tensor(void* self, void* dim, void* index, void* source)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).index_copy(
-        from_raw::Dimname(dim), from_raw::Tensor(index), from_raw::Tensor(source)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_index_put__tensor_constcliststdoptionaltensor_tensor_bool(void* self, void* indices, void* values, void* accumulate)
 {
   LANTERN_FUNCTION_START
@@ -5988,6 +5612,54 @@ void* _lantern_Tensor_is_inference_tensor(void* self)
   LANTERN_FUNCTION_END
 }
 
+void* _lantern_Tensor_numel_tensor(void* self)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::int64_t(from_raw::Tensor(self).numel(
+        ));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern_Tensor_dim_tensor(void* self)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::int64_t(from_raw::Tensor(self).dim(
+        ));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern_Tensor_get_device_tensor(void* self)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::int64_t(from_raw::Tensor(self).get_device(
+        ));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern_Tensor_storage_offset_tensor(void* self)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::int64_t(from_raw::Tensor(self).storage_offset(
+        ));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern_Tensor_is_contiguous_tensor(void* self)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::bool_t(from_raw::Tensor(self).is_contiguous(
+        ));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern_Tensor_is_contiguous_tensor_memoryformat(void* self, void* memory_format)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::bool_t(from_raw::Tensor(self).is_contiguous(
+        from_raw::MemoryFormat(memory_format)));
+  LANTERN_FUNCTION_END
+}
+
 void* _lantern_kl_div_tensor_tensor_intt_bool(void* self, void* target, void* reduction, void* log_target)
 {
   LANTERN_FUNCTION_START
@@ -6044,30 +5716,6 @@ void* _lantern_kthvalue_out_tensor_tensor_tensor_intt_intt_bool(void* values, vo
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_kthvalue_tensor_intt_dimname_bool(void* self, void* k, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(torch::kthvalue(
-        from_raw::Tensor(self), from_raw::int64_t(k), from_raw::Dimname(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_kthvalue_tensor_intt_dimname_bool(void* self, void* k, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(from_raw::Tensor(self).kthvalue(
-        from_raw::int64_t(k), from_raw::Dimname(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_kthvalue_out_tensor_tensor_tensor_intt_dimname_bool(void* values, void* indices, void* self, void* k, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(torch::kthvalue_out(
-        from_raw::Tensor(values), from_raw::Tensor(indices), from_raw::Tensor(self), from_raw::int64_t(k), from_raw::Dimname(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_layer_norm_tensor_intarrayref_tensor_tensor_double_bool(void* input, void* normalized_shape, void* weight, void* bias, void* eps, void* cudnn_enable)
 {
   LANTERN_FUNCTION_START
@@ -6100,11 +5748,19 @@ void* _lantern_rms_norm_tensor_intarrayref_tensor_double(void* input, void* norm
   LANTERN_FUNCTION_END
 }
 
-void* _lantern__fused_rms_norm_tensor_intt_tensor_double(void* input, void* normalized_shape_ndim, void* weight, void* eps)
+void* _lantern__fused_rms_norm_tensor_intarrayref_tensor_double(void* input, void* normalized_shape, void* weight, void* eps)
 {
   LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::_fused_rms_norm(
-        from_raw::Tensor(input), from_raw::int64_t(normalized_shape_ndim), from_raw::Tensor(weight), from_raw::double_t(eps)));
+    return make_raw::tuple(torch::_fused_rms_norm(
+        from_raw::Tensor(input), from_raw::IntArrayRef(normalized_shape), from_raw::optional::Tensor(weight), from_raw::optional::double_t(eps)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__fused_rms_norm_backward_tensor_tensor_intarrayref_tensor_tensor_stdarraybool(void* grad_out, void* input, void* normalized_shape, void* rstd, void* weight, void* output_mask)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::tuple(torch::_fused_rms_norm_backward(
+        from_raw::Tensor(grad_out), from_raw::Tensor(input), from_raw::IntArrayRef(normalized_shape), from_raw::Tensor(rstd), from_raw::optional::Tensor(weight), from_raw::vector::bool_t(output_mask)));
   LANTERN_FUNCTION_END
 }
 
@@ -6336,7 +5992,15 @@ void* _lantern_fbgemm_linear_fp16_weight_fp32_activation_tensor_tensor_tensor(vo
 {
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::fbgemm_linear_fp16_weight_fp32_activation(
-        from_raw::Tensor(input), from_raw::Tensor(packed_weight), from_raw::Tensor(bias)));
+        from_raw::Tensor(input), from_raw::Tensor(packed_weight), from_raw::optional::Tensor(bias)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern_fbgemm_linear_fp16_weight_fp32_activation_tensor_tensor_tensor_tensor(void* input, void* packed_weight, void* bias, void* output)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::fbgemm_linear_fp16_weight_fp32_activation(
+        from_raw::Tensor(input), from_raw::Tensor(packed_weight), from_raw::optional::Tensor(bias), from_raw::Tensor(output)));
   LANTERN_FUNCTION_END
 }
 
@@ -6345,6 +6009,14 @@ void* _lantern_fbgemm_linear_fp16_weight_tensor_tensor_tensor(void* input, void*
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::fbgemm_linear_fp16_weight(
         from_raw::Tensor(input), from_raw::Tensor(packed_weight), from_raw::Tensor(bias)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern_fbgemm_linear_fp16_weight_tensor_tensor_tensor_tensor(void* input, void* packed_weight, void* bias, void* output)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::fbgemm_linear_fp16_weight(
+        from_raw::Tensor(input), from_raw::Tensor(packed_weight), from_raw::Tensor(bias), from_raw::Tensor(output)));
   LANTERN_FUNCTION_END
 }
 
@@ -6860,22 +6532,6 @@ void* _lantern_log_softmax_out_tensor_tensor_intt_scalartype(void* out, void* se
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_log_softmax_tensor_dimname_scalartype(void* self, void* dim, void* dtype)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::log_softmax(
-        from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::optional::ScalarType(dtype)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_log_softmax_tensor_dimname_scalartype(void* self, void* dim, void* dtype)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).log_softmax(
-        from_raw::Dimname(dim), from_raw::optional::ScalarType(dtype)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern__log_softmax_tensor_intt_bool(void* self, void* dim, void* half_to_float)
 {
   LANTERN_FUNCTION_START
@@ -6948,30 +6604,6 @@ void* _lantern_logcumsumexp_out_tensor_tensor_intt(void* out, void* self, void* 
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_logcumsumexp_tensor_dimname(void* self, void* dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::logcumsumexp(
-        from_raw::Tensor(self), from_raw::Dimname(dim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_logcumsumexp_tensor_dimname(void* self, void* dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).logcumsumexp(
-        from_raw::Dimname(dim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_logcumsumexp_out_tensor_tensor_dimname(void* out, void* self, void* dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::logcumsumexp_out(
-        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::Dimname(dim)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_logsumexp_tensor_intarrayref_bool(void* self, void* dim, void* keepdim)
 {
   LANTERN_FUNCTION_START
@@ -6993,30 +6625,6 @@ void* _lantern_logsumexp_out_tensor_tensor_intarrayref_bool(void* out, void* sel
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::logsumexp_out(
         from_raw::Tensor(out), from_raw::Tensor(self), from_raw::IntArrayRef(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_logsumexp_tensor_dimnamelist_bool(void* self, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::logsumexp(
-        from_raw::Tensor(self), from_raw::DimnameList(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_logsumexp_tensor_dimnamelist_bool(void* self, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).logsumexp(
-        from_raw::DimnameList(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_logsumexp_out_tensor_tensor_dimnamelist_bool(void* out, void* self, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::logsumexp_out(
-        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::DimnameList(dim), from_raw::bool_t(keepdim)));
   LANTERN_FUNCTION_END
 }
 
@@ -7185,30 +6793,6 @@ void* _lantern_max_out_tensor_tensor_tensor_intt_bool(void* max, void* max_value
   LANTERN_FUNCTION_START
     return make_raw::tuple(torch::max_out(
         from_raw::Tensor(max), from_raw::Tensor(max_values), from_raw::Tensor(self), from_raw::int64_t(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_max_tensor_dimname_bool(void* self, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(torch::max(
-        from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_max_tensor_dimname_bool(void* self, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(from_raw::Tensor(self).max(
-        from_raw::Dimname(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_max_out_tensor_tensor_tensor_dimname_bool(void* max, void* max_values, void* self, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(torch::max_out(
-        from_raw::Tensor(max), from_raw::Tensor(max_values), from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::bool_t(keepdim)));
   LANTERN_FUNCTION_END
 }
 
@@ -7388,30 +6972,6 @@ void* _lantern_mean_out_tensor_tensor_intarrayref_bool_scalartype(void* out, voi
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_mean_tensor_dimnamelist_bool_scalartype(void* self, void* dim, void* keepdim, void* dtype)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::mean(
-        from_raw::Tensor(self), from_raw::DimnameList(dim), from_raw::bool_t(keepdim), from_raw::optional::ScalarType(dtype)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_mean_tensor_dimnamelist_bool_scalartype(void* self, void* dim, void* keepdim, void* dtype)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).mean(
-        from_raw::DimnameList(dim), from_raw::bool_t(keepdim), from_raw::optional::ScalarType(dtype)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_mean_out_tensor_tensor_dimnamelist_bool_scalartype(void* out, void* self, void* dim, void* keepdim, void* dtype)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::mean_out(
-        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::DimnameList(dim), from_raw::bool_t(keepdim), from_raw::optional::ScalarType(dtype)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_nanmean_tensor_intarrayref_bool_scalartype(void* self, void* dim, void* keepdim, void* dtype)
 {
   LANTERN_FUNCTION_START
@@ -7476,30 +7036,6 @@ void* _lantern_median_out_tensor_tensor_tensor_intt_bool(void* values, void* ind
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_median_tensor_dimname_bool(void* self, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(torch::median(
-        from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_median_tensor_dimname_bool(void* self, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(from_raw::Tensor(self).median(
-        from_raw::Dimname(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_median_out_tensor_tensor_tensor_dimname_bool(void* values, void* indices, void* self, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(torch::median_out(
-        from_raw::Tensor(values), from_raw::Tensor(indices), from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_nanmedian_tensor(void* self)
 {
   LANTERN_FUNCTION_START
@@ -7540,30 +7076,6 @@ void* _lantern_nanmedian_out_tensor_tensor_tensor_intt_bool(void* values, void* 
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_nanmedian_tensor_dimname_bool(void* self, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(torch::nanmedian(
-        from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_nanmedian_tensor_dimname_bool(void* self, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(from_raw::Tensor(self).nanmedian(
-        from_raw::Dimname(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_nanmedian_out_tensor_tensor_tensor_dimname_bool(void* values, void* indices, void* self, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(torch::nanmedian_out(
-        from_raw::Tensor(values), from_raw::Tensor(indices), from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_min_tensor_intt_bool(void* self, void* dim, void* keepdim)
 {
   LANTERN_FUNCTION_START
@@ -7585,30 +7097,6 @@ void* _lantern_min_out_tensor_tensor_tensor_intt_bool(void* min, void* min_indic
   LANTERN_FUNCTION_START
     return make_raw::tuple(torch::min_out(
         from_raw::Tensor(min), from_raw::Tensor(min_indices), from_raw::Tensor(self), from_raw::int64_t(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_min_tensor_dimname_bool(void* self, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(torch::min(
-        from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_min_tensor_dimname_bool(void* self, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(from_raw::Tensor(self).min(
-        from_raw::Dimname(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_min_out_tensor_tensor_tensor_dimname_bool(void* min, void* min_indices, void* self, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(torch::min_out(
-        from_raw::Tensor(min), from_raw::Tensor(min_indices), from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::bool_t(keepdim)));
   LANTERN_FUNCTION_END
 }
 
@@ -7745,6 +7233,38 @@ void* _lantern_miopen_rnn_backward_tensor_tensorlist_intt_tensor_tensor_tensor_t
   LANTERN_FUNCTION_START
     return make_raw::tuple(torch::miopen_rnn_backward(
         from_raw::Tensor(input), from_raw::TensorList(weight), from_raw::int64_t(weight_stride0), from_raw::Tensor(weight_buf), from_raw::Tensor(hx), from_raw::optional::Tensor(cx), from_raw::Tensor(output), from_raw::optional::Tensor(grad_output), from_raw::optional::Tensor(grad_hy), from_raw::optional::Tensor(grad_cy), from_raw::int64_t(mode), from_raw::int64_t(hidden_size), from_raw::int64_t(num_layers), from_raw::bool_t(batch_first), from_raw::double_t(dropout), from_raw::bool_t(train), from_raw::bool_t(bidirectional), from_raw::IntArrayRef(batch_sizes), from_raw::optional::Tensor(dropout_state), from_raw::Tensor(reserve), from_raw::vector::bool_t(output_mask)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__use_miopen_ctc_loss_tensor_tensor_intarrayref_intarrayref_intt(void* log_probs, void* targets, void* input_lengths, void* target_lengths, void* blank)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::bool_t(torch::_use_miopen_ctc_loss(
+        from_raw::Tensor(log_probs), from_raw::Tensor(targets), from_raw::IntArrayRef(input_lengths), from_raw::IntArrayRef(target_lengths), from_raw::int64_t(blank)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__use_miopen_ctc_loss_tensor_tensor_tensor_tensor_intt(void* log_probs, void* targets, void* input_lengths, void* target_lengths, void* blank)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::bool_t(torch::_use_miopen_ctc_loss(
+        from_raw::Tensor(log_probs), from_raw::Tensor(targets), from_raw::Tensor(input_lengths), from_raw::Tensor(target_lengths), from_raw::int64_t(blank)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern_miopen_ctc_loss_tensor_tensor_intarrayref_intarrayref_intt_bool_bool(void* log_probs, void* targets, void* input_lengths, void* target_lengths, void* blank, void* deterministic, void* zero_infinity)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::tuple(torch::miopen_ctc_loss(
+        from_raw::Tensor(log_probs), from_raw::Tensor(targets), from_raw::IntArrayRef(input_lengths), from_raw::IntArrayRef(target_lengths), from_raw::int64_t(blank), from_raw::bool_t(deterministic), from_raw::bool_t(zero_infinity)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern_miopen_ctc_loss_tensor_tensor_tensor_tensor_intt_bool_bool(void* log_probs, void* targets, void* input_lengths, void* target_lengths, void* blank, void* deterministic, void* zero_infinity)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::tuple(torch::miopen_ctc_loss(
+        from_raw::Tensor(log_probs), from_raw::Tensor(targets), from_raw::Tensor(input_lengths), from_raw::Tensor(target_lengths), from_raw::int64_t(blank), from_raw::bool_t(deterministic), from_raw::bool_t(zero_infinity)));
   LANTERN_FUNCTION_END
 }
 
@@ -7913,30 +7433,6 @@ void* _lantern_mode_out_tensor_tensor_tensor_intt_bool(void* values, void* indic
   LANTERN_FUNCTION_START
     return make_raw::tuple(torch::mode_out(
         from_raw::Tensor(values), from_raw::Tensor(indices), from_raw::Tensor(self), from_raw::int64_t(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_mode_tensor_dimname_bool(void* self, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(torch::mode(
-        from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_mode_tensor_dimname_bool(void* self, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(from_raw::Tensor(self).mode(
-        from_raw::Dimname(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_mode_out_tensor_tensor_tensor_dimname_bool(void* values, void* indices, void* self, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(torch::mode_out(
-        from_raw::Tensor(values), from_raw::Tensor(indices), from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::bool_t(keepdim)));
   LANTERN_FUNCTION_END
 }
 
@@ -8316,14 +7812,6 @@ void* _lantern__nnpack_spatial_convolution_tensor_tensor_tensor_intarrayref_inta
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_ones_intarrayref_dimnamelist_tensoroptions(void* size, void* names, void* options)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::ones(
-        from_raw::IntArrayRef(size), from_raw::optional::DimnameList(names), from_raw::TensorOptions(options)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_ones_intarrayref_tensoroptions(void* size, void* options)
 {
   LANTERN_FUNCTION_START
@@ -8380,11 +7868,11 @@ void* _lantern__cdist_forward_tensor_tensor_double_intt(void* x1, void* x2, void
   LANTERN_FUNCTION_END
 }
 
-void* _lantern__cdist_backward_tensor_tensor_tensor_double_tensor(void* grad, void* x1, void* x2, void* p, void* cdist)
+void* _lantern__cdist_backward_tensor_tensor_tensor_double_tensor(void* grad_output, void* x1, void* x2, void* p, void* cdist)
 {
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::_cdist_backward(
-        from_raw::Tensor(grad), from_raw::Tensor(x1), from_raw::Tensor(x2), from_raw::double_t(p), from_raw::Tensor(cdist)));
+        from_raw::Tensor(grad_output), from_raw::Tensor(x1), from_raw::Tensor(x2), from_raw::double_t(p), from_raw::Tensor(cdist)));
   LANTERN_FUNCTION_END
 }
 
@@ -8404,11 +7892,11 @@ void* _lantern__pdist_forward_tensor_double(void* self, void* p)
   LANTERN_FUNCTION_END
 }
 
-void* _lantern__pdist_backward_tensor_tensor_double_tensor(void* grad, void* self, void* p, void* pdist)
+void* _lantern__pdist_backward_tensor_tensor_double_tensor(void* grad_output, void* self, void* p, void* pdist)
 {
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::_pdist_backward(
-        from_raw::Tensor(grad), from_raw::Tensor(self), from_raw::double_t(p), from_raw::Tensor(pdist)));
+        from_raw::Tensor(grad_output), from_raw::Tensor(self), from_raw::double_t(p), from_raw::Tensor(pdist)));
   LANTERN_FUNCTION_END
 }
 
@@ -8716,22 +8204,6 @@ void* _lantern_scalar_tensor_scalar_tensoroptions(void* s, void* options)
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_rand_intarrayref_dimnamelist_tensoroptions(void* size, void* names, void* options)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::rand(
-        from_raw::IntArrayRef(size), from_raw::optional::DimnameList(names), from_raw::TensorOptions(options)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_rand_intarrayref_generator_dimnamelist_tensoroptions(void* size, void* generator, void* names, void* options)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::rand(
-        from_raw::IntArrayRef(size), from_raw::optional::Generator(generator), from_raw::optional::DimnameList(names), from_raw::TensorOptions(options)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_rand_intarrayref_tensoroptions(void* size, void* options)
 {
   LANTERN_FUNCTION_START
@@ -8769,6 +8241,14 @@ void* _lantern_rand_like_tensor_tensoroptions_memoryformat(void* self, void* opt
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::rand_like(
         from_raw::Tensor(self), from_raw::TensorOptions(options), from_raw::optional::MemoryFormat(memory_format)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern_rand_like_tensor_generator_tensoroptions_memoryformat(void* self, void* generator, void* options, void* memory_format)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::rand_like(
+        from_raw::Tensor(self), from_raw::optional::Generator(generator), from_raw::TensorOptions(options), from_raw::optional::MemoryFormat(memory_format)));
   LANTERN_FUNCTION_END
 }
 
@@ -8844,6 +8324,14 @@ void* _lantern_randint_like_tensor_intt_tensoroptions_memoryformat(void* self, v
   LANTERN_FUNCTION_END
 }
 
+void* _lantern_randint_like_tensor_intt_generator_tensoroptions_memoryformat(void* self, void* high, void* generator, void* options, void* memory_format)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::randint_like(
+        from_raw::Tensor(self), from_raw::int64_t(high), from_raw::optional::Generator(generator), from_raw::TensorOptions(options), from_raw::optional::MemoryFormat(memory_format)));
+  LANTERN_FUNCTION_END
+}
+
 void* _lantern_randint_like_tensor_tensor_tensoroptions_memoryformat(void* self, void* high, void* options, void* memory_format)
 {
   LANTERN_FUNCTION_START
@@ -8852,11 +8340,27 @@ void* _lantern_randint_like_tensor_tensor_tensoroptions_memoryformat(void* self,
   LANTERN_FUNCTION_END
 }
 
+void* _lantern_randint_like_tensor_tensor_generator_tensoroptions_memoryformat(void* self, void* high, void* generator, void* options, void* memory_format)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::randint_like(
+        from_raw::Tensor(self), from_raw::Tensor(high), from_raw::optional::Generator(generator), from_raw::TensorOptions(options), from_raw::optional::MemoryFormat(memory_format)));
+  LANTERN_FUNCTION_END
+}
+
 void* _lantern_randint_like_tensor_intt_intt_tensoroptions_memoryformat(void* self, void* low, void* high, void* options, void* memory_format)
 {
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::randint_like(
         from_raw::Tensor(self), from_raw::int64_t(low), from_raw::int64_t(high), from_raw::TensorOptions(options), from_raw::optional::MemoryFormat(memory_format)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern_randint_like_tensor_intt_intt_generator_tensoroptions_memoryformat(void* self, void* low, void* high, void* generator, void* options, void* memory_format)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::randint_like(
+        from_raw::Tensor(self), from_raw::int64_t(low), from_raw::int64_t(high), from_raw::optional::Generator(generator), from_raw::TensorOptions(options), from_raw::optional::MemoryFormat(memory_format)));
   LANTERN_FUNCTION_END
 }
 
@@ -8873,22 +8377,6 @@ void* _lantern_randn_intarrayref_generator_tensoroptions(void* size, void* gener
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::randn(
         from_raw::IntArrayRef(size), from_raw::optional::Generator(generator), from_raw::TensorOptions(options)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_randn_intarrayref_dimnamelist_tensoroptions(void* size, void* names, void* options)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::randn(
-        from_raw::IntArrayRef(size), from_raw::optional::DimnameList(names), from_raw::TensorOptions(options)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_randn_intarrayref_generator_dimnamelist_tensoroptions(void* size, void* generator, void* names, void* options)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::randn(
-        from_raw::IntArrayRef(size), from_raw::optional::Generator(generator), from_raw::optional::DimnameList(names), from_raw::TensorOptions(options)));
   LANTERN_FUNCTION_END
 }
 
@@ -8913,6 +8401,14 @@ void* _lantern_randn_like_tensor_tensoroptions_memoryformat(void* self, void* op
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::randn_like(
         from_raw::Tensor(self), from_raw::TensorOptions(options), from_raw::optional::MemoryFormat(memory_format)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern_randn_like_tensor_generator_tensoroptions_memoryformat(void* self, void* generator, void* options, void* memory_format)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::randn_like(
+        from_raw::Tensor(self), from_raw::optional::Generator(generator), from_raw::TensorOptions(options), from_raw::optional::MemoryFormat(memory_format)));
   LANTERN_FUNCTION_END
 }
 
@@ -9532,22 +9028,6 @@ void* _lantern_rsqrt_out_tensor_tensor(void* out, void* self)
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_select_tensor_dimname_intt(void* self, void* dim, void* index)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::select(
-        from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::int64_t(index)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_select_tensor_dimname_intt(void* self, void* dim, void* index)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).select(
-        from_raw::Dimname(dim), from_raw::int64_t(index)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_select_tensor_intt_intt(void* self, void* dim, void* index)
 {
   LANTERN_FUNCTION_START
@@ -9924,22 +9404,6 @@ void* _lantern_size_tensor_intt(void* self, void* dim)
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_size_tensor_dimname(void* self, void* dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::int64_t(torch::size(
-        from_raw::Tensor(self), from_raw::Dimname(dim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_size_tensor_dimname(void* self, void* dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::int64_t(from_raw::Tensor(self).size(
-        from_raw::Dimname(dim)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_slice_tensor_intt_intt_intt_intt(void* self, void* dim, void* start, void* end, void* step)
 {
   LANTERN_FUNCTION_START
@@ -10081,22 +9545,6 @@ void* _lantern_softmax_out_tensor_tensor_intt_scalartype(void* out, void* self, 
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::softmax_out(
         from_raw::Tensor(out), from_raw::Tensor(self), from_raw::int64_t(dim), from_raw::optional::ScalarType(dtype)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_softmax_tensor_dimname_scalartype(void* self, void* dim, void* dtype)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::softmax(
-        from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::optional::ScalarType(dtype)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_softmax_tensor_dimname_scalartype(void* self, void* dim, void* dtype)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).softmax(
-        from_raw::Dimname(dim), from_raw::optional::ScalarType(dtype)));
   LANTERN_FUNCTION_END
 }
 
@@ -10340,22 +9788,6 @@ void* _lantern_Tensor_squeeze_tensor_intt(void* self, void* dim)
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_squeeze_tensor_dimname(void* self, void* dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::squeeze(
-        from_raw::Tensor(self), from_raw::Dimname(dim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_squeeze_tensor_dimname(void* self, void* dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).squeeze(
-        from_raw::Dimname(dim)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_squeeze_tensor_intarrayref(void* self, void* dim)
 {
   LANTERN_FUNCTION_START
@@ -10393,14 +9825,6 @@ void* _lantern_Tensor_squeeze__tensor_intarrayref(void* self, void* dim)
   LANTERN_FUNCTION_START
     return make_raw::Tensor(from_raw::Tensor(self).squeeze_(
         from_raw::IntArrayRef(dim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_squeeze__tensor_dimname(void* self, void* dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).squeeze_(
-        from_raw::Dimname(dim)));
   LANTERN_FUNCTION_END
 }
 
@@ -10588,22 +10012,6 @@ void* _lantern_Tensor_stride_tensor_intt(void* self, void* dim)
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_stride_tensor_dimname(void* self, void* dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::int64_t(torch::stride(
-        from_raw::Tensor(self), from_raw::Dimname(dim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_stride_tensor_dimname(void* self, void* dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::int64_t(from_raw::Tensor(self).stride(
-        from_raw::Dimname(dim)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_sum_tensor_scalartype(void* self, void* dtype)
 {
   LANTERN_FUNCTION_START
@@ -10636,35 +10044,11 @@ void* _lantern_Tensor_sum_tensor_intarrayref_bool_scalartype(void* self, void* d
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_sum_tensor_dimnamelist_bool_scalartype(void* self, void* dim, void* keepdim, void* dtype)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::sum(
-        from_raw::Tensor(self), from_raw::DimnameList(dim), from_raw::bool_t(keepdim), from_raw::optional::ScalarType(dtype)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_sum_tensor_dimnamelist_bool_scalartype(void* self, void* dim, void* keepdim, void* dtype)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).sum(
-        from_raw::DimnameList(dim), from_raw::bool_t(keepdim), from_raw::optional::ScalarType(dtype)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_sum_out_tensor_tensor_intarrayref_bool_scalartype(void* out, void* self, void* dim, void* keepdim, void* dtype)
 {
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::sum_out(
         from_raw::Tensor(out), from_raw::Tensor(self), from_raw::optional::IntArrayRef(dim), from_raw::bool_t(keepdim), from_raw::optional::ScalarType(dtype)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_sum_out_tensor_tensor_dimnamelist_bool_scalartype(void* out, void* self, void* dim, void* keepdim, void* dtype)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::sum_out(
-        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::DimnameList(dim), from_raw::bool_t(keepdim), from_raw::optional::ScalarType(dtype)));
   LANTERN_FUNCTION_END
 }
 
@@ -10697,6 +10081,30 @@ void* _lantern_nansum_out_tensor_tensor_intarrayref_bool_scalartype(void* out, v
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::nansum_out(
         from_raw::Tensor(out), from_raw::Tensor(self), from_raw::optional::IntArrayRef(dim), from_raw::bool_t(keepdim), from_raw::optional::ScalarType(dtype)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern_hash_tensor_tensor_intarrayref_bool_intt(void* self, void* dim, void* keepdim, void* mode)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::hash_tensor(
+        from_raw::Tensor(self), from_raw::IntArrayRef(dim), from_raw::bool_t(keepdim), from_raw::int64_t(mode)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern_Tensor_hash_tensor_tensor_intarrayref_bool_intt(void* self, void* dim, void* keepdim, void* mode)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(from_raw::Tensor(self).hash_tensor(
+        from_raw::IntArrayRef(dim), from_raw::bool_t(keepdim), from_raw::int64_t(mode)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern_hash_tensor_out_tensor_tensor_intarrayref_bool_intt(void* out, void* self, void* dim, void* keepdim, void* mode)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::hash_tensor_out(
+        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::IntArrayRef(dim), from_raw::bool_t(keepdim), from_raw::int64_t(mode)));
   LANTERN_FUNCTION_END
 }
 
@@ -10860,22 +10268,6 @@ void* _lantern_std_mean_tensor_intarrayref_scalar_bool(void* self, void* dim, vo
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_std_mean_tensor_dimnamelist_bool_bool(void* self, void* dim, void* unbiased, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(torch::std_mean(
-        from_raw::Tensor(self), from_raw::DimnameList(dim), from_raw::bool_t(unbiased), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_std_mean_tensor_dimnamelist_scalar_bool(void* self, void* dim, void* correction, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(torch::std_mean(
-        from_raw::Tensor(self), from_raw::DimnameList(dim), from_raw::optional::Scalar(correction), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_std_out_tensor_tensor_intarrayref_bool_bool(void* out, void* self, void* dim, void* unbiased, void* keepdim)
 {
   LANTERN_FUNCTION_START
@@ -10889,54 +10281,6 @@ void* _lantern_std_out_tensor_tensor_intarrayref_scalar_bool(void* out, void* se
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::std_out(
         from_raw::Tensor(out), from_raw::Tensor(self), from_raw::optional::IntArrayRef(dim), from_raw::optional::Scalar(correction), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_std_tensor_dimnamelist_bool_bool(void* self, void* dim, void* unbiased, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::std(
-        from_raw::Tensor(self), from_raw::DimnameList(dim), from_raw::bool_t(unbiased), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_std_tensor_dimnamelist_bool_bool(void* self, void* dim, void* unbiased, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).std(
-        from_raw::DimnameList(dim), from_raw::bool_t(unbiased), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_std_out_tensor_tensor_dimnamelist_bool_bool(void* out, void* self, void* dim, void* unbiased, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::std_out(
-        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::DimnameList(dim), from_raw::bool_t(unbiased), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_std_tensor_dimnamelist_scalar_bool(void* self, void* dim, void* correction, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::std(
-        from_raw::Tensor(self), from_raw::DimnameList(dim), from_raw::optional::Scalar(correction), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_std_tensor_dimnamelist_scalar_bool(void* self, void* dim, void* correction, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).std(
-        from_raw::DimnameList(dim), from_raw::optional::Scalar(correction), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_std_out_tensor_tensor_dimnamelist_scalar_bool(void* out, void* self, void* dim, void* correction, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::std_out(
-        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::DimnameList(dim), from_raw::optional::Scalar(correction), from_raw::bool_t(keepdim)));
   LANTERN_FUNCTION_END
 }
 
@@ -10977,30 +10321,6 @@ void* _lantern_prod_out_tensor_tensor_intt_bool_scalartype(void* out, void* self
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::prod_out(
         from_raw::Tensor(out), from_raw::Tensor(self), from_raw::int64_t(dim), from_raw::bool_t(keepdim), from_raw::optional::ScalarType(dtype)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_prod_tensor_dimname_bool_scalartype(void* self, void* dim, void* keepdim, void* dtype)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::prod(
-        from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::bool_t(keepdim), from_raw::optional::ScalarType(dtype)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_prod_tensor_dimname_bool_scalartype(void* self, void* dim, void* keepdim, void* dtype)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).prod(
-        from_raw::Dimname(dim), from_raw::bool_t(keepdim), from_raw::optional::ScalarType(dtype)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_prod_out_tensor_tensor_dimname_bool_scalartype(void* out, void* self, void* dim, void* keepdim, void* dtype)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::prod_out(
-        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::bool_t(keepdim), from_raw::optional::ScalarType(dtype)));
   LANTERN_FUNCTION_END
 }
 
@@ -11193,22 +10513,6 @@ void* _lantern_Tensor_transpose_tensor_intt_intt(void* self, void* dim0, void* d
   LANTERN_FUNCTION_START
     return make_raw::Tensor(from_raw::Tensor(self).transpose(
         from_raw::int64_t(dim0), from_raw::int64_t(dim1)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_transpose_tensor_dimname_dimname(void* self, void* dim0, void* dim1)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::transpose(
-        from_raw::Tensor(self), from_raw::Dimname(dim0), from_raw::Dimname(dim1)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_transpose_tensor_dimname_dimname(void* self, void* dim0, void* dim1)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).transpose(
-        from_raw::Dimname(dim0), from_raw::Dimname(dim1)));
   LANTERN_FUNCTION_END
 }
 
@@ -11780,54 +11084,6 @@ void* _lantern_var_out_tensor_tensor_intarrayref_scalar_bool(void* out, void* se
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_var_tensor_dimnamelist_bool_bool(void* self, void* dim, void* unbiased, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::var(
-        from_raw::Tensor(self), from_raw::DimnameList(dim), from_raw::bool_t(unbiased), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_var_tensor_dimnamelist_bool_bool(void* self, void* dim, void* unbiased, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).var(
-        from_raw::DimnameList(dim), from_raw::bool_t(unbiased), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_var_out_tensor_tensor_dimnamelist_bool_bool(void* out, void* self, void* dim, void* unbiased, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::var_out(
-        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::DimnameList(dim), from_raw::bool_t(unbiased), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_var_tensor_dimnamelist_scalar_bool(void* self, void* dim, void* correction, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::var(
-        from_raw::Tensor(self), from_raw::DimnameList(dim), from_raw::optional::Scalar(correction), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_var_tensor_dimnamelist_scalar_bool(void* self, void* dim, void* correction, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).var(
-        from_raw::DimnameList(dim), from_raw::optional::Scalar(correction), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_var_out_tensor_tensor_dimnamelist_scalar_bool(void* out, void* self, void* dim, void* correction, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::var_out(
-        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::DimnameList(dim), from_raw::optional::Scalar(correction), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_var_mean_tensor_bool(void* self, void* unbiased)
 {
   LANTERN_FUNCTION_START
@@ -11849,22 +11105,6 @@ void* _lantern_var_mean_tensor_intarrayref_scalar_bool(void* self, void* dim, vo
   LANTERN_FUNCTION_START
     return make_raw::tuple(torch::var_mean(
         from_raw::Tensor(self), from_raw::optional::IntArrayRef(dim), from_raw::optional::Scalar(correction), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_var_mean_tensor_dimnamelist_bool_bool(void* self, void* dim, void* unbiased, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(torch::var_mean(
-        from_raw::Tensor(self), from_raw::DimnameList(dim), from_raw::bool_t(unbiased), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_var_mean_tensor_dimnamelist_scalar_bool(void* self, void* dim, void* correction, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(torch::var_mean(
-        from_raw::Tensor(self), from_raw::DimnameList(dim), from_raw::optional::Scalar(correction), from_raw::bool_t(keepdim)));
   LANTERN_FUNCTION_END
 }
 
@@ -11980,14 +11220,6 @@ void* _lantern__weight_norm_differentiable_backward_tensor_tensor_tensor_tensor_
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_zeros_intarrayref_dimnamelist_tensoroptions(void* size, void* names, void* options)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::zeros(
-        from_raw::IntArrayRef(size), from_raw::optional::DimnameList(names), from_raw::TensorOptions(options)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern__efficientzerotensor_intarrayref_tensoroptions(void* size, void* options)
 {
   LANTERN_FUNCTION_START
@@ -12033,6 +11265,78 @@ void* _lantern__standard_gamma_tensor_generator(void* self, void* generator)
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::_standard_gamma(
         from_raw::Tensor(self), from_raw::optional::Generator(generator)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__philox_key_split_tensor_intt(void* key, void* num_splits)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::_philox_key_split(
+        from_raw::Tensor(key), from_raw::int64_t(num_splits)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__philox_key_fold_in_tensor_intt(void* key, void* data)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::_philox_key_fold_in(
+        from_raw::Tensor(key), from_raw::int64_t(data)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__philox_key_fold_in_tensor_tensor(void* key, void* data)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::_philox_key_fold_in(
+        from_raw::Tensor(key), from_raw::Tensor(data)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__philox_normal__tensor_tensor_double_double(void* self, void* key, void* mean, void* std)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::_philox_normal_(
+        from_raw::Tensor(self), from_raw::Tensor(key), from_raw::double_t(mean), from_raw::double_t(std)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern_Tensor__philox_normal__tensor_tensor_double_double(void* self, void* key, void* mean, void* std)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(from_raw::Tensor(self)._philox_normal_(
+        from_raw::Tensor(key), from_raw::double_t(mean), from_raw::double_t(std)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__philox_uniform__tensor_tensor_double_double(void* self, void* key, void* low, void* high)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::_philox_uniform_(
+        from_raw::Tensor(self), from_raw::Tensor(key), from_raw::double_t(low), from_raw::double_t(high)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern_Tensor__philox_uniform__tensor_tensor_double_double(void* self, void* key, void* low, void* high)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(from_raw::Tensor(self)._philox_uniform_(
+        from_raw::Tensor(key), from_raw::double_t(low), from_raw::double_t(high)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__philox_randint__tensor_tensor_intt_intt(void* self, void* key, void* low, void* high)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::_philox_randint_(
+        from_raw::Tensor(self), from_raw::Tensor(key), from_raw::optional::int64_t(low), from_raw::optional::int64_t(high)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern_Tensor__philox_randint__tensor_tensor_intt_intt(void* self, void* key, void* low, void* high)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(from_raw::Tensor(self)._philox_randint_(
+        from_raw::Tensor(key), from_raw::optional::int64_t(low), from_raw::optional::int64_t(high)));
   LANTERN_FUNCTION_END
 }
 
@@ -12180,14 +11484,6 @@ void* _lantern__sparse_softmax_tensor_intt_scalartype(void* self, void* dim, voi
   LANTERN_FUNCTION_END
 }
 
-void* _lantern__sparse_softmax_tensor_dimname_scalartype(void* self, void* dim, void* dtype)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::_sparse_softmax(
-        from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::optional::ScalarType(dtype)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern__sparse_softmax_tensor_intt_bool(void* self, void* dim, void* half_to_float)
 {
   LANTERN_FUNCTION_START
@@ -12209,14 +11505,6 @@ void* _lantern__sparse_log_softmax_tensor_intt_scalartype(void* self, void* dim,
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::_sparse_log_softmax(
         from_raw::Tensor(self), from_raw::int64_t(dim), from_raw::optional::ScalarType(dtype)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern__sparse_log_softmax_tensor_dimname_scalartype(void* self, void* dim, void* dtype)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::_sparse_log_softmax(
-        from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::optional::ScalarType(dtype)));
   LANTERN_FUNCTION_END
 }
 
@@ -12321,54 +11609,6 @@ void* _lantern_norm_out_tensor_tensor_scalar_intarrayref_bool(void* out, void* s
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::norm_out(
         from_raw::Tensor(out), from_raw::Tensor(self), from_raw::optional::Scalar(p), from_raw::IntArrayRef(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_norm_tensor_scalar_dimnamelist_bool_scalartype(void* self, void* p, void* dim, void* keepdim, void* dtype)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::norm(
-        from_raw::Tensor(self), from_raw::optional::Scalar(p), from_raw::DimnameList(dim), from_raw::bool_t(keepdim), from_raw::ScalarType(dtype)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_norm_tensor_scalar_dimnamelist_bool_scalartype(void* self, void* p, void* dim, void* keepdim, void* dtype)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).norm(
-        from_raw::optional::Scalar(p), from_raw::DimnameList(dim), from_raw::bool_t(keepdim), from_raw::ScalarType(dtype)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_norm_tensor_scalar_dimnamelist_bool(void* self, void* p, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::norm(
-        from_raw::Tensor(self), from_raw::optional::Scalar(p), from_raw::DimnameList(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_norm_tensor_scalar_dimnamelist_bool(void* self, void* p, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).norm(
-        from_raw::optional::Scalar(p), from_raw::DimnameList(dim), from_raw::bool_t(keepdim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_norm_out_tensor_tensor_scalar_dimnamelist_bool_scalartype(void* out, void* self, void* p, void* dim, void* keepdim, void* dtype)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::norm_out(
-        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::optional::Scalar(p), from_raw::DimnameList(dim), from_raw::bool_t(keepdim), from_raw::ScalarType(dtype)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_norm_out_tensor_tensor_scalar_dimnamelist_bool(void* out, void* self, void* p, void* dim, void* keepdim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::norm_out(
-        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::optional::Scalar(p), from_raw::DimnameList(dim), from_raw::bool_t(keepdim)));
   LANTERN_FUNCTION_END
 }
 
@@ -12812,11 +12052,67 @@ void* _lantern__scaled_mm_out_tensor_tensor_tensor_tensor_tensor_tensor_tensor_s
   LANTERN_FUNCTION_END
 }
 
+void* _lantern__scaled_mm_v2_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_tensor_scalartype_intarrayref_bool(void* self, void* mat2, void* scale_a, void* recipe_a, void* swizzle_a, void* scale_b, void* recipe_b, void* swizzle_b, void* bias, void* out_dtype, void* contraction_dim, void* use_fast_accum)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::_scaled_mm_v2(
+        from_raw::Tensor(self), from_raw::Tensor(mat2), from_raw::TensorList(scale_a), from_raw::IntArrayRef(recipe_a), from_raw::IntArrayRef(swizzle_a), from_raw::TensorList(scale_b), from_raw::IntArrayRef(recipe_b), from_raw::IntArrayRef(swizzle_b), from_raw::optional::Tensor(bias), from_raw::optional::ScalarType(out_dtype), from_raw::IntArrayRef(contraction_dim), from_raw::bool_t(use_fast_accum)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__scaled_mm_v2_out_tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_tensor_scalartype_intarrayref_bool(void* out, void* self, void* mat2, void* scale_a, void* recipe_a, void* swizzle_a, void* scale_b, void* recipe_b, void* swizzle_b, void* bias, void* out_dtype, void* contraction_dim, void* use_fast_accum)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::_scaled_mm_v2_out(
+        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::Tensor(mat2), from_raw::TensorList(scale_a), from_raw::IntArrayRef(recipe_a), from_raw::IntArrayRef(swizzle_a), from_raw::TensorList(scale_b), from_raw::IntArrayRef(recipe_b), from_raw::IntArrayRef(swizzle_b), from_raw::optional::Tensor(bias), from_raw::optional::ScalarType(out_dtype), from_raw::IntArrayRef(contraction_dim), from_raw::bool_t(use_fast_accum)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__scaled_addmm_tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_intarrayref_scalar_scalar_bool(void* self, void* mat1, void* mat2, void* scale_a, void* recipe_a, void* swizzle_a, void* scale_b, void* recipe_b, void* swizzle_b, void* contraction_dim, void* beta, void* alpha, void* use_fast_accum)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::_scaled_addmm(
+        from_raw::Tensor(self), from_raw::Tensor(mat1), from_raw::Tensor(mat2), from_raw::TensorList(scale_a), from_raw::IntArrayRef(recipe_a), from_raw::IntArrayRef(swizzle_a), from_raw::TensorList(scale_b), from_raw::IntArrayRef(recipe_b), from_raw::IntArrayRef(swizzle_b), from_raw::IntArrayRef(contraction_dim), from_raw::Scalar(beta), from_raw::Scalar(alpha), from_raw::bool_t(use_fast_accum)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__scaled_addmm__tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_intarrayref_scalar_scalar_bool(void* self, void* mat1, void* mat2, void* scale_a, void* recipe_a, void* swizzle_a, void* scale_b, void* recipe_b, void* swizzle_b, void* contraction_dim, void* beta, void* alpha, void* use_fast_accum)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::_scaled_addmm_(
+        from_raw::Tensor(self), from_raw::Tensor(mat1), from_raw::Tensor(mat2), from_raw::TensorList(scale_a), from_raw::IntArrayRef(recipe_a), from_raw::IntArrayRef(swizzle_a), from_raw::TensorList(scale_b), from_raw::IntArrayRef(recipe_b), from_raw::IntArrayRef(swizzle_b), from_raw::IntArrayRef(contraction_dim), from_raw::Scalar(beta), from_raw::Scalar(alpha), from_raw::bool_t(use_fast_accum)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__scaled_addmm_out_tensor_tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_intarrayref_scalar_scalar_bool(void* out, void* self, void* mat1, void* mat2, void* scale_a, void* recipe_a, void* swizzle_a, void* scale_b, void* recipe_b, void* swizzle_b, void* contraction_dim, void* beta, void* alpha, void* use_fast_accum)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::_scaled_addmm_out(
+        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::Tensor(mat1), from_raw::Tensor(mat2), from_raw::TensorList(scale_a), from_raw::IntArrayRef(recipe_a), from_raw::IntArrayRef(swizzle_a), from_raw::TensorList(scale_b), from_raw::IntArrayRef(recipe_b), from_raw::IntArrayRef(swizzle_b), from_raw::IntArrayRef(contraction_dim), from_raw::Scalar(beta), from_raw::Scalar(alpha), from_raw::bool_t(use_fast_accum)));
+  LANTERN_FUNCTION_END
+}
+
 void* _lantern__scaled_grouped_mm_tensor_tensor_tensor_tensor_tensor_tensor_tensor_scalartype_bool(void* self, void* mat2, void* scale_a, void* scale_b, void* offs, void* bias, void* scale_result, void* out_dtype, void* use_fast_accum)
 {
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::_scaled_grouped_mm(
         from_raw::Tensor(self), from_raw::Tensor(mat2), from_raw::Tensor(scale_a), from_raw::Tensor(scale_b), from_raw::optional::Tensor(offs), from_raw::optional::Tensor(bias), from_raw::optional::Tensor(scale_result), from_raw::optional::ScalarType(out_dtype), from_raw::bool_t(use_fast_accum)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__scaled_grouped_mm_v2_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_tensor_tensor_scalartype_intarrayref_bool(void* self, void* mat2, void* scale_a, void* recipe_a, void* swizzle_a, void* scale_b, void* recipe_b, void* swizzle_b, void* offs, void* bias, void* out_dtype, void* contraction_dim, void* use_fast_accum)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::_scaled_grouped_mm_v2(
+        from_raw::Tensor(self), from_raw::Tensor(mat2), from_raw::TensorList(scale_a), from_raw::IntArrayRef(recipe_a), from_raw::IntArrayRef(swizzle_a), from_raw::TensorList(scale_b), from_raw::IntArrayRef(recipe_b), from_raw::IntArrayRef(swizzle_b), from_raw::optional::Tensor(offs), from_raw::optional::Tensor(bias), from_raw::optional::ScalarType(out_dtype), from_raw::IntArrayRef(contraction_dim), from_raw::bool_t(use_fast_accum)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__scaled_grouped_mm_v2_out_tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_tensor_tensor_scalartype_intarrayref_bool(void* out, void* self, void* mat2, void* scale_a, void* recipe_a, void* swizzle_a, void* scale_b, void* recipe_b, void* swizzle_b, void* offs, void* bias, void* out_dtype, void* contraction_dim, void* use_fast_accum)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::_scaled_grouped_mm_v2_out(
+        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::Tensor(mat2), from_raw::TensorList(scale_a), from_raw::IntArrayRef(recipe_a), from_raw::IntArrayRef(swizzle_a), from_raw::TensorList(scale_b), from_raw::IntArrayRef(recipe_b), from_raw::IntArrayRef(swizzle_b), from_raw::optional::Tensor(offs), from_raw::optional::Tensor(bias), from_raw::optional::ScalarType(out_dtype), from_raw::IntArrayRef(contraction_dim), from_raw::bool_t(use_fast_accum)));
   LANTERN_FUNCTION_END
 }
 
@@ -13289,22 +12585,6 @@ void* _lantern_Tensor_unbind_tensor_intt(void* self, void* dim)
   LANTERN_FUNCTION_START
     return make_raw::TensorList(from_raw::Tensor(self).unbind(
         from_raw::int64_t(dim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_unbind_tensor_dimname(void* self, void* dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::TensorList(torch::unbind(
-        from_raw::Tensor(self), from_raw::Dimname(dim)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_unbind_tensor_dimname(void* self, void* dim)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::TensorList(from_raw::Tensor(self).unbind(
-        from_raw::Dimname(dim)));
   LANTERN_FUNCTION_END
 }
 
@@ -14380,22 +13660,6 @@ void* _lantern_Tensor_index_add_tensor_intt_tensor_tensor_scalar(void* self, voi
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_index_add_tensor_dimname_tensor_tensor_scalar(void* self, void* dim, void* index, void* source, void* alpha)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::index_add(
-        from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::Tensor(index), from_raw::Tensor(source), from_raw::Scalar(alpha)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_index_add_tensor_dimname_tensor_tensor_scalar(void* self, void* dim, void* index, void* source, void* alpha)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).index_add(
-        from_raw::Dimname(dim), from_raw::Tensor(index), from_raw::Tensor(source), from_raw::Scalar(alpha)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_index_reduce_out_tensor_tensor_intt_tensor_tensor_cstringview_bool(void* out, void* self, void* dim, void* index, void* source, void* reduce, void* include_self)
 {
   LANTERN_FUNCTION_START
@@ -14473,54 +13737,6 @@ void* _lantern_Tensor_index_fill_tensor_intt_tensor_tensor(void* self, void* dim
   LANTERN_FUNCTION_START
     return make_raw::Tensor(from_raw::Tensor(self).index_fill(
         from_raw::int64_t(dim), from_raw::Tensor(index), from_raw::Tensor(value)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_index_fill__tensor_dimname_tensor_scalar(void* self, void* dim, void* index, void* value)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).index_fill_(
-        from_raw::Dimname(dim), from_raw::Tensor(index), from_raw::Scalar(value)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_index_fill__tensor_dimname_tensor_tensor(void* self, void* dim, void* index, void* value)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).index_fill_(
-        from_raw::Dimname(dim), from_raw::Tensor(index), from_raw::Tensor(value)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_index_fill_tensor_dimname_tensor_scalar(void* self, void* dim, void* index, void* value)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::index_fill(
-        from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::Tensor(index), from_raw::Scalar(value)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_index_fill_tensor_dimname_tensor_scalar(void* self, void* dim, void* index, void* value)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).index_fill(
-        from_raw::Dimname(dim), from_raw::Tensor(index), from_raw::Scalar(value)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_index_fill_tensor_dimname_tensor_tensor(void* self, void* dim, void* index, void* value)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::index_fill(
-        from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::Tensor(index), from_raw::Tensor(value)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_index_fill_tensor_dimname_tensor_tensor(void* self, void* dim, void* index, void* value)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).index_fill(
-        from_raw::Dimname(dim), from_raw::Tensor(index), from_raw::Tensor(value)));
   LANTERN_FUNCTION_END
 }
 
@@ -14652,38 +13868,6 @@ void* _lantern_scatter_out_tensor_tensor_intt_tensor_scalar_cstringview(void* ou
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_scatter_tensor_dimname_tensor_tensor(void* self, void* dim, void* index, void* src)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::scatter(
-        from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::Tensor(index), from_raw::Tensor(src)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_scatter_tensor_dimname_tensor_tensor(void* self, void* dim, void* index, void* src)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).scatter(
-        from_raw::Dimname(dim), from_raw::Tensor(index), from_raw::Tensor(src)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_scatter_tensor_dimname_tensor_scalar(void* self, void* dim, void* index, void* value)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::scatter(
-        from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::Tensor(index), from_raw::Scalar(value)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_scatter_tensor_dimname_tensor_scalar(void* self, void* dim, void* index, void* value)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).scatter(
-        from_raw::Dimname(dim), from_raw::Tensor(index), from_raw::Scalar(value)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_scatter_add_tensor_intt_tensor_tensor(void* self, void* dim, void* index, void* src)
 {
   LANTERN_FUNCTION_START
@@ -14713,22 +13897,6 @@ void* _lantern_scatter_add_out_tensor_tensor_intt_tensor_tensor(void* out, void*
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::scatter_add_out(
         from_raw::Tensor(out), from_raw::Tensor(self), from_raw::int64_t(dim), from_raw::Tensor(index), from_raw::Tensor(src)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_scatter_add_tensor_dimname_tensor_tensor(void* self, void* dim, void* index, void* src)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::scatter_add(
-        from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::Tensor(index), from_raw::Tensor(src)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_scatter_add_tensor_dimname_tensor_tensor(void* self, void* dim, void* index, void* src)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).scatter_add(
-        from_raw::Dimname(dim), from_raw::Tensor(index), from_raw::Tensor(src)));
   LANTERN_FUNCTION_END
 }
 
@@ -16412,30 +15580,6 @@ void* _lantern_Tensor_index_select_tensor_intt_tensor(void* self, void* dim, voi
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_index_select_out_tensor_tensor_dimname_tensor(void* out, void* self, void* dim, void* index)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::index_select_out(
-        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::Tensor(index)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_index_select_tensor_dimname_tensor(void* self, void* dim, void* index)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::index_select(
-        from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::Tensor(index)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_index_select_tensor_dimname_tensor(void* self, void* dim, void* index)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).index_select(
-        from_raw::Dimname(dim), from_raw::Tensor(index)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_index_select_backward_tensor_intarrayref_intt_tensor(void* grad, void* self_sizes, void* dim, void* index)
 {
   LANTERN_FUNCTION_START
@@ -16585,30 +15729,6 @@ void* _lantern_gather_backward_tensor_tensor_intt_tensor_bool(void* grad, void* 
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::gather_backward(
         from_raw::Tensor(grad), from_raw::Tensor(self), from_raw::int64_t(dim), from_raw::Tensor(index), from_raw::bool_t(sparse_grad)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_gather_out_tensor_tensor_dimname_tensor_bool(void* out, void* self, void* dim, void* index, void* sparse_grad)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::gather_out(
-        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::Tensor(index), from_raw::bool_t(sparse_grad)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_gather_tensor_dimname_tensor_bool(void* self, void* dim, void* index, void* sparse_grad)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::gather(
-        from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::Tensor(index), from_raw::bool_t(sparse_grad)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_gather_tensor_dimname_tensor_bool(void* self, void* dim, void* index, void* sparse_grad)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).gather(
-        from_raw::Dimname(dim), from_raw::Tensor(index), from_raw::bool_t(sparse_grad)));
   LANTERN_FUNCTION_END
 }
 
@@ -16820,30 +15940,6 @@ void* _lantern_Tensor_swapdims__tensor_intt_intt(void* self, void* dim0, void* d
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_cholesky_out_tensor_tensor_bool(void* out, void* self, void* upper)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::cholesky_out(
-        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::bool_t(upper)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_cholesky_tensor_bool(void* self, void* upper)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::cholesky(
-        from_raw::Tensor(self), from_raw::bool_t(upper)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_cholesky_tensor_bool(void* self, void* upper)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).cholesky(
-        from_raw::bool_t(upper)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_cholesky_solve_out_tensor_tensor_tensor_bool(void* out, void* self, void* input2, void* upper)
 {
   LANTERN_FUNCTION_START
@@ -16897,30 +15993,6 @@ void* _lantern_cholesky_inverse_out_tensor_tensor_bool(void* out, void* self, vo
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::cholesky_inverse_out(
         from_raw::Tensor(out), from_raw::Tensor(self), from_raw::bool_t(upper)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_qr_out_tensor_tensor_tensor_bool(void* Q, void* R, void* self, void* some)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(torch::qr_out(
-        from_raw::Tensor(Q), from_raw::Tensor(R), from_raw::Tensor(self), from_raw::bool_t(some)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_qr_tensor_bool(void* self, void* some)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(torch::qr(
-        from_raw::Tensor(self), from_raw::bool_t(some)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_qr_tensor_bool(void* self, void* some)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(from_raw::Tensor(self).qr(
-        from_raw::bool_t(some)));
   LANTERN_FUNCTION_END
 }
 
@@ -18116,54 +17188,6 @@ void* _lantern_Tensor_sort_tensor_bool_intt_bool(void* self, void* stable, void*
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_sort_out_tensor_tensor_tensor_dimname_bool(void* values, void* indices, void* self, void* dim, void* descending)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(torch::sort_out(
-        from_raw::Tensor(values), from_raw::Tensor(indices), from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::bool_t(descending)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_sort_out_tensor_tensor_tensor_bool_dimname_bool(void* values, void* indices, void* self, void* stable, void* dim, void* descending)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(torch::sort_out(
-        from_raw::Tensor(values), from_raw::Tensor(indices), from_raw::Tensor(self), from_raw::optional::bool_t(stable), from_raw::Dimname(dim), from_raw::bool_t(descending)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_sort_tensor_dimname_bool(void* self, void* dim, void* descending)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(torch::sort(
-        from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::bool_t(descending)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_sort_tensor_dimname_bool(void* self, void* dim, void* descending)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(from_raw::Tensor(self).sort(
-        from_raw::Dimname(dim), from_raw::bool_t(descending)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_sort_tensor_bool_dimname_bool(void* self, void* stable, void* dim, void* descending)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(torch::sort(
-        from_raw::Tensor(self), from_raw::optional::bool_t(stable), from_raw::Dimname(dim), from_raw::bool_t(descending)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_sort_tensor_bool_dimname_bool(void* self, void* stable, void* dim, void* descending)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(from_raw::Tensor(self).sort(
-        from_raw::optional::bool_t(stable), from_raw::Dimname(dim), from_raw::bool_t(descending)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_msort_out_tensor_tensor(void* out, void* self)
 {
   LANTERN_FUNCTION_START
@@ -18225,22 +17249,6 @@ void* _lantern_argsort_out_tensor_tensor_bool_intt_bool(void* out, void* self, v
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::argsort_out(
         from_raw::Tensor(out), from_raw::Tensor(self), from_raw::bool_t(stable), from_raw::int64_t(dim), from_raw::bool_t(descending)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_argsort_tensor_dimname_bool(void* self, void* dim, void* descending)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::argsort(
-        from_raw::Tensor(self), from_raw::Dimname(dim), from_raw::bool_t(descending)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_Tensor_argsort_tensor_dimname_bool(void* self, void* dim, void* descending)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(from_raw::Tensor(self).argsort(
-        from_raw::Dimname(dim), from_raw::bool_t(descending)));
   LANTERN_FUNCTION_END
 }
 
@@ -19516,6 +18524,14 @@ void* _lantern__foreach_norm_tensorlist_scalar_scalartype(void* self, void* ord,
   LANTERN_FUNCTION_END
 }
 
+void* _lantern__foreach_powsum_tensorlist_scalar_scalartype(void* self, void* ord, void* dtype)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::TensorList(torch::_foreach_powsum(
+        from_raw::TensorList(self), from_raw::Scalar(ord), from_raw::optional::ScalarType(dtype)));
+  LANTERN_FUNCTION_END
+}
+
 void* _lantern__foreach_pow_tensorlist_tensorlist(void* self, void* exponent)
 {
   LANTERN_FUNCTION_START
@@ -19756,6 +18772,14 @@ void* _lantern__foreach_zero__tensorlist(void* self)
   LANTERN_FUNCTION_END
 }
 
+void* _lantern__foreach_clone_tensorlist_memoryformat(void* self, void* memory_format)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::TensorList(torch::_foreach_clone(
+        from_raw::TensorList(self), from_raw::optional::MemoryFormat(memory_format)));
+  LANTERN_FUNCTION_END
+}
+
 void* _lantern__foreach_copy__tensorlist_tensorlist_bool(void* self, void* src, void* non_blocking)
 {
   LANTERN_FUNCTION_START
@@ -19769,6 +18793,14 @@ void* _lantern__foreach_copy_tensorlist_tensorlist_bool(void* self, void* src, v
   LANTERN_FUNCTION_START
     return make_raw::TensorList(torch::_foreach_copy(
         from_raw::TensorList(self), from_raw::TensorList(src), from_raw::bool_t(non_blocking)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__foreach_mm_tensorlist_tensorlist(void* self, void* mat2)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::TensorList(torch::_foreach_mm(
+        from_raw::TensorList(self), from_raw::TensorList(mat2)));
   LANTERN_FUNCTION_END
 }
 
@@ -21212,6 +20244,14 @@ void* _lantern__upsample_bicubic2d_aa_tensor_intarrayref_bool_arrayrefdouble(voi
   LANTERN_FUNCTION_END
 }
 
+void* _lantern__upsample_lanczos2d_aa_tensor_intarrayref_bool_arrayrefdouble(void* input, void* output_size, void* align_corners, void* scale_factors)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::_upsample_lanczos2d_aa(
+        from_raw::Tensor(input), from_raw::optional::IntArrayRef(output_size), from_raw::bool_t(align_corners), from_raw::optional::DoubleArrayRef(scale_factors)));
+  LANTERN_FUNCTION_END
+}
+
 void* _lantern_upsample_nearest1d_tensor_intarrayref_arrayrefdouble(void* input, void* output_size, void* scale_factors)
 {
   LANTERN_FUNCTION_START
@@ -21416,6 +20456,38 @@ void* _lantern__upsample_bicubic2d_aa_backward_tensor_intarrayref_intarrayref_bo
 {
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::_upsample_bicubic2d_aa_backward(
+        from_raw::Tensor(grad_output), from_raw::IntArrayRef(output_size), from_raw::IntArrayRef(input_size), from_raw::bool_t(align_corners), from_raw::optional::double_t(scales_h), from_raw::optional::double_t(scales_w)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__upsample_lanczos2d_aa_out_tensor_tensor_intarrayref_bool_double_double(void* out, void* self, void* output_size, void* align_corners, void* scales_h, void* scales_w)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::_upsample_lanczos2d_aa_out(
+        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::IntArrayRef(output_size), from_raw::bool_t(align_corners), from_raw::optional::double_t(scales_h), from_raw::optional::double_t(scales_w)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__upsample_lanczos2d_aa_tensor_intarrayref_bool_double_double(void* self, void* output_size, void* align_corners, void* scales_h, void* scales_w)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::_upsample_lanczos2d_aa(
+        from_raw::Tensor(self), from_raw::IntArrayRef(output_size), from_raw::bool_t(align_corners), from_raw::optional::double_t(scales_h), from_raw::optional::double_t(scales_w)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__upsample_lanczos2d_aa_backward_out_tensor_tensor_intarrayref_intarrayref_bool_double_double(void* grad_input, void* grad_output, void* output_size, void* input_size, void* align_corners, void* scales_h, void* scales_w)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::_upsample_lanczos2d_aa_backward_out(
+        from_raw::Tensor(grad_input), from_raw::Tensor(grad_output), from_raw::IntArrayRef(output_size), from_raw::IntArrayRef(input_size), from_raw::bool_t(align_corners), from_raw::optional::double_t(scales_h), from_raw::optional::double_t(scales_w)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__upsample_lanczos2d_aa_backward_tensor_intarrayref_intarrayref_bool_double_double(void* grad_output, void* output_size, void* input_size, void* align_corners, void* scales_h, void* scales_w)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::_upsample_lanczos2d_aa_backward(
         from_raw::Tensor(grad_output), from_raw::IntArrayRef(output_size), from_raw::IntArrayRef(input_size), from_raw::bool_t(align_corners), from_raw::optional::double_t(scales_h), from_raw::optional::double_t(scales_w)));
   LANTERN_FUNCTION_END
 }
@@ -23180,6 +22252,14 @@ void* _lantern_linalg_matrix_exp_tensor(void* self)
   LANTERN_FUNCTION_END
 }
 
+void* _lantern_linalg_matrix_sqrth_tensor(void* self)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::linalg_matrix_sqrth(
+        from_raw::Tensor(self)));
+  LANTERN_FUNCTION_END
+}
+
 void* _lantern__linalg_slogdet_tensor(void* A)
 {
   LANTERN_FUNCTION_START
@@ -23532,6 +22612,14 @@ void* _lantern_linalg_vector_norm_out_tensor_tensor_scalar_intarrayref_bool_scal
   LANTERN_FUNCTION_END
 }
 
+void* _lantern_linalg__powsum_tensor_scalar_intarrayref_bool_scalartype(void* self, void* ord, void* dim, void* keepdim, void* dtype)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::linalg__powsum(
+        from_raw::Tensor(self), from_raw::Scalar(ord), from_raw::optional::IntArrayRef(dim), from_raw::bool_t(keepdim), from_raw::optional::ScalarType(dtype)));
+  LANTERN_FUNCTION_END
+}
+
 void* _lantern_linalg_matrix_norm_tensor_scalar_intarrayref_bool_scalartype(void* self, void* ord, void* dim, void* keepdim, void* dtype)
 {
   LANTERN_FUNCTION_START
@@ -23809,6 +22897,22 @@ void* _lantern_linalg_qr_out_tensor_tensor_tensor_cstringview(void* Q, void* R, 
   LANTERN_FUNCTION_START
     return make_raw::tuple(torch::linalg_qr_out(
         from_raw::Tensor(Q), from_raw::Tensor(R), from_raw::Tensor(A), from_raw::string_view(mode)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern_linalg_polar_tensor(void* A)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::tuple(torch::linalg_polar(
+        from_raw::Tensor(A)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern_linalg_polar_out_tensor_tensor_tensor(void* U, void* H, void* A)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::tuple(torch::linalg_polar_out(
+        from_raw::Tensor(U), from_raw::Tensor(H), from_raw::Tensor(A)));
   LANTERN_FUNCTION_END
 }
 
@@ -24468,11 +23572,11 @@ void* _lantern__scaled_dot_product_attention_math_tensor_tensor_tensor_tensor_do
   LANTERN_FUNCTION_END
 }
 
-void* _lantern__scaled_dot_product_attention_math_for_mps_tensor_tensor_tensor_tensor_double_bool_tensor_double(void* query, void* key, void* value, void* attn_mask, void* dropout_p, void* is_causal, void* dropout_mask, void* scale)
+void* _lantern__scaled_dot_product_attention_math_for_mps_tensor_tensor_tensor_tensor_double_bool_tensor_double_bool(void* query, void* key, void* value, void* attn_mask, void* dropout_p, void* is_causal, void* dropout_mask, void* scale, void* enable_gqa)
 {
   LANTERN_FUNCTION_START
     return make_raw::tuple(torch::_scaled_dot_product_attention_math_for_mps(
-        from_raw::Tensor(query), from_raw::Tensor(key), from_raw::Tensor(value), from_raw::optional::Tensor(attn_mask), from_raw::double_t(dropout_p), from_raw::bool_t(is_causal), from_raw::optional::Tensor(dropout_mask), from_raw::optional::double_t(scale)));
+        from_raw::Tensor(query), from_raw::Tensor(key), from_raw::Tensor(value), from_raw::optional::Tensor(attn_mask), from_raw::double_t(dropout_p), from_raw::bool_t(is_causal), from_raw::optional::Tensor(dropout_mask), from_raw::optional::double_t(scale), from_raw::bool_t(enable_gqa)));
   LANTERN_FUNCTION_END
 }
 
@@ -24481,6 +23585,14 @@ void* _lantern__scaled_dot_product_flash_attention_tensor_tensor_tensor_double_b
   LANTERN_FUNCTION_START
     return make_raw::tuple(torch::_scaled_dot_product_flash_attention(
         from_raw::Tensor(query), from_raw::Tensor(key), from_raw::Tensor(value), from_raw::double_t(dropout_p), from_raw::bool_t(is_causal), from_raw::bool_t(return_debug_mask), from_raw::optional::double_t(scale)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__scaled_dot_product_flash_attention_tensor_tensor_tensor_tensor_tensor_tensor_double_bool_bool_double(void* query, void* key, void* value, void* q_descale, void* k_descale, void* v_descale, void* dropout_p, void* is_causal, void* return_debug_mask, void* scale)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::tuple(torch::_scaled_dot_product_flash_attention(
+        from_raw::Tensor(query), from_raw::Tensor(key), from_raw::Tensor(value), from_raw::optional::Tensor(q_descale), from_raw::optional::Tensor(k_descale), from_raw::optional::Tensor(v_descale), from_raw::double_t(dropout_p), from_raw::bool_t(is_causal), from_raw::bool_t(return_debug_mask), from_raw::optional::double_t(scale)));
   LANTERN_FUNCTION_END
 }
 
@@ -24556,11 +23668,27 @@ void* _lantern__scaled_dot_product_cudnn_attention_backward_tensor_tensor_tensor
   LANTERN_FUNCTION_END
 }
 
-void* _lantern__flash_attention_forward_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_bool_double_intt_intt_tensor_tensor(void* query, void* key, void* value, void* cum_seq_q, void* cum_seq_k, void* max_q, void* max_k, void* dropout_p, void* is_causal, void* return_debug_mask, void* scale, void* window_size_left, void* window_size_right, void* seqused_k, void* alibi_slopes)
+void* _lantern__flash_attention_forward_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_bool_double_intt_intt_tensor_tensor_tensor_intt(void* query, void* key, void* value, void* cum_seq_q, void* cum_seq_k, void* max_q, void* max_k, void* dropout_p, void* is_causal, void* return_debug_mask, void* scale, void* window_size_left, void* window_size_right, void* seqused_k, void* alibi_slopes, void* block_table, void* num_splits)
 {
   LANTERN_FUNCTION_START
     return make_raw::tuple(torch::_flash_attention_forward(
-        from_raw::Tensor(query), from_raw::Tensor(key), from_raw::Tensor(value), from_raw::optional::Tensor(cum_seq_q), from_raw::optional::Tensor(cum_seq_k), from_raw::int64_t(max_q), from_raw::int64_t(max_k), from_raw::double_t(dropout_p), from_raw::bool_t(is_causal), from_raw::bool_t(return_debug_mask), from_raw::optional::double_t(scale), from_raw::optional::int64_t(window_size_left), from_raw::optional::int64_t(window_size_right), from_raw::optional::Tensor(seqused_k), from_raw::optional::Tensor(alibi_slopes)));
+        from_raw::Tensor(query), from_raw::Tensor(key), from_raw::Tensor(value), from_raw::optional::Tensor(cum_seq_q), from_raw::optional::Tensor(cum_seq_k), from_raw::int64_t(max_q), from_raw::int64_t(max_k), from_raw::double_t(dropout_p), from_raw::bool_t(is_causal), from_raw::bool_t(return_debug_mask), from_raw::optional::double_t(scale), from_raw::optional::int64_t(window_size_left), from_raw::optional::int64_t(window_size_right), from_raw::optional::Tensor(seqused_k), from_raw::optional::Tensor(alibi_slopes), from_raw::optional::Tensor(block_table), from_raw::optional::int64_t(num_splits)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__flash_attention_forward_no_dropout_inplace_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_bool_double_intt_intt_tensor_tensor_tensor_intt(void* out, void* query, void* key, void* value, void* cum_seq_q, void* cum_seq_k, void* max_q, void* max_k, void* dropout_p, void* is_causal, void* return_debug_mask, void* scale, void* window_size_left, void* window_size_right, void* seqused_k, void* alibi_slopes, void* block_table, void* num_splits)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::_flash_attention_forward_no_dropout_inplace(
+        from_raw::Tensor(out), from_raw::Tensor(query), from_raw::Tensor(key), from_raw::Tensor(value), from_raw::optional::Tensor(cum_seq_q), from_raw::optional::Tensor(cum_seq_k), from_raw::int64_t(max_q), from_raw::int64_t(max_k), from_raw::double_t(dropout_p), from_raw::bool_t(is_causal), from_raw::bool_t(return_debug_mask), from_raw::optional::double_t(scale), from_raw::optional::int64_t(window_size_left), from_raw::optional::int64_t(window_size_right), from_raw::optional::Tensor(seqused_k), from_raw::optional::Tensor(alibi_slopes), from_raw::optional::Tensor(block_table), from_raw::optional::int64_t(num_splits)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__flash_attention_forward_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_bool_tensor_tensor_tensor_double_intt_intt_tensor_tensor(void* query, void* key, void* value, void* cum_seq_q, void* cum_seq_k, void* max_q, void* max_k, void* dropout_p, void* is_causal, void* return_debug_mask, void* q_descale, void* k_descale, void* v_descale, void* scale, void* window_size_left, void* window_size_right, void* seqused_k, void* alibi_slopes)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::tuple(torch::_flash_attention_forward(
+        from_raw::Tensor(query), from_raw::Tensor(key), from_raw::Tensor(value), from_raw::optional::Tensor(cum_seq_q), from_raw::optional::Tensor(cum_seq_k), from_raw::int64_t(max_q), from_raw::int64_t(max_k), from_raw::double_t(dropout_p), from_raw::bool_t(is_causal), from_raw::bool_t(return_debug_mask), from_raw::optional::Tensor(q_descale), from_raw::optional::Tensor(k_descale), from_raw::optional::Tensor(v_descale), from_raw::optional::double_t(scale), from_raw::optional::int64_t(window_size_left), from_raw::optional::int64_t(window_size_right), from_raw::optional::Tensor(seqused_k), from_raw::optional::Tensor(alibi_slopes)));
   LANTERN_FUNCTION_END
 }
 
@@ -24588,11 +23716,27 @@ void* _lantern__efficient_attention_backward_tensor_tensor_tensor_tensor_tensor_
   LANTERN_FUNCTION_END
 }
 
-void* _lantern__cudnn_attention_forward_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_bool_double_bool_bool_double(void* query, void* key, void* value, void* attn_bias, void* cum_seq_q, void* cum_seq_k, void* max_q, void* max_k, void* compute_log_sumexp, void* dropout_p, void* is_causal, void* return_debug_mask, void* scale)
+void* _lantern__cudnn_attention_forward_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_bool_double_bool_bool_double_tensor_tensor(void* query, void* key, void* value, void* attn_bias, void* cum_seq_q, void* cum_seq_k, void* max_q, void* max_k, void* compute_log_sumexp, void* dropout_p, void* is_causal, void* return_debug_mask, void* scale, void* seqused_k, void* block_table)
 {
   LANTERN_FUNCTION_START
     return make_raw::tuple(torch::_cudnn_attention_forward(
-        from_raw::Tensor(query), from_raw::Tensor(key), from_raw::Tensor(value), from_raw::optional::Tensor(attn_bias), from_raw::optional::Tensor(cum_seq_q), from_raw::optional::Tensor(cum_seq_k), from_raw::int64_t(max_q), from_raw::int64_t(max_k), from_raw::bool_t(compute_log_sumexp), from_raw::double_t(dropout_p), from_raw::bool_t(is_causal), from_raw::bool_t(return_debug_mask), from_raw::optional::double_t(scale)));
+        from_raw::Tensor(query), from_raw::Tensor(key), from_raw::Tensor(value), from_raw::optional::Tensor(attn_bias), from_raw::optional::Tensor(cum_seq_q), from_raw::optional::Tensor(cum_seq_k), from_raw::int64_t(max_q), from_raw::int64_t(max_k), from_raw::bool_t(compute_log_sumexp), from_raw::double_t(dropout_p), from_raw::bool_t(is_causal), from_raw::bool_t(return_debug_mask), from_raw::optional::double_t(scale), from_raw::optional::Tensor(seqused_k), from_raw::optional::Tensor(block_table)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__cudnn_attention_forward_no_dropout_inplace_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_bool_double_tensor_tensor(void* out, void* query, void* key, void* value, void* cum_seq_q, void* cum_seq_k, void* max_q, void* max_k, void* is_causal, void* scale, void* seqused_k, void* block_table)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::_cudnn_attention_forward_no_dropout_inplace(
+        from_raw::Tensor(out), from_raw::Tensor(query), from_raw::Tensor(key), from_raw::Tensor(value), from_raw::Tensor(cum_seq_q), from_raw::optional::Tensor(cum_seq_k), from_raw::int64_t(max_q), from_raw::int64_t(max_k), from_raw::bool_t(is_causal), from_raw::optional::double_t(scale), from_raw::optional::Tensor(seqused_k), from_raw::optional::Tensor(block_table)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__cudnn_attention_backward_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_double(void* grad_out, void* query, void* key, void* value, void* out, void* logsumexp, void* philox_seed, void* philox_offset, void* attn_bias, void* cum_seq_q, void* cum_seq_k, void* max_q, void* max_k, void* dropout_p, void* is_causal, void* scale)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::tuple(torch::_cudnn_attention_backward(
+        from_raw::Tensor(grad_out), from_raw::Tensor(query), from_raw::Tensor(key), from_raw::Tensor(value), from_raw::Tensor(out), from_raw::Tensor(logsumexp), from_raw::Tensor(philox_seed), from_raw::Tensor(philox_offset), from_raw::Tensor(attn_bias), from_raw::Tensor(cum_seq_q), from_raw::Tensor(cum_seq_k), from_raw::int64_t(max_q), from_raw::int64_t(max_k), from_raw::double_t(dropout_p), from_raw::bool_t(is_causal), from_raw::optional::double_t(scale)));
   LANTERN_FUNCTION_END
 }
 
@@ -25804,14 +24948,6 @@ void* _lantern_cudnn_affine_grid_generator_backward_out_tensor_tensor_intt_intt_
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_cudnn_batch_norm_out_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_bool_double_double(void* out0, void* out1, void* out2, void* out3, void* input, void* weight, void* bias, void* running_mean, void* running_var, void* training, void* exponential_average_factor, void* epsilon)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::tuple(torch::cudnn_batch_norm_out(
-        from_raw::Tensor(out0), from_raw::Tensor(out1), from_raw::Tensor(out2), from_raw::Tensor(out3), from_raw::Tensor(input), from_raw::Tensor(weight), from_raw::optional::Tensor(bias), from_raw::optional::Tensor(running_mean), from_raw::optional::Tensor(running_var), from_raw::bool_t(training), from_raw::double_t(exponential_average_factor), from_raw::double_t(epsilon)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_cudnn_batch_norm_backward_out_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_double_tensor(void* out0, void* out1, void* out2, void* input, void* grad_output, void* weight, void* running_mean, void* running_var, void* save_mean, void* save_var, void* epsilon, void* reserveSpace)
 {
   LANTERN_FUNCTION_START
@@ -25996,14 +25132,6 @@ void* _lantern__embedding_bag_per_sample_weights_backward_out_tensor_tensor_tens
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_empty_out_tensor_intarrayref_dimnamelist_memoryformat(void* out, void* size, void* names, void* memory_format)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::empty_out(
-        from_raw::Tensor(out), from_raw::IntArrayRef(size), from_raw::optional::DimnameList(names), from_raw::optional::MemoryFormat(memory_format)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_empty_permuted_out_tensor_intarrayref_intarrayref(void* out, void* size, void* physical_layout)
 {
   LANTERN_FUNCTION_START
@@ -26145,14 +25273,6 @@ void* _lantern_floor_divide_out_tensor_tensor_scalar(void* out, void* self, void
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::floor_divide_out(
         from_raw::Tensor(out), from_raw::Tensor(self), from_raw::Scalar(other)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_full_out_tensor_intarrayref_scalar_dimnamelist(void* out, void* size, void* fill_value, void* names)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::full_out(
-        from_raw::Tensor(out), from_raw::IntArrayRef(size), from_raw::Scalar(fill_value), from_raw::optional::DimnameList(names)));
   LANTERN_FUNCTION_END
 }
 
@@ -26588,6 +25708,14 @@ void* _lantern_miopen_rnn_backward_out_tensor_tensor_tensor_tensorlist_tensor_te
   LANTERN_FUNCTION_END
 }
 
+void* _lantern_miopen_ctc_loss_out_tensor_tensor_tensor_tensor_intarrayref_intarrayref_intt_bool_bool(void* out0, void* out1, void* log_probs, void* targets, void* input_lengths, void* target_lengths, void* blank, void* deterministic, void* zero_infinity)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::tuple(torch::miopen_ctc_loss_out(
+        from_raw::Tensor(out0), from_raw::Tensor(out1), from_raw::Tensor(log_probs), from_raw::Tensor(targets), from_raw::IntArrayRef(input_lengths), from_raw::IntArrayRef(target_lengths), from_raw::int64_t(blank), from_raw::bool_t(deterministic), from_raw::bool_t(zero_infinity)));
+  LANTERN_FUNCTION_END
+}
+
 void* _lantern__sparse_sparse_matmul_out_tensor_tensor_tensor(void* out, void* self, void* other)
 {
   LANTERN_FUNCTION_START
@@ -26684,14 +25812,6 @@ void* _lantern__nnpack_spatial_convolution_out_tensor_tensor_tensor_tensor_intar
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_ones_out_tensor_intarrayref_dimnamelist(void* out, void* size, void* names)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::ones_out(
-        from_raw::Tensor(out), from_raw::IntArrayRef(size), from_raw::optional::DimnameList(names)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_ones_like_out_tensor_tensor_memoryformat(void* out, void* self, void* memory_format)
 {
   LANTERN_FUNCTION_START
@@ -26716,11 +25836,11 @@ void* _lantern__cdist_forward_out_tensor_tensor_tensor_double_intt(void* out, vo
   LANTERN_FUNCTION_END
 }
 
-void* _lantern__cdist_backward_out_tensor_tensor_tensor_tensor_double_tensor(void* out, void* grad, void* x1, void* x2, void* p, void* cdist)
+void* _lantern__cdist_backward_out_tensor_tensor_tensor_tensor_double_tensor(void* out, void* grad_output, void* x1, void* x2, void* p, void* cdist)
 {
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::_cdist_backward_out(
-        from_raw::Tensor(out), from_raw::Tensor(grad), from_raw::Tensor(x1), from_raw::Tensor(x2), from_raw::double_t(p), from_raw::Tensor(cdist)));
+        from_raw::Tensor(out), from_raw::Tensor(grad_output), from_raw::Tensor(x1), from_raw::Tensor(x2), from_raw::double_t(p), from_raw::Tensor(cdist)));
   LANTERN_FUNCTION_END
 }
 
@@ -26732,11 +25852,11 @@ void* _lantern__pdist_forward_out_tensor_tensor_double(void* out, void* self, vo
   LANTERN_FUNCTION_END
 }
 
-void* _lantern__pdist_backward_out_tensor_tensor_tensor_double_tensor(void* out, void* grad, void* self, void* p, void* pdist)
+void* _lantern__pdist_backward_out_tensor_tensor_tensor_double_tensor(void* out, void* grad_output, void* self, void* p, void* pdist)
 {
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::_pdist_backward_out(
-        from_raw::Tensor(out), from_raw::Tensor(grad), from_raw::Tensor(self), from_raw::double_t(p), from_raw::Tensor(pdist)));
+        from_raw::Tensor(out), from_raw::Tensor(grad_output), from_raw::Tensor(self), from_raw::double_t(p), from_raw::Tensor(pdist)));
   LANTERN_FUNCTION_END
 }
 
@@ -26780,27 +25900,19 @@ void* _lantern_scalar_tensor_out_tensor_scalar(void* out, void* s)
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_rand_out_tensor_intarrayref_dimnamelist(void* out, void* size, void* names)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::rand_out(
-        from_raw::Tensor(out), from_raw::IntArrayRef(size), from_raw::optional::DimnameList(names)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_rand_out_tensor_intarrayref_generator_dimnamelist(void* out, void* size, void* generator, void* names)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::rand_out(
-        from_raw::Tensor(out), from_raw::IntArrayRef(size), from_raw::optional::Generator(generator), from_raw::optional::DimnameList(names)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern_rand_like_out_tensor_tensor_memoryformat(void* out, void* self, void* memory_format)
 {
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::rand_like_out(
         from_raw::Tensor(out), from_raw::Tensor(self), from_raw::optional::MemoryFormat(memory_format)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern_rand_like_out_tensor_tensor_generator_memoryformat(void* out, void* self, void* generator, void* memory_format)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::rand_like_out(
+        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::optional::Generator(generator), from_raw::optional::MemoryFormat(memory_format)));
   LANTERN_FUNCTION_END
 }
 
@@ -26812,11 +25924,27 @@ void* _lantern_randint_like_out_tensor_tensor_intt_memoryformat(void* out, void*
   LANTERN_FUNCTION_END
 }
 
+void* _lantern_randint_like_out_tensor_tensor_intt_generator_memoryformat(void* out, void* self, void* high, void* generator, void* memory_format)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::randint_like_out(
+        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::int64_t(high), from_raw::optional::Generator(generator), from_raw::optional::MemoryFormat(memory_format)));
+  LANTERN_FUNCTION_END
+}
+
 void* _lantern_randint_like_out_tensor_tensor_tensor_memoryformat(void* out, void* self, void* high, void* memory_format)
 {
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::randint_like_out(
         from_raw::Tensor(out), from_raw::Tensor(self), from_raw::Tensor(high), from_raw::optional::MemoryFormat(memory_format)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern_randint_like_out_tensor_tensor_tensor_generator_memoryformat(void* out, void* self, void* high, void* generator, void* memory_format)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::randint_like_out(
+        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::Tensor(high), from_raw::optional::Generator(generator), from_raw::optional::MemoryFormat(memory_format)));
   LANTERN_FUNCTION_END
 }
 
@@ -26828,19 +25956,11 @@ void* _lantern_randint_like_out_tensor_tensor_intt_intt_memoryformat(void* out, 
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_randn_out_tensor_intarrayref_dimnamelist(void* out, void* size, void* names)
+void* _lantern_randint_like_out_tensor_tensor_intt_intt_generator_memoryformat(void* out, void* self, void* low, void* high, void* generator, void* memory_format)
 {
   LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::randn_out(
-        from_raw::Tensor(out), from_raw::IntArrayRef(size), from_raw::optional::DimnameList(names)));
-  LANTERN_FUNCTION_END
-}
-
-void* _lantern_randn_out_tensor_intarrayref_generator_dimnamelist(void* out, void* size, void* generator, void* names)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::randn_out(
-        from_raw::Tensor(out), from_raw::IntArrayRef(size), from_raw::optional::Generator(generator), from_raw::optional::DimnameList(names)));
+    return make_raw::Tensor(torch::randint_like_out(
+        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::int64_t(low), from_raw::int64_t(high), from_raw::optional::Generator(generator), from_raw::optional::MemoryFormat(memory_format)));
   LANTERN_FUNCTION_END
 }
 
@@ -26849,6 +25969,14 @@ void* _lantern_randn_like_out_tensor_tensor_memoryformat(void* out, void* self, 
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::randn_like_out(
         from_raw::Tensor(out), from_raw::Tensor(self), from_raw::optional::MemoryFormat(memory_format)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern_randn_like_out_tensor_tensor_generator_memoryformat(void* out, void* self, void* generator, void* memory_format)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::randn_like_out(
+        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::optional::Generator(generator), from_raw::optional::MemoryFormat(memory_format)));
   LANTERN_FUNCTION_END
 }
 
@@ -27172,14 +26300,6 @@ void* _lantern__weight_norm_interface_backward_out_tensor_tensor_tensor_tensor_t
   LANTERN_FUNCTION_END
 }
 
-void* _lantern_zeros_out_tensor_intarrayref_dimnamelist(void* out, void* size, void* names)
-{
-  LANTERN_FUNCTION_START
-    return make_raw::Tensor(torch::zeros_out(
-        from_raw::Tensor(out), from_raw::IntArrayRef(size), from_raw::optional::DimnameList(names)));
-  LANTERN_FUNCTION_END
-}
-
 void* _lantern__efficientzerotensor_out_tensor_intarrayref(void* out, void* size)
 {
   LANTERN_FUNCTION_START
@@ -27209,6 +26329,54 @@ void* _lantern__standard_gamma_out_tensor_tensor_generator(void* out, void* self
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::_standard_gamma_out(
         from_raw::Tensor(out), from_raw::Tensor(self), from_raw::optional::Generator(generator)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__philox_normal_out_tensor_tensor_tensor_double_double(void* out, void* self, void* key, void* mean, void* std)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::_philox_normal_out(
+        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::Tensor(key), from_raw::double_t(mean), from_raw::double_t(std)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__philox_normal_tensor_tensor_double_double(void* self, void* key, void* mean, void* std)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::_philox_normal(
+        from_raw::Tensor(self), from_raw::Tensor(key), from_raw::double_t(mean), from_raw::double_t(std)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__philox_uniform_out_tensor_tensor_tensor_double_double(void* out, void* self, void* key, void* low, void* high)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::_philox_uniform_out(
+        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::Tensor(key), from_raw::double_t(low), from_raw::double_t(high)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__philox_uniform_tensor_tensor_double_double(void* self, void* key, void* low, void* high)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::_philox_uniform(
+        from_raw::Tensor(self), from_raw::Tensor(key), from_raw::double_t(low), from_raw::double_t(high)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__philox_randint_out_tensor_tensor_tensor_intt_intt(void* out, void* self, void* key, void* low, void* high)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::_philox_randint_out(
+        from_raw::Tensor(out), from_raw::Tensor(self), from_raw::Tensor(key), from_raw::optional::int64_t(low), from_raw::optional::int64_t(high)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__philox_randint_tensor_tensor_intt_intt(void* self, void* key, void* low, void* high)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::_philox_randint(
+        from_raw::Tensor(self), from_raw::Tensor(key), from_raw::optional::int64_t(low), from_raw::optional::int64_t(high)));
   LANTERN_FUNCTION_END
 }
 
@@ -28780,6 +27948,14 @@ void* _lantern__foreach_norm_out_tensorlist_tensorlist_scalar_scalartype(void* o
   LANTERN_FUNCTION_END
 }
 
+void* _lantern__foreach_powsum_out_tensorlist_tensorlist_scalar_scalartype(void* out, void* self, void* ord, void* dtype)
+{
+  LANTERN_FUNCTION_START
+    torch::_foreach_powsum_out(from_raw::TensorList(out), from_raw::TensorList(self), from_raw::Scalar(ord), from_raw::optional::ScalarType(dtype));
+    return NULL;
+  LANTERN_FUNCTION_END
+}
+
 void* _lantern__foreach_pow_out_tensorlist_tensorlist_tensorlist(void* out, void* self, void* exponent)
 {
   LANTERN_FUNCTION_START
@@ -28905,6 +28081,14 @@ void* _lantern__foreach_zero_tensorlist(void* self)
   LANTERN_FUNCTION_START
     return make_raw::TensorList(torch::_foreach_zero(
         from_raw::TensorList(self)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern__foreach_clone_out_tensorlist_tensorlist_memoryformat(void* out, void* self, void* memory_format)
+{
+  LANTERN_FUNCTION_START
+    torch::_foreach_clone_out(from_raw::TensorList(out), from_raw::TensorList(self), from_raw::optional::MemoryFormat(memory_format));
+    return NULL;
   LANTERN_FUNCTION_END
 }
 
@@ -29064,6 +28248,14 @@ void* _lantern_linalg_matrix_exp_out_tensor_tensor(void* out, void* self)
 {
   LANTERN_FUNCTION_START
     return make_raw::Tensor(torch::linalg_matrix_exp_out(
+        from_raw::Tensor(out), from_raw::Tensor(self)));
+  LANTERN_FUNCTION_END
+}
+
+void* _lantern_linalg_matrix_sqrth_out_tensor_tensor(void* out, void* self)
+{
+  LANTERN_FUNCTION_START
+    return make_raw::Tensor(torch::linalg_matrix_sqrth_out(
         from_raw::Tensor(out), from_raw::Tensor(self)));
   LANTERN_FUNCTION_END
 }

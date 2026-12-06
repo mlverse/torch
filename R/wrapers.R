@@ -423,9 +423,7 @@ torch_norm <- function(self, p = 2L, dim, keepdim = FALSE, dtype) {
       self = self$ptr, p = p$ptr, dim = unlist(dim), keepdim = keepdim, dtype = dtype$ptr
     )
   } else if (is.character(unlist(dim))) {
-    o <- cpp_torch_namespace_norm_self_Tensor_p_Scalar_dim_DimnameList_keepdim_bool_dtype_ScalarType(
-      self = self$ptr, p = p$ptr, dim = DimnameList$new(unlist(dim))$ptr, keepdim = keepdim, dtype = dtype$ptr
-    )
+    named_tensors_removed()
   }
 
   Tensor$new(ptr = o)
@@ -684,3 +682,30 @@ Tensor$set("public", "to_sparse", function(sparse_dim, layout = NULL, blocksize 
     self$`_to_sparse`(sparse_dim = self$dim())
   }
 })
+
+# LibTorch 2.15 no longer provides the legacy qr/cholesky operators. Keep the R
+# API and out variants by delegating to their linalg replacements.
+
+#' @rdname torch_cholesky
+#' @note This compatibility function delegates to LibTorch's linalg Cholesky operator.
+#' @export
+torch_cholesky <- function(self, upper = FALSE) {
+  torch_linalg_cholesky(self, upper = upper)
+}
+
+torch_cholesky_out <- function(out, self, upper = FALSE) {
+  torch_linalg_cholesky_out(out = out, self = self, upper = upper)
+}
+
+#' @rdname torch_qr
+#' @note This compatibility function uses [linalg_qr()], mapping `some = TRUE`
+#'   to `mode = "reduced"` and `some = FALSE` to `mode = "complete"`.
+#' @export
+torch_qr <- function(self, some = TRUE) {
+  linalg_qr(self, mode = if (some) "reduced" else "complete")
+}
+
+torch_qr_out <- function(Q, R, self, some = TRUE) {
+  torch_linalg_qr_out(Q = Q, R = R, A = self,
+                     mode = if (some) "reduced" else "complete")
+}

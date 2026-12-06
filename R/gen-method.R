@@ -70,6 +70,9 @@ Tensor$set("public", "_nested_tensor_size", function() {  cpp_torch_method__nest
 Tensor$set("public", "_nested_tensor_storage_offsets", function() {  cpp_torch_method__nested_tensor_storage_offsets_self_Tensor(self)})
 Tensor$set("public", "_nested_tensor_strides", function() {  cpp_torch_method__nested_tensor_strides_self_Tensor(self)})
 Tensor$set("public", "_nnz", function() {  cpp_torch_method__nnz_self_Tensor(self)})
+Tensor$set("public", "_philox_normal_", function(key, mean = 0L, std = 1L) {  cpp_torch_method__philox_normal__self_Tensor_key_Tensor(self, key, mean, std)})
+Tensor$set("public", "_philox_randint_", function(key, low = NULL, high = NULL) {  cpp_torch_method__philox_randint__self_Tensor_key_Tensor(self, key, low, high)})
+Tensor$set("public", "_philox_uniform_", function(key, low = 0L, high = 1L) {  cpp_torch_method__philox_uniform__self_Tensor_key_Tensor(self, key, low, high)})
 Tensor$set("public", "_reshape_alias", function(size, stride) {  cpp_torch_method__reshape_alias_self_Tensor_size_IntArrayRef_stride_IntArrayRef(self, size, stride)})
 Tensor$set("public", "_sparse_mask_projection", function(mask, accumulate_matches = FALSE) {  cpp_torch_method__sparse_mask_projection_self_Tensor_mask_Tensor(self, mask, accumulate_matches)})
 Tensor$set("public", "_to_dense", function(dtype = NULL, masked_grad = NULL) {  cpp_torch_method__to_dense_self_Tensor(self, dtype, masked_grad)})
@@ -114,10 +117,6 @@ Tensor$set("public", "addr", function(vec1, vec2, beta = 1L, alpha = 1L) {  cpp_
 Tensor$set("public", "addr_", function(vec1, vec2, beta = 1L, alpha = 1L) {  cpp_torch_method_addr__self_Tensor_vec1_Tensor_vec2_Tensor(self, vec1, vec2, beta, alpha)})
 Tensor$set("public", "adjoint", function() {  cpp_torch_method_adjoint_self_Tensor(self)})
 Tensor$set("public", "alias", function() {  cpp_torch_method_alias_self_Tensor(self)})
-Tensor$set("public", "align_as", function(other) {  cpp_torch_method_align_as_self_Tensor_other_Tensor(self, other)})
-Tensor$set("public", "align_to", function(names, order, ellipsis_idx) {  args <- mget(x = c("names", "order", "ellipsis_idx"))
-args <- c(list(self = self), args)
-cpp_torch_dispatch_method_align_to(args)})
 Tensor$set("public", "all", function(dim = NULL, keepdim = FALSE) {  args <- mget(x = c("dim", "keepdim"))
 args <- c(list(self = self), args)
 cpp_torch_dispatch_method_all(args)})
@@ -230,7 +229,6 @@ Tensor$set("public", "ccol_indices", function() {  cpp_torch_method_ccol_indices
 Tensor$set("public", "ceil", function() {  cpp_torch_method_ceil_self_Tensor(self)})
 Tensor$set("public", "ceil_", function() {  cpp_torch_method_ceil__self_Tensor(self)})
 Tensor$set("public", "chalf", function(memory_format = NULL) {  cpp_torch_method_chalf_self_Tensor(self, memory_format)})
-Tensor$set("public", "cholesky", function(upper = FALSE) {  cpp_torch_method_cholesky_self_Tensor(self, upper)})
 Tensor$set("public", "cholesky_inverse", function(upper = FALSE) {  cpp_torch_method_cholesky_inverse_self_Tensor(self, upper)})
 Tensor$set("public", "cholesky_solve", function(input2, upper = FALSE) {  cpp_torch_method_cholesky_solve_self_Tensor_input2_Tensor(self, input2, upper)})
 Tensor$set("public", "chunk", function(chunks, dim = 1L) {  cpp_torch_method_chunk_self_Tensor_chunks_int64_t(self, chunks, dim)})
@@ -295,36 +293,12 @@ cpp_torch_dispatch_method_count_nonzero(args)})
 Tensor$set("public", "cov", function(correction = 1L, fweights = list(), aweights = list()) {  cpp_torch_method_cov_self_Tensor(self, correction, fweights, aweights)})
 Tensor$set("public", "cross", function(other, dim = NULL) {  cpp_torch_method_cross_self_Tensor_other_Tensor(self, other, dim)})
 Tensor$set("public", "crow_indices", function() {  cpp_torch_method_crow_indices_self_Tensor(self)})
-Tensor$set("public", "cummax", function(dim) {  if (!is.character(dim)) {
-  cpp_torch_method_cummax_self_Tensor_dim_int64_t(self, dim)
-} else {
-  cpp_torch_method_cummax_self_Tensor_dim_Dimname(self, dim)
-}})
-Tensor$set("public", "cummin", function(dim) {  if (!is.character(dim)) {
-  cpp_torch_method_cummin_self_Tensor_dim_int64_t(self, dim)
-} else {
-  cpp_torch_method_cummin_self_Tensor_dim_Dimname(self, dim)
-}})
-Tensor$set("public", "cumprod", function(dim, dtype = NULL) {  if (!is.character(dim)) {
-  cpp_torch_method_cumprod_self_Tensor_dim_int64_t(self, dim, dtype)
-} else {
-  cpp_torch_method_cumprod_self_Tensor_dim_Dimname(self, dim, dtype)
-}})
-Tensor$set("public", "cumprod_", function(dim, dtype = NULL) {  if (!is.character(dim)) {
-  cpp_torch_method_cumprod__self_Tensor_dim_int64_t(self, dim, dtype)
-} else {
-  cpp_torch_method_cumprod__self_Tensor_dim_Dimname(self, dim, dtype)
-}})
-Tensor$set("public", "cumsum", function(dim, dtype = NULL) {  if (!is.character(dim)) {
-  cpp_torch_method_cumsum_self_Tensor_dim_int64_t(self, dim, dtype)
-} else {
-  cpp_torch_method_cumsum_self_Tensor_dim_Dimname(self, dim, dtype)
-}})
-Tensor$set("public", "cumsum_", function(dim, dtype = NULL) {  if (!is.character(dim)) {
-  cpp_torch_method_cumsum__self_Tensor_dim_int64_t(self, dim, dtype)
-} else {
-  cpp_torch_method_cumsum__self_Tensor_dim_Dimname(self, dim, dtype)
-}})
+Tensor$set("public", "cummax", function(dim) {  cpp_torch_method_cummax_self_Tensor_dim_int64_t(self, dim)})
+Tensor$set("public", "cummin", function(dim) {  cpp_torch_method_cummin_self_Tensor_dim_int64_t(self, dim)})
+Tensor$set("public", "cumprod", function(dim, dtype = NULL) {  cpp_torch_method_cumprod_self_Tensor_dim_int64_t(self, dim, dtype)})
+Tensor$set("public", "cumprod_", function(dim, dtype = NULL) {  cpp_torch_method_cumprod__self_Tensor_dim_int64_t(self, dim, dtype)})
+Tensor$set("public", "cumsum", function(dim, dtype = NULL) {  cpp_torch_method_cumsum_self_Tensor_dim_int64_t(self, dim, dtype)})
+Tensor$set("public", "cumsum_", function(dim, dtype = NULL) {  cpp_torch_method_cumsum__self_Tensor_dim_int64_t(self, dim, dtype)})
 Tensor$set("public", "data", function() {  cpp_torch_method_data_self_Tensor(self)})
 Tensor$set("public", "deg2rad", function() {  cpp_torch_method_deg2rad_self_Tensor(self)})
 Tensor$set("public", "deg2rad_", function() {  cpp_torch_method_deg2rad__self_Tensor(self)})
@@ -336,13 +310,12 @@ Tensor$set("public", "detach_", function() {  cpp_torch_method_detach__self_Tens
 Tensor$set("public", "diag", function(diagonal = 0L) {  cpp_torch_method_diag_self_Tensor(self, diagonal)})
 Tensor$set("public", "diag_embed", function(offset = 0L, dim1 = -2L, dim2 = -1L) {  cpp_torch_method_diag_embed_self_Tensor(self, offset, dim1, dim2)})
 Tensor$set("public", "diagflat", function(offset = 0L) {  cpp_torch_method_diagflat_self_Tensor(self, offset)})
-Tensor$set("public", "diagonal", function(outdim, dim1 = 1L, dim2 = 2L, offset = 0L) {  args <- mget(x = c("outdim", "dim1", "dim2", "offset"))
-args <- c(list(self = self), args)
-cpp_torch_dispatch_method_diagonal(args)})
+Tensor$set("public", "diagonal", function(offset = 0L, dim1 = 1L, dim2 = 2L) {  cpp_torch_method_diagonal_self_Tensor(self, offset, dim1, dim2)})
 Tensor$set("public", "diagonal_scatter", function(src, offset = 0L, dim1 = 1L, dim2 = 2L) {  cpp_torch_method_diagonal_scatter_self_Tensor_src_Tensor(self, src, offset, dim1, dim2)})
 Tensor$set("public", "diff", function(n = 1L, dim = -1L, prepend = list(), append = list()) {  cpp_torch_method_diff_self_Tensor(self, n, dim, prepend, append)})
 Tensor$set("public", "digamma", function() {  cpp_torch_method_digamma_self_Tensor(self)})
 Tensor$set("public", "digamma_", function() {  cpp_torch_method_digamma__self_Tensor(self)})
+Tensor$set("public", "dim", function() {  cpp_torch_method_dim_self_Tensor(self)})
 Tensor$set("public", "dist", function(other, p = 2L) {  cpp_torch_method_dist_self_Tensor_other_Tensor(self, other, p)})
 Tensor$set("public", "div", function(other, rounding_mode) {  args <- mget(x = c("other", "rounding_mode"))
 args <- c(list(self = self), args)
@@ -394,9 +367,7 @@ Tensor$set("public", "fill_", function(value) {  if (!is_tensor_dispatch(value))
 Tensor$set("public", "fill_diagonal_", function(fill_value, wrap = FALSE) {  cpp_torch_method_fill_diagonal__self_Tensor_fill_value_Scalar(self, fill_value, wrap)})
 Tensor$set("public", "fix", function() {  cpp_torch_method_fix_self_Tensor(self)})
 Tensor$set("public", "fix_", function() {  cpp_torch_method_fix__self_Tensor(self)})
-Tensor$set("public", "flatten", function(dims, start_dim = 1L, end_dim = -1L, out_dim) {  args <- mget(x = c("dims", "start_dim", "end_dim", "out_dim"))
-args <- c(list(self = self), args)
-cpp_torch_dispatch_method_flatten(args)})
+Tensor$set("public", "flatten", function(start_dim = 1L, end_dim = -1L) {  cpp_torch_method_flatten_self_Tensor(self, start_dim, end_dim)})
 Tensor$set("public", "flip", function(dims) {  cpp_torch_method_flip_self_Tensor_dims_IntArrayRef(self, dims)})
 Tensor$set("public", "fliplr", function() {  cpp_torch_method_fliplr_self_Tensor(self)})
 Tensor$set("public", "flipud", function() {  cpp_torch_method_flipud_self_Tensor(self)})
@@ -437,11 +408,7 @@ Tensor$set("public", "fmod_", function(other) {  if (!is_tensor_dispatch(other))
 Tensor$set("public", "frac", function() {  cpp_torch_method_frac_self_Tensor(self)})
 Tensor$set("public", "frac_", function() {  cpp_torch_method_frac__self_Tensor(self)})
 Tensor$set("public", "frexp", function() {  cpp_torch_method_frexp_self_Tensor(self)})
-Tensor$set("public", "gather", function(dim, index, sparse_grad = FALSE) {  if (!is.character(dim)) {
-  cpp_torch_method_gather_self_Tensor_dim_int64_t_index_Tensor(self, dim, index, sparse_grad)
-} else {
-  cpp_torch_method_gather_self_Tensor_dim_Dimname_index_Tensor(self, dim, index, sparse_grad)
-}})
+Tensor$set("public", "gather", function(dim, index, sparse_grad = FALSE) {  cpp_torch_method_gather_self_Tensor_dim_int64_t_index_Tensor(self, dim, index, sparse_grad)})
 Tensor$set("public", "gcd", function(other) {  cpp_torch_method_gcd_self_Tensor_other_Tensor(self, other)})
 Tensor$set("public", "gcd_", function(other) {  cpp_torch_method_gcd__self_Tensor_other_Tensor(self, other)})
 Tensor$set("public", "ge", function(other) {  if (!is_tensor_dispatch(other)) {
@@ -457,6 +424,7 @@ Tensor$set("public", "ge_", function(other) {  if (!is_tensor_dispatch(other)) {
 Tensor$set("public", "geometric_", function(p, generator = NULL) {  cpp_torch_method_geometric__self_Tensor_p_double(self, p, generator)})
 Tensor$set("public", "geqrf", function() {  cpp_torch_method_geqrf_self_Tensor(self)})
 Tensor$set("public", "ger", function(vec2) {  cpp_torch_method_ger_self_Tensor_vec2_Tensor(self, vec2)})
+Tensor$set("public", "get_device", function() {  cpp_torch_method_get_device_self_Tensor(self)})
 Tensor$set("public", "greater", function(other) {  if (!is_tensor_dispatch(other)) {
   cpp_torch_method_greater_self_Tensor_other_Scalar(self, other)
 } else {
@@ -489,6 +457,7 @@ Tensor$set("public", "gt_", function(other) {  if (!is_tensor_dispatch(other)) {
 }})
 Tensor$set("public", "hardshrink", function(lambd = 0.5) {  cpp_torch_method_hardshrink_self_Tensor(self, lambd)})
 Tensor$set("public", "hardshrink_backward", function(grad_out, lambd) {  cpp_torch_method_hardshrink_backward_grad_out_Tensor_self_Tensor_lambd_Scalar(grad_out, self, lambd)})
+Tensor$set("public", "hash_tensor", function(dim = list(), keepdim = FALSE, mode = 0L) {  cpp_torch_method_hash_tensor_self_Tensor(self, dim, keepdim, mode)})
 Tensor$set("public", "heaviside", function(values) {  cpp_torch_method_heaviside_self_Tensor_values_Tensor(self, values)})
 Tensor$set("public", "heaviside_", function(values) {  cpp_torch_method_heaviside__self_Tensor_values_Tensor(self, values)})
 Tensor$set("public", "histc", function(bins = 100L, min = 0L, max = 0L) {  cpp_torch_method_histc_self_Tensor(self, bins, min, max)})
@@ -507,37 +476,25 @@ Tensor$set("public", "igamma_", function(other) {  cpp_torch_method_igamma__self
 Tensor$set("public", "igammac", function(other) {  cpp_torch_method_igammac_self_Tensor_other_Tensor(self, other)})
 Tensor$set("public", "igammac_", function(other) {  cpp_torch_method_igammac__self_Tensor_other_Tensor(self, other)})
 Tensor$set("public", "index", function(indices) {  cpp_torch_method_index_self_Tensor_indices_constc10ListstdoptionalTensor(self, indices)})
-Tensor$set("public", "index_add", function(dim, index, source, alpha = 1L) {  if (!is.character(dim)) {
-  cpp_torch_method_index_add_self_Tensor_dim_int64_t_index_Tensor_source_Tensor(self, dim, index, source, alpha)
-} else {
-  cpp_torch_method_index_add_self_Tensor_dim_Dimname_index_Tensor_source_Tensor(self, dim, index, source, alpha)
-}})
+Tensor$set("public", "index_add", function(dim, index, source, alpha = 1L) {  cpp_torch_method_index_add_self_Tensor_dim_int64_t_index_Tensor_source_Tensor(self, dim, index, source, alpha)})
 Tensor$set("public", "index_add_", function(dim, index, source, alpha = 1L) {  cpp_torch_method_index_add__self_Tensor_dim_int64_t_index_Tensor_source_Tensor(self, dim, index, source, alpha)})
-Tensor$set("public", "index_copy", function(dim, index, source) {  if (!is.character(dim)) {
-  cpp_torch_method_index_copy_self_Tensor_dim_int64_t_index_Tensor_source_Tensor(self, dim, index, source)
+Tensor$set("public", "index_copy", function(dim, index, source) {  cpp_torch_method_index_copy_self_Tensor_dim_int64_t_index_Tensor_source_Tensor(self, dim, index, source)})
+Tensor$set("public", "index_copy_", function(dim, index, source) {  cpp_torch_method_index_copy__self_Tensor_dim_int64_t_index_Tensor_source_Tensor(self, dim, index, source)})
+Tensor$set("public", "index_fill", function(dim, index, value) {  if (!is_tensor_dispatch(value)) {
+  cpp_torch_method_index_fill_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(self, dim, index, value)
 } else {
-  cpp_torch_method_index_copy_self_Tensor_dim_Dimname_index_Tensor_source_Tensor(self, dim, index, source)
+  cpp_torch_method_index_fill_self_Tensor_dim_int64_t_index_Tensor_value_Tensor(self, dim, index, value)
 }})
-Tensor$set("public", "index_copy_", function(dim, index, source) {  if (!is.character(dim)) {
-  cpp_torch_method_index_copy__self_Tensor_dim_int64_t_index_Tensor_source_Tensor(self, dim, index, source)
+Tensor$set("public", "index_fill_", function(dim, index, value) {  if (!is_tensor_dispatch(value)) {
+  cpp_torch_method_index_fill__self_Tensor_dim_int64_t_index_Tensor_value_Scalar(self, dim, index, value)
 } else {
-  cpp_torch_method_index_copy__self_Tensor_dim_Dimname_index_Tensor_source_Tensor(self, dim, index, source)
+  cpp_torch_method_index_fill__self_Tensor_dim_int64_t_index_Tensor_value_Tensor(self, dim, index, value)
 }})
-Tensor$set("public", "index_fill", function(dim, index, value) {  args <- mget(x = c("dim", "index", "value"))
-args <- c(list(self = self), args)
-cpp_torch_dispatch_method_index_fill(args)})
-Tensor$set("public", "index_fill_", function(dim, index, value) {  args <- mget(x = c("dim", "index", "value"))
-args <- c(list(self = self), args)
-cpp_torch_dispatch_method_index_fill_(args)})
 Tensor$set("public", "index_put", function(indices, values, accumulate = FALSE) {  cpp_torch_method_index_put_self_Tensor_indices_constc10ListstdoptionalTensor_values_Tensor(self, indices, values, accumulate)})
 Tensor$set("public", "index_put_", function(indices, values, accumulate = FALSE) {  cpp_torch_method_index_put__self_Tensor_indices_constc10ListstdoptionalTensor_values_Tensor(self, indices, values, accumulate)})
 Tensor$set("public", "index_reduce", function(dim, index, source, reduce, include_self = TRUE) {  cpp_torch_method_index_reduce_self_Tensor_dim_int64_t_index_Tensor_source_Tensor_reduce_c10string_view(self, dim, index, source, reduce, include_self)})
 Tensor$set("public", "index_reduce_", function(dim, index, source, reduce, include_self = TRUE) {  cpp_torch_method_index_reduce__self_Tensor_dim_int64_t_index_Tensor_source_Tensor_reduce_c10string_view(self, dim, index, source, reduce, include_self)})
-Tensor$set("public", "index_select", function(dim, index) {  if (!is.character(dim)) {
-  cpp_torch_method_index_select_self_Tensor_dim_int64_t_index_Tensor(self, dim, index)
-} else {
-  cpp_torch_method_index_select_self_Tensor_dim_Dimname_index_Tensor(self, dim, index)
-}})
+Tensor$set("public", "index_select", function(dim, index) {  cpp_torch_method_index_select_self_Tensor_dim_int64_t_index_Tensor(self, dim, index)})
 Tensor$set("private", "_indices", function() {  cpp_torch_method_indices_self_Tensor(self)})
 Tensor$set("public", "inner", function(other) {  cpp_torch_method_inner_self_Tensor_other_Tensor(self, other)})
 Tensor$set("public", "int_repr", function() {  cpp_torch_method_int_repr_self_Tensor(self)})
@@ -545,6 +502,9 @@ Tensor$set("public", "inverse", function() {  cpp_torch_method_inverse_self_Tens
 Tensor$set("public", "is_coalesced", function() {  cpp_torch_method_is_coalesced_self_Tensor(self)})
 Tensor$set("public", "is_complex", function() {  cpp_torch_method_is_complex_self_Tensor(self)})
 Tensor$set("public", "is_conj", function() {  cpp_torch_method_is_conj_self_Tensor(self)})
+Tensor$set("public", "is_contiguous", function(memory_format) {  args <- mget(x = c("memory_format"))
+args <- c(list(self = self), args)
+cpp_torch_dispatch_method_is_contiguous(args)})
 Tensor$set("public", "is_distributed", function() {  cpp_torch_method_is_distributed_self_Tensor(self)})
 Tensor$set("public", "is_floating_point", function() {  cpp_torch_method_is_floating_point_self_Tensor(self)})
 Tensor$set("public", "is_inference", function() {  cpp_torch_method_is_inference_self_Tensor(self)})
@@ -565,11 +525,7 @@ Tensor$set("public", "isreal", function() {  cpp_torch_method_isreal_self_Tensor
 Tensor$set("public", "istft", function(n_fft, hop_length = NULL, win_length = NULL, window = list(), center = TRUE, normalized = FALSE, onesided = NULL, length = NULL, return_complex = FALSE) {  cpp_torch_method_istft_self_Tensor_n_fft_int64_t(self, n_fft, hop_length, win_length, window, center, normalized, onesided, length, return_complex)})
 Tensor$set("public", "item", function() {  cpp_torch_method_item_self_Tensor(self)})
 Tensor$set("public", "kron", function(other) {  cpp_torch_method_kron_self_Tensor_other_Tensor(self, other)})
-Tensor$set("public", "kthvalue", function(k, dim = -1L, keepdim = FALSE) {  if (!is.character(dim)) {
-  cpp_torch_method_kthvalue_self_Tensor_k_int64_t_dim_int64_t(self, k, dim, keepdim)
-} else {
-  cpp_torch_method_kthvalue_self_Tensor_k_int64_t_dim_Dimname(self, k, dim, keepdim)
-}})
+Tensor$set("public", "kthvalue", function(k, dim = -1L, keepdim = FALSE) {  cpp_torch_method_kthvalue_self_Tensor_k_int64_t(self, k, dim, keepdim)})
 Tensor$set("public", "lcm", function(other) {  cpp_torch_method_lcm_self_Tensor_other_Tensor(self, other)})
 Tensor$set("public", "lcm_", function(other) {  cpp_torch_method_lcm__self_Tensor_other_Tensor(self, other)})
 Tensor$set("public", "ldexp", function(other) {  cpp_torch_method_ldexp_self_Tensor_other_Tensor(self, other)})
@@ -619,11 +575,7 @@ Tensor$set("public", "lgamma_", function() {  cpp_torch_method_lgamma__self_Tens
 Tensor$set("public", "log", function() {  cpp_torch_method_log_self_Tensor(self)})
 Tensor$set("public", "log_", function() {  cpp_torch_method_log__self_Tensor(self)})
 Tensor$set("public", "log_normal_", function(mean = 1L, std = 2L, generator = NULL) {  cpp_torch_method_log_normal__self_Tensor(self, mean, std, generator)})
-Tensor$set("public", "log_softmax", function(dim, dtype = NULL) {  if (!is.character(dim)) {
-  cpp_torch_method_log_softmax_self_Tensor_dim_int64_t(self, dim, dtype)
-} else {
-  cpp_torch_method_log_softmax_self_Tensor_dim_Dimname(self, dim, dtype)
-}})
+Tensor$set("public", "log_softmax", function(dim, dtype = NULL) {  cpp_torch_method_log_softmax_self_Tensor_dim_int64_t(self, dim, dtype)})
 Tensor$set("public", "log10", function() {  cpp_torch_method_log10_self_Tensor(self)})
 Tensor$set("public", "log10_", function() {  cpp_torch_method_log10__self_Tensor(self)})
 Tensor$set("public", "log1p", function() {  cpp_torch_method_log1p_self_Tensor(self)})
@@ -632,11 +584,7 @@ Tensor$set("public", "log2", function() {  cpp_torch_method_log2_self_Tensor(sel
 Tensor$set("public", "log2_", function() {  cpp_torch_method_log2__self_Tensor(self)})
 Tensor$set("public", "logaddexp", function(other) {  cpp_torch_method_logaddexp_self_Tensor_other_Tensor(self, other)})
 Tensor$set("public", "logaddexp2", function(other) {  cpp_torch_method_logaddexp2_self_Tensor_other_Tensor(self, other)})
-Tensor$set("public", "logcumsumexp", function(dim) {  if (!is.character(dim)) {
-  cpp_torch_method_logcumsumexp_self_Tensor_dim_int64_t(self, dim)
-} else {
-  cpp_torch_method_logcumsumexp_self_Tensor_dim_Dimname(self, dim)
-}})
+Tensor$set("public", "logcumsumexp", function(dim) {  cpp_torch_method_logcumsumexp_self_Tensor_dim_int64_t(self, dim)})
 Tensor$set("public", "logdet", function() {  cpp_torch_method_logdet_self_Tensor(self)})
 Tensor$set("public", "logical_and", function(other) {  cpp_torch_method_logical_and_self_Tensor_other_Tensor(self, other)})
 Tensor$set("public", "logical_and_", function(other) {  cpp_torch_method_logical_and__self_Tensor_other_Tensor(self, other)})
@@ -648,11 +596,7 @@ Tensor$set("public", "logical_xor", function(other) {  cpp_torch_method_logical_
 Tensor$set("public", "logical_xor_", function(other) {  cpp_torch_method_logical_xor__self_Tensor_other_Tensor(self, other)})
 Tensor$set("public", "logit", function(eps = NULL) {  cpp_torch_method_logit_self_Tensor(self, eps)})
 Tensor$set("public", "logit_", function(eps = NULL) {  cpp_torch_method_logit__self_Tensor(self, eps)})
-Tensor$set("public", "logsumexp", function(dim, keepdim = FALSE) {  if (!is.character(dim)) {
-  cpp_torch_method_logsumexp_self_Tensor_dim_IntArrayRef(self, dim, keepdim)
-} else {
-  cpp_torch_method_logsumexp_self_Tensor_dim_DimnameList(self, dim, keepdim)
-}})
+Tensor$set("public", "logsumexp", function(dim, keepdim = FALSE) {  cpp_torch_method_logsumexp_self_Tensor_dim_IntArrayRef(self, dim, keepdim)})
 Tensor$set("public", "lt", function(other) {  if (!is_tensor_dispatch(other)) {
   cpp_torch_method_lt_self_Tensor_other_Scalar(self, other)
 } else {
@@ -697,11 +641,7 @@ args <- c(list(self = self), args)
 cpp_torch_dispatch_method_min(args)})
 Tensor$set("public", "minimum", function(other) {  cpp_torch_method_minimum_self_Tensor_other_Tensor(self, other)})
 Tensor$set("public", "mm", function(mat2) {  cpp_torch_method_mm_self_Tensor_mat2_Tensor(self, mat2)})
-Tensor$set("public", "mode", function(dim = -1L, keepdim = FALSE) {  if (!is.character(dim)) {
-  cpp_torch_method_mode_self_Tensor_dim_int64_t(self, dim, keepdim)
-} else {
-  cpp_torch_method_mode_self_Tensor_dim_Dimname(self, dim, keepdim)
-}})
+Tensor$set("public", "mode", function(dim = -1L, keepdim = FALSE) {  cpp_torch_method_mode_self_Tensor(self, dim, keepdim)})
 Tensor$set("public", "moveaxis", function(source, destination) {  args <- mget(x = c("source", "destination"))
 args <- c(list(self = self), args)
 cpp_torch_dispatch_method_moveaxis(args)})
@@ -786,6 +726,7 @@ Tensor$set("public", "not_equal_", function(other) {  if (!is_tensor_dispatch(ot
 } else {
   cpp_torch_method_not_equal__self_Tensor_other_Tensor(self, other)
 }})
+Tensor$set("public", "numel", function() {  cpp_torch_method_numel_self_Tensor(self)})
 Tensor$set("public", "numpy_T", function() {  cpp_torch_method_numpy_T_self_Tensor(self)})
 Tensor$set("public", "orgqr", function(input2) {  cpp_torch_method_orgqr_self_Tensor_input2_Tensor(self, input2)})
 Tensor$set("public", "ormqr", function(input2, input3, left = TRUE, transpose = FALSE) {  cpp_torch_method_ormqr_self_Tensor_input2_Tensor_input3_Tensor(self, input2, input3, left, transpose)})
@@ -817,7 +758,6 @@ Tensor$set("public", "q_per_channel_scales", function() {  cpp_torch_method_q_pe
 Tensor$set("public", "q_per_channel_zero_points", function() {  cpp_torch_method_q_per_channel_zero_points_self_Tensor(self)})
 Tensor$set("public", "q_scale", function() {  cpp_torch_method_q_scale_self_Tensor(self)})
 Tensor$set("public", "q_zero_point", function() {  cpp_torch_method_q_zero_point_self_Tensor(self)})
-Tensor$set("public", "qr", function(some = TRUE) {  cpp_torch_method_qr_self_Tensor(self, some)})
 Tensor$set("public", "qscheme", function() {  cpp_torch_method_qscheme_self_Tensor(self)})
 Tensor$set("public", "quantile", function(q, dim = NULL, keepdim = FALSE, interpolation = "linear") {  args <- mget(x = c("q", "dim", "keepdim", "interpolation"))
 args <- c(list(self = self), args)
@@ -831,7 +771,6 @@ Tensor$set("public", "ravel", function() {  cpp_torch_method_ravel_self_Tensor(s
 Tensor$set("public", "reciprocal", function() {  cpp_torch_method_reciprocal_self_Tensor(self)})
 Tensor$set("public", "reciprocal_", function() {  cpp_torch_method_reciprocal__self_Tensor(self)})
 Tensor$set("public", "record_stream", function(s) {  cpp_torch_method_record_stream_self_Tensor_s_Stream(self, s)})
-Tensor$set("public", "refine_names", function(names) {  cpp_torch_method_refine_names_self_Tensor_names_DimnameList(self, names)})
 Tensor$set("public", "relu", function() {  cpp_torch_method_relu_self_Tensor(self)})
 Tensor$set("public", "relu_", function() {  cpp_torch_method_relu__self_Tensor(self)})
 Tensor$set("public", "remainder", function(other) {  if (!is_tensor_dispatch(other)) {
@@ -844,8 +783,6 @@ Tensor$set("public", "remainder_", function(other) {  if (!is_tensor_dispatch(ot
 } else {
   cpp_torch_method_remainder__self_Tensor_other_Tensor(self, other)
 }})
-Tensor$set("private", "_rename", function(names) {  cpp_torch_method_rename_self_Tensor_names_DimnameList(self, names)})
-Tensor$set("private", "_rename_", function(names) {  cpp_torch_method_rename__self_Tensor_names_DimnameList(self, names)})
 Tensor$set("public", "renorm", function(p, dim, maxnorm) {  cpp_torch_method_renorm_self_Tensor_p_Scalar_dim_int64_t_maxnorm_Scalar(self, p, dim, maxnorm)})
 Tensor$set("public", "renorm_", function(p, dim, maxnorm) {  cpp_torch_method_renorm__self_Tensor_p_Scalar_dim_int64_t_maxnorm_Scalar(self, p, dim, maxnorm)})
 Tensor$set("public", "repeat", function(repeats) {  cpp_torch_method_repeat_self_Tensor_repeats_IntArrayRef(self, repeats)})
@@ -879,19 +816,11 @@ cpp_torch_dispatch_method_scatter(args)})
 Tensor$set("private", "_scatter_", function(dim, index, src, value, reduce) {  args <- mget(x = c("dim", "index", "src", "value", "reduce"))
 args <- c(list(self = self), args)
 cpp_torch_dispatch_method_scatter_(args)})
-Tensor$set("public", "scatter_add", function(dim, index, src) {  if (!is.character(dim)) {
-  cpp_torch_method_scatter_add_self_Tensor_dim_int64_t_index_Tensor_src_Tensor(self, dim, index, src)
-} else {
-  cpp_torch_method_scatter_add_self_Tensor_dim_Dimname_index_Tensor_src_Tensor(self, dim, index, src)
-}})
+Tensor$set("public", "scatter_add", function(dim, index, src) {  cpp_torch_method_scatter_add_self_Tensor_dim_int64_t_index_Tensor_src_Tensor(self, dim, index, src)})
 Tensor$set("public", "scatter_add_", function(dim, index, src) {  cpp_torch_method_scatter_add__self_Tensor_dim_int64_t_index_Tensor_src_Tensor(self, dim, index, src)})
 Tensor$set("public", "scatter_reduce", function(dim, index, src, reduce, include_self = TRUE) {  cpp_torch_method_scatter_reduce_self_Tensor_dim_int64_t_index_Tensor_src_Tensor_reduce_c10string_view(self, dim, index, src, reduce, include_self)})
 Tensor$set("public", "scatter_reduce_", function(dim, index, src, reduce, include_self = TRUE) {  cpp_torch_method_scatter_reduce__self_Tensor_dim_int64_t_index_Tensor_src_Tensor_reduce_c10string_view(self, dim, index, src, reduce, include_self)})
-Tensor$set("public", "select", function(dim, index) {  if (is.character(dim)) {
-  cpp_torch_method_select_self_Tensor_dim_Dimname_index_int64_t(self, dim, index)
-} else {
-  cpp_torch_method_select_self_Tensor_dim_int64_t_index_int64_t(self, dim, index)
-}})
+Tensor$set("public", "select", function(dim, index) {  cpp_torch_method_select_self_Tensor_dim_int64_t_index_int64_t(self, dim, index)})
 Tensor$set("public", "select_scatter", function(src, dim, index) {  cpp_torch_method_select_scatter_self_Tensor_src_Tensor_dim_int64_t_index_int64_t(self, src, dim, index)})
 Tensor$set("public", "set_", function(source, storage_offset, size, stride = list()) {  args <- mget(x = c("source", "storage_offset", "size", "stride"))
 args <- c(list(self = self), args)
@@ -910,17 +839,12 @@ Tensor$set("public", "sinc", function() {  cpp_torch_method_sinc_self_Tensor(sel
 Tensor$set("public", "sinc_", function() {  cpp_torch_method_sinc__self_Tensor(self)})
 Tensor$set("public", "sinh", function() {  cpp_torch_method_sinh_self_Tensor(self)})
 Tensor$set("public", "sinh_", function() {  cpp_torch_method_sinh__self_Tensor(self)})
-Tensor$set("private", "_size", function(dim) {  cpp_torch_method_size_self_Tensor_dim_Dimname(self, dim)})
 Tensor$set("public", "slice", function(dim = 1L, start = NULL, end = NULL, step = 1L) {  cpp_torch_method_slice_self_Tensor(self, dim, start, end, step)})
 Tensor$set("public", "slice_inverse", function(src, dim = 1L, start = NULL, end = NULL, step = 1L) {  cpp_torch_method_slice_inverse_self_Tensor_src_Tensor(self, src, dim, start, end, step)})
 Tensor$set("public", "slice_scatter", function(src, dim = 1L, start = NULL, end = NULL, step = 1L) {  cpp_torch_method_slice_scatter_self_Tensor_src_Tensor(self, src, dim, start, end, step)})
 Tensor$set("public", "slogdet", function() {  cpp_torch_method_slogdet_self_Tensor(self)})
 Tensor$set("public", "smm", function(mat2) {  cpp_torch_method_smm_self_Tensor_mat2_Tensor(self, mat2)})
-Tensor$set("public", "softmax", function(dim, dtype = NULL) {  if (!is.character(dim)) {
-  cpp_torch_method_softmax_self_Tensor_dim_int64_t(self, dim, dtype)
-} else {
-  cpp_torch_method_softmax_self_Tensor_dim_Dimname(self, dim, dtype)
-}})
+Tensor$set("public", "softmax", function(dim, dtype = NULL) {  cpp_torch_method_softmax_self_Tensor_dim_int64_t(self, dim, dtype)})
 Tensor$set("private", "_sort", function(dim = -1L, descending = FALSE, stable) {  args <- mget(x = c("dim", "descending", "stable"))
 args <- c(list(self = self), args)
 cpp_torch_dispatch_method_sort(args)})
@@ -949,11 +873,8 @@ cpp_torch_dispatch_method_std(args)})
 Tensor$set("public", "stft", function(n_fft, hop_length = NULL, win_length = NULL, window = list(), center = TRUE, pad_mode = "reflect", normalized = FALSE, onesided = NULL, return_complex = NULL, align_to_window = NULL) {  args <- mget(x = c("n_fft", "hop_length", "win_length", "window", "center", "pad_mode", "normalized", "onesided", "return_complex", "align_to_window"))
 args <- c(list(self = self), args)
 cpp_torch_dispatch_method_stft(args)})
-Tensor$set("private", "_stride", function(dim) {  if (!is.character(dim)) {
-  cpp_torch_method_stride_self_Tensor_dim_int64_t(self, dim)
-} else {
-  cpp_torch_method_stride_self_Tensor_dim_Dimname(self, dim)
-}})
+Tensor$set("public", "storage_offset", function() {  cpp_torch_method_storage_offset_self_Tensor(self)})
+Tensor$set("private", "_stride", function(dim) {  cpp_torch_method_stride_self_Tensor_dim_int64_t(self, dim)})
 Tensor$set("public", "sub", function(other, alpha = 1L) {  if (is_tensor_dispatch(other)) {
   cpp_torch_method_sub_self_Tensor_other_Tensor(self, other, alpha)
 } else {
@@ -1010,9 +931,7 @@ Tensor$set("public", "to_sparse_csc", function(dense_dim = NULL) {  cpp_torch_me
 Tensor$set("public", "to_sparse_csr", function(dense_dim = NULL) {  cpp_torch_method_to_sparse_csr_self_Tensor(self, dense_dim)})
 Tensor$set("private", "_topk", function(k, dim = -1L, largest = TRUE, sorted = TRUE) {  cpp_torch_method_topk_self_Tensor_k_int64_t(self, k, dim, largest, sorted)})
 Tensor$set("public", "trace", function() {  cpp_torch_method_trace_self_Tensor(self)})
-Tensor$set("public", "transpose", function(dim0, dim1) {  args <- mget(x = c("dim0", "dim1"))
-args <- c(list(self = self), args)
-cpp_torch_dispatch_method_transpose(args)})
+Tensor$set("public", "transpose", function(dim0, dim1) {  cpp_torch_method_transpose_self_Tensor_dim0_int64_t_dim1_int64_t(self, dim0, dim1)})
 Tensor$set("public", "transpose_", function(dim0, dim1) {  cpp_torch_method_transpose__self_Tensor_dim0_int64_t_dim1_int64_t(self, dim0, dim1)})
 Tensor$set("public", "triangular_solve", function(A, upper = TRUE, transpose = FALSE, unitriangular = FALSE) {  cpp_torch_method_triangular_solve_self_Tensor_A_Tensor(self, A, upper, transpose, unitriangular)})
 Tensor$set("public", "tril", function(diagonal = 0L) {  cpp_torch_method_tril_self_Tensor(self, diagonal)})
@@ -1032,16 +951,8 @@ Tensor$set("public", "true_divide_", function(other) {  if (is_tensor_dispatch(o
 Tensor$set("public", "trunc", function() {  cpp_torch_method_trunc_self_Tensor(self)})
 Tensor$set("public", "trunc_", function() {  cpp_torch_method_trunc__self_Tensor(self)})
 Tensor$set("public", "type_as", function(other) {  cpp_torch_method_type_as_self_Tensor_other_Tensor(self, other)})
-Tensor$set("public", "unbind", function(dim = 1L) {  if (!is.character(dim)) {
-  cpp_torch_method_unbind_self_Tensor_dim_int64_t(self, dim)
-} else {
-  cpp_torch_method_unbind_self_Tensor_dim_Dimname(self, dim)
-}})
-Tensor$set("public", "unflatten", function(dim, sizes, names) {  if (!is.character(dim)) {
-  cpp_torch_method_unflatten_self_Tensor_dim_int64_t_sizes_IntArrayRef(self, dim, sizes)
-} else {
-  cpp_torch_method_unflatten_self_Tensor_dim_Dimname_sizes_IntArrayRef_names_DimnameList(self, dim, sizes, names)
-}})
+Tensor$set("public", "unbind", function(dim = 1L) {  cpp_torch_method_unbind_self_Tensor(self, dim)})
+Tensor$set("public", "unflatten", function(dim, sizes) {  cpp_torch_method_unflatten_self_Tensor_dim_int64_t_sizes_IntArrayRef(self, dim, sizes)})
 Tensor$set("public", "unfold", function(dimension, size, step) {  cpp_torch_method_unfold_self_Tensor_dimension_int64_t_size_int64_t_step_int64_t(self, dimension, size, step)})
 Tensor$set("public", "uniform_", function(from = 0L, to = 1L, generator = NULL) {  cpp_torch_method_uniform__self_Tensor(self, from, to, generator)})
 Tensor$set("public", "unsafe_chunk", function(chunks, dim = 1L) {  cpp_torch_method_unsafe_chunk_self_Tensor_chunks_int64_t(self, chunks, dim)})
