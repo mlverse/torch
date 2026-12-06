@@ -25,6 +25,13 @@ to run torch, thus it's not required to install any additional software. See the
 
 We have provide pre-compiled binaries for all major platforms and you can find specific installation instructions below.
 
+The CUDA 12.x examples below apply to the released 0.17 series. The development
+version uses LibTorch 2.15.0 with a matching Lantern build. Its Windows and
+Linux GPU builds target CUDA 13.2 (`CUDA=13.2`, binary kind `cu132`, or the
+`cuda13.2` R package). To test locally built archives, follow the
+[file-based installation instructions](#file-based-download). If replacing
+LibTorch 2.8, use `install_torch(reinstall = TRUE)` and restart R.
+
 ## Windows
 
 ### CPU
