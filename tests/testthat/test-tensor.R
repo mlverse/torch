@@ -729,3 +729,14 @@ test_that("tensor metadata inspection does not initialize or modify R's RNG", {
   expect_false(seed_created)
   expect_identical(seed_after, seed_before)
 })
+
+test_that("fresh results have independent classes and preserve in-place identity", {
+  x <- torch_relu(torch_tensor(-1))
+  y <- torch_relu(x)
+  expect_identical(class(x), c("torch_tensor", "R7"))
+  class(x) <- c("custom_tensor", class(x))
+  gc()
+  expect_identical(torch_relu_(x), x)
+  expect_identical(class(y), c("torch_tensor", "R7"))
+  expect_identical(class(torch_relu(y)), class(y))
+})

@@ -118,11 +118,15 @@ SEXP operator_sexp_tensor(const XPtrTorchTensor* self) {
   // register a finalizer that will erase the reference to the R object in the
   // C++ object whenever this object gets out of scope.
   auto xptr = make_xptr<XPtrTorchTensor>(*self);
-  xptr.attr("class") = Rcpp::CharacterVector::create("torch_tensor", "R7");
-  SEXP xptr_ = PROTECT(Rcpp::wrap(xptr));
+  // XPtr already protects the external pointer for the lifetime of xptr.
+  SEXP xptr_ = xptr;
+  SEXP classes = PROTECT(Rf_allocVector(STRSXP, 2));
+  SET_STRING_ELT(classes, 0, Rf_mkChar("torch_tensor"));
+  SET_STRING_ELT(classes, 1, Rf_mkChar("R7"));
+  Rf_setAttrib(xptr_, R_ClassSymbol, classes);
+  UNPROTECT(1);
   R_RegisterCFinalizer(xptr_, tensor_finalizer);
   lantern_tensor_set_pyobj(self->get(), (void*)xptr_);
-  UNPROTECT(1);
   return xptr_;
 }
 
