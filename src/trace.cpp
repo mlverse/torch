@@ -7,6 +7,9 @@ extern SEXP g_longjump_token;
 // Defined in lantern.cpp - resumes longjump if token is set
 void maybe_resume_longjump();
 
+// Index conversion must record the general tensor expression during tracing.
+thread_local bool tracing_r_function = false;
+
 // [[Rcpp::export]]
 Rcpp::XPtr<XPtrTorchFunctionPtr> cpp_trace_function(
     Rcpp::Function fn, XPtrTorchStack inputs,
@@ -31,6 +34,9 @@ Rcpp::XPtr<XPtrTorchFunctionPtr> cpp_trace_function(
     // in that case we can't raise the error directly from R, otherwise the
     // tracer is left unfinished and in an error state.
     try {
+      const bool previous = tracing_r_function;
+      auto restore = makeScopeGuard([previous] { tracing_r_function = previous; });
+      tracing_r_function = true;
       output = Rcpp::as<XPtrTorchStack>(fn(inputs_));
     } catch (Rcpp::LongjumpException& e) {
       g_longjump_token = e.token;

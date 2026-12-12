@@ -355,3 +355,28 @@ test_that("works with numeric /logic matrix", {
     )
   )
 })
+
+test_that("short Long indices validate current contents without changing the source", {
+  for (device in c("cpu", if (cuda_is_available()) "cuda")) {
+    for (n in c(1L, 32L, 1024L, 1025L)) {
+      x <- torch_ones(n, device = device, dtype = torch_long())
+      out <- to_index_tensor(x)
+      expect_equal(as.numeric(out), rep(0, n))
+      expect_equal(as.numeric(x), rep(1, n))
+      expect_equal(out$device$type, device)
+      x[n] <- -3L
+      expect_equal(as.numeric(to_index_tensor(x))[n], -3)
+      x[1] <- 0L
+      expect_error(to_index_tensor(x), "Indexing starts at 1")
+    }
+    index <- torch_tensor(c(1L, -2L, 4L, 6L), device = device, dtype = torch_long())
+    expect_equal(as.numeric(to_index_tensor(index$narrow(1, 2, 2))), c(-2, 3))
+    expect_equal(as.numeric(to_index_tensor(index[1:4:2])), c(0, 3))
+  }
+})
+
+test_that("tracing positive indices keeps the negative-index branch", {
+  x <- torch_tensor(c(1L, 2L), dtype = torch_long())
+  traced <- jit_trace(function(t) to_index_tensor(t), x)
+  expect_equal(as.numeric(traced(-x)), c(-1, -2))
+})
