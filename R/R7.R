@@ -55,30 +55,26 @@ R7Class <- function(classname = NULL, public = list(), private = list(),
   generator
 }
 
-r7_func_factory <- function(self, private, fn) {
-  f <- function(...) {
-    fn(self, private,...)
-  }
-  attr(f, "active") <- attr(fn, "active")
-  f
-}
-
 extract_method <- function(self, name, call = TRUE) {
   if (inherits(self, "R7_private")) {
     self <- attr(self, "r7_slf")
     method <- .generators[[class(self)[1]]][["methods"]][["private"]][[name]]
+  } else if (name == "private") {
+    return(structure(list(), r7_slf = self, class = .r7_pvt_class))
   } else {
-    if (name == "private") {
-      return(structure(list(), r7_slf = self, class = .r7_pvt_class))
-    }
     method <- .generators[[class(self)[1]]][["methods"]][[name]]
   }
 
-  if (call && isTRUE(attr(method, "active"))) {
-    method(self, self$private)
-  } else {
-    r7_func_factory(self, self$private, method)
+  # Read active fields directly. Only setters need a bound active method.
+  active <- attr(method, "active")
+  if (call && isTRUE(active)) {
+    return(method(self, self$private))
   }
+
+  # Bind the current method, but keep private lookup lazy.
+  bound <- function(...) method(self, self$private, ...)
+  if (!is.null(active)) attr(bound, "active") <- active
+  bound
 }
 
 #' @export

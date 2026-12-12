@@ -19,6 +19,7 @@ test_that("R7 active bindings and bound methods use the right receiver", {
   x <- generator$new(2)
   y <- generator$new(10)
   add_x <- x$add
+  add_private_y <- y$private$add
   expect_equal(x$value, 2)
   expect_equal(y[["value"]], 10)
   expect_equal(add_x(3), 5)
@@ -29,6 +30,9 @@ test_that("R7 active bindings and bound methods use the right receiver", {
   expect_equal(y$value, 10)
   y[["value"]] <- 11
   expect_equal(y$value, 11)
+  generator$set("private", "add", function(x) self$value - x)
+  expect_equal(add_private_y(3), 14)
+  expect_equal(y$add_private(3), 8)
 
   generator$set("public", "add", function(x) self$value - x)
   expect_equal(x$add(3), 4)
