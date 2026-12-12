@@ -234,7 +234,6 @@ bool cpp_tensor_requires_grad(torch::Tensor self);
 RcppExport SEXP _torch_cpp_tensor_requires_grad(SEXP selfSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< torch::Tensor >::type self(selfSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_tensor_requires_grad(self));
     return rcpp_result_gen;
@@ -51768,7 +51767,6 @@ bool cpp_tensor_is_contiguous(Rcpp::XPtr<torch::Tensor> self);
 RcppExport SEXP _torch_cpp_tensor_is_contiguous(SEXP selfSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< Rcpp::XPtr<torch::Tensor> >::type self(selfSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_tensor_is_contiguous(self));
     return rcpp_result_gen;
@@ -51779,7 +51777,6 @@ bool cpp_tensor_has_names(Rcpp::XPtr<torch::Tensor> self);
 RcppExport SEXP _torch_cpp_tensor_has_names(SEXP selfSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< Rcpp::XPtr<torch::Tensor> >::type self(selfSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_tensor_has_names(self));
     return rcpp_result_gen;
@@ -51790,7 +51787,6 @@ Rcpp::XPtr<XPtrTorchDimnameList> cpp_tensor_names(Rcpp::XPtr<torch::Tensor> self
 RcppExport SEXP _torch_cpp_tensor_names(SEXP selfSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< Rcpp::XPtr<torch::Tensor> >::type self(selfSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_tensor_names(self));
     return rcpp_result_gen;

@@ -713,7 +713,8 @@ test_that("tensor metadata inspection does not initialize or modify R's RNG", {
   tensors <- list(torch_tensor(1), torch_ones(2, 3), torch_empty(0, 3))
 
   inspect <- function(x) {
-    list(x$shape, x$dim(), x$numel(), x$element_size(), x$device, x$dtype)
+    list(x$shape, x$dim(), x$numel(), x$element_size(), x$device, x$dtype,
+         x$is_contiguous(), x$has_names(), x$names, x$requires_grad)
   }
   if (exists(".Random.seed", envir = .GlobalEnv, inherits = FALSE)) {
     rm(".Random.seed", envir = .GlobalEnv)

@@ -57,7 +57,7 @@ void cpp_tensor_set_grad_(torch::Tensor self, torch::Tensor new_grad) {
   lantern_Tensor_set_grad_(self.get(), new_grad.get());
 }
 
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 bool cpp_tensor_requires_grad(torch::Tensor self) {
   return lantern_Tensor_requires_grad(self.get());
 }

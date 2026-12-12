@@ -496,17 +496,17 @@ bool cpp_tensor_is_undefined(Rcpp::XPtr<torch::Tensor> self) {
   return lantern_Tensor_is_undefined(self->get());
 }
 
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 bool cpp_tensor_is_contiguous(Rcpp::XPtr<torch::Tensor> self) {
   return lantern_Tensor_is_contiguous(self->get());
 }
 
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 bool cpp_tensor_has_names(Rcpp::XPtr<torch::Tensor> self) {
   return lantern_Tensor_has_names(self->get());
 }
 
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 Rcpp::XPtr<XPtrTorchDimnameList> cpp_tensor_names(
     Rcpp::XPtr<torch::Tensor> self) {
   return make_xptr<XPtrTorchDimnameList>(lantern_Tensor_names(self->get()));
