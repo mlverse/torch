@@ -740,3 +740,17 @@ test_that("fresh results have independent classes and preserve in-place identity
   expect_identical(class(y), c("torch_tensor", "R7"))
   expect_identical(class(torch_relu(y)), class(y))
 })
+
+test_that("metadata follows the current tensor layout", {
+  x <- torch_ones(2, 3)
+  expect_identical(x$size(), x$shape)
+  expect_equal(x$size(-1), 3)
+  expect_equal(x$numel(), 6)
+  expect_equal(x$element_size(), 4)
+  expect_true(x$is_contiguous())
+  x$transpose_(1, 2)
+  expect_equal(x$shape, c(3, 2))
+  expect_false(x$is_contiguous())
+  expect_equal(x$device$type, "cpu")
+  expect_true(x$dtype == torch_float())
+})

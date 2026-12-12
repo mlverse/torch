@@ -49,7 +49,7 @@ Tensor <- R7Class(
       prod(dim(self))
     },
     size = function(dim) {
-      x <- cpp_tensor_dim(self$ptr)
+      x <- cpp_tensor_dim(self)
 
       if (missing(dim)) {
         return(x)
@@ -64,10 +64,10 @@ Tensor <- R7Class(
       }
     },
     element_size = function() {
-      cpp_tensor_element_size(self$ptr)
+      cpp_tensor_element_size(self)
     },
     numel = function() {
-      cpp_tensor_numel(self$ptr)
+      cpp_tensor_numel(self)
     },
     to = function(dtype = NULL, device = NULL, other = NULL, non_blocking = FALSE,
                   copy = FALSE, memory_format = NULL) {
@@ -136,7 +136,7 @@ Tensor <- R7Class(
       }
     },
     is_contiguous = function() {
-      cpp_tensor_is_contiguous(self$ptr)
+      cpp_tensor_is_contiguous(self)
     },
     copy_ = function(src, non_blocking = FALSE) {
       if (is_null_external_pointer(self$ptr)) {
@@ -177,7 +177,7 @@ Tensor <- R7Class(
       }
     },
     has_names = function() {
-      cpp_tensor_has_names(self$ptr)
+      cpp_tensor_has_names(self)
     },
     rename = function(...) {
       nms <- prep_names(..., self = self)
@@ -323,10 +323,10 @@ Tensor <- R7Class(
       self$size()
     },
     dtype = function() {
-      torch_dtype$new(ptr = cpp_torch_tensor_dtype(self$ptr))
+      torch_dtype$new(ptr = cpp_torch_tensor_dtype(self))
     },
     device = function() {
-      Device$new(ptr = cpp_tensor_device(self$ptr))
+      Device$new(ptr = cpp_tensor_device(self))
     },
     is_cuda = function() {
       self$device$type == "cuda"
@@ -339,7 +339,7 @@ Tensor <- R7Class(
         return(NULL)
       }
 
-      p <- cpp_tensor_names(self$ptr)
+      p <- cpp_tensor_names(self)
       DimnameList$new(ptr = p)$to_r()
     },
     is_leaf = function() {
