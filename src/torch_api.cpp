@@ -128,8 +128,12 @@ SEXP operator_sexp_tensor(const XPtrTorchTensor* self) {
 
 XPtrTorchTensor from_sexp_tensor(SEXP x) {
   if (TYPEOF(x) == EXTPTRSXP && Rf_inherits(x, "torch_tensor")) {
-    auto out = Rcpp::as<Rcpp::XPtr<XPtrTorchTensor>>(x);
-    return XPtrTorchTensor(out->get_shared());
+    auto* out = static_cast<XPtrTorchTensor*>(R_ExternalPtrAddr(x));
+    if (!out) {
+      throw Rcpp::exception("external pointer is not valid");
+    }
+    // Copy the owner before returning. No R calls can run finalizers here.
+    return *out;
   }
 
   if (TYPEOF(x) == NILSXP || (TYPEOF(x) == VECSXP && LENGTH(x) == 0)) {

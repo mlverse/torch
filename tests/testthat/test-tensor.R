@@ -20,6 +20,12 @@ test_that("Can create a tensor", {
   expect_equal(device$type, "cpu")
 })
 
+test_that("tensor operators reject an external pointer with no native tensor", {
+  x <- unserialize(serialize(torch_tensor(1), NULL))
+  expect_s3_class(x, "torch_tensor")
+  expect_error(torch_relu(x), "external pointer is not valid")
+})
+
 test_that("Numeric tensors", {
   x <- c(1, 2, 3, 4)
   expect_equal_to_r(torch_tensor(x), x)
