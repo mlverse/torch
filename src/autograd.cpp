@@ -455,3 +455,18 @@ void cpp_set_cuda_allocator_allocator_thresholds (double reserved_rate, double a
 void cpp_autograd_zero_grad (torch::TensorList x, bool set_to_none) {
   lantern_autograd_zero_grad(x.get(), set_to_none);
 }
+
+// Plain SGD uses the same ordered add_ calls as the R loop. Keep the handles
+// native so neither the gradients nor the in-place results need R wrappers.
+// [[Rcpp::export(rng = false)]]
+void cpp_sgd_step(const Rcpp::List& params, torch::Scalar alpha) {
+  for (R_xlen_t i = 0; i < params.size(); ++i) {
+    SEXP item = params[i];
+    torch::Tensor param(item);
+    auto grad = cpp_tensor_grad(param);
+    if (lantern_Tensor_is_undefined(grad.get())) continue;
+
+    torch::Tensor updated(lantern_Tensor_add__tensor_tensor_scalar(
+        param.get(), grad.get(), alpha.get()));
+  }
+}

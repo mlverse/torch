@@ -193,6 +193,10 @@ cpp_autograd_zero_grad <- function(x, set_to_none) {
     invisible(.Call(`_torch_cpp_autograd_zero_grad`, x, set_to_none))
 }
 
+cpp_sgd_step <- function(params, alpha) {
+    invisible(.Call(`_torch_cpp_sgd_step`, params, alpha))
+}
+
 cpp_backends_mkldnn_is_available <- function() {
     .Call(`_torch_cpp_backends_mkldnn_is_available`)
 }

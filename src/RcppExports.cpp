@@ -538,6 +538,16 @@ BEGIN_RCPP
     return R_NilValue;
 END_RCPP
 }
+// cpp_sgd_step
+void cpp_sgd_step(const Rcpp::List& params, torch::Scalar alpha);
+RcppExport SEXP _torch_cpp_sgd_step(SEXP paramsSEXP, SEXP alphaSEXP) {
+BEGIN_RCPP
+    Rcpp::traits::input_parameter< const Rcpp::List& >::type params(paramsSEXP);
+    Rcpp::traits::input_parameter< torch::Scalar >::type alpha(alphaSEXP);
+    cpp_sgd_step(params, alpha);
+    return R_NilValue;
+END_RCPP
+}
 // cpp_backends_mkldnn_is_available
 bool cpp_backends_mkldnn_is_available();
 RcppExport SEXP _torch_cpp_backends_mkldnn_is_available() {
@@ -52235,6 +52245,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"_torch_cpp_cpu_cache_flush", (DL_FUNC) &_torch_cpp_cpu_cache_flush, 0},
     {"_torch_cpp_set_cuda_allocator_allocator_thresholds", (DL_FUNC) &_torch_cpp_set_cuda_allocator_allocator_thresholds, 3},
     {"_torch_cpp_autograd_zero_grad", (DL_FUNC) &_torch_cpp_autograd_zero_grad, 2},
+    {"_torch_cpp_sgd_step", (DL_FUNC) &_torch_cpp_sgd_step, 2},
     {"_torch_cpp_backends_mkldnn_is_available", (DL_FUNC) &_torch_cpp_backends_mkldnn_is_available, 0},
     {"_torch_cpp_backends_mkl_is_available", (DL_FUNC) &_torch_cpp_backends_mkl_is_available, 0},
     {"_torch_cpp_backends_openmp_is_available", (DL_FUNC) &_torch_cpp_backends_openmp_is_available, 0},

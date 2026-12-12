@@ -100,3 +100,49 @@ test_that("SGD reuses momentum across steps", {
     expect_equal(as.numeric(saved$momentum_buffer), 1.9, tolerance = 1e-6)
   }
 })
+
+test_that("plain SGD reads current gradients and rates in parameter order", {
+  for (device in c("cpu", if (cuda_is_available()) "cuda")) {
+    x <- nn_parameter(torch_tensor(3, device = device))
+    y <- torch_tensor(5, device = device, requires_grad = TRUE)
+    opt <- optim_sgd(list(list(params = list(x, x)), list(params = list(y), lr = 0.5)), lr = 0.25)
+    x$grad <- torch_tensor(2, device = device)
+    alias <- x
+    expect_null(opt$step())
+    expect_equal(as.numeric(alias), 2)
+    expect_equal(as.numeric(y), 5)
+    opt$param_groups[[1]]$lr <- 0.5
+    x$grad <- torch_tensor(1, device = device)
+    y$grad <- torch_tensor(4, device = device)
+    with_no_grad({
+      opt$step()
+      expect_false(cpp_autograd_is_enabled())
+    })
+    expect_equal(as.numeric(x), 1)
+    expect_equal(as.numeric(y), 3)
+    expect_equal(as.numeric(x$grad), 1)
+    expect_true(x$requires_grad)
+    expect_length(opt$state_dict()$state, 0)
+  }
+})
+
+test_that("plain SGD restores gradient mode after ordered update errors", {
+  x <- torch_tensor(1, requires_grad = TRUE)
+  y <- torch_ones(1, requires_grad = TRUE)
+  opt <- optim_sgd(list(x, y), lr = 0.5)
+  x$grad <- torch_tensor(1)
+  y$grad <- torch_ones(2)
+  expect_error(opt$step(), "broadcast|shape|size")
+  expect_true(cpp_autograd_is_enabled())
+  expect_equal(as.numeric(x), 0.5)
+})
+
+test_that("SGD honors replaced tensor methods", {
+  x <- torch_tensor(1, requires_grad = TRUE)
+  x$grad <- torch_tensor(1)
+  opt <- optim_sgd(x, lr = 0.5)
+  previous <- Tensor$methods$add_
+  on.exit(Tensor$methods$add_ <- previous)
+  Tensor$set("public", "add_", function(...) stop("custom update"))
+  expect_error(opt$step(), "custom update")
+})

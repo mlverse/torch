@@ -1,5 +1,24 @@
-#' @include optim.R
+#' @include optim.R autograd.R gen-method.R
 NULL
+
+# Preserve dynamically registered methods and nonstandard tensor classes.
+sgd_can_step <- local({
+  grad <- Tensor$methods$grad
+  add <- Tensor$methods$add_
+  standard_tensor <- function(x) {
+    identical(class(x), c("torch_tensor", "R7")) ||
+      identical(class(x), c("torch_tensor", "R7", "nn_parameter"))
+  }
+  plain_group <- function(group) {
+    isTRUE(group$momentum == 0) && isTRUE(group$weight_decay == 0) &&
+      !is.object(group$lr) && is.numeric(group$lr) && length(group$lr) == 1L &&
+      all(vapply(group$params, standard_tensor, logical(1)))
+  }
+  function(groups) {
+    identical(Tensor$methods$grad, grad) && identical(Tensor$methods$add_, add) &&
+      all(vapply(groups, plain_group, logical(1)))
+  }
+})
 
 #' SGD optimizer
 #'
@@ -67,6 +86,17 @@ optim_sgd <- optimizer(
     super$initialize(params, defaults)
   },
   step = function(closure = NULL) {
+    groups <- self$param_groups
+    if (is.null(closure) && sgd_can_step(groups)) {
+      previous <- cpp_autograd_is_enabled()
+      on.exit(cpp_autograd_set_grad_mode(previous))
+      cpp_autograd_set_grad_mode(FALSE)
+      for (group in groups) {
+        cpp_sgd_step(group$params, -group$lr)
+      }
+      return(NULL)
+    }
+
     private$step_helper(closure, function(group, param, g, p) {
       weight_decay <- group$weight_decay
       momentum <- group$momentum
