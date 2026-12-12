@@ -5,18 +5,24 @@ NULL
 sgd_can_step <- local({
   grad <- Tensor$methods$grad
   add <- Tensor$methods$add_
-  standard_tensor <- function(x) {
-    identical(class(x), c("torch_tensor", "R7")) ||
-      identical(class(x), c("torch_tensor", "R7", "nn_parameter"))
-  }
-  plain_group <- function(group) {
-    isTRUE(group$momentum == 0) && isTRUE(group$weight_decay == 0) &&
-      !is.object(group$lr) && is.numeric(group$lr) && length(group$lr) == 1L &&
-      all(vapply(group$params, standard_tensor, logical(1)))
-  }
+  tensor_class <- c("torch_tensor", "R7")
+  parameter_class <- c(tensor_class, "nn_parameter")
   function(groups) {
-    identical(Tensor$methods$grad, grad) && identical(Tensor$methods$add_, add) &&
-      all(vapply(groups, plain_group, logical(1)))
+    if (!identical(Tensor$methods$grad, grad) ||
+        !identical(Tensor$methods$add_, add)) return(FALSE)
+    for (group in groups) {
+      if (!isTRUE(group$momentum == 0) || !isTRUE(group$weight_decay == 0) ||
+          is.object(group$lr) || !is.numeric(group$lr) || length(group$lr) != 1L) {
+        return(FALSE)
+      }
+      for (x in group$params) {
+        cls <- class(x)
+        if (!identical(cls, parameter_class) && !identical(cls, tensor_class)) {
+          return(FALSE)
+        }
+      }
+    }
+    TRUE
   }
 })
 
