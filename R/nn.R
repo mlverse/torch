@@ -693,6 +693,10 @@ nn_sequential <- nn_module(
     }
   },
   forward = function(input) {
+    if (length(private$modules_) > 1L) {
+      out <- cpp_nn_sequential(private$modules_, function() input, .sequential_methods)
+      if (!is.null(out)) return(out)
+    }
     for (module in private$modules_) {
       input <- module(input)
     }

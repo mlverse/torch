@@ -51551,6 +51551,18 @@ BEGIN_RCPP
     return R_NilValue;
 END_RCPP
 }
+// cpp_nn_sequential
+SEXP cpp_nn_sequential(SEXP modules, SEXP input, SEXP methods);
+RcppExport SEXP _torch_cpp_nn_sequential(SEXP modulesSEXP, SEXP inputSEXP, SEXP methodsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::traits::input_parameter< SEXP >::type modules(modulesSEXP);
+    Rcpp::traits::input_parameter< SEXP >::type input(inputSEXP);
+    Rcpp::traits::input_parameter< SEXP >::type methods(methodsSEXP);
+    rcpp_result_gen = Rcpp::wrap(cpp_nn_sequential(modules, input, methods));
+    return rcpp_result_gen;
+END_RCPP
+}
 // test_stack
 XPtrTorchStack test_stack(XPtrTorchStack x);
 RcppExport SEXP _torch_test_stack(SEXP xSEXP) {
@@ -56426,6 +56438,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"_torch_cpp_jit_script_module_serialize", (DL_FUNC) &_torch_cpp_jit_script_module_serialize, 1},
     {"_torch_cpp_jit_script_module_unserialize", (DL_FUNC) &_torch_cpp_jit_script_module_unserialize, 1},
     {"_torch_cpp_jit_script_module_save_for_mobile", (DL_FUNC) &_torch_cpp_jit_script_module_save_for_mobile, 2},
+    {"_torch_cpp_nn_sequential", (DL_FUNC) &_torch_cpp_nn_sequential, 3},
     {"_torch_test_stack", (DL_FUNC) &_torch_test_stack, 1},
     {"_torch_cpp_Tensor_storage", (DL_FUNC) &_torch_cpp_Tensor_storage, 1},
     {"_torch_cpp_Tensor_has_storage", (DL_FUNC) &_torch_cpp_Tensor_has_storage, 1},

@@ -16917,6 +16917,10 @@ cpp_jit_script_module_save_for_mobile <- function(self, path) {
     invisible(.Call(`_torch_cpp_jit_script_module_save_for_mobile`, self, path))
 }
 
+cpp_nn_sequential <- function(modules, input, methods) {
+    .Call(`_torch_cpp_nn_sequential`, modules, input, methods)
+}
+
 test_stack <- function(x) {
     .Call(`_torch_test_stack`, x)
 }

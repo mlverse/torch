@@ -13,7 +13,18 @@ globalVariables(c("..", "self", "private", "N"))
 .onAttach <- function(libname, pkgname) {
 }
 
+.sequential_methods <- new.env(parent = emptyenv())
+
 .onLoad <- function(libname, pkgname) {
+  # Retain the original implementations so user replacements take the R path.
+  for (name in c("nn_linear", "nn_relu", "nn_conv2d", "nn_max_pool2d",
+                 "nn_adaptive_avg_pool2d", "nn_flatten")) {
+    .sequential_methods[[name]] <- attr(get(name), "module")$public_methods$forward
+  }
+  .sequential_methods$conv_forward_ <- attr(nn_conv2d, "module")$public_methods$conv_forward_
+  .sequential_methods$tensor <- Tensor$methods
+  .sequential_methods$flatten <- Tensor$methods$flatten
+
   register_s3_method("waldo", "compare_proxy", "torch_tensor")
   register_positron_methods()
   cpp_torch_namespace__store_main_thread_id()
