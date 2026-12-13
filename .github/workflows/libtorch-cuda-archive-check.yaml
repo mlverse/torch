@@ -51,4 +51,4 @@ jobs:
       - name: Run Lantern smoke test
         run: |
           LD_LIBRARY_PATH="$PWD/build-lantern/libtorch/lib:${LD_LIBRARY_PATH:-}" \
-            ./build-lantern/lanterntest "$PWD/build-lantern/liblantern.so"
+            ./build-lantern/lanterntest "$PWD/build-lantern"
