@@ -80,7 +80,7 @@ jobs:
           cd src/lantern/
           mkdir build
           cd build
-          cmake .. ${{ matrix.config.cmake }}
+          cmake .. -DCMAKE_BUILD_TYPE=Release ${{ matrix.config.cmake }}
 
       - name: Build libs
         id: build
