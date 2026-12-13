@@ -16,6 +16,8 @@ fi
 
 if [ "$BUILD_LANTERN" != "" ]; then
   LANTERN_TARGET="lantern"
+  # Put user flags last so they can override the default build type.
+  CMAKE_FLAGS="-DCMAKE_BUILD_TYPE=Release $CMAKE_FLAGS"
   echo "CMAKE_FLAGS: $CMAKE_FLAGS"
 else
   LANTERN_TARGET="dummylantern"
