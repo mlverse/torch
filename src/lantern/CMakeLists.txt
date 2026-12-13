@@ -1,6 +1,12 @@
 cmake_minimum_required(VERSION 3.27)
 project(lantern)
 
+# Single-config generators choose optimization flags when configuring.
+get_property(LANTERN_MULTI_CONFIG GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
+if(NOT LANTERN_MULTI_CONFIG AND NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "Lantern build type" FORCE)
+endif()
+
 set(TORCH_VERSION "2.15.0")
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
