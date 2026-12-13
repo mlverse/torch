@@ -1,0 +1,54 @@
+name: LibTorch 2.15 CUDA archive check
+
+on:
+  push:
+    branches: [codex/test-libtorch-2.15]
+  pull_request:
+    branches: [upgrade/libtorch-2.15]
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: CUDA ${{ matrix.cuda }} ${{ matrix.archive_config }}
+    runs-on: ubuntu-latest
+    container: ${{ matrix.container }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - cuda: '12.8'
+            archive_cuda: '128'
+            archive_config: Release
+            container: nvidia/cuda:12.8.1-cudnn-devel-ubuntu22.04
+          - cuda: '12.9'
+            archive_cuda: '129'
+            archive_config: Debug
+            container: nvidia/cuda:12.9.0-cudnn-devel-ubuntu22.04
+    env:
+      CUDA: ${{ matrix.cuda }}
+      TORCH_CUDA_ARCH_LIST: '7.5'
+      TORCH_URL: https://github.com/mlverse/libtorch-mac-m1/releases/download/LibTorch-for-R/libtorch-linux-cuda${{ matrix.archive_cuda }}-${{ matrix.archive_config }}-x86_64-v2.15.0.zip
+    steps:
+      - name: Install build tools
+        run: |
+          apt-get update
+          apt-get install -y build-essential ca-certificates curl git
+
+      - uses: actions/checkout@v7
+
+      - uses: jwlawson/actions-setup-cmake@v2
+        with:
+          cmake-version: '3.30.5'
+
+      - name: Build Lantern against the release archive
+        run: |
+          cmake -S src/lantern -B build-lantern -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-lantern --parallel 2 --target lantern lanterntest
+
+      - name: Run Lantern smoke test
+        run: |
+          LD_LIBRARY_PATH="$PWD/build-lantern/libtorch/lib:${LD_LIBRARY_PATH:-}" \
+            ./build-lantern/lanterntest "$PWD/build-lantern/liblantern.so"
