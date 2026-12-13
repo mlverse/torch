@@ -87,7 +87,7 @@ jobs:
           cd src/lantern/
           mkdir build
           cd build
-          cmake ..
+          cmake .. -DCMAKE_BUILD_TYPE=Release
 
       - name: Build libs
         id: build
