@@ -29,25 +29,20 @@ jobs:
           - {r_version: 'release', os: macOS, version: cpu-m1, runner: macos-latest}
           
           - {r_version: 'release', os: ubuntu, version: cpu, runner: [self-hosted, linux]}
+          - {r_version: 'release', os: ubuntu, version: cu128, runner: [self-hosted, linux]}
+          - {r_version: 'release', os: ubuntu, version: cu129, runner: [self-hosted, linux]}
           - {r_version: 'release', os: ubuntu, version: cu132, runner: [self-hosted, linux]}
           
           - {r_version: 'release', os: windows, version: cpu, runner: windows-2022}
           - {r_version: 'release', os: windows, version: cu132, runner: windows-2022}
           
         include:
-          - config: {os: ubuntu, version: cu128, runner: [self-hosted, linux], r_version: 'release'}
+          - config: {version: cu128}
             cuda: "12.8"
-            container: nvidia/cuda:12.8.1-cudnn-devel-ubuntu22.04
-            cuda_preinstalled: true
-            type: 'source'
-            r_install_tar: tar
-          - config: {os: ubuntu, version: cu129, runner: [self-hosted, linux], r_version: 'release'}
+            cuda_patch: 1
+          - config: {version: cu129}
             cuda: "12.9"
-            container: nvidia/cuda:12.9.0-cudnn-devel-ubuntu22.04
-            cuda_preinstalled: true
-            type: 'source'
-            r_install_tar: tar
-          
+            cuda_patch: 0
           - config: {version: cu132}
             cuda: "13.2"
             cuda_patch: 2
@@ -88,14 +83,14 @@ jobs:
           cmake-version: "3.30.5"
 
       - name: Install CUDA
-        if: ${{ matrix.cuda != '' && !matrix.cuda_preinstalled }}
+        if: ${{ matrix.cuda != '' }}
         uses: Jimver/cuda-toolkit@v0.2.36
         id: cuda-toolkit
         with:
           cuda: "${{matrix.cuda}}.${{matrix.cuda_patch}}"
           
       - name: Install CuDNN
-        if: ${{ matrix.cuda != '' && !matrix.cuda_preinstalled }}
+        if: ${{ matrix.cuda != '' }}
         uses: ./.github/actions/install-cudnn
         with:
           cuda_version: ${{ matrix.cuda }}

@@ -27,23 +27,23 @@ jobs:
           - {os: macOS, version: cpu-m1, runner: macos-15}
           
           - {os: ubuntu, version: cpu, runner: ubuntu-latest}
+          - {os: ubuntu, version: cu12.8, runner: ubuntu-22.04}
+          - {os: ubuntu, version: cu12.9, runner: ubuntu-22.04}
           - {os: ubuntu, version: cu13.2, runner: ubuntu-22.04}
 
           - {os: windows, version: cpu, runner: windows-2022}
           - {os: windows, version: cu13.2, runner: windows-2022}
 
         include:
-          - config: {os: ubuntu, version: cu12.8, runner: ubuntu-latest}
-            cuda: "12.8"
-            container: nvidia/cuda:12.8.1-cudnn-devel-ubuntu22.04
-            cuda_preinstalled: true
-          - config: {os: ubuntu, version: cu12.9, runner: ubuntu-latest}
-            cuda: "12.9"
-            container: nvidia/cuda:12.9.0-cudnn-devel-ubuntu22.04
-            cuda_preinstalled: true
           - config: {os: ubuntu}
             container: ubuntu:22.04
           
+          - config: {version: cu12.8}
+            cuda: "12.8"
+            cuda_patch: 1
+          - config: {version: cu12.9}
+            cuda: "12.9"
+            cuda_patch: 0
           - config: {version: cu13.2}
             cuda: "13.2"
             cuda_patch: 2
@@ -69,7 +69,7 @@ jobs:
           cmake-version: "3.30.5"
 
       - name: Install CUDA
-        if: ${{ matrix.cuda != '' && !matrix.cuda_preinstalled }}
+        if: ${{ matrix.cuda != '' }}
         uses: Jimver/cuda-toolkit@v0.2.36
         id: cuda-toolkit
         with:
@@ -77,7 +77,7 @@ jobs:
           log-file-suffix: '${{matrix.cuda}}.${{matrix.cuda_patch}}.txt'
           
       - name: Install CuDNN
-        if: ${{ matrix.cuda != '' && !matrix.cuda_preinstalled }}
+        if: ${{ matrix.cuda != '' }}
         uses: ./.github/actions/install-cudnn
         with:
           cuda_version: ${{ matrix.cuda }}
