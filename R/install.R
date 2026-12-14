@@ -280,7 +280,12 @@ libtorch_url <- function() {
     url <- glue::glue("https://download.pytorch.org/libtorch/{kind}/libtorch-win-shared-with-deps-{torch_version}%2B{kind}.zip")
   }
   if (is_linux()) {
-    url <- glue::glue("https://download.pytorch.org/libtorch/{kind}/libtorch-shared-with-deps-{torch_version}%2B{kind}.zip")
+    if (kind %in% c("cu128", "cu129")) {
+      cuda <- sub("^cu", "", kind)
+      url <- glue::glue("https://github.com/mlverse/libtorch-mac-m1/releases/download/LibTorch-for-R/libtorch-linux-cuda{cuda}-Release-x86_64-v{torch_version}.zip")
+    } else {
+      url <- glue::glue("https://download.pytorch.org/libtorch/{kind}/libtorch-shared-with-deps-{torch_version}%2B{kind}.zip")
+    }
   }
   
   installer_message(c(
@@ -423,7 +428,7 @@ installation_kind <- function() {
 # Keep these in sync with the Lantern and packaging workflow matrices.
 # Upstream also publishes cu134, but we do not build Lantern for it yet.
 supported_cuda_versions_windows <- c("13.2")
-supported_cuda_versions_linux <- c("13.2")
+supported_cuda_versions_linux <- c("12.8", "12.9", "13.2")
 
 # CUDA version detection priority:
 #
