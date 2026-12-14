@@ -73,31 +73,10 @@ jobs:
         with:
           cmake-version: "latest" 
       
-      - name: Set up the self-hosted R library
-        if: ${{ matrix.config.version == 'cpu-m1' }}
-        run: |
-          pak_library <- path.expand(Sys.getenv("R_LIBS_USER"))
-          if (!nzchar(pak_library) || !requireNamespace("pak", lib.loc = pak_library, quietly = TRUE)) {
-            stop("Install pak in the runner's default R user library.")
-          }
-          job_library <- file.path(Sys.getenv("RUNNER_TEMP"), "r-library")
-          dir.create(job_library, recursive = TRUE, showWarnings = FALSE)
-          stopifnot(dir.exists(job_library))
-          # The dependency action also calls pak before loading it explicitly.
-          pak_path <- find.package("pak", lib.loc = pak_library)
-          stopifnot(file.symlink(pak_path, file.path(job_library, "pak")))
-          cat(
-            paste0("R_LIB_FOR_PAK=", pak_library),
-            paste0("R_LIBS_USER=", job_library),
-            paste0("R_LIBS_SITE=", job_library),
-            sep = "\n", file = Sys.getenv("GITHUB_ENV"), append = TRUE
-          )
-        shell: Rscript {0}
-
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           cache: false
-          pak-version: ${{ matrix.config.version == 'cpu-m1' && 'none' || 'stable' }}
+          pak-version: ${{ env.PAK_VERSION || 'stable' }}
           extra-packages: any::rcmdcheck
           needs: check
 
