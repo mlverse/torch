@@ -83,6 +83,9 @@ jobs:
           job_library <- file.path(Sys.getenv("RUNNER_TEMP"), "r-library")
           dir.create(job_library, recursive = TRUE, showWarnings = FALSE)
           stopifnot(dir.exists(job_library))
+          # The dependency action also calls pak before loading it explicitly.
+          pak_path <- find.package("pak", lib.loc = pak_library)
+          stopifnot(file.symlink(pak_path, file.path(job_library, "pak")))
           cat(
             paste0("R_LIB_FOR_PAK=", pak_library),
             paste0("R_LIBS_USER=", job_library),
