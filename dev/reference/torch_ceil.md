@@ -33,8 +33,8 @@ torch_ceil(a)
 }
 #> torch_tensor
 #> -0
-#> -1
 #> -0
-#>  3
+#> -0
+#>  1
 #> [ CPUFloatType{4} ]
 ```

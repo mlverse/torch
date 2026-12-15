@@ -58,7 +58,7 @@ vec = torch_randn(c(3))
 torch_addmv(M, mat, vec)
 }
 #> torch_tensor
-#>  4.3056
-#> -7.1407
+#>  1.7678
+#> -1.6005
 #> [ CPUFloatType{2} ]
 ```

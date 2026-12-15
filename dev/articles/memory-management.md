@@ -3,7 +3,8 @@
 Differently from most R objects, tensors created in torch have their
 memory managed by LibTorch allocators. This means that functions like
 [`object.size()`](https://rdrr.io/r/utils/object.size.html) or
-`lobstr::mem_used()` do **not** correctly report memory used.
+[`lobstr::mem_used()`](https://lobstr.r-lib.org/reference/mem_used.html)
+do **not** correctly report memory used.
 
 The R garbage collector is very lazy, and is only called when R needs
 more memory from the OS. Since R is not aware of large chunks of memory

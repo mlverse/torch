@@ -32,9 +32,9 @@ torch_log(a)
 }
 #> torch_tensor
 #>     nan
+#> -1.8620
 #>     nan
-#> -0.9693
+#> -3.8051
 #>     nan
-#> -0.0514
 #> [ CPUFloatType{5} ]
 ```

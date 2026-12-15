@@ -33,6 +33,6 @@ comp$fn(torch_tensor(-1))
 comp$foo(torch_randn(10))
 }
 #> torch_tensor
-#> -0.6170762777328491
+#> 3.9613614082336426
 #> [ CPUFloatType{} ]
 ```

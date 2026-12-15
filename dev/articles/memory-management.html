@@ -111,7 +111,7 @@
     
 <p>Differently from most R objects, tensors created in torch have their
 memory managed by LibTorch allocators. This means that functions like
-<code><a href="https://rdrr.io/r/utils/object.size.html" class="external-link">object.size()</a></code> or <code>lobstr::mem_used()</code> do
+<code><a href="https://rdrr.io/r/utils/object.size.html" class="external-link">object.size()</a></code> or <code><a href="https://lobstr.r-lib.org/reference/mem_used.html" class="external-link">lobstr::mem_used()</a></code> do
 <strong>not</strong> correctly report memory used.</p>
 <p>The R garbage collector is very lazy, and is only called when R needs
 more memory from the OS. Since R is not aware of large chunks of memory

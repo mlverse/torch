@@ -37,9 +37,9 @@ rates = torch_rand(c(4, 4)) * 5  # rate parameter between 0 and 5
 torch_poisson(rates)
 }
 #> torch_tensor
-#>  5  2  6  6
-#>  1  0  7  3
-#>  0  6  2  3
-#>  5  3  2  0
+#>  4  5  8  0
+#>  7  1  1  1
+#>  1  0  2  3
+#>  8  2  2  1
 #> [ CPUFloatType{4,4} ]
 ```

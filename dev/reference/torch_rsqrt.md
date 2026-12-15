@@ -31,9 +31,9 @@ a
 torch_rsqrt(a)
 }
 #> torch_tensor
-#>  0.5582
 #>     nan
-#>  0.9892
+#>  1.1656
+#>     nan
 #>     nan
 #> [ CPUFloatType{4} ]
 ```

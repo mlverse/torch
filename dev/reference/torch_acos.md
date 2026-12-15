@@ -30,9 +30,9 @@ a
 torch_acos(a)
 }
 #> torch_tensor
-#>  1.3051
-#>  1.3824
-#>  1.4365
 #>     nan
+#>     nan
+#>  0.8474
+#>  2.0748
 #> [ CPUFloatType{4} ]
 ```

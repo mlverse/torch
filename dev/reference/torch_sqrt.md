@@ -30,9 +30,9 @@ a
 torch_sqrt(a)
 }
 #> torch_tensor
-#>  0.4903
-#>  0.9857
-#>  0.1735
-#>  0.9785
+#>     nan
+#>     nan
+#>  1.0480
+#>  0.9865
 #> [ CPUFloatType{4} ]
 ```

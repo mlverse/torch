@@ -57,7 +57,7 @@ t = torch_as_strided(x, list(2, 2), list(1, 2), 1)
 t
 }
 #> torch_tensor
-#>  0.1537  0.9718
-#>  0.2535 -0.0951
+#>  0.7014  0.1486
+#>  0.6653  0.5945
 #> [ CPUFloatType{2,2} ]
 ```

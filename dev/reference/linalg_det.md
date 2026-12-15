@@ -57,8 +57,8 @@ a <- torch_randn(3, 3, 3)
 linalg_det(a)
 }
 #> torch_tensor
-#>  0.8369
-#>  1.8383
-#> -3.3756
+#>  2.6579
+#>  1.3098
+#> -1.0719
 #> [ CPUFloatType{3} ]
 ```

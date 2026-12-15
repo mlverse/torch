@@ -43,8 +43,8 @@ mask
 torch_masked_select(x, mask)
 }
 #> torch_tensor
-#>  1.2738
-#>  0.6015
-#>  0.6136
+#>  0.5009
+#>  1.6528
+#>  1.9314
 #> [ CPUFloatType{3} ]
 ```

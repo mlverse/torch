@@ -51,7 +51,7 @@ torch_trapz(y, x = x)
 
 }
 #> torch_tensor
-#>  1.9264
-#>  2.3127
+#>  3.9830
+#>  1.5191
 #> [ CPUFloatType{2} ]
 ```
