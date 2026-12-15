@@ -169,6 +169,11 @@ if(DEFINED CUDA_VERSION_NUMBER)
 
   if (WIN32)  
     set_property(TARGET lantern PROPERTY CUDA_SEPARABLE_COMPILATION ON)
+    if (CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
+      # CUDA 13.2 CCCL headers reject MSVC's traditional preprocessor.
+      # Forward the conforming preprocessor flag through NVCC to MSVC.
+      target_compile_options(lantern PRIVATE "$<$<COMPILE_LANGUAGE:CUDA>:-Xcompiler=/Zc:preprocessor>")
+    endif()
     set_property(TARGET lantern PROPERTY CUDA_STANDARD 20)
   else()
     set_property(TARGET lantern PROPERTY CUDA_STANDARD 20)
