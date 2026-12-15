@@ -179,86 +179,21 @@ In-place version of `$addr`
 
 ## align_as
 
-align_as(other) -> Tensor
-
-Permutes the dimensions of the `self` tensor to match the dimension order
-in the `other` tensor, adding size-one dims for any new names.
-
-This operation is useful for explicit broadcasting by names (see examples).
-
-All of the dims of `self` must be named in order to use this method.
-The resulting tensor is a view on the original tensor.
-
-All dimension names of `self` must be present in `other$names`.
-`other` may contain named dimensions that are not in `self$names`;
-the output tensor has a size-one dimension for each of those new names.
-
-To align a tensor to a specific order, use `$align_to`.
-
-### Examples:
-
-```{r eval=FALSE}
-# Example 1: Applying a mask
-mask <- torch_randint(low = 0, high = 2, size = c(127, 128), dtype=torch_bool())$refine_names(c('W', 'H'))
-imgs <- torch_randn(32, 128, 127, 3, names=c('N', 'H', 'W', 'C'))
-imgs$masked_fill_(mask$align_as(imgs), 0)
-
-# Example 2: Applying a per-channel-scale
-scale_channels <- function(input, scale) {
-  scale <- scale$refine_names("C")
-  input * scale$align_as(input)
-}
-
-num_channels <- 3
-scale <- torch_randn(num_channels, names='C')
-imgs <- torch_rand(32, 128, 128, num_channels, names=c('N', 'H', 'W', 'C'))
-more_imgs = torch_rand(32, num_channels, 128, 128, names=c('N', 'C', 'H', 'W'))
-videos = torch_randn(3, num_channels, 128, 128, 128, names=c('N', 'C', 'H', 'W', 'D'))
-
-# scale_channels is agnostic to the dimension order of the input
-scale_channels(imgs, scale)
-scale_channels(more_imgs, scale)
-scale_channels(videos, scale)
-```
-
-### Warning:
-    
-The named tensor API is experimental and subject to change.
-
+Named tensors were removed in LibTorch 2.13, so `$align_as()` is no longer
+available. Use integer dimension indices with `$permute()` and `$unsqueeze()`
+to arrange dimensions explicitly before broadcasting.
 
 ## align_to
 
-Permutes the dimensions of the `self` tensor to match the order
-specified in `names`, adding size-one dims for any new names.
+Named tensors were removed in LibTorch 2.13, so `$align_to()` is no longer
+available. Use `$permute()` with integer dimension indices. For example, to move
+the sixth and fifth dimensions of a tensor while keeping the others in order:
 
-All of the dims of `self` must be named in order to use this method.
-The resulting tensor is a view on the original tensor.
-
-All dimension names of `self` must be present in `names`.
-`names` may contain additional names that are not in `self$names`;
-the output tensor has a size-one dimension for each of those new names.
-
-### Arguments:
-
-* names (iterable of str): The desired dimension ordering of the
-  output tensor. May contain up to one Ellipsis that is expanded
-  to all unmentioned dim names of `self`.
-
-### Examples:
-
-```{r echo = FALSE}
+```{r}
 tensor <- torch_randn(2, 2, 2, 2, 2, 2)
-named_tensor <- tensor$refine_names(names = c('A', 'B', 'C', 'D', 'E', 'F'))
-
-# Move the F and E dims to the front while keeping the rest in order
-named_tensor$align_to(c("A", "B", "F", "C", "E", "D"))
+tensor$permute(c(1, 2, 6, 3, 5, 4))
 ```
 
-#### Warning:
-            
-The named tensor API is experimental and subject to change.
-
-        
 ## all
 
 all() -> bool
@@ -1349,7 +1284,8 @@ See [torch_nn.functional.hardshrink()]
 
 ## has_names
 
-Is `TRUE` if any of this tensor's dimensions are named. Otherwise, is `FALSE`.
+Returns `FALSE`. Named tensors were removed in LibTorch 2.13; all tensors
+are unnamed.
 
 ## histc
 
@@ -2077,21 +2013,8 @@ In-place version of `$mvlgamma`
 
 ## names
 
-Stores names for each of this tensor's dimensions.
-
-`names[idx]` corresponds to the name of tensor dimension `idx`.
-Names are either a string if the dimension is named or `NULL` if the
-dimension is unnamed.
-
-Dimension names may contain characters or underscore. Furthermore, a dimension
-name must be a valid Python variable name (i.e., does not start with underscore).
-
-Tensors may not have two named dimensions with the same name.
-
-#### Warning:
-
-The named tensor API is experimental and subject to change.
-
+Returns `NULL`. Named tensors were removed in LibTorch 2.13. Track dimension
+meanings separately and use integer dimension indices in tensor operations.
 
 ## narrow
 
@@ -2544,33 +2467,10 @@ have used the tensor.
 
 ## refine_names
 
-Refines the dimension names of `self` according to `names`.
+Named tensors were removed in LibTorch 2.13, so `$refine_names()` is no longer
+available. Track dimension meanings separately and pass integer dimension
+indices to tensor operations.
 
-Refining is a special case of renaming that "lifts" unnamed dimensions.
-A `NULL` dim can be refined to have any name; a named dim can only be
-refined to have the same name.
-
-Because named tensors can coexist with unnamed tensors, refining names
-gives a nice way to write named-tensor-aware code that works with both
-named and unnamed tensors.
-
-`names` may contain up to one Ellipsis (`...`).
-The Ellipsis is expanded greedily; it is expanded in-place to fill
-`names` to the same length as `self$dim()` using names from the
-corresponding indices of `self$names`.
-
-#### Arguments:
-* names (iterable of str): The desired names of the output tensor. May
-  contain up to one Ellipsis.
-
-#### Examples:
-
-```{r, eval = FALSE}
-imgs <- torch_randn(32, 3, 128, 128)
-named_imgs <- imgs$refine_names(c('N', 'C', 'H', 'W'))
-named_imgs$names
-```
-        
 ## register_hook
 Registers a backward hook.
 
@@ -2609,30 +2509,14 @@ In-place version of `$remainder`
 
 ## rename
 
-Renames dimension names of `self`.
+Named tensors were removed in LibTorch 2.13. `$rename()` now raises an error
+explaining the removal. Omit the `names` argument when creating a tensor and use
+integer dimension indices. All tensors are unnamed; `$has_names()` returns
+`FALSE` and `$names` returns `NULL`.
 
-There are two main usages:
-
-`self$rename(**rename_map)` returns a view on tensor that has dims
-renamed as specified in the mapping `rename_map`.
-
-`self$rename(*names)` returns a view on tensor, renaming all
-dimensions positionally using `names`.
-Use `self$rename(NULL)` to drop names on a tensor.
-
-One cannot specify both positional args `names` and keyword args
-`rename_map`.
-
-#### Examples:
-
-```{r}
-imgs <- torch_rand(2, 3, 5, 7, names=c('N', 'C', 'H', 'W'))
-renamed_imgs <- imgs$rename(c("Batch", "Channels", "Height", "Width"))
-```
-        
 ## rename_
 
-In-place version of `$rename`.
+`$rename_()` raises the same removal error as `$rename()`.
 
 ## renorm
 

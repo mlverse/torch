@@ -205,7 +205,6 @@ extern "C" struct sgd_options {
   LANTERN_VOID2VOID_DECL(void, lantern_optional_##name##_delete)      \
 
 
-LANTERN_OPTIONAL_DECLS(dimname_list)
 LANTERN_OPTIONAL_DECLS(generator)
 LANTERN_OPTIONAL_DECLS(tensor)
 LANTERN_OPTIONAL_DECLS(double)
@@ -352,18 +351,6 @@ LANTERN_OPTIONAL_DECLS(string_view)
   HOST_API void * lantern_int64_t(int64_t x) {LANTERN_CHECK_LOADED void * ret = _lantern_int64_t(x); LANTERN_HOST_HANDLER return ret;}
   LANTERN_API void *(LANTERN_PTR _lantern_bool)(bool x);
   HOST_API void * lantern_bool(bool x) {LANTERN_CHECK_LOADED void * ret = _lantern_bool(x); LANTERN_HOST_HANDLER return ret;}
-  LANTERN_API void *(LANTERN_PTR _lantern_Dimname)(void* name);
-  HOST_API void * lantern_Dimname(void* name) {LANTERN_CHECK_LOADED void * ret = _lantern_Dimname(name); LANTERN_HOST_HANDLER return ret;}
-  LANTERN_API void *(LANTERN_PTR _lantern_DimnameList)();
-  HOST_API void * lantern_DimnameList() {LANTERN_CHECK_LOADED void * ret = _lantern_DimnameList(); LANTERN_HOST_HANDLER return ret;}
-  LANTERN_API void(LANTERN_PTR _lantern_DimnameList_push_back)(void *list, void *dimname);
-  HOST_API void lantern_DimnameList_push_back(void *list, void *dimname) {LANTERN_CHECK_LOADED _lantern_DimnameList_push_back(list, dimname); LANTERN_HOST_HANDLER }
-  LANTERN_API const char *(LANTERN_PTR _lantern_Dimname_to_string)(void *dimname);
-  HOST_API const char * lantern_Dimname_to_string(void *dimname) {LANTERN_CHECK_LOADED const char * ret = _lantern_Dimname_to_string(dimname); LANTERN_HOST_HANDLER return ret;}
-  LANTERN_API int64_t(LANTERN_PTR _lantern_DimnameList_size)(void *list);
-  HOST_API int64_t lantern_DimnameList_size(void *list) {LANTERN_CHECK_LOADED int64_t ret = _lantern_DimnameList_size(list); LANTERN_HOST_HANDLER return ret;}
-  LANTERN_API void *(LANTERN_PTR _lantern_DimnameList_at)(void *list, int i);
-  HOST_API void * lantern_DimnameList_at(void *list, int i) {LANTERN_CHECK_LOADED void * ret = _lantern_DimnameList_at(list, i); LANTERN_HOST_HANDLER return ret;}
   LANTERN_API void *(LANTERN_PTR _lantern_Scalar_nullopt)();
   HOST_API void * lantern_Scalar_nullopt() {LANTERN_CHECK_LOADED void * ret = _lantern_Scalar_nullopt(); LANTERN_HOST_HANDLER return ret;}
   LANTERN_API void(LANTERN_PTR _lantern_Tensor_delete)(void *);
@@ -396,10 +383,6 @@ LANTERN_OPTIONAL_DECLS(string_view)
   HOST_API void lantern_TensorOptions_address(void *self) {LANTERN_CHECK_LOADED _lantern_TensorOptions_address(self); LANTERN_HOST_HANDLER }
   LANTERN_API void(LANTERN_PTR _lantern_Generator_delete)(void *x);
   HOST_API void lantern_Generator_delete(void *x) {LANTERN_CHECK_LOADED _lantern_Generator_delete(x); LANTERN_HOST_HANDLER }
-  LANTERN_API void(LANTERN_PTR _lantern_Dimname_delete)(void *x);
-  HOST_API void lantern_Dimname_delete(void *x) {LANTERN_CHECK_LOADED _lantern_Dimname_delete(x); LANTERN_HOST_HANDLER }
-  LANTERN_API void(LANTERN_PTR _lantern_DimnameList_delete)(void *x);
-  HOST_API void lantern_DimnameList_delete(void *x) {LANTERN_CHECK_LOADED _lantern_DimnameList_delete(x); LANTERN_HOST_HANDLER }
   LANTERN_API void(LANTERN_PTR _lantern_MemoryFormat_delete)(void *x);
   HOST_API void lantern_MemoryFormat_delete(void *x) {LANTERN_CHECK_LOADED _lantern_MemoryFormat_delete(x); LANTERN_HOST_HANDLER }
   LANTERN_API int64_t(LANTERN_PTR _lantern_Reduction_Sum)();
@@ -700,23 +683,7 @@ LANTERN_OPTIONAL_DECLS(string_view)
     return ret;
   }
 
-  LANTERN_API bool  (LANTERN_PTR _lantern_Tensor_has_names) (void* self);
-  HOST_API bool lantern_Tensor_has_names (void* self)
-  {
-    LANTERN_CHECK_LOADED
-    bool ret = _lantern_Tensor_has_names(self);
-    LANTERN_HOST_HANDLER;
-    return ret;
-  }
 
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_names) (void * self);
-  HOST_API void* lantern_Tensor_names (void* self)
-  {
-    LANTERN_CHECK_LOADED
-    void* ret = _lantern_Tensor_names(self);
-    LANTERN_HOST_HANDLER;
-    return ret;
-  }
 
   LANTERN_API void* (LANTERN_PTR _lantern_string_new) (const char * value, int size);
   HOST_API void* lantern_string_new (const char* value, int size)
@@ -3141,18 +3108,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern__new_zeros_with_same_feature_meta_tensor_tensor_intt(void* self, void* other, void* self_num_batch_dims) { LANTERN_CHECK_LOADED void* ret = _lantern__new_zeros_with_same_feature_meta_tensor_tensor_intt(self, other, self_num_batch_dims); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__has_same_storage_numel_tensor_tensor)(void* self, void* other);
   HOST_API void* lantern__has_same_storage_numel_tensor_tensor(void* self, void* other) { LANTERN_CHECK_LOADED void* ret = _lantern__has_same_storage_numel_tensor_tensor(self, other); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_rename__tensor_dimnamelist)(void* self, void* names);
-  HOST_API void* lantern_Tensor_rename__tensor_dimnamelist(void* self, void* names) { void* ret = _lantern_Tensor_rename__tensor_dimnamelist(self, names); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_rename_tensor_dimnamelist)(void* self, void* names);
-  HOST_API void* lantern_Tensor_rename_tensor_dimnamelist(void* self, void* names) { void* ret = _lantern_Tensor_rename_tensor_dimnamelist(self, names); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_align_to_tensor_dimnamelist)(void* self, void* names);
-  HOST_API void* lantern_Tensor_align_to_tensor_dimnamelist(void* self, void* names) { void* ret = _lantern_Tensor_align_to_tensor_dimnamelist(self, names); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_align_to_tensor_dimnamelist_intt)(void* self, void* order, void* ellipsis_idx);
-  HOST_API void* lantern_Tensor_align_to_tensor_dimnamelist_intt(void* self, void* order, void* ellipsis_idx) { void* ret = _lantern_Tensor_align_to_tensor_dimnamelist_intt(self, order, ellipsis_idx); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_align_as_tensor_tensor)(void* self, void* other);
-  HOST_API void* lantern_Tensor_align_as_tensor_tensor(void* self, void* other) { void* ret = _lantern_Tensor_align_as_tensor_tensor(self, other); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_align_tensors_tensorlist)(void* tensors);
-  HOST_API void* lantern_align_tensors_tensorlist(void* tensors) { LANTERN_CHECK_LOADED void* ret = _lantern_align_tensors_tensorlist(tensors); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__assert_async_tensor)(void* self);
   HOST_API void* lantern__assert_async_tensor(void* self) { LANTERN_CHECK_LOADED void* ret = _lantern__assert_async_tensor(self); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__assert_async_tensor_cstringview)(void* self, void* assert_msg);
@@ -3177,8 +3132,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern__functional_sym_constrain_range_for_size_scalar_intt_intt_tensor(void* size, void* min, void* max, void* dep_token) { LANTERN_CHECK_LOADED void* ret = _lantern__functional_sym_constrain_range_for_size_scalar_intt_intt_tensor(size, min, max, dep_token); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__make_dep_token_tensoroptions_memoryformat)(void* options, void* memory_format);
   HOST_API void* lantern__make_dep_token_tensoroptions_memoryformat(void* options, void* memory_format) { LANTERN_CHECK_LOADED void* ret = _lantern__make_dep_token_tensoroptions_memoryformat(options, memory_format); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_refine_names_tensor_dimnamelist)(void* self, void* names);
-  HOST_API void* lantern_Tensor_refine_names_tensor_dimnamelist(void* self, void* names) { void* ret = _lantern_Tensor_refine_names_tensor_dimnamelist(self, names); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__use_cudnn_ctc_loss_tensor_tensor_intarrayref_intarrayref_intt)(void* log_probs, void* targets, void* input_lengths, void* target_lengths, void* blank);
   HOST_API void* lantern__use_cudnn_ctc_loss_tensor_tensor_intarrayref_intarrayref_intt(void* log_probs, void* targets, void* input_lengths, void* target_lengths, void* blank) { LANTERN_CHECK_LOADED void* ret = _lantern__use_cudnn_ctc_loss_tensor_tensor_intarrayref_intarrayref_intt(log_probs, targets, input_lengths, target_lengths, blank); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__use_cudnn_ctc_loss_tensor_tensor_tensor_tensor_intt)(void* log_probs, void* targets, void* input_lengths, void* target_lengths, void* blank);
@@ -3407,12 +3360,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_all_out_tensor_tensor_intt_bool(void* out, void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_all_out_tensor_tensor_intt_bool(out, self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_all_out_tensor_tensor_intarrayref_bool)(void* out, void* self, void* dim, void* keepdim);
   HOST_API void* lantern_all_out_tensor_tensor_intarrayref_bool(void* out, void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_all_out_tensor_tensor_intarrayref_bool(out, self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_all_tensor_dimname_bool)(void* self, void* dim, void* keepdim);
-  HOST_API void* lantern_all_tensor_dimname_bool(void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_all_tensor_dimname_bool(self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_all_tensor_dimname_bool)(void* self, void* dim, void* keepdim);
-  HOST_API void* lantern_Tensor_all_tensor_dimname_bool(void* self, void* dim, void* keepdim) { void* ret = _lantern_Tensor_all_tensor_dimname_bool(self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_all_out_tensor_tensor_dimname_bool)(void* out, void* self, void* dim, void* keepdim);
-  HOST_API void* lantern_all_out_tensor_tensor_dimname_bool(void* out, void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_all_out_tensor_tensor_dimname_bool(out, self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_allclose_tensor_tensor_double_double_bool)(void* self, void* other, void* rtol, void* atol, void* equal_nan);
   HOST_API void* lantern_allclose_tensor_tensor_double_double_bool(void* self, void* other, void* rtol, void* atol, void* equal_nan) { LANTERN_CHECK_LOADED void* ret = _lantern_allclose_tensor_tensor_double_double_bool(self, other, rtol, atol, equal_nan); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_allclose_tensor_tensor_double_double_bool)(void* self, void* other, void* rtol, void* atol, void* equal_nan);
@@ -3429,12 +3376,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_any_out_tensor_tensor_intt_bool(void* out, void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_any_out_tensor_tensor_intt_bool(out, self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_any_out_tensor_tensor_intarrayref_bool)(void* out, void* self, void* dim, void* keepdim);
   HOST_API void* lantern_any_out_tensor_tensor_intarrayref_bool(void* out, void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_any_out_tensor_tensor_intarrayref_bool(out, self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_any_tensor_dimname_bool)(void* self, void* dim, void* keepdim);
-  HOST_API void* lantern_any_tensor_dimname_bool(void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_any_tensor_dimname_bool(self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_any_tensor_dimname_bool)(void* self, void* dim, void* keepdim);
-  HOST_API void* lantern_Tensor_any_tensor_dimname_bool(void* self, void* dim, void* keepdim) { void* ret = _lantern_Tensor_any_tensor_dimname_bool(self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_any_out_tensor_tensor_dimname_bool)(void* out, void* self, void* dim, void* keepdim);
-  HOST_API void* lantern_any_out_tensor_tensor_dimname_bool(void* out, void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_any_out_tensor_tensor_dimname_bool(out, self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_arange_scalar_tensoroptions)(void* end, void* options);
   HOST_API void* lantern_arange_scalar_tensoroptions(void* end, void* options) { LANTERN_CHECK_LOADED void* ret = _lantern_arange_scalar_tensoroptions(end, options); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_arange_scalar_scalar_tensoroptions)(void* start, void* end, void* options);
@@ -3719,26 +3660,14 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_cat_constitensorlistref_intt(void* tensors, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_cat_constitensorlistref_intt(tensors, dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_cat_out_tensor_constitensorlistref_intt)(void* out, void* tensors, void* dim);
   HOST_API void* lantern_cat_out_tensor_constitensorlistref_intt(void* out, void* tensors, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_cat_out_tensor_constitensorlistref_intt(out, tensors, dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_cat_tensorlist_dimname)(void* tensors, void* dim);
-  HOST_API void* lantern_cat_tensorlist_dimname(void* tensors, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_cat_tensorlist_dimname(tensors, dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_cat_out_tensor_tensorlist_dimname)(void* out, void* tensors, void* dim);
-  HOST_API void* lantern_cat_out_tensor_tensorlist_dimname(void* out, void* tensors, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_cat_out_tensor_tensorlist_dimname(out, tensors, dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_concat_tensorlist_intt)(void* tensors, void* dim);
   HOST_API void* lantern_concat_tensorlist_intt(void* tensors, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_concat_tensorlist_intt(tensors, dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_concat_out_tensor_tensorlist_intt)(void* out, void* tensors, void* dim);
   HOST_API void* lantern_concat_out_tensor_tensorlist_intt(void* out, void* tensors, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_concat_out_tensor_tensorlist_intt(out, tensors, dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_concat_tensorlist_dimname)(void* tensors, void* dim);
-  HOST_API void* lantern_concat_tensorlist_dimname(void* tensors, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_concat_tensorlist_dimname(tensors, dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_concat_out_tensor_tensorlist_dimname)(void* out, void* tensors, void* dim);
-  HOST_API void* lantern_concat_out_tensor_tensorlist_dimname(void* out, void* tensors, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_concat_out_tensor_tensorlist_dimname(out, tensors, dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_concatenate_tensorlist_intt)(void* tensors, void* dim);
   HOST_API void* lantern_concatenate_tensorlist_intt(void* tensors, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_concatenate_tensorlist_intt(tensors, dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_concatenate_out_tensor_tensorlist_intt)(void* out, void* tensors, void* dim);
   HOST_API void* lantern_concatenate_out_tensor_tensorlist_intt(void* out, void* tensors, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_concatenate_out_tensor_tensorlist_intt(out, tensors, dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_concatenate_tensorlist_dimname)(void* tensors, void* dim);
-  HOST_API void* lantern_concatenate_tensorlist_dimname(void* tensors, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_concatenate_tensorlist_dimname(tensors, dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_concatenate_out_tensor_tensorlist_dimname)(void* out, void* tensors, void* dim);
-  HOST_API void* lantern_concatenate_out_tensor_tensorlist_dimname(void* out, void* tensors, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_concatenate_out_tensor_tensorlist_dimname(out, tensors, dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_block_diag_tensorlist)(void* tensors);
   HOST_API void* lantern_block_diag_tensorlist(void* tensors) { LANTERN_CHECK_LOADED void* ret = _lantern_block_diag_tensorlist(tensors); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_ceil_tensor)(void* self);
@@ -3959,6 +3888,8 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_cudnn_affine_grid_generator_backward_tensor_intt_intt_intt_intt(void* grad, void* N, void* C, void* H, void* W) { LANTERN_CHECK_LOADED void* ret = _lantern_cudnn_affine_grid_generator_backward_tensor_intt_intt_intt_intt(grad, N, C, H, W); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_cudnn_batch_norm_tensor_tensor_tensor_tensor_tensor_bool_double_double)(void* input, void* weight, void* bias, void* running_mean, void* running_var, void* training, void* exponential_average_factor, void* epsilon);
   HOST_API void* lantern_cudnn_batch_norm_tensor_tensor_tensor_tensor_tensor_bool_double_double(void* input, void* weight, void* bias, void* running_mean, void* running_var, void* training, void* exponential_average_factor, void* epsilon) { LANTERN_CHECK_LOADED void* ret = _lantern_cudnn_batch_norm_tensor_tensor_tensor_tensor_tensor_bool_double_double(input, weight, bias, running_mean, running_var, training, exponential_average_factor, epsilon); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_cudnn_batch_norm_out_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_bool_double_double)(void* out0, void* out1, void* out2, void* out3, void* input, void* weight, void* bias, void* running_mean, void* running_var, void* training, void* exponential_average_factor, void* epsilon);
+  HOST_API void* lantern_cudnn_batch_norm_out_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_bool_double_double(void* out0, void* out1, void* out2, void* out3, void* input, void* weight, void* bias, void* running_mean, void* running_var, void* training, void* exponential_average_factor, void* epsilon) { LANTERN_CHECK_LOADED void* ret = _lantern_cudnn_batch_norm_out_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_bool_double_double(out0, out1, out2, out3, input, weight, bias, running_mean, running_var, training, exponential_average_factor, epsilon); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_cudnn_batch_norm_backward_tensor_tensor_tensor_tensor_tensor_tensor_tensor_double_tensor)(void* input, void* grad_output, void* weight, void* running_mean, void* running_var, void* save_mean, void* save_var, void* epsilon, void* reserveSpace);
   HOST_API void* lantern_cudnn_batch_norm_backward_tensor_tensor_tensor_tensor_tensor_tensor_tensor_double_tensor(void* input, void* grad_output, void* weight, void* running_mean, void* running_var, void* save_mean, void* save_var, void* epsilon, void* reserveSpace) { LANTERN_CHECK_LOADED void* ret = _lantern_cudnn_batch_norm_backward_tensor_tensor_tensor_tensor_tensor_tensor_tensor_double_tensor(input, grad_output, weight, running_mean, running_var, save_mean, save_var, epsilon, reserveSpace); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_cudnn_convolution_tensor_tensor_intarrayref_intarrayref_intarrayref_intt_bool_bool_bool)(void* self, void* weight, void* padding, void* stride, void* dilation, void* groups, void* benchmark, void* deterministic, void* allow_tf32);
@@ -3985,12 +3916,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_Tensor_cummax_tensor_intt(void* self, void* dim) { void* ret = _lantern_Tensor_cummax_tensor_intt(self, dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_cummax_out_tensor_tensor_tensor_intt)(void* values, void* indices, void* self, void* dim);
   HOST_API void* lantern_cummax_out_tensor_tensor_tensor_intt(void* values, void* indices, void* self, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_cummax_out_tensor_tensor_tensor_intt(values, indices, self, dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_cummax_tensor_dimname)(void* self, void* dim);
-  HOST_API void* lantern_cummax_tensor_dimname(void* self, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_cummax_tensor_dimname(self, dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_cummax_tensor_dimname)(void* self, void* dim);
-  HOST_API void* lantern_Tensor_cummax_tensor_dimname(void* self, void* dim) { void* ret = _lantern_Tensor_cummax_tensor_dimname(self, dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_cummax_out_tensor_tensor_tensor_dimname)(void* values, void* indices, void* self, void* dim);
-  HOST_API void* lantern_cummax_out_tensor_tensor_tensor_dimname(void* values, void* indices, void* self, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_cummax_out_tensor_tensor_tensor_dimname(values, indices, self, dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__cummax_helper_tensor_tensor_tensor_intt)(void* self, void* values, void* indices, void* dim);
   HOST_API void* lantern__cummax_helper_tensor_tensor_tensor_intt(void* self, void* values, void* indices, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern__cummax_helper_tensor_tensor_tensor_intt(self, values, indices, dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_cummin_tensor_intt)(void* self, void* dim);
@@ -3999,12 +3924,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_Tensor_cummin_tensor_intt(void* self, void* dim) { void* ret = _lantern_Tensor_cummin_tensor_intt(self, dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_cummin_out_tensor_tensor_tensor_intt)(void* values, void* indices, void* self, void* dim);
   HOST_API void* lantern_cummin_out_tensor_tensor_tensor_intt(void* values, void* indices, void* self, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_cummin_out_tensor_tensor_tensor_intt(values, indices, self, dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_cummin_tensor_dimname)(void* self, void* dim);
-  HOST_API void* lantern_cummin_tensor_dimname(void* self, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_cummin_tensor_dimname(self, dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_cummin_tensor_dimname)(void* self, void* dim);
-  HOST_API void* lantern_Tensor_cummin_tensor_dimname(void* self, void* dim) { void* ret = _lantern_Tensor_cummin_tensor_dimname(self, dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_cummin_out_tensor_tensor_tensor_dimname)(void* values, void* indices, void* self, void* dim);
-  HOST_API void* lantern_cummin_out_tensor_tensor_tensor_dimname(void* values, void* indices, void* self, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_cummin_out_tensor_tensor_tensor_dimname(values, indices, self, dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__cummin_helper_tensor_tensor_tensor_intt)(void* self, void* values, void* indices, void* dim);
   HOST_API void* lantern__cummin_helper_tensor_tensor_tensor_intt(void* self, void* values, void* indices, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern__cummin_helper_tensor_tensor_tensor_intt(self, values, indices, dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_cummaxmin_backward_tensor_tensor_tensor_intt)(void* grad, void* input, void* indices, void* dim);
@@ -4017,14 +3936,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_Tensor_cumprod__tensor_intt_scalartype(void* self, void* dim, void* dtype) { void* ret = _lantern_Tensor_cumprod__tensor_intt_scalartype(self, dim, dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_cumprod_out_tensor_tensor_intt_scalartype)(void* out, void* self, void* dim, void* dtype);
   HOST_API void* lantern_cumprod_out_tensor_tensor_intt_scalartype(void* out, void* self, void* dim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_cumprod_out_tensor_tensor_intt_scalartype(out, self, dim, dtype); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_cumprod_tensor_dimname_scalartype)(void* self, void* dim, void* dtype);
-  HOST_API void* lantern_cumprod_tensor_dimname_scalartype(void* self, void* dim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_cumprod_tensor_dimname_scalartype(self, dim, dtype); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_cumprod_tensor_dimname_scalartype)(void* self, void* dim, void* dtype);
-  HOST_API void* lantern_Tensor_cumprod_tensor_dimname_scalartype(void* self, void* dim, void* dtype) { void* ret = _lantern_Tensor_cumprod_tensor_dimname_scalartype(self, dim, dtype); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_cumprod__tensor_dimname_scalartype)(void* self, void* dim, void* dtype);
-  HOST_API void* lantern_Tensor_cumprod__tensor_dimname_scalartype(void* self, void* dim, void* dtype) { void* ret = _lantern_Tensor_cumprod__tensor_dimname_scalartype(self, dim, dtype); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_cumprod_out_tensor_tensor_dimname_scalartype)(void* out, void* self, void* dim, void* dtype);
-  HOST_API void* lantern_cumprod_out_tensor_tensor_dimname_scalartype(void* out, void* self, void* dim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_cumprod_out_tensor_tensor_dimname_scalartype(out, self, dim, dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_cumprod_backward_tensor_tensor_intt_tensor)(void* grad, void* input, void* dim, void* output);
   HOST_API void* lantern_cumprod_backward_tensor_tensor_intt_tensor(void* grad, void* input, void* dim, void* output) { LANTERN_CHECK_LOADED void* ret = _lantern_cumprod_backward_tensor_tensor_intt_tensor(grad, input, dim, output); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_cumsum_tensor_intt_scalartype)(void* self, void* dim, void* dtype);
@@ -4035,14 +3946,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_Tensor_cumsum__tensor_intt_scalartype(void* self, void* dim, void* dtype) { void* ret = _lantern_Tensor_cumsum__tensor_intt_scalartype(self, dim, dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_cumsum_out_tensor_tensor_intt_scalartype)(void* out, void* self, void* dim, void* dtype);
   HOST_API void* lantern_cumsum_out_tensor_tensor_intt_scalartype(void* out, void* self, void* dim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_cumsum_out_tensor_tensor_intt_scalartype(out, self, dim, dtype); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_cumsum_tensor_dimname_scalartype)(void* self, void* dim, void* dtype);
-  HOST_API void* lantern_cumsum_tensor_dimname_scalartype(void* self, void* dim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_cumsum_tensor_dimname_scalartype(self, dim, dtype); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_cumsum_tensor_dimname_scalartype)(void* self, void* dim, void* dtype);
-  HOST_API void* lantern_Tensor_cumsum_tensor_dimname_scalartype(void* self, void* dim, void* dtype) { void* ret = _lantern_Tensor_cumsum_tensor_dimname_scalartype(self, dim, dtype); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_cumsum__tensor_dimname_scalartype)(void* self, void* dim, void* dtype);
-  HOST_API void* lantern_Tensor_cumsum__tensor_dimname_scalartype(void* self, void* dim, void* dtype) { void* ret = _lantern_Tensor_cumsum__tensor_dimname_scalartype(self, dim, dtype); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_cumsum_out_tensor_tensor_dimname_scalartype)(void* out, void* self, void* dim, void* dtype);
-  HOST_API void* lantern_cumsum_out_tensor_tensor_dimname_scalartype(void* out, void* self, void* dim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_cumsum_out_tensor_tensor_dimname_scalartype(out, self, dim, dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_cumulative_trapezoid_tensor_tensor_intt)(void* y, void* x, void* dim);
   HOST_API void* lantern_cumulative_trapezoid_tensor_tensor_intt(void* y, void* x, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_cumulative_trapezoid_tensor_tensor_intt(y, x, dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_cumulative_trapezoid_tensor_scalar_intt)(void* y, void* dx, void* dim);
@@ -4073,10 +3976,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_Tensor_diagonal_tensor_intt_intt_intt(void* self, void* offset, void* dim1, void* dim2) { void* ret = _lantern_Tensor_diagonal_tensor_intt_intt_intt(self, offset, dim1, dim2); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_linalg_diagonal_tensor_intt_intt_intt)(void* A, void* offset, void* dim1, void* dim2);
   HOST_API void* lantern_linalg_diagonal_tensor_intt_intt_intt(void* A, void* offset, void* dim1, void* dim2) { LANTERN_CHECK_LOADED void* ret = _lantern_linalg_diagonal_tensor_intt_intt_intt(A, offset, dim1, dim2); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_diagonal_tensor_dimname_dimname_dimname_intt)(void* self, void* outdim, void* dim1, void* dim2, void* offset);
-  HOST_API void* lantern_diagonal_tensor_dimname_dimname_dimname_intt(void* self, void* outdim, void* dim1, void* dim2, void* offset) { LANTERN_CHECK_LOADED void* ret = _lantern_diagonal_tensor_dimname_dimname_dimname_intt(self, outdim, dim1, dim2, offset); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_diagonal_tensor_dimname_dimname_dimname_intt)(void* self, void* outdim, void* dim1, void* dim2, void* offset);
-  HOST_API void* lantern_Tensor_diagonal_tensor_dimname_dimname_dimname_intt(void* self, void* outdim, void* dim1, void* dim2, void* offset) { void* ret = _lantern_Tensor_diagonal_tensor_dimname_dimname_dimname_intt(self, outdim, dim1, dim2, offset); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_diagonal_backward_tensor_intarrayref_intt_intt_intt)(void* grad_output, void* input_sizes, void* offset, void* dim1, void* dim2);
   HOST_API void* lantern_diagonal_backward_tensor_intarrayref_intt_intt_intt(void* grad_output, void* input_sizes, void* offset, void* dim1, void* dim2) { LANTERN_CHECK_LOADED void* ret = _lantern_diagonal_backward_tensor_intarrayref_intt_intt_intt(grad_output, input_sizes, offset, dim1, dim2); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_fill_diagonal__tensor_scalar_bool)(void* self, void* fill_value, void* wrap);
@@ -4217,8 +4116,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern__embedding_bag_dense_backward_tensor_tensor_tensor_tensor_tensor_intt_bool_intt_tensor_intt(void* grad, void* indices, void* offset2bag, void* bag_size, void* maximum_indices, void* num_weights, void* scale_grad_by_freq, void* mode, void* per_sample_weights, void* padding_idx) { LANTERN_CHECK_LOADED void* ret = _lantern__embedding_bag_dense_backward_tensor_tensor_tensor_tensor_tensor_intt_bool_intt_tensor_intt(grad, indices, offset2bag, bag_size, maximum_indices, num_weights, scale_grad_by_freq, mode, per_sample_weights, padding_idx); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__embedding_bag_per_sample_weights_backward_tensor_tensor_tensor_tensor_tensor_intt_intt)(void* grad, void* weight, void* indices, void* offsets, void* offset2bag, void* mode, void* padding_idx);
   HOST_API void* lantern__embedding_bag_per_sample_weights_backward_tensor_tensor_tensor_tensor_tensor_intt_intt(void* grad, void* weight, void* indices, void* offsets, void* offset2bag, void* mode, void* padding_idx) { LANTERN_CHECK_LOADED void* ret = _lantern__embedding_bag_per_sample_weights_backward_tensor_tensor_tensor_tensor_tensor_intt_intt(grad, weight, indices, offsets, offset2bag, mode, padding_idx); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_empty_intarrayref_dimnamelist_tensoroptions_memoryformat)(void* size, void* names, void* options, void* memory_format);
-  HOST_API void* lantern_empty_intarrayref_dimnamelist_tensoroptions_memoryformat(void* size, void* names, void* options, void* memory_format) { LANTERN_CHECK_LOADED void* ret = _lantern_empty_intarrayref_dimnamelist_tensoroptions_memoryformat(size, names, options, memory_format); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_empty_intarrayref_tensoroptions_memoryformat)(void* size, void* options, void* memory_format);
   HOST_API void* lantern_empty_intarrayref_tensoroptions_memoryformat(void* size, void* options, void* memory_format) { LANTERN_CHECK_LOADED void* ret = _lantern_empty_intarrayref_tensoroptions_memoryformat(size, options, memory_format); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_empty_permuted_intarrayref_intarrayref_tensoroptions)(void* size, void* physical_layout, void* options);
@@ -4315,26 +4212,10 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_flatten_tensor_intt_intt(void* self, void* start_dim, void* end_dim) { LANTERN_CHECK_LOADED void* ret = _lantern_flatten_tensor_intt_intt(self, start_dim, end_dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_flatten_tensor_intt_intt)(void* self, void* start_dim, void* end_dim);
   HOST_API void* lantern_Tensor_flatten_tensor_intt_intt(void* self, void* start_dim, void* end_dim) { void* ret = _lantern_Tensor_flatten_tensor_intt_intt(self, start_dim, end_dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_flatten_tensor_intt_intt_dimname)(void* self, void* start_dim, void* end_dim, void* out_dim);
-  HOST_API void* lantern_flatten_tensor_intt_intt_dimname(void* self, void* start_dim, void* end_dim, void* out_dim) { LANTERN_CHECK_LOADED void* ret = _lantern_flatten_tensor_intt_intt_dimname(self, start_dim, end_dim, out_dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_flatten_tensor_intt_intt_dimname)(void* self, void* start_dim, void* end_dim, void* out_dim);
-  HOST_API void* lantern_Tensor_flatten_tensor_intt_intt_dimname(void* self, void* start_dim, void* end_dim, void* out_dim) { void* ret = _lantern_Tensor_flatten_tensor_intt_intt_dimname(self, start_dim, end_dim, out_dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_flatten_tensor_dimname_dimname_dimname)(void* self, void* start_dim, void* end_dim, void* out_dim);
-  HOST_API void* lantern_flatten_tensor_dimname_dimname_dimname(void* self, void* start_dim, void* end_dim, void* out_dim) { LANTERN_CHECK_LOADED void* ret = _lantern_flatten_tensor_dimname_dimname_dimname(self, start_dim, end_dim, out_dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_flatten_tensor_dimname_dimname_dimname)(void* self, void* start_dim, void* end_dim, void* out_dim);
-  HOST_API void* lantern_Tensor_flatten_tensor_dimname_dimname_dimname(void* self, void* start_dim, void* end_dim, void* out_dim) { void* ret = _lantern_Tensor_flatten_tensor_dimname_dimname_dimname(self, start_dim, end_dim, out_dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_flatten_tensor_dimnamelist_dimname)(void* self, void* dims, void* out_dim);
-  HOST_API void* lantern_flatten_tensor_dimnamelist_dimname(void* self, void* dims, void* out_dim) { LANTERN_CHECK_LOADED void* ret = _lantern_flatten_tensor_dimnamelist_dimname(self, dims, out_dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_flatten_tensor_dimnamelist_dimname)(void* self, void* dims, void* out_dim);
-  HOST_API void* lantern_Tensor_flatten_tensor_dimnamelist_dimname(void* self, void* dims, void* out_dim) { void* ret = _lantern_Tensor_flatten_tensor_dimnamelist_dimname(self, dims, out_dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_unflatten_tensor_intt_intarrayref)(void* self, void* dim, void* sizes);
   HOST_API void* lantern_unflatten_tensor_intt_intarrayref(void* self, void* dim, void* sizes) { LANTERN_CHECK_LOADED void* ret = _lantern_unflatten_tensor_intt_intarrayref(self, dim, sizes); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_unflatten_tensor_intt_intarrayref)(void* self, void* dim, void* sizes);
   HOST_API void* lantern_Tensor_unflatten_tensor_intt_intarrayref(void* self, void* dim, void* sizes) { void* ret = _lantern_Tensor_unflatten_tensor_intt_intarrayref(self, dim, sizes); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_unflatten_tensor_dimname_intarrayref_dimnamelist)(void* self, void* dim, void* sizes, void* names);
-  HOST_API void* lantern_unflatten_tensor_dimname_intarrayref_dimnamelist(void* self, void* dim, void* sizes, void* names) { LANTERN_CHECK_LOADED void* ret = _lantern_unflatten_tensor_dimname_intarrayref_dimnamelist(self, dim, sizes, names); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_unflatten_tensor_dimname_intarrayref_dimnamelist)(void* self, void* dim, void* sizes, void* names);
-  HOST_API void* lantern_Tensor_unflatten_tensor_dimname_intarrayref_dimnamelist(void* self, void* dim, void* sizes, void* names) { void* ret = _lantern_Tensor_unflatten_tensor_dimname_intarrayref_dimnamelist(self, dim, sizes, names); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_fill_tensor_scalar)(void* self, void* value);
   HOST_API void* lantern_fill_tensor_scalar(void* self, void* value) { LANTERN_CHECK_LOADED void* ret = _lantern_fill_tensor_scalar(self, value); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_fill_tensor_tensor)(void* self, void* value);
@@ -4381,8 +4262,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_Tensor_frac__tensor(void* self) { void* ret = _lantern_Tensor_frac__tensor(self); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_frac_out_tensor_tensor)(void* out, void* self);
   HOST_API void* lantern_frac_out_tensor_tensor(void* out, void* self) { LANTERN_CHECK_LOADED void* ret = _lantern_frac_out_tensor_tensor(out, self); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_full_intarrayref_scalar_dimnamelist_tensoroptions)(void* size, void* fill_value, void* names, void* options);
-  HOST_API void* lantern_full_intarrayref_scalar_dimnamelist_tensoroptions(void* size, void* fill_value, void* names, void* options) { LANTERN_CHECK_LOADED void* ret = _lantern_full_intarrayref_scalar_dimnamelist_tensoroptions(size, fill_value, names, options); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_full_intarrayref_scalar_tensoroptions)(void* size, void* fill_value, void* options);
   HOST_API void* lantern_full_intarrayref_scalar_tensoroptions(void* size, void* fill_value, void* options) { LANTERN_CHECK_LOADED void* ret = _lantern_full_intarrayref_scalar_tensoroptions(size, fill_value, options); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_full_out_tensor_intarrayref_scalar)(void* out, void* size, void* fill_value);
@@ -4493,12 +4372,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_index_copy_tensor_intt_tensor_tensor(void* self, void* dim, void* index, void* source) { LANTERN_CHECK_LOADED void* ret = _lantern_index_copy_tensor_intt_tensor_tensor(self, dim, index, source); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_index_copy_tensor_intt_tensor_tensor)(void* self, void* dim, void* index, void* source);
   HOST_API void* lantern_Tensor_index_copy_tensor_intt_tensor_tensor(void* self, void* dim, void* index, void* source) { void* ret = _lantern_Tensor_index_copy_tensor_intt_tensor_tensor(self, dim, index, source); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_index_copy__tensor_dimname_tensor_tensor)(void* self, void* dim, void* index, void* source);
-  HOST_API void* lantern_Tensor_index_copy__tensor_dimname_tensor_tensor(void* self, void* dim, void* index, void* source) { void* ret = _lantern_Tensor_index_copy__tensor_dimname_tensor_tensor(self, dim, index, source); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_index_copy_tensor_dimname_tensor_tensor)(void* self, void* dim, void* index, void* source);
-  HOST_API void* lantern_index_copy_tensor_dimname_tensor_tensor(void* self, void* dim, void* index, void* source) { LANTERN_CHECK_LOADED void* ret = _lantern_index_copy_tensor_dimname_tensor_tensor(self, dim, index, source); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_index_copy_tensor_dimname_tensor_tensor)(void* self, void* dim, void* index, void* source);
-  HOST_API void* lantern_Tensor_index_copy_tensor_dimname_tensor_tensor(void* self, void* dim, void* index, void* source) { void* ret = _lantern_Tensor_index_copy_tensor_dimname_tensor_tensor(self, dim, index, source); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_index_put__tensor_constcliststdoptionaltensor_tensor_bool)(void* self, void* indices, void* values, void* accumulate);
   HOST_API void* lantern_index_put__tensor_constcliststdoptionaltensor_tensor_bool(void* self, void* indices, void* values, void* accumulate) { LANTERN_CHECK_LOADED void* ret = _lantern_index_put__tensor_constcliststdoptionaltensor_tensor_bool(self, indices, values, accumulate); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_index_put__tensor_constcliststdoptionaltensor_tensor_bool)(void* self, void* indices, void* values, void* accumulate);
@@ -4577,6 +4450,18 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_is_inference_tensor(void* self) { LANTERN_CHECK_LOADED void* ret = _lantern_is_inference_tensor(self); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_is_inference_tensor)(void* self);
   HOST_API void* lantern_Tensor_is_inference_tensor(void* self) { void* ret = _lantern_Tensor_is_inference_tensor(self); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_numel_tensor)(void* self);
+  HOST_API void* lantern_Tensor_numel_tensor(void* self) { void* ret = _lantern_Tensor_numel_tensor(self); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_dim_tensor)(void* self);
+  HOST_API void* lantern_Tensor_dim_tensor(void* self) { void* ret = _lantern_Tensor_dim_tensor(self); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_get_device_tensor)(void* self);
+  HOST_API void* lantern_Tensor_get_device_tensor(void* self) { void* ret = _lantern_Tensor_get_device_tensor(self); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_storage_offset_tensor)(void* self);
+  HOST_API void* lantern_Tensor_storage_offset_tensor(void* self) { void* ret = _lantern_Tensor_storage_offset_tensor(self); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_is_contiguous_tensor)(void* self);
+  HOST_API void* lantern_Tensor_is_contiguous_tensor(void* self) { void* ret = _lantern_Tensor_is_contiguous_tensor(self); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_is_contiguous_tensor_memoryformat)(void* self, void* memory_format);
+  HOST_API void* lantern_Tensor_is_contiguous_tensor_memoryformat(void* self, void* memory_format) { void* ret = _lantern_Tensor_is_contiguous_tensor_memoryformat(self, memory_format); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_kl_div_tensor_tensor_intt_bool)(void* self, void* target, void* reduction, void* log_target);
   HOST_API void* lantern_kl_div_tensor_tensor_intt_bool(void* self, void* target, void* reduction, void* log_target) { LANTERN_CHECK_LOADED void* ret = _lantern_kl_div_tensor_tensor_intt_bool(self, target, reduction, log_target); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_kron_tensor_tensor)(void* self, void* other);
@@ -4591,12 +4476,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_Tensor_kthvalue_tensor_intt_intt_bool(void* self, void* k, void* dim, void* keepdim) { void* ret = _lantern_Tensor_kthvalue_tensor_intt_intt_bool(self, k, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_kthvalue_out_tensor_tensor_tensor_intt_intt_bool)(void* values, void* indices, void* self, void* k, void* dim, void* keepdim);
   HOST_API void* lantern_kthvalue_out_tensor_tensor_tensor_intt_intt_bool(void* values, void* indices, void* self, void* k, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_kthvalue_out_tensor_tensor_tensor_intt_intt_bool(values, indices, self, k, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_kthvalue_tensor_intt_dimname_bool)(void* self, void* k, void* dim, void* keepdim);
-  HOST_API void* lantern_kthvalue_tensor_intt_dimname_bool(void* self, void* k, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_kthvalue_tensor_intt_dimname_bool(self, k, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_kthvalue_tensor_intt_dimname_bool)(void* self, void* k, void* dim, void* keepdim);
-  HOST_API void* lantern_Tensor_kthvalue_tensor_intt_dimname_bool(void* self, void* k, void* dim, void* keepdim) { void* ret = _lantern_Tensor_kthvalue_tensor_intt_dimname_bool(self, k, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_kthvalue_out_tensor_tensor_tensor_intt_dimname_bool)(void* values, void* indices, void* self, void* k, void* dim, void* keepdim);
-  HOST_API void* lantern_kthvalue_out_tensor_tensor_tensor_intt_dimname_bool(void* values, void* indices, void* self, void* k, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_kthvalue_out_tensor_tensor_tensor_intt_dimname_bool(values, indices, self, k, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_layer_norm_tensor_intarrayref_tensor_tensor_double_bool)(void* input, void* normalized_shape, void* weight, void* bias, void* eps, void* cudnn_enable);
   HOST_API void* lantern_layer_norm_tensor_intarrayref_tensor_tensor_double_bool(void* input, void* normalized_shape, void* weight, void* bias, void* eps, void* cudnn_enable) { LANTERN_CHECK_LOADED void* ret = _lantern_layer_norm_tensor_intarrayref_tensor_tensor_double_bool(input, normalized_shape, weight, bias, eps, cudnn_enable); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_native_layer_norm_tensor_intarrayref_tensor_tensor_double)(void* input, void* normalized_shape, void* weight, void* bias, void* eps);
@@ -4605,8 +4484,10 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_native_layer_norm_backward_tensor_tensor_intarrayref_tensor_tensor_tensor_tensor_stdarraybool(void* grad_out, void* input, void* normalized_shape, void* mean, void* rstd, void* weight, void* bias, void* output_mask) { LANTERN_CHECK_LOADED void* ret = _lantern_native_layer_norm_backward_tensor_tensor_intarrayref_tensor_tensor_tensor_tensor_stdarraybool(grad_out, input, normalized_shape, mean, rstd, weight, bias, output_mask); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_rms_norm_tensor_intarrayref_tensor_double)(void* input, void* normalized_shape, void* weight, void* eps);
   HOST_API void* lantern_rms_norm_tensor_intarrayref_tensor_double(void* input, void* normalized_shape, void* weight, void* eps) { LANTERN_CHECK_LOADED void* ret = _lantern_rms_norm_tensor_intarrayref_tensor_double(input, normalized_shape, weight, eps); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern__fused_rms_norm_tensor_intt_tensor_double)(void* input, void* normalized_shape_ndim, void* weight, void* eps);
-  HOST_API void* lantern__fused_rms_norm_tensor_intt_tensor_double(void* input, void* normalized_shape_ndim, void* weight, void* eps) { LANTERN_CHECK_LOADED void* ret = _lantern__fused_rms_norm_tensor_intt_tensor_double(input, normalized_shape_ndim, weight, eps); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__fused_rms_norm_tensor_intarrayref_tensor_double)(void* input, void* normalized_shape, void* weight, void* eps);
+  HOST_API void* lantern__fused_rms_norm_tensor_intarrayref_tensor_double(void* input, void* normalized_shape, void* weight, void* eps) { LANTERN_CHECK_LOADED void* ret = _lantern__fused_rms_norm_tensor_intarrayref_tensor_double(input, normalized_shape, weight, eps); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__fused_rms_norm_backward_tensor_tensor_intarrayref_tensor_tensor_stdarraybool)(void* grad_out, void* input, void* normalized_shape, void* rstd, void* weight, void* output_mask);
+  HOST_API void* lantern__fused_rms_norm_backward_tensor_tensor_intarrayref_tensor_tensor_stdarraybool(void* grad_out, void* input, void* normalized_shape, void* rstd, void* weight, void* output_mask) { LANTERN_CHECK_LOADED void* ret = _lantern__fused_rms_norm_backward_tensor_tensor_intarrayref_tensor_tensor_stdarraybool(grad_out, input, normalized_shape, rstd, weight, output_mask); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_nan_to_num_tensor_double_double_double)(void* self, void* nan, void* posinf, void* neginf);
   HOST_API void* lantern_nan_to_num_tensor_double_double_double(void* self, void* nan, void* posinf, void* neginf) { LANTERN_CHECK_LOADED void* ret = _lantern_nan_to_num_tensor_double_double_double(self, nan, posinf, neginf); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_nan_to_num_tensor_double_double_double)(void* self, void* nan, void* posinf, void* neginf);
@@ -4665,8 +4546,12 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern__wrapped_quantized_linear_prepacked_tensor_tensor_tensor_tensor_tensor_tensor_intt(void* input, void* input_scale, void* input_zero_point, void* packed_weight, void* output_scale, void* output_zero_point, void* out_channel) { LANTERN_CHECK_LOADED void* ret = _lantern__wrapped_quantized_linear_prepacked_tensor_tensor_tensor_tensor_tensor_tensor_intt(input, input_scale, input_zero_point, packed_weight, output_scale, output_zero_point, out_channel); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_fbgemm_linear_fp16_weight_fp32_activation_tensor_tensor_tensor)(void* input, void* packed_weight, void* bias);
   HOST_API void* lantern_fbgemm_linear_fp16_weight_fp32_activation_tensor_tensor_tensor(void* input, void* packed_weight, void* bias) { LANTERN_CHECK_LOADED void* ret = _lantern_fbgemm_linear_fp16_weight_fp32_activation_tensor_tensor_tensor(input, packed_weight, bias); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_fbgemm_linear_fp16_weight_fp32_activation_tensor_tensor_tensor_tensor)(void* input, void* packed_weight, void* bias, void* output);
+  HOST_API void* lantern_fbgemm_linear_fp16_weight_fp32_activation_tensor_tensor_tensor_tensor(void* input, void* packed_weight, void* bias, void* output) { LANTERN_CHECK_LOADED void* ret = _lantern_fbgemm_linear_fp16_weight_fp32_activation_tensor_tensor_tensor_tensor(input, packed_weight, bias, output); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_fbgemm_linear_fp16_weight_tensor_tensor_tensor)(void* input, void* packed_weight, void* bias);
   HOST_API void* lantern_fbgemm_linear_fp16_weight_tensor_tensor_tensor(void* input, void* packed_weight, void* bias) { LANTERN_CHECK_LOADED void* ret = _lantern_fbgemm_linear_fp16_weight_tensor_tensor_tensor(input, packed_weight, bias); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_fbgemm_linear_fp16_weight_tensor_tensor_tensor_tensor)(void* input, void* packed_weight, void* bias, void* output);
+  HOST_API void* lantern_fbgemm_linear_fp16_weight_tensor_tensor_tensor_tensor(void* input, void* packed_weight, void* bias, void* output) { LANTERN_CHECK_LOADED void* ret = _lantern_fbgemm_linear_fp16_weight_tensor_tensor_tensor_tensor(input, packed_weight, bias, output); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_fbgemm_pack_quantized_matrix_tensor)(void* input);
   HOST_API void* lantern_fbgemm_pack_quantized_matrix_tensor(void* input) { LANTERN_CHECK_LOADED void* ret = _lantern_fbgemm_pack_quantized_matrix_tensor(input); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_fbgemm_pack_quantized_matrix_tensor_intt_intt)(void* input, void* K, void* N);
@@ -4795,10 +4680,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_Tensor_log_softmax_tensor_intt_scalartype(void* self, void* dim, void* dtype) { void* ret = _lantern_Tensor_log_softmax_tensor_intt_scalartype(self, dim, dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_log_softmax_out_tensor_tensor_intt_scalartype)(void* out, void* self, void* dim, void* dtype);
   HOST_API void* lantern_log_softmax_out_tensor_tensor_intt_scalartype(void* out, void* self, void* dim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_log_softmax_out_tensor_tensor_intt_scalartype(out, self, dim, dtype); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_log_softmax_tensor_dimname_scalartype)(void* self, void* dim, void* dtype);
-  HOST_API void* lantern_log_softmax_tensor_dimname_scalartype(void* self, void* dim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_log_softmax_tensor_dimname_scalartype(self, dim, dtype); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_log_softmax_tensor_dimname_scalartype)(void* self, void* dim, void* dtype);
-  HOST_API void* lantern_Tensor_log_softmax_tensor_dimname_scalartype(void* self, void* dim, void* dtype) { void* ret = _lantern_Tensor_log_softmax_tensor_dimname_scalartype(self, dim, dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__log_softmax_tensor_intt_bool)(void* self, void* dim, void* half_to_float);
   HOST_API void* lantern__log_softmax_tensor_intt_bool(void* self, void* dim, void* half_to_float) { LANTERN_CHECK_LOADED void* ret = _lantern__log_softmax_tensor_intt_bool(self, dim, half_to_float); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__log_softmax_out_tensor_tensor_intt_bool)(void* out, void* self, void* dim, void* half_to_float);
@@ -4817,24 +4698,12 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_Tensor_logcumsumexp_tensor_intt(void* self, void* dim) { void* ret = _lantern_Tensor_logcumsumexp_tensor_intt(self, dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_logcumsumexp_out_tensor_tensor_intt)(void* out, void* self, void* dim);
   HOST_API void* lantern_logcumsumexp_out_tensor_tensor_intt(void* out, void* self, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_logcumsumexp_out_tensor_tensor_intt(out, self, dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_logcumsumexp_tensor_dimname)(void* self, void* dim);
-  HOST_API void* lantern_logcumsumexp_tensor_dimname(void* self, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_logcumsumexp_tensor_dimname(self, dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_logcumsumexp_tensor_dimname)(void* self, void* dim);
-  HOST_API void* lantern_Tensor_logcumsumexp_tensor_dimname(void* self, void* dim) { void* ret = _lantern_Tensor_logcumsumexp_tensor_dimname(self, dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_logcumsumexp_out_tensor_tensor_dimname)(void* out, void* self, void* dim);
-  HOST_API void* lantern_logcumsumexp_out_tensor_tensor_dimname(void* out, void* self, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_logcumsumexp_out_tensor_tensor_dimname(out, self, dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_logsumexp_tensor_intarrayref_bool)(void* self, void* dim, void* keepdim);
   HOST_API void* lantern_logsumexp_tensor_intarrayref_bool(void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_logsumexp_tensor_intarrayref_bool(self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_logsumexp_tensor_intarrayref_bool)(void* self, void* dim, void* keepdim);
   HOST_API void* lantern_Tensor_logsumexp_tensor_intarrayref_bool(void* self, void* dim, void* keepdim) { void* ret = _lantern_Tensor_logsumexp_tensor_intarrayref_bool(self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_logsumexp_out_tensor_tensor_intarrayref_bool)(void* out, void* self, void* dim, void* keepdim);
   HOST_API void* lantern_logsumexp_out_tensor_tensor_intarrayref_bool(void* out, void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_logsumexp_out_tensor_tensor_intarrayref_bool(out, self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_logsumexp_tensor_dimnamelist_bool)(void* self, void* dim, void* keepdim);
-  HOST_API void* lantern_logsumexp_tensor_dimnamelist_bool(void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_logsumexp_tensor_dimnamelist_bool(self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_logsumexp_tensor_dimnamelist_bool)(void* self, void* dim, void* keepdim);
-  HOST_API void* lantern_Tensor_logsumexp_tensor_dimnamelist_bool(void* self, void* dim, void* keepdim) { void* ret = _lantern_Tensor_logsumexp_tensor_dimnamelist_bool(self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_logsumexp_out_tensor_tensor_dimnamelist_bool)(void* out, void* self, void* dim, void* keepdim);
-  HOST_API void* lantern_logsumexp_out_tensor_tensor_dimnamelist_bool(void* out, void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_logsumexp_out_tensor_tensor_dimnamelist_bool(out, self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_margin_ranking_loss_tensor_tensor_tensor_double_intt)(void* input1, void* input2, void* target, void* margin, void* reduction);
   HOST_API void* lantern_margin_ranking_loss_tensor_tensor_tensor_double_intt(void* input1, void* input2, void* target, void* margin, void* reduction) { LANTERN_CHECK_LOADED void* ret = _lantern_margin_ranking_loss_tensor_tensor_tensor_double_intt(input1, input2, target, margin, reduction); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_matmul_tensor_tensor)(void* self, void* other);
@@ -4877,12 +4746,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_Tensor_max_tensor_intt_bool(void* self, void* dim, void* keepdim) { void* ret = _lantern_Tensor_max_tensor_intt_bool(self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_max_out_tensor_tensor_tensor_intt_bool)(void* max, void* max_values, void* self, void* dim, void* keepdim);
   HOST_API void* lantern_max_out_tensor_tensor_tensor_intt_bool(void* max, void* max_values, void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_max_out_tensor_tensor_tensor_intt_bool(max, max_values, self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_max_tensor_dimname_bool)(void* self, void* dim, void* keepdim);
-  HOST_API void* lantern_max_tensor_dimname_bool(void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_max_tensor_dimname_bool(self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_max_tensor_dimname_bool)(void* self, void* dim, void* keepdim);
-  HOST_API void* lantern_Tensor_max_tensor_dimname_bool(void* self, void* dim, void* keepdim) { void* ret = _lantern_Tensor_max_tensor_dimname_bool(self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_max_out_tensor_tensor_tensor_dimname_bool)(void* max, void* max_values, void* self, void* dim, void* keepdim);
-  HOST_API void* lantern_max_out_tensor_tensor_tensor_dimname_bool(void* max, void* max_values, void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_max_out_tensor_tensor_tensor_dimname_bool(max, max_values, self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_value_selecting_reduction_backward_tensor_intt_tensor_intarrayref_bool)(void* grad, void* dim, void* indices, void* sizes, void* keepdim);
   HOST_API void* lantern_value_selecting_reduction_backward_tensor_intt_tensor_intarrayref_bool(void* grad, void* dim, void* indices, void* sizes, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_value_selecting_reduction_backward_tensor_intt_tensor_intarrayref_bool(grad, dim, indices, sizes, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_amax_tensor_intarrayref_bool)(void* self, void* dim, void* keepdim);
@@ -4927,12 +4790,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_Tensor_mean_tensor_intarrayref_bool_scalartype(void* self, void* dim, void* keepdim, void* dtype) { void* ret = _lantern_Tensor_mean_tensor_intarrayref_bool_scalartype(self, dim, keepdim, dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_mean_out_tensor_tensor_intarrayref_bool_scalartype)(void* out, void* self, void* dim, void* keepdim, void* dtype);
   HOST_API void* lantern_mean_out_tensor_tensor_intarrayref_bool_scalartype(void* out, void* self, void* dim, void* keepdim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_mean_out_tensor_tensor_intarrayref_bool_scalartype(out, self, dim, keepdim, dtype); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_mean_tensor_dimnamelist_bool_scalartype)(void* self, void* dim, void* keepdim, void* dtype);
-  HOST_API void* lantern_mean_tensor_dimnamelist_bool_scalartype(void* self, void* dim, void* keepdim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_mean_tensor_dimnamelist_bool_scalartype(self, dim, keepdim, dtype); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_mean_tensor_dimnamelist_bool_scalartype)(void* self, void* dim, void* keepdim, void* dtype);
-  HOST_API void* lantern_Tensor_mean_tensor_dimnamelist_bool_scalartype(void* self, void* dim, void* keepdim, void* dtype) { void* ret = _lantern_Tensor_mean_tensor_dimnamelist_bool_scalartype(self, dim, keepdim, dtype); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_mean_out_tensor_tensor_dimnamelist_bool_scalartype)(void* out, void* self, void* dim, void* keepdim, void* dtype);
-  HOST_API void* lantern_mean_out_tensor_tensor_dimnamelist_bool_scalartype(void* out, void* self, void* dim, void* keepdim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_mean_out_tensor_tensor_dimnamelist_bool_scalartype(out, self, dim, keepdim, dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_nanmean_tensor_intarrayref_bool_scalartype)(void* self, void* dim, void* keepdim, void* dtype);
   HOST_API void* lantern_nanmean_tensor_intarrayref_bool_scalartype(void* self, void* dim, void* keepdim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_nanmean_tensor_intarrayref_bool_scalartype(self, dim, keepdim, dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_nanmean_tensor_intarrayref_bool_scalartype)(void* self, void* dim, void* keepdim, void* dtype);
@@ -4949,12 +4806,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_Tensor_median_tensor_intt_bool(void* self, void* dim, void* keepdim) { void* ret = _lantern_Tensor_median_tensor_intt_bool(self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_median_out_tensor_tensor_tensor_intt_bool)(void* values, void* indices, void* self, void* dim, void* keepdim);
   HOST_API void* lantern_median_out_tensor_tensor_tensor_intt_bool(void* values, void* indices, void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_median_out_tensor_tensor_tensor_intt_bool(values, indices, self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_median_tensor_dimname_bool)(void* self, void* dim, void* keepdim);
-  HOST_API void* lantern_median_tensor_dimname_bool(void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_median_tensor_dimname_bool(self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_median_tensor_dimname_bool)(void* self, void* dim, void* keepdim);
-  HOST_API void* lantern_Tensor_median_tensor_dimname_bool(void* self, void* dim, void* keepdim) { void* ret = _lantern_Tensor_median_tensor_dimname_bool(self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_median_out_tensor_tensor_tensor_dimname_bool)(void* values, void* indices, void* self, void* dim, void* keepdim);
-  HOST_API void* lantern_median_out_tensor_tensor_tensor_dimname_bool(void* values, void* indices, void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_median_out_tensor_tensor_tensor_dimname_bool(values, indices, self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_nanmedian_tensor)(void* self);
   HOST_API void* lantern_nanmedian_tensor(void* self) { LANTERN_CHECK_LOADED void* ret = _lantern_nanmedian_tensor(self); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_nanmedian_tensor)(void* self);
@@ -4965,24 +4816,12 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_Tensor_nanmedian_tensor_intt_bool(void* self, void* dim, void* keepdim) { void* ret = _lantern_Tensor_nanmedian_tensor_intt_bool(self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_nanmedian_out_tensor_tensor_tensor_intt_bool)(void* values, void* indices, void* self, void* dim, void* keepdim);
   HOST_API void* lantern_nanmedian_out_tensor_tensor_tensor_intt_bool(void* values, void* indices, void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_nanmedian_out_tensor_tensor_tensor_intt_bool(values, indices, self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_nanmedian_tensor_dimname_bool)(void* self, void* dim, void* keepdim);
-  HOST_API void* lantern_nanmedian_tensor_dimname_bool(void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_nanmedian_tensor_dimname_bool(self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_nanmedian_tensor_dimname_bool)(void* self, void* dim, void* keepdim);
-  HOST_API void* lantern_Tensor_nanmedian_tensor_dimname_bool(void* self, void* dim, void* keepdim) { void* ret = _lantern_Tensor_nanmedian_tensor_dimname_bool(self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_nanmedian_out_tensor_tensor_tensor_dimname_bool)(void* values, void* indices, void* self, void* dim, void* keepdim);
-  HOST_API void* lantern_nanmedian_out_tensor_tensor_tensor_dimname_bool(void* values, void* indices, void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_nanmedian_out_tensor_tensor_tensor_dimname_bool(values, indices, self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_min_tensor_intt_bool)(void* self, void* dim, void* keepdim);
   HOST_API void* lantern_min_tensor_intt_bool(void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_min_tensor_intt_bool(self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_min_tensor_intt_bool)(void* self, void* dim, void* keepdim);
   HOST_API void* lantern_Tensor_min_tensor_intt_bool(void* self, void* dim, void* keepdim) { void* ret = _lantern_Tensor_min_tensor_intt_bool(self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_min_out_tensor_tensor_tensor_intt_bool)(void* min, void* min_indices, void* self, void* dim, void* keepdim);
   HOST_API void* lantern_min_out_tensor_tensor_tensor_intt_bool(void* min, void* min_indices, void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_min_out_tensor_tensor_tensor_intt_bool(min, min_indices, self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_min_tensor_dimname_bool)(void* self, void* dim, void* keepdim);
-  HOST_API void* lantern_min_tensor_dimname_bool(void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_min_tensor_dimname_bool(self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_min_tensor_dimname_bool)(void* self, void* dim, void* keepdim);
-  HOST_API void* lantern_Tensor_min_tensor_dimname_bool(void* self, void* dim, void* keepdim) { void* ret = _lantern_Tensor_min_tensor_dimname_bool(self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_min_out_tensor_tensor_tensor_dimname_bool)(void* min, void* min_indices, void* self, void* dim, void* keepdim);
-  HOST_API void* lantern_min_out_tensor_tensor_tensor_dimname_bool(void* min, void* min_indices, void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_min_out_tensor_tensor_tensor_dimname_bool(min, min_indices, self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_amin_tensor_intarrayref_bool)(void* self, void* dim, void* keepdim);
   HOST_API void* lantern_amin_tensor_intarrayref_bool(void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_amin_tensor_intarrayref_bool(self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_amin_tensor_intarrayref_bool)(void* self, void* dim, void* keepdim);
@@ -5017,6 +4856,14 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_miopen_rnn_tensor_tensorlist_intt_tensor_tensor_intt_intt_intt_bool_double_bool_bool_intarrayref_tensor(void* input, void* weight, void* weight_stride0, void* hx, void* cx, void* mode, void* hidden_size, void* num_layers, void* batch_first, void* dropout, void* train, void* bidirectional, void* batch_sizes, void* dropout_state) { LANTERN_CHECK_LOADED void* ret = _lantern_miopen_rnn_tensor_tensorlist_intt_tensor_tensor_intt_intt_intt_bool_double_bool_bool_intarrayref_tensor(input, weight, weight_stride0, hx, cx, mode, hidden_size, num_layers, batch_first, dropout, train, bidirectional, batch_sizes, dropout_state); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_miopen_rnn_backward_tensor_tensorlist_intt_tensor_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_intt_bool_double_bool_bool_intarrayref_tensor_tensor_stdarraybool)(void* input, void* weight, void* weight_stride0, void* weight_buf, void* hx, void* cx, void* output, void* grad_output, void* grad_hy, void* grad_cy, void* mode, void* hidden_size, void* num_layers, void* batch_first, void* dropout, void* train, void* bidirectional, void* batch_sizes, void* dropout_state, void* reserve, void* output_mask);
   HOST_API void* lantern_miopen_rnn_backward_tensor_tensorlist_intt_tensor_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_intt_bool_double_bool_bool_intarrayref_tensor_tensor_stdarraybool(void* input, void* weight, void* weight_stride0, void* weight_buf, void* hx, void* cx, void* output, void* grad_output, void* grad_hy, void* grad_cy, void* mode, void* hidden_size, void* num_layers, void* batch_first, void* dropout, void* train, void* bidirectional, void* batch_sizes, void* dropout_state, void* reserve, void* output_mask) { LANTERN_CHECK_LOADED void* ret = _lantern_miopen_rnn_backward_tensor_tensorlist_intt_tensor_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_intt_bool_double_bool_bool_intarrayref_tensor_tensor_stdarraybool(input, weight, weight_stride0, weight_buf, hx, cx, output, grad_output, grad_hy, grad_cy, mode, hidden_size, num_layers, batch_first, dropout, train, bidirectional, batch_sizes, dropout_state, reserve, output_mask); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__use_miopen_ctc_loss_tensor_tensor_intarrayref_intarrayref_intt)(void* log_probs, void* targets, void* input_lengths, void* target_lengths, void* blank);
+  HOST_API void* lantern__use_miopen_ctc_loss_tensor_tensor_intarrayref_intarrayref_intt(void* log_probs, void* targets, void* input_lengths, void* target_lengths, void* blank) { LANTERN_CHECK_LOADED void* ret = _lantern__use_miopen_ctc_loss_tensor_tensor_intarrayref_intarrayref_intt(log_probs, targets, input_lengths, target_lengths, blank); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__use_miopen_ctc_loss_tensor_tensor_tensor_tensor_intt)(void* log_probs, void* targets, void* input_lengths, void* target_lengths, void* blank);
+  HOST_API void* lantern__use_miopen_ctc_loss_tensor_tensor_tensor_tensor_intt(void* log_probs, void* targets, void* input_lengths, void* target_lengths, void* blank) { LANTERN_CHECK_LOADED void* ret = _lantern__use_miopen_ctc_loss_tensor_tensor_tensor_tensor_intt(log_probs, targets, input_lengths, target_lengths, blank); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_miopen_ctc_loss_tensor_tensor_intarrayref_intarrayref_intt_bool_bool)(void* log_probs, void* targets, void* input_lengths, void* target_lengths, void* blank, void* deterministic, void* zero_infinity);
+  HOST_API void* lantern_miopen_ctc_loss_tensor_tensor_intarrayref_intarrayref_intt_bool_bool(void* log_probs, void* targets, void* input_lengths, void* target_lengths, void* blank, void* deterministic, void* zero_infinity) { LANTERN_CHECK_LOADED void* ret = _lantern_miopen_ctc_loss_tensor_tensor_intarrayref_intarrayref_intt_bool_bool(log_probs, targets, input_lengths, target_lengths, blank, deterministic, zero_infinity); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_miopen_ctc_loss_tensor_tensor_tensor_tensor_intt_bool_bool)(void* log_probs, void* targets, void* input_lengths, void* target_lengths, void* blank, void* deterministic, void* zero_infinity);
+  HOST_API void* lantern_miopen_ctc_loss_tensor_tensor_tensor_tensor_intt_bool_bool(void* log_probs, void* targets, void* input_lengths, void* target_lengths, void* blank, void* deterministic, void* zero_infinity) { LANTERN_CHECK_LOADED void* ret = _lantern_miopen_ctc_loss_tensor_tensor_tensor_tensor_intt_bool_bool(log_probs, targets, input_lengths, target_lengths, blank, deterministic, zero_infinity); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_mm_tensor_tensor)(void* self, void* mat2);
   HOST_API void* lantern_mm_tensor_tensor(void* self, void* mat2) { LANTERN_CHECK_LOADED void* ret = _lantern_mm_tensor_tensor(self, mat2); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_mm_tensor_tensor)(void* self, void* mat2);
@@ -5059,12 +4906,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_Tensor_mode_tensor_intt_bool(void* self, void* dim, void* keepdim) { void* ret = _lantern_Tensor_mode_tensor_intt_bool(self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_mode_out_tensor_tensor_tensor_intt_bool)(void* values, void* indices, void* self, void* dim, void* keepdim);
   HOST_API void* lantern_mode_out_tensor_tensor_tensor_intt_bool(void* values, void* indices, void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_mode_out_tensor_tensor_tensor_intt_bool(values, indices, self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_mode_tensor_dimname_bool)(void* self, void* dim, void* keepdim);
-  HOST_API void* lantern_mode_tensor_dimname_bool(void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_mode_tensor_dimname_bool(self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_mode_tensor_dimname_bool)(void* self, void* dim, void* keepdim);
-  HOST_API void* lantern_Tensor_mode_tensor_dimname_bool(void* self, void* dim, void* keepdim) { void* ret = _lantern_Tensor_mode_tensor_dimname_bool(self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_mode_out_tensor_tensor_tensor_dimname_bool)(void* values, void* indices, void* self, void* dim, void* keepdim);
-  HOST_API void* lantern_mode_out_tensor_tensor_tensor_dimname_bool(void* values, void* indices, void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_mode_out_tensor_tensor_tensor_dimname_bool(values, indices, self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_mul_tensor_tensor)(void* self, void* other);
   HOST_API void* lantern_mul_tensor_tensor(void* self, void* other) { LANTERN_CHECK_LOADED void* ret = _lantern_mul_tensor_tensor(self, other); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_mul_tensor_tensor)(void* self, void* other);
@@ -5159,8 +5000,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern__nnpack_available() { LANTERN_CHECK_LOADED void* ret = _lantern__nnpack_available(); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__nnpack_spatial_convolution_tensor_tensor_tensor_intarrayref_intarrayref)(void* input, void* weight, void* bias, void* padding, void* stride);
   HOST_API void* lantern__nnpack_spatial_convolution_tensor_tensor_tensor_intarrayref_intarrayref(void* input, void* weight, void* bias, void* padding, void* stride) { LANTERN_CHECK_LOADED void* ret = _lantern__nnpack_spatial_convolution_tensor_tensor_tensor_intarrayref_intarrayref(input, weight, bias, padding, stride); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_ones_intarrayref_dimnamelist_tensoroptions)(void* size, void* names, void* options);
-  HOST_API void* lantern_ones_intarrayref_dimnamelist_tensoroptions(void* size, void* names, void* options) { LANTERN_CHECK_LOADED void* ret = _lantern_ones_intarrayref_dimnamelist_tensoroptions(size, names, options); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_ones_intarrayref_tensoroptions)(void* size, void* options);
   HOST_API void* lantern_ones_intarrayref_tensoroptions(void* size, void* options) { LANTERN_CHECK_LOADED void* ret = _lantern_ones_intarrayref_tensoroptions(size, options); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_ones_out_tensor_intarrayref)(void* out, void* size);
@@ -5175,14 +5014,14 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern__euclidean_dist_tensor_tensor(void* x1, void* x2) { LANTERN_CHECK_LOADED void* ret = _lantern__euclidean_dist_tensor_tensor(x1, x2); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__cdist_forward_tensor_tensor_double_intt)(void* x1, void* x2, void* p, void* compute_mode);
   HOST_API void* lantern__cdist_forward_tensor_tensor_double_intt(void* x1, void* x2, void* p, void* compute_mode) { LANTERN_CHECK_LOADED void* ret = _lantern__cdist_forward_tensor_tensor_double_intt(x1, x2, p, compute_mode); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern__cdist_backward_tensor_tensor_tensor_double_tensor)(void* grad, void* x1, void* x2, void* p, void* cdist);
-  HOST_API void* lantern__cdist_backward_tensor_tensor_tensor_double_tensor(void* grad, void* x1, void* x2, void* p, void* cdist) { LANTERN_CHECK_LOADED void* ret = _lantern__cdist_backward_tensor_tensor_tensor_double_tensor(grad, x1, x2, p, cdist); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__cdist_backward_tensor_tensor_tensor_double_tensor)(void* grad_output, void* x1, void* x2, void* p, void* cdist);
+  HOST_API void* lantern__cdist_backward_tensor_tensor_tensor_double_tensor(void* grad_output, void* x1, void* x2, void* p, void* cdist) { LANTERN_CHECK_LOADED void* ret = _lantern__cdist_backward_tensor_tensor_tensor_double_tensor(grad_output, x1, x2, p, cdist); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_pdist_tensor_double)(void* self, void* p);
   HOST_API void* lantern_pdist_tensor_double(void* self, void* p) { LANTERN_CHECK_LOADED void* ret = _lantern_pdist_tensor_double(self, p); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__pdist_forward_tensor_double)(void* self, void* p);
   HOST_API void* lantern__pdist_forward_tensor_double(void* self, void* p) { LANTERN_CHECK_LOADED void* ret = _lantern__pdist_forward_tensor_double(self, p); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern__pdist_backward_tensor_tensor_double_tensor)(void* grad, void* self, void* p, void* pdist);
-  HOST_API void* lantern__pdist_backward_tensor_tensor_double_tensor(void* grad, void* self, void* p, void* pdist) { LANTERN_CHECK_LOADED void* ret = _lantern__pdist_backward_tensor_tensor_double_tensor(grad, self, p, pdist); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__pdist_backward_tensor_tensor_double_tensor)(void* grad_output, void* self, void* p, void* pdist);
+  HOST_API void* lantern__pdist_backward_tensor_tensor_double_tensor(void* grad_output, void* self, void* p, void* pdist) { LANTERN_CHECK_LOADED void* ret = _lantern__pdist_backward_tensor_tensor_double_tensor(grad_output, self, p, pdist); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_cosine_similarity_tensor_tensor_intt_double)(void* x1, void* x2, void* dim, void* eps);
   HOST_API void* lantern_cosine_similarity_tensor_tensor_intt_double(void* x1, void* x2, void* dim, void* eps) { LANTERN_CHECK_LOADED void* ret = _lantern_cosine_similarity_tensor_tensor_intt_double(x1, x2, dim, eps); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_permute_tensor_intarrayref)(void* self, void* dims);
@@ -5259,10 +5098,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_deg2rad_out_tensor_tensor(void* out, void* self) { LANTERN_CHECK_LOADED void* ret = _lantern_deg2rad_out_tensor_tensor(out, self); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_scalar_tensor_scalar_tensoroptions)(void* s, void* options);
   HOST_API void* lantern_scalar_tensor_scalar_tensoroptions(void* s, void* options) { LANTERN_CHECK_LOADED void* ret = _lantern_scalar_tensor_scalar_tensoroptions(s, options); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_rand_intarrayref_dimnamelist_tensoroptions)(void* size, void* names, void* options);
-  HOST_API void* lantern_rand_intarrayref_dimnamelist_tensoroptions(void* size, void* names, void* options) { LANTERN_CHECK_LOADED void* ret = _lantern_rand_intarrayref_dimnamelist_tensoroptions(size, names, options); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_rand_intarrayref_generator_dimnamelist_tensoroptions)(void* size, void* generator, void* names, void* options);
-  HOST_API void* lantern_rand_intarrayref_generator_dimnamelist_tensoroptions(void* size, void* generator, void* names, void* options) { LANTERN_CHECK_LOADED void* ret = _lantern_rand_intarrayref_generator_dimnamelist_tensoroptions(size, generator, names, options); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_rand_intarrayref_tensoroptions)(void* size, void* options);
   HOST_API void* lantern_rand_intarrayref_tensoroptions(void* size, void* options) { LANTERN_CHECK_LOADED void* ret = _lantern_rand_intarrayref_tensoroptions(size, options); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_rand_intarrayref_generator_tensoroptions)(void* size, void* generator, void* options);
@@ -5273,6 +5108,8 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_rand_out_tensor_intarrayref_generator(void* out, void* size, void* generator) { LANTERN_CHECK_LOADED void* ret = _lantern_rand_out_tensor_intarrayref_generator(out, size, generator); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_rand_like_tensor_tensoroptions_memoryformat)(void* self, void* options, void* memory_format);
   HOST_API void* lantern_rand_like_tensor_tensoroptions_memoryformat(void* self, void* options, void* memory_format) { LANTERN_CHECK_LOADED void* ret = _lantern_rand_like_tensor_tensoroptions_memoryformat(self, options, memory_format); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_rand_like_tensor_generator_tensoroptions_memoryformat)(void* self, void* generator, void* options, void* memory_format);
+  HOST_API void* lantern_rand_like_tensor_generator_tensoroptions_memoryformat(void* self, void* generator, void* options, void* memory_format) { LANTERN_CHECK_LOADED void* ret = _lantern_rand_like_tensor_generator_tensoroptions_memoryformat(self, generator, options, memory_format); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_randint_intt_intarrayref_tensoroptions)(void* high, void* size, void* options);
   HOST_API void* lantern_randint_intt_intarrayref_tensoroptions(void* high, void* size, void* options) { LANTERN_CHECK_LOADED void* ret = _lantern_randint_intt_intarrayref_tensoroptions(high, size, options); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_randint_intt_intarrayref_generator_tensoroptions)(void* high, void* size, void* generator, void* options);
@@ -5291,24 +5128,28 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_randint_out_tensor_intt_intt_intarrayref_generator(void* out, void* low, void* high, void* size, void* generator) { LANTERN_CHECK_LOADED void* ret = _lantern_randint_out_tensor_intt_intt_intarrayref_generator(out, low, high, size, generator); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_randint_like_tensor_intt_tensoroptions_memoryformat)(void* self, void* high, void* options, void* memory_format);
   HOST_API void* lantern_randint_like_tensor_intt_tensoroptions_memoryformat(void* self, void* high, void* options, void* memory_format) { LANTERN_CHECK_LOADED void* ret = _lantern_randint_like_tensor_intt_tensoroptions_memoryformat(self, high, options, memory_format); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_randint_like_tensor_intt_generator_tensoroptions_memoryformat)(void* self, void* high, void* generator, void* options, void* memory_format);
+  HOST_API void* lantern_randint_like_tensor_intt_generator_tensoroptions_memoryformat(void* self, void* high, void* generator, void* options, void* memory_format) { LANTERN_CHECK_LOADED void* ret = _lantern_randint_like_tensor_intt_generator_tensoroptions_memoryformat(self, high, generator, options, memory_format); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_randint_like_tensor_tensor_tensoroptions_memoryformat)(void* self, void* high, void* options, void* memory_format);
   HOST_API void* lantern_randint_like_tensor_tensor_tensoroptions_memoryformat(void* self, void* high, void* options, void* memory_format) { LANTERN_CHECK_LOADED void* ret = _lantern_randint_like_tensor_tensor_tensoroptions_memoryformat(self, high, options, memory_format); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_randint_like_tensor_tensor_generator_tensoroptions_memoryformat)(void* self, void* high, void* generator, void* options, void* memory_format);
+  HOST_API void* lantern_randint_like_tensor_tensor_generator_tensoroptions_memoryformat(void* self, void* high, void* generator, void* options, void* memory_format) { LANTERN_CHECK_LOADED void* ret = _lantern_randint_like_tensor_tensor_generator_tensoroptions_memoryformat(self, high, generator, options, memory_format); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_randint_like_tensor_intt_intt_tensoroptions_memoryformat)(void* self, void* low, void* high, void* options, void* memory_format);
   HOST_API void* lantern_randint_like_tensor_intt_intt_tensoroptions_memoryformat(void* self, void* low, void* high, void* options, void* memory_format) { LANTERN_CHECK_LOADED void* ret = _lantern_randint_like_tensor_intt_intt_tensoroptions_memoryformat(self, low, high, options, memory_format); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_randint_like_tensor_intt_intt_generator_tensoroptions_memoryformat)(void* self, void* low, void* high, void* generator, void* options, void* memory_format);
+  HOST_API void* lantern_randint_like_tensor_intt_intt_generator_tensoroptions_memoryformat(void* self, void* low, void* high, void* generator, void* options, void* memory_format) { LANTERN_CHECK_LOADED void* ret = _lantern_randint_like_tensor_intt_intt_generator_tensoroptions_memoryformat(self, low, high, generator, options, memory_format); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_randn_intarrayref_tensoroptions)(void* size, void* options);
   HOST_API void* lantern_randn_intarrayref_tensoroptions(void* size, void* options) { LANTERN_CHECK_LOADED void* ret = _lantern_randn_intarrayref_tensoroptions(size, options); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_randn_intarrayref_generator_tensoroptions)(void* size, void* generator, void* options);
   HOST_API void* lantern_randn_intarrayref_generator_tensoroptions(void* size, void* generator, void* options) { LANTERN_CHECK_LOADED void* ret = _lantern_randn_intarrayref_generator_tensoroptions(size, generator, options); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_randn_intarrayref_dimnamelist_tensoroptions)(void* size, void* names, void* options);
-  HOST_API void* lantern_randn_intarrayref_dimnamelist_tensoroptions(void* size, void* names, void* options) { LANTERN_CHECK_LOADED void* ret = _lantern_randn_intarrayref_dimnamelist_tensoroptions(size, names, options); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_randn_intarrayref_generator_dimnamelist_tensoroptions)(void* size, void* generator, void* names, void* options);
-  HOST_API void* lantern_randn_intarrayref_generator_dimnamelist_tensoroptions(void* size, void* generator, void* names, void* options) { LANTERN_CHECK_LOADED void* ret = _lantern_randn_intarrayref_generator_dimnamelist_tensoroptions(size, generator, names, options); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_randn_out_tensor_intarrayref)(void* out, void* size);
   HOST_API void* lantern_randn_out_tensor_intarrayref(void* out, void* size) { LANTERN_CHECK_LOADED void* ret = _lantern_randn_out_tensor_intarrayref(out, size); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_randn_out_tensor_intarrayref_generator)(void* out, void* size, void* generator);
   HOST_API void* lantern_randn_out_tensor_intarrayref_generator(void* out, void* size, void* generator) { LANTERN_CHECK_LOADED void* ret = _lantern_randn_out_tensor_intarrayref_generator(out, size, generator); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_randn_like_tensor_tensoroptions_memoryformat)(void* self, void* options, void* memory_format);
   HOST_API void* lantern_randn_like_tensor_tensoroptions_memoryformat(void* self, void* options, void* memory_format) { LANTERN_CHECK_LOADED void* ret = _lantern_randn_like_tensor_tensoroptions_memoryformat(self, options, memory_format); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_randn_like_tensor_generator_tensoroptions_memoryformat)(void* self, void* generator, void* options, void* memory_format);
+  HOST_API void* lantern_randn_like_tensor_generator_tensoroptions_memoryformat(void* self, void* generator, void* options, void* memory_format) { LANTERN_CHECK_LOADED void* ret = _lantern_randn_like_tensor_generator_tensoroptions_memoryformat(self, generator, options, memory_format); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_randperm_intt_tensoroptions)(void* n, void* options);
   HOST_API void* lantern_randperm_intt_tensoroptions(void* n, void* options) { LANTERN_CHECK_LOADED void* ret = _lantern_randperm_intt_tensoroptions(n, options); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_randperm_intt_generator_tensoroptions)(void* n, void* generator, void* options);
@@ -5463,10 +5304,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_Tensor_rsqrt__tensor(void* self) { void* ret = _lantern_Tensor_rsqrt__tensor(self); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_rsqrt_out_tensor_tensor)(void* out, void* self);
   HOST_API void* lantern_rsqrt_out_tensor_tensor(void* out, void* self) { LANTERN_CHECK_LOADED void* ret = _lantern_rsqrt_out_tensor_tensor(out, self); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_select_tensor_dimname_intt)(void* self, void* dim, void* index);
-  HOST_API void* lantern_select_tensor_dimname_intt(void* self, void* dim, void* index) { LANTERN_CHECK_LOADED void* ret = _lantern_select_tensor_dimname_intt(self, dim, index); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_select_tensor_dimname_intt)(void* self, void* dim, void* index);
-  HOST_API void* lantern_Tensor_select_tensor_dimname_intt(void* self, void* dim, void* index) { void* ret = _lantern_Tensor_select_tensor_dimname_intt(self, dim, index); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_select_tensor_intt_intt)(void* self, void* dim, void* index);
   HOST_API void* lantern_select_tensor_intt_intt(void* self, void* dim, void* index) { LANTERN_CHECK_LOADED void* ret = _lantern_select_tensor_intt_intt(self, dim, index); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_select_tensor_intt_intt)(void* self, void* dim, void* index);
@@ -5561,10 +5398,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_Tensor_detach__tensor(void* self) { void* ret = _lantern_Tensor_detach__tensor(self); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_size_tensor_intt)(void* self, void* dim);
   HOST_API void* lantern_size_tensor_intt(void* self, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_size_tensor_intt(self, dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_size_tensor_dimname)(void* self, void* dim);
-  HOST_API void* lantern_size_tensor_dimname(void* self, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_size_tensor_dimname(self, dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_size_tensor_dimname)(void* self, void* dim);
-  HOST_API void* lantern_Tensor_size_tensor_dimname(void* self, void* dim) { void* ret = _lantern_Tensor_size_tensor_dimname(self, dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_slice_tensor_intt_intt_intt_intt)(void* self, void* dim, void* start, void* end, void* step);
   HOST_API void* lantern_slice_tensor_intt_intt_intt_intt(void* self, void* dim, void* start, void* end, void* step) { LANTERN_CHECK_LOADED void* ret = _lantern_slice_tensor_intt_intt_intt_intt(self, dim, start, end, step); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_slice_tensor_intt_intt_intt_intt)(void* self, void* dim, void* start, void* end, void* step);
@@ -5601,10 +5434,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_Tensor_softmax_tensor_intt_scalartype(void* self, void* dim, void* dtype) { void* ret = _lantern_Tensor_softmax_tensor_intt_scalartype(self, dim, dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_softmax_out_tensor_tensor_intt_scalartype)(void* out, void* self, void* dim, void* dtype);
   HOST_API void* lantern_softmax_out_tensor_tensor_intt_scalartype(void* out, void* self, void* dim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_softmax_out_tensor_tensor_intt_scalartype(out, self, dim, dtype); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_softmax_tensor_dimname_scalartype)(void* self, void* dim, void* dtype);
-  HOST_API void* lantern_softmax_tensor_dimname_scalartype(void* self, void* dim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_softmax_tensor_dimname_scalartype(self, dim, dtype); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_softmax_tensor_dimname_scalartype)(void* self, void* dim, void* dtype);
-  HOST_API void* lantern_Tensor_softmax_tensor_dimname_scalartype(void* self, void* dim, void* dtype) { void* ret = _lantern_Tensor_softmax_tensor_dimname_scalartype(self, dim, dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__softmax_tensor_intt_bool)(void* self, void* dim, void* half_to_float);
   HOST_API void* lantern__softmax_tensor_intt_bool(void* self, void* dim, void* half_to_float) { LANTERN_CHECK_LOADED void* ret = _lantern__softmax_tensor_intt_bool(self, dim, half_to_float); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__softmax_out_tensor_tensor_intt_bool)(void* out, void* self, void* dim, void* half_to_float);
@@ -5665,10 +5494,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_squeeze_tensor_intt(void* self, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_squeeze_tensor_intt(self, dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_squeeze_tensor_intt)(void* self, void* dim);
   HOST_API void* lantern_Tensor_squeeze_tensor_intt(void* self, void* dim) { void* ret = _lantern_Tensor_squeeze_tensor_intt(self, dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_squeeze_tensor_dimname)(void* self, void* dim);
-  HOST_API void* lantern_squeeze_tensor_dimname(void* self, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_squeeze_tensor_dimname(self, dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_squeeze_tensor_dimname)(void* self, void* dim);
-  HOST_API void* lantern_Tensor_squeeze_tensor_dimname(void* self, void* dim) { void* ret = _lantern_Tensor_squeeze_tensor_dimname(self, dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_squeeze_tensor_intarrayref)(void* self, void* dim);
   HOST_API void* lantern_squeeze_tensor_intarrayref(void* self, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_squeeze_tensor_intarrayref(self, dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_squeeze_tensor_intarrayref)(void* self, void* dim);
@@ -5679,8 +5504,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_Tensor_squeeze__tensor_intt(void* self, void* dim) { void* ret = _lantern_Tensor_squeeze__tensor_intt(self, dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_squeeze__tensor_intarrayref)(void* self, void* dim);
   HOST_API void* lantern_Tensor_squeeze__tensor_intarrayref(void* self, void* dim) { void* ret = _lantern_Tensor_squeeze__tensor_intarrayref(self, dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_squeeze__tensor_dimname)(void* self, void* dim);
-  HOST_API void* lantern_Tensor_squeeze__tensor_dimname(void* self, void* dim) { void* ret = _lantern_Tensor_squeeze__tensor_dimname(self, dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_sspaddmm_tensor_tensor_tensor_scalar_scalar)(void* self, void* mat1, void* mat2, void* beta, void* alpha);
   HOST_API void* lantern_sspaddmm_tensor_tensor_tensor_scalar_scalar(void* self, void* mat1, void* mat2, void* beta, void* alpha) { LANTERN_CHECK_LOADED void* ret = _lantern_sspaddmm_tensor_tensor_tensor_scalar_scalar(self, mat1, mat2, beta, alpha); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_sspaddmm_tensor_tensor_tensor_scalar_scalar)(void* self, void* mat1, void* mat2, void* beta, void* alpha);
@@ -5727,10 +5550,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_stride_tensor_intt(void* self, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_stride_tensor_intt(self, dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_stride_tensor_intt)(void* self, void* dim);
   HOST_API void* lantern_Tensor_stride_tensor_intt(void* self, void* dim) { void* ret = _lantern_Tensor_stride_tensor_intt(self, dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_stride_tensor_dimname)(void* self, void* dim);
-  HOST_API void* lantern_stride_tensor_dimname(void* self, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_stride_tensor_dimname(self, dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_stride_tensor_dimname)(void* self, void* dim);
-  HOST_API void* lantern_Tensor_stride_tensor_dimname(void* self, void* dim) { void* ret = _lantern_Tensor_stride_tensor_dimname(self, dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_sum_tensor_scalartype)(void* self, void* dtype);
   HOST_API void* lantern_sum_tensor_scalartype(void* self, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_sum_tensor_scalartype(self, dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_sum_tensor_scalartype)(void* self, void* dtype);
@@ -5739,14 +5558,8 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_sum_tensor_intarrayref_bool_scalartype(void* self, void* dim, void* keepdim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_sum_tensor_intarrayref_bool_scalartype(self, dim, keepdim, dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_sum_tensor_intarrayref_bool_scalartype)(void* self, void* dim, void* keepdim, void* dtype);
   HOST_API void* lantern_Tensor_sum_tensor_intarrayref_bool_scalartype(void* self, void* dim, void* keepdim, void* dtype) { void* ret = _lantern_Tensor_sum_tensor_intarrayref_bool_scalartype(self, dim, keepdim, dtype); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_sum_tensor_dimnamelist_bool_scalartype)(void* self, void* dim, void* keepdim, void* dtype);
-  HOST_API void* lantern_sum_tensor_dimnamelist_bool_scalartype(void* self, void* dim, void* keepdim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_sum_tensor_dimnamelist_bool_scalartype(self, dim, keepdim, dtype); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_sum_tensor_dimnamelist_bool_scalartype)(void* self, void* dim, void* keepdim, void* dtype);
-  HOST_API void* lantern_Tensor_sum_tensor_dimnamelist_bool_scalartype(void* self, void* dim, void* keepdim, void* dtype) { void* ret = _lantern_Tensor_sum_tensor_dimnamelist_bool_scalartype(self, dim, keepdim, dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_sum_out_tensor_tensor_intarrayref_bool_scalartype)(void* out, void* self, void* dim, void* keepdim, void* dtype);
   HOST_API void* lantern_sum_out_tensor_tensor_intarrayref_bool_scalartype(void* out, void* self, void* dim, void* keepdim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_sum_out_tensor_tensor_intarrayref_bool_scalartype(out, self, dim, keepdim, dtype); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_sum_out_tensor_tensor_dimnamelist_bool_scalartype)(void* out, void* self, void* dim, void* keepdim, void* dtype);
-  HOST_API void* lantern_sum_out_tensor_tensor_dimnamelist_bool_scalartype(void* out, void* self, void* dim, void* keepdim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_sum_out_tensor_tensor_dimnamelist_bool_scalartype(out, self, dim, keepdim, dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__nested_sum_backward_tensor_tensor_intarrayref_bool)(void* grad, void* self, void* dim, void* keepdim);
   HOST_API void* lantern__nested_sum_backward_tensor_tensor_intarrayref_bool(void* grad, void* self, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern__nested_sum_backward_tensor_tensor_intarrayref_bool(grad, self, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_nansum_tensor_intarrayref_bool_scalartype)(void* self, void* dim, void* keepdim, void* dtype);
@@ -5755,6 +5568,12 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_Tensor_nansum_tensor_intarrayref_bool_scalartype(void* self, void* dim, void* keepdim, void* dtype) { void* ret = _lantern_Tensor_nansum_tensor_intarrayref_bool_scalartype(self, dim, keepdim, dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_nansum_out_tensor_tensor_intarrayref_bool_scalartype)(void* out, void* self, void* dim, void* keepdim, void* dtype);
   HOST_API void* lantern_nansum_out_tensor_tensor_intarrayref_bool_scalartype(void* out, void* self, void* dim, void* keepdim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_nansum_out_tensor_tensor_intarrayref_bool_scalartype(out, self, dim, keepdim, dtype); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_hash_tensor_tensor_intarrayref_bool_intt)(void* self, void* dim, void* keepdim, void* mode);
+  HOST_API void* lantern_hash_tensor_tensor_intarrayref_bool_intt(void* self, void* dim, void* keepdim, void* mode) { LANTERN_CHECK_LOADED void* ret = _lantern_hash_tensor_tensor_intarrayref_bool_intt(self, dim, keepdim, mode); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_hash_tensor_tensor_intarrayref_bool_intt)(void* self, void* dim, void* keepdim, void* mode);
+  HOST_API void* lantern_Tensor_hash_tensor_tensor_intarrayref_bool_intt(void* self, void* dim, void* keepdim, void* mode) { void* ret = _lantern_Tensor_hash_tensor_tensor_intarrayref_bool_intt(self, dim, keepdim, mode); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_hash_tensor_out_tensor_tensor_intarrayref_bool_intt)(void* out, void* self, void* dim, void* keepdim, void* mode);
+  HOST_API void* lantern_hash_tensor_out_tensor_tensor_intarrayref_bool_intt(void* out, void* self, void* dim, void* keepdim, void* mode) { LANTERN_CHECK_LOADED void* ret = _lantern_hash_tensor_out_tensor_tensor_intarrayref_bool_intt(out, self, dim, keepdim, mode); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_sum_to_size_tensor_intarrayref)(void* self, void* size);
   HOST_API void* lantern_Tensor_sum_to_size_tensor_intarrayref(void* self, void* size) { void* ret = _lantern_Tensor_sum_to_size_tensor_intarrayref(self, size); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_sqrt_tensor)(void* self);
@@ -5795,26 +5614,10 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_std_mean_tensor_intarrayref_bool_bool(void* self, void* dim, void* unbiased, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_std_mean_tensor_intarrayref_bool_bool(self, dim, unbiased, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_std_mean_tensor_intarrayref_scalar_bool)(void* self, void* dim, void* correction, void* keepdim);
   HOST_API void* lantern_std_mean_tensor_intarrayref_scalar_bool(void* self, void* dim, void* correction, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_std_mean_tensor_intarrayref_scalar_bool(self, dim, correction, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_std_mean_tensor_dimnamelist_bool_bool)(void* self, void* dim, void* unbiased, void* keepdim);
-  HOST_API void* lantern_std_mean_tensor_dimnamelist_bool_bool(void* self, void* dim, void* unbiased, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_std_mean_tensor_dimnamelist_bool_bool(self, dim, unbiased, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_std_mean_tensor_dimnamelist_scalar_bool)(void* self, void* dim, void* correction, void* keepdim);
-  HOST_API void* lantern_std_mean_tensor_dimnamelist_scalar_bool(void* self, void* dim, void* correction, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_std_mean_tensor_dimnamelist_scalar_bool(self, dim, correction, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_std_out_tensor_tensor_intarrayref_bool_bool)(void* out, void* self, void* dim, void* unbiased, void* keepdim);
   HOST_API void* lantern_std_out_tensor_tensor_intarrayref_bool_bool(void* out, void* self, void* dim, void* unbiased, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_std_out_tensor_tensor_intarrayref_bool_bool(out, self, dim, unbiased, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_std_out_tensor_tensor_intarrayref_scalar_bool)(void* out, void* self, void* dim, void* correction, void* keepdim);
   HOST_API void* lantern_std_out_tensor_tensor_intarrayref_scalar_bool(void* out, void* self, void* dim, void* correction, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_std_out_tensor_tensor_intarrayref_scalar_bool(out, self, dim, correction, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_std_tensor_dimnamelist_bool_bool)(void* self, void* dim, void* unbiased, void* keepdim);
-  HOST_API void* lantern_std_tensor_dimnamelist_bool_bool(void* self, void* dim, void* unbiased, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_std_tensor_dimnamelist_bool_bool(self, dim, unbiased, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_std_tensor_dimnamelist_bool_bool)(void* self, void* dim, void* unbiased, void* keepdim);
-  HOST_API void* lantern_Tensor_std_tensor_dimnamelist_bool_bool(void* self, void* dim, void* unbiased, void* keepdim) { void* ret = _lantern_Tensor_std_tensor_dimnamelist_bool_bool(self, dim, unbiased, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_std_out_tensor_tensor_dimnamelist_bool_bool)(void* out, void* self, void* dim, void* unbiased, void* keepdim);
-  HOST_API void* lantern_std_out_tensor_tensor_dimnamelist_bool_bool(void* out, void* self, void* dim, void* unbiased, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_std_out_tensor_tensor_dimnamelist_bool_bool(out, self, dim, unbiased, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_std_tensor_dimnamelist_scalar_bool)(void* self, void* dim, void* correction, void* keepdim);
-  HOST_API void* lantern_std_tensor_dimnamelist_scalar_bool(void* self, void* dim, void* correction, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_std_tensor_dimnamelist_scalar_bool(self, dim, correction, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_std_tensor_dimnamelist_scalar_bool)(void* self, void* dim, void* correction, void* keepdim);
-  HOST_API void* lantern_Tensor_std_tensor_dimnamelist_scalar_bool(void* self, void* dim, void* correction, void* keepdim) { void* ret = _lantern_Tensor_std_tensor_dimnamelist_scalar_bool(self, dim, correction, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_std_out_tensor_tensor_dimnamelist_scalar_bool)(void* out, void* self, void* dim, void* correction, void* keepdim);
-  HOST_API void* lantern_std_out_tensor_tensor_dimnamelist_scalar_bool(void* out, void* self, void* dim, void* correction, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_std_out_tensor_tensor_dimnamelist_scalar_bool(out, self, dim, correction, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_prod_tensor_scalartype)(void* self, void* dtype);
   HOST_API void* lantern_prod_tensor_scalartype(void* self, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_prod_tensor_scalartype(self, dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_prod_tensor_scalartype)(void* self, void* dtype);
@@ -5825,12 +5628,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_Tensor_prod_tensor_intt_bool_scalartype(void* self, void* dim, void* keepdim, void* dtype) { void* ret = _lantern_Tensor_prod_tensor_intt_bool_scalartype(self, dim, keepdim, dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_prod_out_tensor_tensor_intt_bool_scalartype)(void* out, void* self, void* dim, void* keepdim, void* dtype);
   HOST_API void* lantern_prod_out_tensor_tensor_intt_bool_scalartype(void* out, void* self, void* dim, void* keepdim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_prod_out_tensor_tensor_intt_bool_scalartype(out, self, dim, keepdim, dtype); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_prod_tensor_dimname_bool_scalartype)(void* self, void* dim, void* keepdim, void* dtype);
-  HOST_API void* lantern_prod_tensor_dimname_bool_scalartype(void* self, void* dim, void* keepdim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_prod_tensor_dimname_bool_scalartype(self, dim, keepdim, dtype); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_prod_tensor_dimname_bool_scalartype)(void* self, void* dim, void* keepdim, void* dtype);
-  HOST_API void* lantern_Tensor_prod_tensor_dimname_bool_scalartype(void* self, void* dim, void* keepdim, void* dtype) { void* ret = _lantern_Tensor_prod_tensor_dimname_bool_scalartype(self, dim, keepdim, dtype); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_prod_out_tensor_tensor_dimname_bool_scalartype)(void* out, void* self, void* dim, void* keepdim, void* dtype);
-  HOST_API void* lantern_prod_out_tensor_tensor_dimname_bool_scalartype(void* out, void* self, void* dim, void* keepdim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_prod_out_tensor_tensor_dimname_bool_scalartype(out, self, dim, keepdim, dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_t_tensor)(void* self);
   HOST_API void* lantern_t_tensor(void* self) { LANTERN_CHECK_LOADED void* ret = _lantern_t_tensor(self); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_t_tensor)(void* self);
@@ -5879,10 +5676,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_transpose_tensor_intt_intt(void* self, void* dim0, void* dim1) { LANTERN_CHECK_LOADED void* ret = _lantern_transpose_tensor_intt_intt(self, dim0, dim1); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_transpose_tensor_intt_intt)(void* self, void* dim0, void* dim1);
   HOST_API void* lantern_Tensor_transpose_tensor_intt_intt(void* self, void* dim0, void* dim1) { void* ret = _lantern_Tensor_transpose_tensor_intt_intt(self, dim0, dim1); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_transpose_tensor_dimname_dimname)(void* self, void* dim0, void* dim1);
-  HOST_API void* lantern_transpose_tensor_dimname_dimname(void* self, void* dim0, void* dim1) { LANTERN_CHECK_LOADED void* ret = _lantern_transpose_tensor_dimname_dimname(self, dim0, dim1); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_transpose_tensor_dimname_dimname)(void* self, void* dim0, void* dim1);
-  HOST_API void* lantern_Tensor_transpose_tensor_dimname_dimname(void* self, void* dim0, void* dim1) { void* ret = _lantern_Tensor_transpose_tensor_dimname_dimname(self, dim0, dim1); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__mkldnn_transpose_tensor_intt_intt)(void* self, void* dim0, void* dim1);
   HOST_API void* lantern__mkldnn_transpose_tensor_intt_intt(void* self, void* dim0, void* dim1) { LANTERN_CHECK_LOADED void* ret = _lantern__mkldnn_transpose_tensor_intt_intt(self, dim0, dim1); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_transpose__tensor_intt_intt)(void* self, void* dim0, void* dim1);
@@ -6025,28 +5818,12 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_var_out_tensor_tensor_intarrayref_bool_bool(void* out, void* self, void* dim, void* unbiased, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_var_out_tensor_tensor_intarrayref_bool_bool(out, self, dim, unbiased, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_var_out_tensor_tensor_intarrayref_scalar_bool)(void* out, void* self, void* dim, void* correction, void* keepdim);
   HOST_API void* lantern_var_out_tensor_tensor_intarrayref_scalar_bool(void* out, void* self, void* dim, void* correction, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_var_out_tensor_tensor_intarrayref_scalar_bool(out, self, dim, correction, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_var_tensor_dimnamelist_bool_bool)(void* self, void* dim, void* unbiased, void* keepdim);
-  HOST_API void* lantern_var_tensor_dimnamelist_bool_bool(void* self, void* dim, void* unbiased, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_var_tensor_dimnamelist_bool_bool(self, dim, unbiased, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_var_tensor_dimnamelist_bool_bool)(void* self, void* dim, void* unbiased, void* keepdim);
-  HOST_API void* lantern_Tensor_var_tensor_dimnamelist_bool_bool(void* self, void* dim, void* unbiased, void* keepdim) { void* ret = _lantern_Tensor_var_tensor_dimnamelist_bool_bool(self, dim, unbiased, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_var_out_tensor_tensor_dimnamelist_bool_bool)(void* out, void* self, void* dim, void* unbiased, void* keepdim);
-  HOST_API void* lantern_var_out_tensor_tensor_dimnamelist_bool_bool(void* out, void* self, void* dim, void* unbiased, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_var_out_tensor_tensor_dimnamelist_bool_bool(out, self, dim, unbiased, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_var_tensor_dimnamelist_scalar_bool)(void* self, void* dim, void* correction, void* keepdim);
-  HOST_API void* lantern_var_tensor_dimnamelist_scalar_bool(void* self, void* dim, void* correction, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_var_tensor_dimnamelist_scalar_bool(self, dim, correction, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_var_tensor_dimnamelist_scalar_bool)(void* self, void* dim, void* correction, void* keepdim);
-  HOST_API void* lantern_Tensor_var_tensor_dimnamelist_scalar_bool(void* self, void* dim, void* correction, void* keepdim) { void* ret = _lantern_Tensor_var_tensor_dimnamelist_scalar_bool(self, dim, correction, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_var_out_tensor_tensor_dimnamelist_scalar_bool)(void* out, void* self, void* dim, void* correction, void* keepdim);
-  HOST_API void* lantern_var_out_tensor_tensor_dimnamelist_scalar_bool(void* out, void* self, void* dim, void* correction, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_var_out_tensor_tensor_dimnamelist_scalar_bool(out, self, dim, correction, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_var_mean_tensor_bool)(void* self, void* unbiased);
   HOST_API void* lantern_var_mean_tensor_bool(void* self, void* unbiased) { LANTERN_CHECK_LOADED void* ret = _lantern_var_mean_tensor_bool(self, unbiased); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_var_mean_tensor_intarrayref_bool_bool)(void* self, void* dim, void* unbiased, void* keepdim);
   HOST_API void* lantern_var_mean_tensor_intarrayref_bool_bool(void* self, void* dim, void* unbiased, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_var_mean_tensor_intarrayref_bool_bool(self, dim, unbiased, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_var_mean_tensor_intarrayref_scalar_bool)(void* self, void* dim, void* correction, void* keepdim);
   HOST_API void* lantern_var_mean_tensor_intarrayref_scalar_bool(void* self, void* dim, void* correction, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_var_mean_tensor_intarrayref_scalar_bool(self, dim, correction, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_var_mean_tensor_dimnamelist_bool_bool)(void* self, void* dim, void* unbiased, void* keepdim);
-  HOST_API void* lantern_var_mean_tensor_dimnamelist_bool_bool(void* self, void* dim, void* unbiased, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_var_mean_tensor_dimnamelist_bool_bool(self, dim, unbiased, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_var_mean_tensor_dimnamelist_scalar_bool)(void* self, void* dim, void* correction, void* keepdim);
-  HOST_API void* lantern_var_mean_tensor_dimnamelist_scalar_bool(void* self, void* dim, void* correction, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_var_mean_tensor_dimnamelist_scalar_bool(self, dim, correction, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_view_as_tensor_tensor)(void* self, void* other);
   HOST_API void* lantern_Tensor_view_as_tensor_tensor(void* self, void* other) { void* ret = _lantern_Tensor_view_as_tensor_tensor(self, other); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_where_tensor_tensor_tensor)(void* condition, void* self, void* other);
@@ -6075,8 +5852,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern__weight_norm_interface_backward_tensor_tensor_tensor_tensor_intt(void* grad_w, void* saved_v, void* saved_g, void* saved_norms, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern__weight_norm_interface_backward_tensor_tensor_tensor_tensor_intt(grad_w, saved_v, saved_g, saved_norms, dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__weight_norm_differentiable_backward_tensor_tensor_tensor_tensor_intt)(void* grad_w, void* saved_v, void* saved_g, void* saved_norms, void* dim);
   HOST_API void* lantern__weight_norm_differentiable_backward_tensor_tensor_tensor_tensor_intt(void* grad_w, void* saved_v, void* saved_g, void* saved_norms, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern__weight_norm_differentiable_backward_tensor_tensor_tensor_tensor_intt(grad_w, saved_v, saved_g, saved_norms, dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_zeros_intarrayref_dimnamelist_tensoroptions)(void* size, void* names, void* options);
-  HOST_API void* lantern_zeros_intarrayref_dimnamelist_tensoroptions(void* size, void* names, void* options) { LANTERN_CHECK_LOADED void* ret = _lantern_zeros_intarrayref_dimnamelist_tensoroptions(size, names, options); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__efficientzerotensor_intarrayref_tensoroptions)(void* size, void* options);
   HOST_API void* lantern__efficientzerotensor_intarrayref_tensoroptions(void* size, void* options) { LANTERN_CHECK_LOADED void* ret = _lantern__efficientzerotensor_intarrayref_tensoroptions(size, options); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_zeros_intarrayref_tensoroptions)(void* size, void* options);
@@ -6089,6 +5864,24 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern__standard_gamma_grad_tensor_tensor(void* self, void* output) { LANTERN_CHECK_LOADED void* ret = _lantern__standard_gamma_grad_tensor_tensor(self, output); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__standard_gamma_tensor_generator)(void* self, void* generator);
   HOST_API void* lantern__standard_gamma_tensor_generator(void* self, void* generator) { LANTERN_CHECK_LOADED void* ret = _lantern__standard_gamma_tensor_generator(self, generator); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__philox_key_split_tensor_intt)(void* key, void* num_splits);
+  HOST_API void* lantern__philox_key_split_tensor_intt(void* key, void* num_splits) { LANTERN_CHECK_LOADED void* ret = _lantern__philox_key_split_tensor_intt(key, num_splits); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__philox_key_fold_in_tensor_intt)(void* key, void* data);
+  HOST_API void* lantern__philox_key_fold_in_tensor_intt(void* key, void* data) { LANTERN_CHECK_LOADED void* ret = _lantern__philox_key_fold_in_tensor_intt(key, data); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__philox_key_fold_in_tensor_tensor)(void* key, void* data);
+  HOST_API void* lantern__philox_key_fold_in_tensor_tensor(void* key, void* data) { LANTERN_CHECK_LOADED void* ret = _lantern__philox_key_fold_in_tensor_tensor(key, data); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__philox_normal__tensor_tensor_double_double)(void* self, void* key, void* mean, void* std);
+  HOST_API void* lantern__philox_normal__tensor_tensor_double_double(void* self, void* key, void* mean, void* std) { LANTERN_CHECK_LOADED void* ret = _lantern__philox_normal__tensor_tensor_double_double(self, key, mean, std); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_Tensor__philox_normal__tensor_tensor_double_double)(void* self, void* key, void* mean, void* std);
+  HOST_API void* lantern_Tensor__philox_normal__tensor_tensor_double_double(void* self, void* key, void* mean, void* std) { void* ret = _lantern_Tensor__philox_normal__tensor_tensor_double_double(self, key, mean, std); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__philox_uniform__tensor_tensor_double_double)(void* self, void* key, void* low, void* high);
+  HOST_API void* lantern__philox_uniform__tensor_tensor_double_double(void* self, void* key, void* low, void* high) { LANTERN_CHECK_LOADED void* ret = _lantern__philox_uniform__tensor_tensor_double_double(self, key, low, high); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_Tensor__philox_uniform__tensor_tensor_double_double)(void* self, void* key, void* low, void* high);
+  HOST_API void* lantern_Tensor__philox_uniform__tensor_tensor_double_double(void* self, void* key, void* low, void* high) { void* ret = _lantern_Tensor__philox_uniform__tensor_tensor_double_double(self, key, low, high); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__philox_randint__tensor_tensor_intt_intt)(void* self, void* key, void* low, void* high);
+  HOST_API void* lantern__philox_randint__tensor_tensor_intt_intt(void* self, void* key, void* low, void* high) { LANTERN_CHECK_LOADED void* ret = _lantern__philox_randint__tensor_tensor_intt_intt(self, key, low, high); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_Tensor__philox_randint__tensor_tensor_intt_intt)(void* self, void* key, void* low, void* high);
+  HOST_API void* lantern_Tensor__philox_randint__tensor_tensor_intt_intt(void* self, void* key, void* low, void* high) { void* ret = _lantern_Tensor__philox_randint__tensor_tensor_intt_intt(self, key, low, high); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__dirichlet_grad_tensor_tensor_tensor)(void* x, void* alpha, void* total);
   HOST_API void* lantern__dirichlet_grad_tensor_tensor_tensor(void* x, void* alpha, void* total) { LANTERN_CHECK_LOADED void* ret = _lantern__dirichlet_grad_tensor_tensor_tensor(x, alpha, total); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__sample_dirichlet_tensor_generator)(void* self, void* generator);
@@ -6125,16 +5918,12 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern__sparse_csr_prod_tensor_intarrayref_bool_scalartype(void* self, void* dim, void* keepdim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern__sparse_csr_prod_tensor_intarrayref_bool_scalartype(self, dim, keepdim, dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__sparse_softmax_tensor_intt_scalartype)(void* self, void* dim, void* dtype);
   HOST_API void* lantern__sparse_softmax_tensor_intt_scalartype(void* self, void* dim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern__sparse_softmax_tensor_intt_scalartype(self, dim, dtype); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern__sparse_softmax_tensor_dimname_scalartype)(void* self, void* dim, void* dtype);
-  HOST_API void* lantern__sparse_softmax_tensor_dimname_scalartype(void* self, void* dim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern__sparse_softmax_tensor_dimname_scalartype(self, dim, dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__sparse_softmax_tensor_intt_bool)(void* self, void* dim, void* half_to_float);
   HOST_API void* lantern__sparse_softmax_tensor_intt_bool(void* self, void* dim, void* half_to_float) { LANTERN_CHECK_LOADED void* ret = _lantern__sparse_softmax_tensor_intt_bool(self, dim, half_to_float); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__sparse_softmax_backward_data_tensor_tensor_intt_tensor)(void* grad_output, void* output, void* dim, void* self);
   HOST_API void* lantern__sparse_softmax_backward_data_tensor_tensor_intt_tensor(void* grad_output, void* output, void* dim, void* self) { LANTERN_CHECK_LOADED void* ret = _lantern__sparse_softmax_backward_data_tensor_tensor_intt_tensor(grad_output, output, dim, self); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__sparse_log_softmax_tensor_intt_scalartype)(void* self, void* dim, void* dtype);
   HOST_API void* lantern__sparse_log_softmax_tensor_intt_scalartype(void* self, void* dim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern__sparse_log_softmax_tensor_intt_scalartype(self, dim, dtype); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern__sparse_log_softmax_tensor_dimname_scalartype)(void* self, void* dim, void* dtype);
-  HOST_API void* lantern__sparse_log_softmax_tensor_dimname_scalartype(void* self, void* dim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern__sparse_log_softmax_tensor_dimname_scalartype(self, dim, dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__sparse_log_softmax_tensor_intt_bool)(void* self, void* dim, void* half_to_float);
   HOST_API void* lantern__sparse_log_softmax_tensor_intt_bool(void* self, void* dim, void* half_to_float) { LANTERN_CHECK_LOADED void* ret = _lantern__sparse_log_softmax_tensor_intt_bool(self, dim, half_to_float); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__sparse_log_softmax_backward_data_tensor_tensor_intt_tensor)(void* grad_output, void* output, void* dim, void* self);
@@ -6161,18 +5950,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_norm_out_tensor_tensor_scalar_intarrayref_bool_scalartype(void* out, void* self, void* p, void* dim, void* keepdim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_norm_out_tensor_tensor_scalar_intarrayref_bool_scalartype(out, self, p, dim, keepdim, dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_norm_out_tensor_tensor_scalar_intarrayref_bool)(void* out, void* self, void* p, void* dim, void* keepdim);
   HOST_API void* lantern_norm_out_tensor_tensor_scalar_intarrayref_bool(void* out, void* self, void* p, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_norm_out_tensor_tensor_scalar_intarrayref_bool(out, self, p, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_norm_tensor_scalar_dimnamelist_bool_scalartype)(void* self, void* p, void* dim, void* keepdim, void* dtype);
-  HOST_API void* lantern_norm_tensor_scalar_dimnamelist_bool_scalartype(void* self, void* p, void* dim, void* keepdim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_norm_tensor_scalar_dimnamelist_bool_scalartype(self, p, dim, keepdim, dtype); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_norm_tensor_scalar_dimnamelist_bool_scalartype)(void* self, void* p, void* dim, void* keepdim, void* dtype);
-  HOST_API void* lantern_Tensor_norm_tensor_scalar_dimnamelist_bool_scalartype(void* self, void* p, void* dim, void* keepdim, void* dtype) { void* ret = _lantern_Tensor_norm_tensor_scalar_dimnamelist_bool_scalartype(self, p, dim, keepdim, dtype); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_norm_tensor_scalar_dimnamelist_bool)(void* self, void* p, void* dim, void* keepdim);
-  HOST_API void* lantern_norm_tensor_scalar_dimnamelist_bool(void* self, void* p, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_norm_tensor_scalar_dimnamelist_bool(self, p, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_norm_tensor_scalar_dimnamelist_bool)(void* self, void* p, void* dim, void* keepdim);
-  HOST_API void* lantern_Tensor_norm_tensor_scalar_dimnamelist_bool(void* self, void* p, void* dim, void* keepdim) { void* ret = _lantern_Tensor_norm_tensor_scalar_dimnamelist_bool(self, p, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_norm_out_tensor_tensor_scalar_dimnamelist_bool_scalartype)(void* out, void* self, void* p, void* dim, void* keepdim, void* dtype);
-  HOST_API void* lantern_norm_out_tensor_tensor_scalar_dimnamelist_bool_scalartype(void* out, void* self, void* p, void* dim, void* keepdim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_norm_out_tensor_tensor_scalar_dimnamelist_bool_scalartype(out, self, p, dim, keepdim, dtype); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_norm_out_tensor_tensor_scalar_dimnamelist_bool)(void* out, void* self, void* p, void* dim, void* keepdim);
-  HOST_API void* lantern_norm_out_tensor_tensor_scalar_dimnamelist_bool(void* out, void* self, void* p, void* dim, void* keepdim) { LANTERN_CHECK_LOADED void* ret = _lantern_norm_out_tensor_tensor_scalar_dimnamelist_bool(out, self, p, dim, keepdim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_frexp_tensor)(void* self);
   HOST_API void* lantern_frexp_tensor(void* self) { LANTERN_CHECK_LOADED void* ret = _lantern_frexp_tensor(self); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_frexp_tensor)(void* self);
@@ -6283,8 +6060,22 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern__scaled_mm_tensor_tensor_tensor_tensor_tensor_tensor_scalartype_bool(void* self, void* mat2, void* scale_a, void* scale_b, void* bias, void* scale_result, void* out_dtype, void* use_fast_accum) { LANTERN_CHECK_LOADED void* ret = _lantern__scaled_mm_tensor_tensor_tensor_tensor_tensor_tensor_scalartype_bool(self, mat2, scale_a, scale_b, bias, scale_result, out_dtype, use_fast_accum); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__scaled_mm_out_tensor_tensor_tensor_tensor_tensor_tensor_tensor_scalartype_bool)(void* out, void* self, void* mat2, void* scale_a, void* scale_b, void* bias, void* scale_result, void* out_dtype, void* use_fast_accum);
   HOST_API void* lantern__scaled_mm_out_tensor_tensor_tensor_tensor_tensor_tensor_tensor_scalartype_bool(void* out, void* self, void* mat2, void* scale_a, void* scale_b, void* bias, void* scale_result, void* out_dtype, void* use_fast_accum) { LANTERN_CHECK_LOADED void* ret = _lantern__scaled_mm_out_tensor_tensor_tensor_tensor_tensor_tensor_tensor_scalartype_bool(out, self, mat2, scale_a, scale_b, bias, scale_result, out_dtype, use_fast_accum); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__scaled_mm_v2_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_tensor_scalartype_intarrayref_bool)(void* self, void* mat2, void* scale_a, void* recipe_a, void* swizzle_a, void* scale_b, void* recipe_b, void* swizzle_b, void* bias, void* out_dtype, void* contraction_dim, void* use_fast_accum);
+  HOST_API void* lantern__scaled_mm_v2_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_tensor_scalartype_intarrayref_bool(void* self, void* mat2, void* scale_a, void* recipe_a, void* swizzle_a, void* scale_b, void* recipe_b, void* swizzle_b, void* bias, void* out_dtype, void* contraction_dim, void* use_fast_accum) { LANTERN_CHECK_LOADED void* ret = _lantern__scaled_mm_v2_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_tensor_scalartype_intarrayref_bool(self, mat2, scale_a, recipe_a, swizzle_a, scale_b, recipe_b, swizzle_b, bias, out_dtype, contraction_dim, use_fast_accum); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__scaled_mm_v2_out_tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_tensor_scalartype_intarrayref_bool)(void* out, void* self, void* mat2, void* scale_a, void* recipe_a, void* swizzle_a, void* scale_b, void* recipe_b, void* swizzle_b, void* bias, void* out_dtype, void* contraction_dim, void* use_fast_accum);
+  HOST_API void* lantern__scaled_mm_v2_out_tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_tensor_scalartype_intarrayref_bool(void* out, void* self, void* mat2, void* scale_a, void* recipe_a, void* swizzle_a, void* scale_b, void* recipe_b, void* swizzle_b, void* bias, void* out_dtype, void* contraction_dim, void* use_fast_accum) { LANTERN_CHECK_LOADED void* ret = _lantern__scaled_mm_v2_out_tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_tensor_scalartype_intarrayref_bool(out, self, mat2, scale_a, recipe_a, swizzle_a, scale_b, recipe_b, swizzle_b, bias, out_dtype, contraction_dim, use_fast_accum); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__scaled_addmm_tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_intarrayref_scalar_scalar_bool)(void* self, void* mat1, void* mat2, void* scale_a, void* recipe_a, void* swizzle_a, void* scale_b, void* recipe_b, void* swizzle_b, void* contraction_dim, void* beta, void* alpha, void* use_fast_accum);
+  HOST_API void* lantern__scaled_addmm_tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_intarrayref_scalar_scalar_bool(void* self, void* mat1, void* mat2, void* scale_a, void* recipe_a, void* swizzle_a, void* scale_b, void* recipe_b, void* swizzle_b, void* contraction_dim, void* beta, void* alpha, void* use_fast_accum) { LANTERN_CHECK_LOADED void* ret = _lantern__scaled_addmm_tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_intarrayref_scalar_scalar_bool(self, mat1, mat2, scale_a, recipe_a, swizzle_a, scale_b, recipe_b, swizzle_b, contraction_dim, beta, alpha, use_fast_accum); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__scaled_addmm__tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_intarrayref_scalar_scalar_bool)(void* self, void* mat1, void* mat2, void* scale_a, void* recipe_a, void* swizzle_a, void* scale_b, void* recipe_b, void* swizzle_b, void* contraction_dim, void* beta, void* alpha, void* use_fast_accum);
+  HOST_API void* lantern__scaled_addmm__tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_intarrayref_scalar_scalar_bool(void* self, void* mat1, void* mat2, void* scale_a, void* recipe_a, void* swizzle_a, void* scale_b, void* recipe_b, void* swizzle_b, void* contraction_dim, void* beta, void* alpha, void* use_fast_accum) { LANTERN_CHECK_LOADED void* ret = _lantern__scaled_addmm__tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_intarrayref_scalar_scalar_bool(self, mat1, mat2, scale_a, recipe_a, swizzle_a, scale_b, recipe_b, swizzle_b, contraction_dim, beta, alpha, use_fast_accum); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__scaled_addmm_out_tensor_tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_intarrayref_scalar_scalar_bool)(void* out, void* self, void* mat1, void* mat2, void* scale_a, void* recipe_a, void* swizzle_a, void* scale_b, void* recipe_b, void* swizzle_b, void* contraction_dim, void* beta, void* alpha, void* use_fast_accum);
+  HOST_API void* lantern__scaled_addmm_out_tensor_tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_intarrayref_scalar_scalar_bool(void* out, void* self, void* mat1, void* mat2, void* scale_a, void* recipe_a, void* swizzle_a, void* scale_b, void* recipe_b, void* swizzle_b, void* contraction_dim, void* beta, void* alpha, void* use_fast_accum) { LANTERN_CHECK_LOADED void* ret = _lantern__scaled_addmm_out_tensor_tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_intarrayref_scalar_scalar_bool(out, self, mat1, mat2, scale_a, recipe_a, swizzle_a, scale_b, recipe_b, swizzle_b, contraction_dim, beta, alpha, use_fast_accum); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__scaled_grouped_mm_tensor_tensor_tensor_tensor_tensor_tensor_tensor_scalartype_bool)(void* self, void* mat2, void* scale_a, void* scale_b, void* offs, void* bias, void* scale_result, void* out_dtype, void* use_fast_accum);
   HOST_API void* lantern__scaled_grouped_mm_tensor_tensor_tensor_tensor_tensor_tensor_tensor_scalartype_bool(void* self, void* mat2, void* scale_a, void* scale_b, void* offs, void* bias, void* scale_result, void* out_dtype, void* use_fast_accum) { LANTERN_CHECK_LOADED void* ret = _lantern__scaled_grouped_mm_tensor_tensor_tensor_tensor_tensor_tensor_tensor_scalartype_bool(self, mat2, scale_a, scale_b, offs, bias, scale_result, out_dtype, use_fast_accum); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__scaled_grouped_mm_v2_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_tensor_tensor_scalartype_intarrayref_bool)(void* self, void* mat2, void* scale_a, void* recipe_a, void* swizzle_a, void* scale_b, void* recipe_b, void* swizzle_b, void* offs, void* bias, void* out_dtype, void* contraction_dim, void* use_fast_accum);
+  HOST_API void* lantern__scaled_grouped_mm_v2_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_tensor_tensor_scalartype_intarrayref_bool(void* self, void* mat2, void* scale_a, void* recipe_a, void* swizzle_a, void* scale_b, void* recipe_b, void* swizzle_b, void* offs, void* bias, void* out_dtype, void* contraction_dim, void* use_fast_accum) { LANTERN_CHECK_LOADED void* ret = _lantern__scaled_grouped_mm_v2_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_tensor_tensor_scalartype_intarrayref_bool(self, mat2, scale_a, recipe_a, swizzle_a, scale_b, recipe_b, swizzle_b, offs, bias, out_dtype, contraction_dim, use_fast_accum); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__scaled_grouped_mm_v2_out_tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_tensor_tensor_scalartype_intarrayref_bool)(void* out, void* self, void* mat2, void* scale_a, void* recipe_a, void* swizzle_a, void* scale_b, void* recipe_b, void* swizzle_b, void* offs, void* bias, void* out_dtype, void* contraction_dim, void* use_fast_accum);
+  HOST_API void* lantern__scaled_grouped_mm_v2_out_tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_tensor_tensor_scalartype_intarrayref_bool(void* out, void* self, void* mat2, void* scale_a, void* recipe_a, void* swizzle_a, void* scale_b, void* recipe_b, void* swizzle_b, void* offs, void* bias, void* out_dtype, void* contraction_dim, void* use_fast_accum) { LANTERN_CHECK_LOADED void* ret = _lantern__scaled_grouped_mm_v2_out_tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_tensor_tensor_scalartype_intarrayref_bool(out, self, mat2, scale_a, recipe_a, swizzle_a, scale_b, recipe_b, swizzle_b, offs, bias, out_dtype, contraction_dim, use_fast_accum); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__grouped_mm_tensor_tensor_tensor_tensor_scalartype)(void* self, void* mat2, void* offs, void* bias, void* out_dtype);
   HOST_API void* lantern__grouped_mm_tensor_tensor_tensor_tensor_scalartype(void* self, void* mat2, void* offs, void* bias, void* out_dtype) { LANTERN_CHECK_LOADED void* ret = _lantern__grouped_mm_tensor_tensor_tensor_tensor_scalartype(self, mat2, offs, bias, out_dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__sparse_compressed_tensor_with_dims_intt_intt_intarrayref_intarrayref_scalartype_tensoroptions)(void* nnz, void* dense_dim, void* size, void* blocksize, void* index_dtype, void* options);
@@ -6403,10 +6194,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_unbind_tensor_intt(void* self, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_unbind_tensor_intt(self, dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_unbind_tensor_intt)(void* self, void* dim);
   HOST_API void* lantern_Tensor_unbind_tensor_intt(void* self, void* dim) { void* ret = _lantern_Tensor_unbind_tensor_intt(self, dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_unbind_tensor_dimname)(void* self, void* dim);
-  HOST_API void* lantern_unbind_tensor_dimname(void* self, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_unbind_tensor_dimname(self, dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_unbind_tensor_dimname)(void* self, void* dim);
-  HOST_API void* lantern_Tensor_unbind_tensor_dimname(void* self, void* dim) { void* ret = _lantern_Tensor_unbind_tensor_dimname(self, dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_to_sparse_tensor_intt)(void* self, void* sparse_dim);
   HOST_API void* lantern_Tensor_to_sparse_tensor_intt(void* self, void* sparse_dim) { void* ret = _lantern_Tensor_to_sparse_tensor_intt(self, sparse_dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor__to_sparse_tensor_intt)(void* self, void* sparse_dim);
@@ -6675,10 +6462,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_index_add_tensor_intt_tensor_tensor_scalar(void* self, void* dim, void* index, void* source, void* alpha) { LANTERN_CHECK_LOADED void* ret = _lantern_index_add_tensor_intt_tensor_tensor_scalar(self, dim, index, source, alpha); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_index_add_tensor_intt_tensor_tensor_scalar)(void* self, void* dim, void* index, void* source, void* alpha);
   HOST_API void* lantern_Tensor_index_add_tensor_intt_tensor_tensor_scalar(void* self, void* dim, void* index, void* source, void* alpha) { void* ret = _lantern_Tensor_index_add_tensor_intt_tensor_tensor_scalar(self, dim, index, source, alpha); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_index_add_tensor_dimname_tensor_tensor_scalar)(void* self, void* dim, void* index, void* source, void* alpha);
-  HOST_API void* lantern_index_add_tensor_dimname_tensor_tensor_scalar(void* self, void* dim, void* index, void* source, void* alpha) { LANTERN_CHECK_LOADED void* ret = _lantern_index_add_tensor_dimname_tensor_tensor_scalar(self, dim, index, source, alpha); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_index_add_tensor_dimname_tensor_tensor_scalar)(void* self, void* dim, void* index, void* source, void* alpha);
-  HOST_API void* lantern_Tensor_index_add_tensor_dimname_tensor_tensor_scalar(void* self, void* dim, void* index, void* source, void* alpha) { void* ret = _lantern_Tensor_index_add_tensor_dimname_tensor_tensor_scalar(self, dim, index, source, alpha); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_index_reduce_out_tensor_tensor_intt_tensor_tensor_cstringview_bool)(void* out, void* self, void* dim, void* index, void* source, void* reduce, void* include_self);
   HOST_API void* lantern_index_reduce_out_tensor_tensor_intt_tensor_tensor_cstringview_bool(void* out, void* self, void* dim, void* index, void* source, void* reduce, void* include_self) { LANTERN_CHECK_LOADED void* ret = _lantern_index_reduce_out_tensor_tensor_intt_tensor_tensor_cstringview_bool(out, self, dim, index, source, reduce, include_self); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_index_reduce__tensor_intt_tensor_tensor_cstringview_bool)(void* self, void* dim, void* index, void* source, void* reduce, void* include_self);
@@ -6699,18 +6482,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_index_fill_tensor_intt_tensor_tensor(void* self, void* dim, void* index, void* value) { LANTERN_CHECK_LOADED void* ret = _lantern_index_fill_tensor_intt_tensor_tensor(self, dim, index, value); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_index_fill_tensor_intt_tensor_tensor)(void* self, void* dim, void* index, void* value);
   HOST_API void* lantern_Tensor_index_fill_tensor_intt_tensor_tensor(void* self, void* dim, void* index, void* value) { void* ret = _lantern_Tensor_index_fill_tensor_intt_tensor_tensor(self, dim, index, value); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_index_fill__tensor_dimname_tensor_scalar)(void* self, void* dim, void* index, void* value);
-  HOST_API void* lantern_Tensor_index_fill__tensor_dimname_tensor_scalar(void* self, void* dim, void* index, void* value) { void* ret = _lantern_Tensor_index_fill__tensor_dimname_tensor_scalar(self, dim, index, value); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_index_fill__tensor_dimname_tensor_tensor)(void* self, void* dim, void* index, void* value);
-  HOST_API void* lantern_Tensor_index_fill__tensor_dimname_tensor_tensor(void* self, void* dim, void* index, void* value) { void* ret = _lantern_Tensor_index_fill__tensor_dimname_tensor_tensor(self, dim, index, value); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_index_fill_tensor_dimname_tensor_scalar)(void* self, void* dim, void* index, void* value);
-  HOST_API void* lantern_index_fill_tensor_dimname_tensor_scalar(void* self, void* dim, void* index, void* value) { LANTERN_CHECK_LOADED void* ret = _lantern_index_fill_tensor_dimname_tensor_scalar(self, dim, index, value); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_index_fill_tensor_dimname_tensor_scalar)(void* self, void* dim, void* index, void* value);
-  HOST_API void* lantern_Tensor_index_fill_tensor_dimname_tensor_scalar(void* self, void* dim, void* index, void* value) { void* ret = _lantern_Tensor_index_fill_tensor_dimname_tensor_scalar(self, dim, index, value); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_index_fill_tensor_dimname_tensor_tensor)(void* self, void* dim, void* index, void* value);
-  HOST_API void* lantern_index_fill_tensor_dimname_tensor_tensor(void* self, void* dim, void* index, void* value) { LANTERN_CHECK_LOADED void* ret = _lantern_index_fill_tensor_dimname_tensor_tensor(self, dim, index, value); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_index_fill_tensor_dimname_tensor_tensor)(void* self, void* dim, void* index, void* value);
-  HOST_API void* lantern_Tensor_index_fill_tensor_dimname_tensor_tensor(void* self, void* dim, void* index, void* value) { void* ret = _lantern_Tensor_index_fill_tensor_dimname_tensor_tensor(self, dim, index, value); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_scatter_tensor_intt_tensor_tensor)(void* self, void* dim, void* index, void* src);
   HOST_API void* lantern_scatter_tensor_intt_tensor_tensor(void* self, void* dim, void* index, void* src) { LANTERN_CHECK_LOADED void* ret = _lantern_scatter_tensor_intt_tensor_tensor(self, dim, index, src); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_scatter_tensor_intt_tensor_tensor)(void* self, void* dim, void* index, void* src);
@@ -6743,14 +6514,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_Tensor_scatter__tensor_intt_tensor_scalar_cstringview(void* self, void* dim, void* index, void* value, void* reduce) { void* ret = _lantern_Tensor_scatter__tensor_intt_tensor_scalar_cstringview(self, dim, index, value, reduce); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_scatter_out_tensor_tensor_intt_tensor_scalar_cstringview)(void* out, void* self, void* dim, void* index, void* value, void* reduce);
   HOST_API void* lantern_scatter_out_tensor_tensor_intt_tensor_scalar_cstringview(void* out, void* self, void* dim, void* index, void* value, void* reduce) { LANTERN_CHECK_LOADED void* ret = _lantern_scatter_out_tensor_tensor_intt_tensor_scalar_cstringview(out, self, dim, index, value, reduce); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_scatter_tensor_dimname_tensor_tensor)(void* self, void* dim, void* index, void* src);
-  HOST_API void* lantern_scatter_tensor_dimname_tensor_tensor(void* self, void* dim, void* index, void* src) { LANTERN_CHECK_LOADED void* ret = _lantern_scatter_tensor_dimname_tensor_tensor(self, dim, index, src); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_scatter_tensor_dimname_tensor_tensor)(void* self, void* dim, void* index, void* src);
-  HOST_API void* lantern_Tensor_scatter_tensor_dimname_tensor_tensor(void* self, void* dim, void* index, void* src) { void* ret = _lantern_Tensor_scatter_tensor_dimname_tensor_tensor(self, dim, index, src); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_scatter_tensor_dimname_tensor_scalar)(void* self, void* dim, void* index, void* value);
-  HOST_API void* lantern_scatter_tensor_dimname_tensor_scalar(void* self, void* dim, void* index, void* value) { LANTERN_CHECK_LOADED void* ret = _lantern_scatter_tensor_dimname_tensor_scalar(self, dim, index, value); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_scatter_tensor_dimname_tensor_scalar)(void* self, void* dim, void* index, void* value);
-  HOST_API void* lantern_Tensor_scatter_tensor_dimname_tensor_scalar(void* self, void* dim, void* index, void* value) { void* ret = _lantern_Tensor_scatter_tensor_dimname_tensor_scalar(self, dim, index, value); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_scatter_add_tensor_intt_tensor_tensor)(void* self, void* dim, void* index, void* src);
   HOST_API void* lantern_scatter_add_tensor_intt_tensor_tensor(void* self, void* dim, void* index, void* src) { LANTERN_CHECK_LOADED void* ret = _lantern_scatter_add_tensor_intt_tensor_tensor(self, dim, index, src); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_scatter_add_tensor_intt_tensor_tensor)(void* self, void* dim, void* index, void* src);
@@ -6759,10 +6522,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_Tensor_scatter_add__tensor_intt_tensor_tensor(void* self, void* dim, void* index, void* src) { void* ret = _lantern_Tensor_scatter_add__tensor_intt_tensor_tensor(self, dim, index, src); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_scatter_add_out_tensor_tensor_intt_tensor_tensor)(void* out, void* self, void* dim, void* index, void* src);
   HOST_API void* lantern_scatter_add_out_tensor_tensor_intt_tensor_tensor(void* out, void* self, void* dim, void* index, void* src) { LANTERN_CHECK_LOADED void* ret = _lantern_scatter_add_out_tensor_tensor_intt_tensor_tensor(out, self, dim, index, src); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_scatter_add_tensor_dimname_tensor_tensor)(void* self, void* dim, void* index, void* src);
-  HOST_API void* lantern_scatter_add_tensor_dimname_tensor_tensor(void* self, void* dim, void* index, void* src) { LANTERN_CHECK_LOADED void* ret = _lantern_scatter_add_tensor_dimname_tensor_tensor(self, dim, index, src); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_scatter_add_tensor_dimname_tensor_tensor)(void* self, void* dim, void* index, void* src);
-  HOST_API void* lantern_Tensor_scatter_add_tensor_dimname_tensor_tensor(void* self, void* dim, void* index, void* src) { void* ret = _lantern_Tensor_scatter_add_tensor_dimname_tensor_tensor(self, dim, index, src); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_scatter_reduce_tensor_intt_tensor_tensor_cstringview_bool)(void* self, void* dim, void* index, void* src, void* reduce, void* include_self);
   HOST_API void* lantern_scatter_reduce_tensor_intt_tensor_tensor_cstringview_bool(void* self, void* dim, void* index, void* src, void* reduce, void* include_self) { LANTERN_CHECK_LOADED void* ret = _lantern_scatter_reduce_tensor_intt_tensor_tensor_cstringview_bool(self, dim, index, src, reduce, include_self); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_scatter_reduce_tensor_intt_tensor_tensor_cstringview_bool)(void* self, void* dim, void* index, void* src, void* reduce, void* include_self);
@@ -7183,12 +6942,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_index_select_tensor_intt_tensor(void* self, void* dim, void* index) { LANTERN_CHECK_LOADED void* ret = _lantern_index_select_tensor_intt_tensor(self, dim, index); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_index_select_tensor_intt_tensor)(void* self, void* dim, void* index);
   HOST_API void* lantern_Tensor_index_select_tensor_intt_tensor(void* self, void* dim, void* index) { void* ret = _lantern_Tensor_index_select_tensor_intt_tensor(self, dim, index); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_index_select_out_tensor_tensor_dimname_tensor)(void* out, void* self, void* dim, void* index);
-  HOST_API void* lantern_index_select_out_tensor_tensor_dimname_tensor(void* out, void* self, void* dim, void* index) { LANTERN_CHECK_LOADED void* ret = _lantern_index_select_out_tensor_tensor_dimname_tensor(out, self, dim, index); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_index_select_tensor_dimname_tensor)(void* self, void* dim, void* index);
-  HOST_API void* lantern_index_select_tensor_dimname_tensor(void* self, void* dim, void* index) { LANTERN_CHECK_LOADED void* ret = _lantern_index_select_tensor_dimname_tensor(self, dim, index); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_index_select_tensor_dimname_tensor)(void* self, void* dim, void* index);
-  HOST_API void* lantern_Tensor_index_select_tensor_dimname_tensor(void* self, void* dim, void* index) { void* ret = _lantern_Tensor_index_select_tensor_dimname_tensor(self, dim, index); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_index_select_backward_tensor_intarrayref_intt_tensor)(void* grad, void* self_sizes, void* dim, void* index);
   HOST_API void* lantern_index_select_backward_tensor_intarrayref_intt_tensor(void* grad, void* self_sizes, void* dim, void* index) { LANTERN_CHECK_LOADED void* ret = _lantern_index_select_backward_tensor_intarrayref_intt_tensor(grad, self_sizes, dim, index); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_masked_select_out_tensor_tensor_tensor)(void* out, void* self, void* mask);
@@ -7227,12 +6980,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_Tensor_gather_tensor_intt_tensor_bool(void* self, void* dim, void* index, void* sparse_grad) { void* ret = _lantern_Tensor_gather_tensor_intt_tensor_bool(self, dim, index, sparse_grad); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_gather_backward_tensor_tensor_intt_tensor_bool)(void* grad, void* self, void* dim, void* index, void* sparse_grad);
   HOST_API void* lantern_gather_backward_tensor_tensor_intt_tensor_bool(void* grad, void* self, void* dim, void* index, void* sparse_grad) { LANTERN_CHECK_LOADED void* ret = _lantern_gather_backward_tensor_tensor_intt_tensor_bool(grad, self, dim, index, sparse_grad); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_gather_out_tensor_tensor_dimname_tensor_bool)(void* out, void* self, void* dim, void* index, void* sparse_grad);
-  HOST_API void* lantern_gather_out_tensor_tensor_dimname_tensor_bool(void* out, void* self, void* dim, void* index, void* sparse_grad) { LANTERN_CHECK_LOADED void* ret = _lantern_gather_out_tensor_tensor_dimname_tensor_bool(out, self, dim, index, sparse_grad); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_gather_tensor_dimname_tensor_bool)(void* self, void* dim, void* index, void* sparse_grad);
-  HOST_API void* lantern_gather_tensor_dimname_tensor_bool(void* self, void* dim, void* index, void* sparse_grad) { LANTERN_CHECK_LOADED void* ret = _lantern_gather_tensor_dimname_tensor_bool(self, dim, index, sparse_grad); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_gather_tensor_dimname_tensor_bool)(void* self, void* dim, void* index, void* sparse_grad);
-  HOST_API void* lantern_Tensor_gather_tensor_dimname_tensor_bool(void* self, void* dim, void* index, void* sparse_grad) { void* ret = _lantern_Tensor_gather_tensor_dimname_tensor_bool(self, dim, index, sparse_grad); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__gather_sparse_backward_tensor_intt_tensor_tensor)(void* self, void* dim, void* index, void* grad);
   HOST_API void* lantern__gather_sparse_backward_tensor_intt_tensor_tensor(void* self, void* dim, void* index, void* grad) { LANTERN_CHECK_LOADED void* ret = _lantern__gather_sparse_backward_tensor_intt_tensor_tensor(self, dim, index, grad); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_addcmul_out_tensor_tensor_tensor_tensor_scalar)(void* out, void* self, void* tensor1, void* tensor2, void* value);
@@ -7285,12 +7032,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_Tensor_swapdims_tensor_intt_intt(void* self, void* dim0, void* dim1) { void* ret = _lantern_Tensor_swapdims_tensor_intt_intt(self, dim0, dim1); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_swapdims__tensor_intt_intt)(void* self, void* dim0, void* dim1);
   HOST_API void* lantern_Tensor_swapdims__tensor_intt_intt(void* self, void* dim0, void* dim1) { void* ret = _lantern_Tensor_swapdims__tensor_intt_intt(self, dim0, dim1); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_cholesky_out_tensor_tensor_bool)(void* out, void* self, void* upper);
-  HOST_API void* lantern_cholesky_out_tensor_tensor_bool(void* out, void* self, void* upper) { LANTERN_CHECK_LOADED void* ret = _lantern_cholesky_out_tensor_tensor_bool(out, self, upper); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_cholesky_tensor_bool)(void* self, void* upper);
-  HOST_API void* lantern_cholesky_tensor_bool(void* self, void* upper) { LANTERN_CHECK_LOADED void* ret = _lantern_cholesky_tensor_bool(self, upper); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_cholesky_tensor_bool)(void* self, void* upper);
-  HOST_API void* lantern_Tensor_cholesky_tensor_bool(void* self, void* upper) { void* ret = _lantern_Tensor_cholesky_tensor_bool(self, upper); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_cholesky_solve_out_tensor_tensor_tensor_bool)(void* out, void* self, void* input2, void* upper);
   HOST_API void* lantern_cholesky_solve_out_tensor_tensor_tensor_bool(void* out, void* self, void* input2, void* upper) { LANTERN_CHECK_LOADED void* ret = _lantern_cholesky_solve_out_tensor_tensor_tensor_bool(out, self, input2, upper); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_cholesky_solve_tensor_tensor_bool)(void* self, void* input2, void* upper);
@@ -7305,12 +7046,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_Tensor_cholesky_inverse_tensor_bool(void* self, void* upper) { void* ret = _lantern_Tensor_cholesky_inverse_tensor_bool(self, upper); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_cholesky_inverse_out_tensor_tensor_bool)(void* out, void* self, void* upper);
   HOST_API void* lantern_cholesky_inverse_out_tensor_tensor_bool(void* out, void* self, void* upper) { LANTERN_CHECK_LOADED void* ret = _lantern_cholesky_inverse_out_tensor_tensor_bool(out, self, upper); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_qr_out_tensor_tensor_tensor_bool)(void* Q, void* R, void* self, void* some);
-  HOST_API void* lantern_qr_out_tensor_tensor_tensor_bool(void* Q, void* R, void* self, void* some) { LANTERN_CHECK_LOADED void* ret = _lantern_qr_out_tensor_tensor_tensor_bool(Q, R, self, some); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_qr_tensor_bool)(void* self, void* some);
-  HOST_API void* lantern_qr_tensor_bool(void* self, void* some) { LANTERN_CHECK_LOADED void* ret = _lantern_qr_tensor_bool(self, some); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_qr_tensor_bool)(void* self, void* some);
-  HOST_API void* lantern_Tensor_qr_tensor_bool(void* self, void* some) { void* ret = _lantern_Tensor_qr_tensor_bool(self, some); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_geqrf_out_tensor_tensor_tensor)(void* a, void* tau, void* self);
   HOST_API void* lantern_geqrf_out_tensor_tensor_tensor(void* a, void* tau, void* self) { LANTERN_CHECK_LOADED void* ret = _lantern_geqrf_out_tensor_tensor_tensor(a, tau, self); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_geqrf_tensor)(void* self);
@@ -7609,18 +7344,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_sort_tensor_bool_intt_bool(void* self, void* stable, void* dim, void* descending) { LANTERN_CHECK_LOADED void* ret = _lantern_sort_tensor_bool_intt_bool(self, stable, dim, descending); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_Tensor_sort_tensor_bool_intt_bool)(void* self, void* stable, void* dim, void* descending);
   HOST_API void* lantern_Tensor_sort_tensor_bool_intt_bool(void* self, void* stable, void* dim, void* descending) { void* ret = _lantern_Tensor_sort_tensor_bool_intt_bool(self, stable, dim, descending); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_sort_out_tensor_tensor_tensor_dimname_bool)(void* values, void* indices, void* self, void* dim, void* descending);
-  HOST_API void* lantern_sort_out_tensor_tensor_tensor_dimname_bool(void* values, void* indices, void* self, void* dim, void* descending) { LANTERN_CHECK_LOADED void* ret = _lantern_sort_out_tensor_tensor_tensor_dimname_bool(values, indices, self, dim, descending); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_sort_out_tensor_tensor_tensor_bool_dimname_bool)(void* values, void* indices, void* self, void* stable, void* dim, void* descending);
-  HOST_API void* lantern_sort_out_tensor_tensor_tensor_bool_dimname_bool(void* values, void* indices, void* self, void* stable, void* dim, void* descending) { LANTERN_CHECK_LOADED void* ret = _lantern_sort_out_tensor_tensor_tensor_bool_dimname_bool(values, indices, self, stable, dim, descending); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_sort_tensor_dimname_bool)(void* self, void* dim, void* descending);
-  HOST_API void* lantern_sort_tensor_dimname_bool(void* self, void* dim, void* descending) { LANTERN_CHECK_LOADED void* ret = _lantern_sort_tensor_dimname_bool(self, dim, descending); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_sort_tensor_dimname_bool)(void* self, void* dim, void* descending);
-  HOST_API void* lantern_Tensor_sort_tensor_dimname_bool(void* self, void* dim, void* descending) { void* ret = _lantern_Tensor_sort_tensor_dimname_bool(self, dim, descending); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_sort_tensor_bool_dimname_bool)(void* self, void* stable, void* dim, void* descending);
-  HOST_API void* lantern_sort_tensor_bool_dimname_bool(void* self, void* stable, void* dim, void* descending) { LANTERN_CHECK_LOADED void* ret = _lantern_sort_tensor_bool_dimname_bool(self, stable, dim, descending); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_sort_tensor_bool_dimname_bool)(void* self, void* stable, void* dim, void* descending);
-  HOST_API void* lantern_Tensor_sort_tensor_bool_dimname_bool(void* self, void* stable, void* dim, void* descending) { void* ret = _lantern_Tensor_sort_tensor_bool_dimname_bool(self, stable, dim, descending); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_msort_out_tensor_tensor)(void* out, void* self);
   HOST_API void* lantern_msort_out_tensor_tensor(void* out, void* self) { LANTERN_CHECK_LOADED void* ret = _lantern_msort_out_tensor_tensor(out, self); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_msort_tensor)(void* self);
@@ -7637,10 +7360,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_Tensor_argsort_tensor_bool_intt_bool(void* self, void* stable, void* dim, void* descending) { void* ret = _lantern_Tensor_argsort_tensor_bool_intt_bool(self, stable, dim, descending); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_argsort_out_tensor_tensor_bool_intt_bool)(void* out, void* self, void* stable, void* dim, void* descending);
   HOST_API void* lantern_argsort_out_tensor_tensor_bool_intt_bool(void* out, void* self, void* stable, void* dim, void* descending) { LANTERN_CHECK_LOADED void* ret = _lantern_argsort_out_tensor_tensor_bool_intt_bool(out, self, stable, dim, descending); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_argsort_tensor_dimname_bool)(void* self, void* dim, void* descending);
-  HOST_API void* lantern_argsort_tensor_dimname_bool(void* self, void* dim, void* descending) { LANTERN_CHECK_LOADED void* ret = _lantern_argsort_tensor_dimname_bool(self, dim, descending); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_Tensor_argsort_tensor_dimname_bool)(void* self, void* dim, void* descending);
-  HOST_API void* lantern_Tensor_argsort_tensor_dimname_bool(void* self, void* dim, void* descending) { void* ret = _lantern_Tensor_argsort_tensor_dimname_bool(self, dim, descending); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_topk_out_tensor_tensor_tensor_intt_intt_bool_bool)(void* values, void* indices, void* self, void* k, void* dim, void* largest, void* sorted);
   HOST_API void* lantern_topk_out_tensor_tensor_tensor_intt_intt_bool_bool(void* values, void* indices, void* self, void* k, void* dim, void* largest, void* sorted) { LANTERN_CHECK_LOADED void* ret = _lantern_topk_out_tensor_tensor_tensor_intt_intt_bool_bool(values, indices, self, k, dim, largest, sorted); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_topk_tensor_intt_intt_bool_bool)(void* self, void* k, void* dim, void* largest, void* sorted);
@@ -7959,6 +7678,8 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern__foreach_neg__tensorlist(void* self) { LANTERN_CHECK_LOADED void* ret = _lantern__foreach_neg__tensorlist(self); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__foreach_norm_tensorlist_scalar_scalartype)(void* self, void* ord, void* dtype);
   HOST_API void* lantern__foreach_norm_tensorlist_scalar_scalartype(void* self, void* ord, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern__foreach_norm_tensorlist_scalar_scalartype(self, ord, dtype); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__foreach_powsum_tensorlist_scalar_scalartype)(void* self, void* ord, void* dtype);
+  HOST_API void* lantern__foreach_powsum_tensorlist_scalar_scalartype(void* self, void* ord, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern__foreach_powsum_tensorlist_scalar_scalartype(self, ord, dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__foreach_pow_tensorlist_tensorlist)(void* self, void* exponent);
   HOST_API void* lantern__foreach_pow_tensorlist_tensorlist(void* self, void* exponent) { LANTERN_CHECK_LOADED void* ret = _lantern__foreach_pow_tensorlist_tensorlist(self, exponent); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__foreach_pow_tensorlist_scalar)(void* self, void* exponent);
@@ -8019,10 +7740,14 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern__foreach_trunc__tensorlist(void* self) { LANTERN_CHECK_LOADED void* ret = _lantern__foreach_trunc__tensorlist(self); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__foreach_zero__tensorlist)(void* self);
   HOST_API void* lantern__foreach_zero__tensorlist(void* self) { LANTERN_CHECK_LOADED void* ret = _lantern__foreach_zero__tensorlist(self); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__foreach_clone_tensorlist_memoryformat)(void* self, void* memory_format);
+  HOST_API void* lantern__foreach_clone_tensorlist_memoryformat(void* self, void* memory_format) { LANTERN_CHECK_LOADED void* ret = _lantern__foreach_clone_tensorlist_memoryformat(self, memory_format); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__foreach_copy__tensorlist_tensorlist_bool)(void* self, void* src, void* non_blocking);
   HOST_API void* lantern__foreach_copy__tensorlist_tensorlist_bool(void* self, void* src, void* non_blocking) { LANTERN_CHECK_LOADED void* ret = _lantern__foreach_copy__tensorlist_tensorlist_bool(self, src, non_blocking); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__foreach_copy_tensorlist_tensorlist_bool)(void* self, void* src, void* non_blocking);
   HOST_API void* lantern__foreach_copy_tensorlist_tensorlist_bool(void* self, void* src, void* non_blocking) { LANTERN_CHECK_LOADED void* ret = _lantern__foreach_copy_tensorlist_tensorlist_bool(self, src, non_blocking); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__foreach_mm_tensorlist_tensorlist)(void* self, void* mat2);
+  HOST_API void* lantern__foreach_mm_tensorlist_tensorlist(void* self, void* mat2) { LANTERN_CHECK_LOADED void* ret = _lantern__foreach_mm_tensorlist_tensorlist(self, mat2); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_bucketize_tensor_tensor_bool_bool)(void* self, void* boundaries, void* out_int32, void* right);
   HOST_API void* lantern_bucketize_tensor_tensor_bool_bool(void* self, void* boundaries, void* out_int32, void* right) { LANTERN_CHECK_LOADED void* ret = _lantern_bucketize_tensor_tensor_bool_bool(self, boundaries, out_int32, right); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_bucketize_out_tensor_tensor_tensor_bool_bool)(void* out, void* self, void* boundaries, void* out_int32, void* right);
@@ -8383,6 +8108,8 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_upsample_bicubic2d_tensor_intarrayref_bool_arrayrefdouble(void* input, void* output_size, void* align_corners, void* scale_factors) { LANTERN_CHECK_LOADED void* ret = _lantern_upsample_bicubic2d_tensor_intarrayref_bool_arrayrefdouble(input, output_size, align_corners, scale_factors); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__upsample_bicubic2d_aa_tensor_intarrayref_bool_arrayrefdouble)(void* input, void* output_size, void* align_corners, void* scale_factors);
   HOST_API void* lantern__upsample_bicubic2d_aa_tensor_intarrayref_bool_arrayrefdouble(void* input, void* output_size, void* align_corners, void* scale_factors) { LANTERN_CHECK_LOADED void* ret = _lantern__upsample_bicubic2d_aa_tensor_intarrayref_bool_arrayrefdouble(input, output_size, align_corners, scale_factors); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__upsample_lanczos2d_aa_tensor_intarrayref_bool_arrayrefdouble)(void* input, void* output_size, void* align_corners, void* scale_factors);
+  HOST_API void* lantern__upsample_lanczos2d_aa_tensor_intarrayref_bool_arrayrefdouble(void* input, void* output_size, void* align_corners, void* scale_factors) { LANTERN_CHECK_LOADED void* ret = _lantern__upsample_lanczos2d_aa_tensor_intarrayref_bool_arrayrefdouble(input, output_size, align_corners, scale_factors); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_upsample_nearest1d_tensor_intarrayref_arrayrefdouble)(void* input, void* output_size, void* scale_factors);
   HOST_API void* lantern_upsample_nearest1d_tensor_intarrayref_arrayrefdouble(void* input, void* output_size, void* scale_factors) { LANTERN_CHECK_LOADED void* ret = _lantern_upsample_nearest1d_tensor_intarrayref_arrayrefdouble(input, output_size, scale_factors); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__upsample_nearest_exact1d_tensor_intarrayref_arrayrefdouble)(void* input, void* output_size, void* scale_factors);
@@ -8435,6 +8162,14 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern__upsample_bicubic2d_aa_backward_out_tensor_tensor_intarrayref_intarrayref_bool_double_double(void* grad_input, void* grad_output, void* output_size, void* input_size, void* align_corners, void* scales_h, void* scales_w) { LANTERN_CHECK_LOADED void* ret = _lantern__upsample_bicubic2d_aa_backward_out_tensor_tensor_intarrayref_intarrayref_bool_double_double(grad_input, grad_output, output_size, input_size, align_corners, scales_h, scales_w); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__upsample_bicubic2d_aa_backward_tensor_intarrayref_intarrayref_bool_double_double)(void* grad_output, void* output_size, void* input_size, void* align_corners, void* scales_h, void* scales_w);
   HOST_API void* lantern__upsample_bicubic2d_aa_backward_tensor_intarrayref_intarrayref_bool_double_double(void* grad_output, void* output_size, void* input_size, void* align_corners, void* scales_h, void* scales_w) { LANTERN_CHECK_LOADED void* ret = _lantern__upsample_bicubic2d_aa_backward_tensor_intarrayref_intarrayref_bool_double_double(grad_output, output_size, input_size, align_corners, scales_h, scales_w); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__upsample_lanczos2d_aa_out_tensor_tensor_intarrayref_bool_double_double)(void* out, void* self, void* output_size, void* align_corners, void* scales_h, void* scales_w);
+  HOST_API void* lantern__upsample_lanczos2d_aa_out_tensor_tensor_intarrayref_bool_double_double(void* out, void* self, void* output_size, void* align_corners, void* scales_h, void* scales_w) { LANTERN_CHECK_LOADED void* ret = _lantern__upsample_lanczos2d_aa_out_tensor_tensor_intarrayref_bool_double_double(out, self, output_size, align_corners, scales_h, scales_w); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__upsample_lanczos2d_aa_tensor_intarrayref_bool_double_double)(void* self, void* output_size, void* align_corners, void* scales_h, void* scales_w);
+  HOST_API void* lantern__upsample_lanczos2d_aa_tensor_intarrayref_bool_double_double(void* self, void* output_size, void* align_corners, void* scales_h, void* scales_w) { LANTERN_CHECK_LOADED void* ret = _lantern__upsample_lanczos2d_aa_tensor_intarrayref_bool_double_double(self, output_size, align_corners, scales_h, scales_w); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__upsample_lanczos2d_aa_backward_out_tensor_tensor_intarrayref_intarrayref_bool_double_double)(void* grad_input, void* grad_output, void* output_size, void* input_size, void* align_corners, void* scales_h, void* scales_w);
+  HOST_API void* lantern__upsample_lanczos2d_aa_backward_out_tensor_tensor_intarrayref_intarrayref_bool_double_double(void* grad_input, void* grad_output, void* output_size, void* input_size, void* align_corners, void* scales_h, void* scales_w) { LANTERN_CHECK_LOADED void* ret = _lantern__upsample_lanczos2d_aa_backward_out_tensor_tensor_intarrayref_intarrayref_bool_double_double(grad_input, grad_output, output_size, input_size, align_corners, scales_h, scales_w); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__upsample_lanczos2d_aa_backward_tensor_intarrayref_intarrayref_bool_double_double)(void* grad_output, void* output_size, void* input_size, void* align_corners, void* scales_h, void* scales_w);
+  HOST_API void* lantern__upsample_lanczos2d_aa_backward_tensor_intarrayref_intarrayref_bool_double_double(void* grad_output, void* output_size, void* input_size, void* align_corners, void* scales_h, void* scales_w) { LANTERN_CHECK_LOADED void* ret = _lantern__upsample_lanczos2d_aa_backward_tensor_intarrayref_intarrayref_bool_double_double(grad_output, output_size, input_size, align_corners, scales_h, scales_w); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_upsample_trilinear3d_out_tensor_tensor_intarrayref_bool_double_double_double)(void* out, void* self, void* output_size, void* align_corners, void* scales_d, void* scales_h, void* scales_w);
   HOST_API void* lantern_upsample_trilinear3d_out_tensor_tensor_intarrayref_bool_double_double_double(void* out, void* self, void* output_size, void* align_corners, void* scales_d, void* scales_h, void* scales_w) { LANTERN_CHECK_LOADED void* ret = _lantern_upsample_trilinear3d_out_tensor_tensor_intarrayref_bool_double_double_double(out, self, output_size, align_corners, scales_d, scales_h, scales_w); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_upsample_trilinear3d_tensor_intarrayref_bool_double_double_double)(void* self, void* output_size, void* align_corners, void* scales_d, void* scales_h, void* scales_w);
@@ -8875,6 +8610,8 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_linalg_vecdot_out_tensor_tensor_tensor_intt(void* out, void* x, void* y, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern_linalg_vecdot_out_tensor_tensor_tensor_intt(out, x, y, dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_linalg_matrix_exp_tensor)(void* self);
   HOST_API void* lantern_linalg_matrix_exp_tensor(void* self) { LANTERN_CHECK_LOADED void* ret = _lantern_linalg_matrix_exp_tensor(self); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_linalg_matrix_sqrth_tensor)(void* self);
+  HOST_API void* lantern_linalg_matrix_sqrth_tensor(void* self) { LANTERN_CHECK_LOADED void* ret = _lantern_linalg_matrix_sqrth_tensor(self); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__linalg_slogdet_tensor)(void* A);
   HOST_API void* lantern__linalg_slogdet_tensor(void* A) { LANTERN_CHECK_LOADED void* ret = _lantern__linalg_slogdet_tensor(A); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__linalg_slogdet_out_tensor_tensor_tensor_tensor_tensor)(void* sign, void* logabsdet, void* LU, void* pivots, void* A);
@@ -8963,6 +8700,8 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_linalg_vector_norm_tensor_scalar_intarrayref_bool_scalartype(void* self, void* ord, void* dim, void* keepdim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_linalg_vector_norm_tensor_scalar_intarrayref_bool_scalartype(self, ord, dim, keepdim, dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_linalg_vector_norm_out_tensor_tensor_scalar_intarrayref_bool_scalartype)(void* out, void* self, void* ord, void* dim, void* keepdim, void* dtype);
   HOST_API void* lantern_linalg_vector_norm_out_tensor_tensor_scalar_intarrayref_bool_scalartype(void* out, void* self, void* ord, void* dim, void* keepdim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_linalg_vector_norm_out_tensor_tensor_scalar_intarrayref_bool_scalartype(out, self, ord, dim, keepdim, dtype); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_linalg__powsum_tensor_scalar_intarrayref_bool_scalartype)(void* self, void* ord, void* dim, void* keepdim, void* dtype);
+  HOST_API void* lantern_linalg__powsum_tensor_scalar_intarrayref_bool_scalartype(void* self, void* ord, void* dim, void* keepdim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_linalg__powsum_tensor_scalar_intarrayref_bool_scalartype(self, ord, dim, keepdim, dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_linalg_matrix_norm_tensor_scalar_intarrayref_bool_scalartype)(void* self, void* ord, void* dim, void* keepdim, void* dtype);
   HOST_API void* lantern_linalg_matrix_norm_tensor_scalar_intarrayref_bool_scalartype(void* self, void* ord, void* dim, void* keepdim, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern_linalg_matrix_norm_tensor_scalar_intarrayref_bool_scalartype(self, ord, dim, keepdim, dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_linalg_matrix_norm_out_tensor_tensor_scalar_intarrayref_bool_scalartype)(void* out, void* self, void* ord, void* dim, void* keepdim, void* dtype);
@@ -9033,6 +8772,10 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_linalg_qr_tensor_cstringview(void* A, void* mode) { LANTERN_CHECK_LOADED void* ret = _lantern_linalg_qr_tensor_cstringview(A, mode); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_linalg_qr_out_tensor_tensor_tensor_cstringview)(void* Q, void* R, void* A, void* mode);
   HOST_API void* lantern_linalg_qr_out_tensor_tensor_tensor_cstringview(void* Q, void* R, void* A, void* mode) { LANTERN_CHECK_LOADED void* ret = _lantern_linalg_qr_out_tensor_tensor_tensor_cstringview(Q, R, A, mode); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_linalg_polar_tensor)(void* A);
+  HOST_API void* lantern_linalg_polar_tensor(void* A) { LANTERN_CHECK_LOADED void* ret = _lantern_linalg_polar_tensor(A); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_linalg_polar_out_tensor_tensor_tensor)(void* U, void* H, void* A);
+  HOST_API void* lantern_linalg_polar_out_tensor_tensor_tensor(void* U, void* H, void* A) { LANTERN_CHECK_LOADED void* ret = _lantern_linalg_polar_out_tensor_tensor_tensor(U, H, A); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_linalg_matrix_power_tensor_intt)(void* self, void* n);
   HOST_API void* lantern_linalg_matrix_power_tensor_intt(void* self, void* n) { LANTERN_CHECK_LOADED void* ret = _lantern_linalg_matrix_power_tensor_intt(self, n); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_linalg_matrix_power_out_tensor_tensor_intt)(void* out, void* self, void* n);
@@ -9197,10 +8940,12 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern__fused_sdp_choice_tensor_tensor_tensor_tensor_double_bool_double_bool(void* query, void* key, void* value, void* attn_mask, void* dropout_p, void* is_causal, void* scale, void* enable_gqa) { LANTERN_CHECK_LOADED void* ret = _lantern__fused_sdp_choice_tensor_tensor_tensor_tensor_double_bool_double_bool(query, key, value, attn_mask, dropout_p, is_causal, scale, enable_gqa); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__scaled_dot_product_attention_math_tensor_tensor_tensor_tensor_double_bool_tensor_double_bool)(void* query, void* key, void* value, void* attn_mask, void* dropout_p, void* is_causal, void* dropout_mask, void* scale, void* enable_gqa);
   HOST_API void* lantern__scaled_dot_product_attention_math_tensor_tensor_tensor_tensor_double_bool_tensor_double_bool(void* query, void* key, void* value, void* attn_mask, void* dropout_p, void* is_causal, void* dropout_mask, void* scale, void* enable_gqa) { LANTERN_CHECK_LOADED void* ret = _lantern__scaled_dot_product_attention_math_tensor_tensor_tensor_tensor_double_bool_tensor_double_bool(query, key, value, attn_mask, dropout_p, is_causal, dropout_mask, scale, enable_gqa); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern__scaled_dot_product_attention_math_for_mps_tensor_tensor_tensor_tensor_double_bool_tensor_double)(void* query, void* key, void* value, void* attn_mask, void* dropout_p, void* is_causal, void* dropout_mask, void* scale);
-  HOST_API void* lantern__scaled_dot_product_attention_math_for_mps_tensor_tensor_tensor_tensor_double_bool_tensor_double(void* query, void* key, void* value, void* attn_mask, void* dropout_p, void* is_causal, void* dropout_mask, void* scale) { LANTERN_CHECK_LOADED void* ret = _lantern__scaled_dot_product_attention_math_for_mps_tensor_tensor_tensor_tensor_double_bool_tensor_double(query, key, value, attn_mask, dropout_p, is_causal, dropout_mask, scale); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__scaled_dot_product_attention_math_for_mps_tensor_tensor_tensor_tensor_double_bool_tensor_double_bool)(void* query, void* key, void* value, void* attn_mask, void* dropout_p, void* is_causal, void* dropout_mask, void* scale, void* enable_gqa);
+  HOST_API void* lantern__scaled_dot_product_attention_math_for_mps_tensor_tensor_tensor_tensor_double_bool_tensor_double_bool(void* query, void* key, void* value, void* attn_mask, void* dropout_p, void* is_causal, void* dropout_mask, void* scale, void* enable_gqa) { LANTERN_CHECK_LOADED void* ret = _lantern__scaled_dot_product_attention_math_for_mps_tensor_tensor_tensor_tensor_double_bool_tensor_double_bool(query, key, value, attn_mask, dropout_p, is_causal, dropout_mask, scale, enable_gqa); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__scaled_dot_product_flash_attention_tensor_tensor_tensor_double_bool_bool_double)(void* query, void* key, void* value, void* dropout_p, void* is_causal, void* return_debug_mask, void* scale);
   HOST_API void* lantern__scaled_dot_product_flash_attention_tensor_tensor_tensor_double_bool_bool_double(void* query, void* key, void* value, void* dropout_p, void* is_causal, void* return_debug_mask, void* scale) { LANTERN_CHECK_LOADED void* ret = _lantern__scaled_dot_product_flash_attention_tensor_tensor_tensor_double_bool_bool_double(query, key, value, dropout_p, is_causal, return_debug_mask, scale); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__scaled_dot_product_flash_attention_tensor_tensor_tensor_tensor_tensor_tensor_double_bool_bool_double)(void* query, void* key, void* value, void* q_descale, void* k_descale, void* v_descale, void* dropout_p, void* is_causal, void* return_debug_mask, void* scale);
+  HOST_API void* lantern__scaled_dot_product_flash_attention_tensor_tensor_tensor_tensor_tensor_tensor_double_bool_bool_double(void* query, void* key, void* value, void* q_descale, void* k_descale, void* v_descale, void* dropout_p, void* is_causal, void* return_debug_mask, void* scale) { LANTERN_CHECK_LOADED void* ret = _lantern__scaled_dot_product_flash_attention_tensor_tensor_tensor_tensor_tensor_tensor_double_bool_bool_double(query, key, value, q_descale, k_descale, v_descale, dropout_p, is_causal, return_debug_mask, scale); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__scaled_dot_product_flash_attention_for_cpu_tensor_tensor_tensor_double_bool_tensor_double)(void* query, void* key, void* value, void* dropout_p, void* is_causal, void* attn_mask, void* scale);
   HOST_API void* lantern__scaled_dot_product_flash_attention_for_cpu_tensor_tensor_tensor_double_bool_tensor_double(void* query, void* key, void* value, void* dropout_p, void* is_causal, void* attn_mask, void* scale) { LANTERN_CHECK_LOADED void* ret = _lantern__scaled_dot_product_flash_attention_for_cpu_tensor_tensor_tensor_double_bool_tensor_double(query, key, value, dropout_p, is_causal, attn_mask, scale); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__scaled_dot_product_fused_attention_overrideable_tensor_tensor_tensor_tensor_double_bool_bool_double)(void* query, void* key, void* value, void* attn_bias, void* dropout_p, void* is_causal, void* return_debug_mask, void* scale);
@@ -9219,16 +8964,24 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern__scaled_dot_product_cudnn_attention_tensor_tensor_tensor_tensor_bool_double_bool_bool_double(void* query, void* key, void* value, void* attn_bias, void* compute_log_sumexp, void* dropout_p, void* is_causal, void* return_debug_mask, void* scale) { LANTERN_CHECK_LOADED void* ret = _lantern__scaled_dot_product_cudnn_attention_tensor_tensor_tensor_tensor_bool_double_bool_bool_double(query, key, value, attn_bias, compute_log_sumexp, dropout_p, is_causal, return_debug_mask, scale); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__scaled_dot_product_cudnn_attention_backward_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_double)(void* grad_out, void* query, void* key, void* value, void* out, void* logsumexp, void* philox_seed, void* philox_offset, void* attn_bias, void* cum_seq_q, void* cum_seq_k, void* max_q, void* max_k, void* dropout_p, void* is_causal, void* scale);
   HOST_API void* lantern__scaled_dot_product_cudnn_attention_backward_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_double(void* grad_out, void* query, void* key, void* value, void* out, void* logsumexp, void* philox_seed, void* philox_offset, void* attn_bias, void* cum_seq_q, void* cum_seq_k, void* max_q, void* max_k, void* dropout_p, void* is_causal, void* scale) { LANTERN_CHECK_LOADED void* ret = _lantern__scaled_dot_product_cudnn_attention_backward_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_double(grad_out, query, key, value, out, logsumexp, philox_seed, philox_offset, attn_bias, cum_seq_q, cum_seq_k, max_q, max_k, dropout_p, is_causal, scale); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern__flash_attention_forward_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_bool_double_intt_intt_tensor_tensor)(void* query, void* key, void* value, void* cum_seq_q, void* cum_seq_k, void* max_q, void* max_k, void* dropout_p, void* is_causal, void* return_debug_mask, void* scale, void* window_size_left, void* window_size_right, void* seqused_k, void* alibi_slopes);
-  HOST_API void* lantern__flash_attention_forward_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_bool_double_intt_intt_tensor_tensor(void* query, void* key, void* value, void* cum_seq_q, void* cum_seq_k, void* max_q, void* max_k, void* dropout_p, void* is_causal, void* return_debug_mask, void* scale, void* window_size_left, void* window_size_right, void* seqused_k, void* alibi_slopes) { LANTERN_CHECK_LOADED void* ret = _lantern__flash_attention_forward_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_bool_double_intt_intt_tensor_tensor(query, key, value, cum_seq_q, cum_seq_k, max_q, max_k, dropout_p, is_causal, return_debug_mask, scale, window_size_left, window_size_right, seqused_k, alibi_slopes); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__flash_attention_forward_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_bool_double_intt_intt_tensor_tensor_tensor_intt)(void* query, void* key, void* value, void* cum_seq_q, void* cum_seq_k, void* max_q, void* max_k, void* dropout_p, void* is_causal, void* return_debug_mask, void* scale, void* window_size_left, void* window_size_right, void* seqused_k, void* alibi_slopes, void* block_table, void* num_splits);
+  HOST_API void* lantern__flash_attention_forward_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_bool_double_intt_intt_tensor_tensor_tensor_intt(void* query, void* key, void* value, void* cum_seq_q, void* cum_seq_k, void* max_q, void* max_k, void* dropout_p, void* is_causal, void* return_debug_mask, void* scale, void* window_size_left, void* window_size_right, void* seqused_k, void* alibi_slopes, void* block_table, void* num_splits) { LANTERN_CHECK_LOADED void* ret = _lantern__flash_attention_forward_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_bool_double_intt_intt_tensor_tensor_tensor_intt(query, key, value, cum_seq_q, cum_seq_k, max_q, max_k, dropout_p, is_causal, return_debug_mask, scale, window_size_left, window_size_right, seqused_k, alibi_slopes, block_table, num_splits); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__flash_attention_forward_no_dropout_inplace_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_bool_double_intt_intt_tensor_tensor_tensor_intt)(void* out, void* query, void* key, void* value, void* cum_seq_q, void* cum_seq_k, void* max_q, void* max_k, void* dropout_p, void* is_causal, void* return_debug_mask, void* scale, void* window_size_left, void* window_size_right, void* seqused_k, void* alibi_slopes, void* block_table, void* num_splits);
+  HOST_API void* lantern__flash_attention_forward_no_dropout_inplace_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_bool_double_intt_intt_tensor_tensor_tensor_intt(void* out, void* query, void* key, void* value, void* cum_seq_q, void* cum_seq_k, void* max_q, void* max_k, void* dropout_p, void* is_causal, void* return_debug_mask, void* scale, void* window_size_left, void* window_size_right, void* seqused_k, void* alibi_slopes, void* block_table, void* num_splits) { LANTERN_CHECK_LOADED void* ret = _lantern__flash_attention_forward_no_dropout_inplace_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_bool_double_intt_intt_tensor_tensor_tensor_intt(out, query, key, value, cum_seq_q, cum_seq_k, max_q, max_k, dropout_p, is_causal, return_debug_mask, scale, window_size_left, window_size_right, seqused_k, alibi_slopes, block_table, num_splits); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__flash_attention_forward_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_bool_tensor_tensor_tensor_double_intt_intt_tensor_tensor)(void* query, void* key, void* value, void* cum_seq_q, void* cum_seq_k, void* max_q, void* max_k, void* dropout_p, void* is_causal, void* return_debug_mask, void* q_descale, void* k_descale, void* v_descale, void* scale, void* window_size_left, void* window_size_right, void* seqused_k, void* alibi_slopes);
+  HOST_API void* lantern__flash_attention_forward_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_bool_tensor_tensor_tensor_double_intt_intt_tensor_tensor(void* query, void* key, void* value, void* cum_seq_q, void* cum_seq_k, void* max_q, void* max_k, void* dropout_p, void* is_causal, void* return_debug_mask, void* q_descale, void* k_descale, void* v_descale, void* scale, void* window_size_left, void* window_size_right, void* seqused_k, void* alibi_slopes) { LANTERN_CHECK_LOADED void* ret = _lantern__flash_attention_forward_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_bool_tensor_tensor_tensor_double_intt_intt_tensor_tensor(query, key, value, cum_seq_q, cum_seq_k, max_q, max_k, dropout_p, is_causal, return_debug_mask, q_descale, k_descale, v_descale, scale, window_size_left, window_size_right, seqused_k, alibi_slopes); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__flash_attention_backward_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_tensor_tensor_double_intt_intt)(void* grad_out, void* query, void* key, void* value, void* out, void* logsumexp, void* cum_seq_q, void* cum_seq_k, void* max_q, void* max_k, void* dropout_p, void* is_causal, void* rng_state, void* unused, void* scale, void* window_size_left, void* window_size_right);
   HOST_API void* lantern__flash_attention_backward_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_tensor_tensor_double_intt_intt(void* grad_out, void* query, void* key, void* value, void* out, void* logsumexp, void* cum_seq_q, void* cum_seq_k, void* max_q, void* max_k, void* dropout_p, void* is_causal, void* rng_state, void* unused, void* scale, void* window_size_left, void* window_size_right) { LANTERN_CHECK_LOADED void* ret = _lantern__flash_attention_backward_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_tensor_tensor_double_intt_intt(grad_out, query, key, value, out, logsumexp, cum_seq_q, cum_seq_k, max_q, max_k, dropout_p, is_causal, rng_state, unused, scale, window_size_left, window_size_right); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__efficient_attention_forward_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_double_intt_bool_double_tensor_intt)(void* query, void* key, void* value, void* bias, void* cu_seqlens_q, void* cu_seqlens_k, void* max_seqlen_q, void* max_seqlen_k, void* dropout_p, void* custom_mask_type, void* compute_log_sumexp, void* scale, void* seqlen_k, void* window_size);
   HOST_API void* lantern__efficient_attention_forward_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_double_intt_bool_double_tensor_intt(void* query, void* key, void* value, void* bias, void* cu_seqlens_q, void* cu_seqlens_k, void* max_seqlen_q, void* max_seqlen_k, void* dropout_p, void* custom_mask_type, void* compute_log_sumexp, void* scale, void* seqlen_k, void* window_size) { LANTERN_CHECK_LOADED void* ret = _lantern__efficient_attention_forward_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_double_intt_bool_double_tensor_intt(query, key, value, bias, cu_seqlens_q, cu_seqlens_k, max_seqlen_q, max_seqlen_k, dropout_p, custom_mask_type, compute_log_sumexp, scale, seqlen_k, window_size); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__efficient_attention_backward_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_tensor_double_tensor_tensor_intt_bool_double_intt_intt_bool)(void* grad_out_, void* query, void* key, void* value, void* bias, void* out, void* cu_seqlens_q, void* cu_seqlens_k, void* max_seqlen_q, void* max_seqlen_k, void* logsumexp, void* dropout_p, void* philox_seed, void* philox_offset, void* custom_mask_type, void* bias_requires_grad, void* scale, void* num_splits_key, void* window_size, void* shared_storage_dqdkdv);
   HOST_API void* lantern__efficient_attention_backward_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_tensor_double_tensor_tensor_intt_bool_double_intt_intt_bool(void* grad_out_, void* query, void* key, void* value, void* bias, void* out, void* cu_seqlens_q, void* cu_seqlens_k, void* max_seqlen_q, void* max_seqlen_k, void* logsumexp, void* dropout_p, void* philox_seed, void* philox_offset, void* custom_mask_type, void* bias_requires_grad, void* scale, void* num_splits_key, void* window_size, void* shared_storage_dqdkdv) { LANTERN_CHECK_LOADED void* ret = _lantern__efficient_attention_backward_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_tensor_double_tensor_tensor_intt_bool_double_intt_intt_bool(grad_out_, query, key, value, bias, out, cu_seqlens_q, cu_seqlens_k, max_seqlen_q, max_seqlen_k, logsumexp, dropout_p, philox_seed, philox_offset, custom_mask_type, bias_requires_grad, scale, num_splits_key, window_size, shared_storage_dqdkdv); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern__cudnn_attention_forward_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_bool_double_bool_bool_double)(void* query, void* key, void* value, void* attn_bias, void* cum_seq_q, void* cum_seq_k, void* max_q, void* max_k, void* compute_log_sumexp, void* dropout_p, void* is_causal, void* return_debug_mask, void* scale);
-  HOST_API void* lantern__cudnn_attention_forward_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_bool_double_bool_bool_double(void* query, void* key, void* value, void* attn_bias, void* cum_seq_q, void* cum_seq_k, void* max_q, void* max_k, void* compute_log_sumexp, void* dropout_p, void* is_causal, void* return_debug_mask, void* scale) { LANTERN_CHECK_LOADED void* ret = _lantern__cudnn_attention_forward_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_bool_double_bool_bool_double(query, key, value, attn_bias, cum_seq_q, cum_seq_k, max_q, max_k, compute_log_sumexp, dropout_p, is_causal, return_debug_mask, scale); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__cudnn_attention_forward_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_bool_double_bool_bool_double_tensor_tensor)(void* query, void* key, void* value, void* attn_bias, void* cum_seq_q, void* cum_seq_k, void* max_q, void* max_k, void* compute_log_sumexp, void* dropout_p, void* is_causal, void* return_debug_mask, void* scale, void* seqused_k, void* block_table);
+  HOST_API void* lantern__cudnn_attention_forward_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_bool_double_bool_bool_double_tensor_tensor(void* query, void* key, void* value, void* attn_bias, void* cum_seq_q, void* cum_seq_k, void* max_q, void* max_k, void* compute_log_sumexp, void* dropout_p, void* is_causal, void* return_debug_mask, void* scale, void* seqused_k, void* block_table) { LANTERN_CHECK_LOADED void* ret = _lantern__cudnn_attention_forward_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_bool_double_bool_bool_double_tensor_tensor(query, key, value, attn_bias, cum_seq_q, cum_seq_k, max_q, max_k, compute_log_sumexp, dropout_p, is_causal, return_debug_mask, scale, seqused_k, block_table); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__cudnn_attention_forward_no_dropout_inplace_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_bool_double_tensor_tensor)(void* out, void* query, void* key, void* value, void* cum_seq_q, void* cum_seq_k, void* max_q, void* max_k, void* is_causal, void* scale, void* seqused_k, void* block_table);
+  HOST_API void* lantern__cudnn_attention_forward_no_dropout_inplace_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_bool_double_tensor_tensor(void* out, void* query, void* key, void* value, void* cum_seq_q, void* cum_seq_k, void* max_q, void* max_k, void* is_causal, void* scale, void* seqused_k, void* block_table) { LANTERN_CHECK_LOADED void* ret = _lantern__cudnn_attention_forward_no_dropout_inplace_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_bool_double_tensor_tensor(out, query, key, value, cum_seq_q, cum_seq_k, max_q, max_k, is_causal, scale, seqused_k, block_table); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__cudnn_attention_backward_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_double)(void* grad_out, void* query, void* key, void* value, void* out, void* logsumexp, void* philox_seed, void* philox_offset, void* attn_bias, void* cum_seq_q, void* cum_seq_k, void* max_q, void* max_k, void* dropout_p, void* is_causal, void* scale);
+  HOST_API void* lantern__cudnn_attention_backward_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_double(void* grad_out, void* query, void* key, void* value, void* out, void* logsumexp, void* philox_seed, void* philox_offset, void* attn_bias, void* cum_seq_q, void* cum_seq_k, void* max_q, void* max_k, void* dropout_p, void* is_causal, void* scale) { LANTERN_CHECK_LOADED void* ret = _lantern__cudnn_attention_backward_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_double(grad_out, query, key, value, out, logsumexp, philox_seed, philox_offset, attn_bias, cum_seq_q, cum_seq_k, max_q, max_k, dropout_p, is_causal, scale); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__triton_scaled_dot_attention_tensor_tensor_tensor_double)(void* q, void* k, void* v, void* dropout_p);
   HOST_API void* lantern__triton_scaled_dot_attention_tensor_tensor_tensor_double(void* q, void* k, void* v, void* dropout_p) { LANTERN_CHECK_LOADED void* ret = _lantern__triton_scaled_dot_attention_tensor_tensor_tensor_double(q, k, v, dropout_p); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__fill_mem_eff_dropout_mask__tensor_double_intt_intt)(void* self, void* dropout_p, void* seed, void* offset);
@@ -9531,8 +9284,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_cudnn_affine_grid_generator_out_tensor_tensor_intt_intt_intt_intt(void* out, void* theta, void* N, void* C, void* H, void* W) { LANTERN_CHECK_LOADED void* ret = _lantern_cudnn_affine_grid_generator_out_tensor_tensor_intt_intt_intt_intt(out, theta, N, C, H, W); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_cudnn_affine_grid_generator_backward_out_tensor_tensor_intt_intt_intt_intt)(void* out, void* grad, void* N, void* C, void* H, void* W);
   HOST_API void* lantern_cudnn_affine_grid_generator_backward_out_tensor_tensor_intt_intt_intt_intt(void* out, void* grad, void* N, void* C, void* H, void* W) { LANTERN_CHECK_LOADED void* ret = _lantern_cudnn_affine_grid_generator_backward_out_tensor_tensor_intt_intt_intt_intt(out, grad, N, C, H, W); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_cudnn_batch_norm_out_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_bool_double_double)(void* out0, void* out1, void* out2, void* out3, void* input, void* weight, void* bias, void* running_mean, void* running_var, void* training, void* exponential_average_factor, void* epsilon);
-  HOST_API void* lantern_cudnn_batch_norm_out_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_bool_double_double(void* out0, void* out1, void* out2, void* out3, void* input, void* weight, void* bias, void* running_mean, void* running_var, void* training, void* exponential_average_factor, void* epsilon) { LANTERN_CHECK_LOADED void* ret = _lantern_cudnn_batch_norm_out_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_bool_double_double(out0, out1, out2, out3, input, weight, bias, running_mean, running_var, training, exponential_average_factor, epsilon); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_cudnn_batch_norm_backward_out_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_double_tensor)(void* out0, void* out1, void* out2, void* input, void* grad_output, void* weight, void* running_mean, void* running_var, void* save_mean, void* save_var, void* epsilon, void* reserveSpace);
   HOST_API void* lantern_cudnn_batch_norm_backward_out_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_double_tensor(void* out0, void* out1, void* out2, void* input, void* grad_output, void* weight, void* running_mean, void* running_var, void* save_mean, void* save_var, void* epsilon, void* reserveSpace) { LANTERN_CHECK_LOADED void* ret = _lantern_cudnn_batch_norm_backward_out_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_double_tensor(out0, out1, out2, input, grad_output, weight, running_mean, running_var, save_mean, save_var, epsilon, reserveSpace); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_cudnn_convolution_transpose_out_tensor_tensor_tensor_intarrayref_intarrayref_intarrayref_intarrayref_intt_bool_bool_bool)(void* out, void* self, void* weight, void* padding, void* output_padding, void* stride, void* dilation, void* groups, void* benchmark, void* deterministic, void* allow_tf32);
@@ -9579,8 +9330,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern__embedding_bag_dense_backward_out_tensor_tensor_tensor_tensor_tensor_tensor_intt_bool_intt_tensor_intt(void* out, void* grad, void* indices, void* offset2bag, void* bag_size, void* maximum_indices, void* num_weights, void* scale_grad_by_freq, void* mode, void* per_sample_weights, void* padding_idx) { LANTERN_CHECK_LOADED void* ret = _lantern__embedding_bag_dense_backward_out_tensor_tensor_tensor_tensor_tensor_tensor_intt_bool_intt_tensor_intt(out, grad, indices, offset2bag, bag_size, maximum_indices, num_weights, scale_grad_by_freq, mode, per_sample_weights, padding_idx); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__embedding_bag_per_sample_weights_backward_out_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt)(void* out, void* grad, void* weight, void* indices, void* offsets, void* offset2bag, void* mode, void* padding_idx);
   HOST_API void* lantern__embedding_bag_per_sample_weights_backward_out_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt(void* out, void* grad, void* weight, void* indices, void* offsets, void* offset2bag, void* mode, void* padding_idx) { LANTERN_CHECK_LOADED void* ret = _lantern__embedding_bag_per_sample_weights_backward_out_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt(out, grad, weight, indices, offsets, offset2bag, mode, padding_idx); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_empty_out_tensor_intarrayref_dimnamelist_memoryformat)(void* out, void* size, void* names, void* memory_format);
-  HOST_API void* lantern_empty_out_tensor_intarrayref_dimnamelist_memoryformat(void* out, void* size, void* names, void* memory_format) { LANTERN_CHECK_LOADED void* ret = _lantern_empty_out_tensor_intarrayref_dimnamelist_memoryformat(out, size, names, memory_format); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_empty_permuted_out_tensor_intarrayref_intarrayref)(void* out, void* size, void* physical_layout);
   HOST_API void* lantern_empty_permuted_out_tensor_intarrayref_intarrayref(void* out, void* size, void* physical_layout) { LANTERN_CHECK_LOADED void* ret = _lantern_empty_permuted_out_tensor_intarrayref_intarrayref(out, size, physical_layout); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_new_empty_out_tensor_tensor_intarrayref)(void* out, void* self, void* size);
@@ -9617,8 +9366,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_fill_out_tensor_tensor_tensor(void* out, void* self, void* value) { LANTERN_CHECK_LOADED void* ret = _lantern_fill_out_tensor_tensor_tensor(out, self, value); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_floor_divide_out_tensor_tensor_scalar)(void* out, void* self, void* other);
   HOST_API void* lantern_floor_divide_out_tensor_tensor_scalar(void* out, void* self, void* other) { LANTERN_CHECK_LOADED void* ret = _lantern_floor_divide_out_tensor_tensor_scalar(out, self, other); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_full_out_tensor_intarrayref_scalar_dimnamelist)(void* out, void* size, void* fill_value, void* names);
-  HOST_API void* lantern_full_out_tensor_intarrayref_scalar_dimnamelist(void* out, void* size, void* fill_value, void* names) { LANTERN_CHECK_LOADED void* ret = _lantern_full_out_tensor_intarrayref_scalar_dimnamelist(out, size, fill_value, names); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_full_like_out_tensor_tensor_scalar_memoryformat)(void* out, void* self, void* fill_value, void* memory_format);
   HOST_API void* lantern_full_like_out_tensor_tensor_scalar_memoryformat(void* out, void* self, void* fill_value, void* memory_format) { LANTERN_CHECK_LOADED void* ret = _lantern_full_like_out_tensor_tensor_scalar_memoryformat(out, self, fill_value, memory_format); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_from_file_out_tensor_cstringview_bool_intt)(void* out, void* filename, void* shared, void* size);
@@ -9727,6 +9474,8 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_miopen_rnn_out_tensor_tensor_tensor_tensor_tensor_tensor_tensorlist_intt_tensor_tensor_intt_intt_intt_bool_double_bool_bool_intarrayref_tensor(void* out0, void* out1, void* out2, void* out3, void* out4, void* input, void* weight, void* weight_stride0, void* hx, void* cx, void* mode, void* hidden_size, void* num_layers, void* batch_first, void* dropout, void* train, void* bidirectional, void* batch_sizes, void* dropout_state) { LANTERN_CHECK_LOADED void* ret = _lantern_miopen_rnn_out_tensor_tensor_tensor_tensor_tensor_tensor_tensorlist_intt_tensor_tensor_intt_intt_intt_bool_double_bool_bool_intarrayref_tensor(out0, out1, out2, out3, out4, input, weight, weight_stride0, hx, cx, mode, hidden_size, num_layers, batch_first, dropout, train, bidirectional, batch_sizes, dropout_state); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_miopen_rnn_backward_out_tensor_tensor_tensor_tensorlist_tensor_tensorlist_intt_tensor_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_intt_bool_double_bool_bool_intarrayref_tensor_tensor_stdarraybool)(void* out0, void* out1, void* out2, void* out3, void* input, void* weight, void* weight_stride0, void* weight_buf, void* hx, void* cx, void* output, void* grad_output, void* grad_hy, void* grad_cy, void* mode, void* hidden_size, void* num_layers, void* batch_first, void* dropout, void* train, void* bidirectional, void* batch_sizes, void* dropout_state, void* reserve, void* output_mask);
   HOST_API void* lantern_miopen_rnn_backward_out_tensor_tensor_tensor_tensorlist_tensor_tensorlist_intt_tensor_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_intt_bool_double_bool_bool_intarrayref_tensor_tensor_stdarraybool(void* out0, void* out1, void* out2, void* out3, void* input, void* weight, void* weight_stride0, void* weight_buf, void* hx, void* cx, void* output, void* grad_output, void* grad_hy, void* grad_cy, void* mode, void* hidden_size, void* num_layers, void* batch_first, void* dropout, void* train, void* bidirectional, void* batch_sizes, void* dropout_state, void* reserve, void* output_mask) { LANTERN_CHECK_LOADED void* ret = _lantern_miopen_rnn_backward_out_tensor_tensor_tensor_tensorlist_tensor_tensorlist_intt_tensor_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_intt_bool_double_bool_bool_intarrayref_tensor_tensor_stdarraybool(out0, out1, out2, out3, input, weight, weight_stride0, weight_buf, hx, cx, output, grad_output, grad_hy, grad_cy, mode, hidden_size, num_layers, batch_first, dropout, train, bidirectional, batch_sizes, dropout_state, reserve, output_mask); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_miopen_ctc_loss_out_tensor_tensor_tensor_tensor_intarrayref_intarrayref_intt_bool_bool)(void* out0, void* out1, void* log_probs, void* targets, void* input_lengths, void* target_lengths, void* blank, void* deterministic, void* zero_infinity);
+  HOST_API void* lantern_miopen_ctc_loss_out_tensor_tensor_tensor_tensor_intarrayref_intarrayref_intt_bool_bool(void* out0, void* out1, void* log_probs, void* targets, void* input_lengths, void* target_lengths, void* blank, void* deterministic, void* zero_infinity) { LANTERN_CHECK_LOADED void* ret = _lantern_miopen_ctc_loss_out_tensor_tensor_tensor_tensor_intarrayref_intarrayref_intt_bool_bool(out0, out1, log_probs, targets, input_lengths, target_lengths, blank, deterministic, zero_infinity); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__sparse_sparse_matmul_out_tensor_tensor_tensor)(void* out, void* self, void* other);
   HOST_API void* lantern__sparse_sparse_matmul_out_tensor_tensor_tensor(void* out, void* self, void* other) { LANTERN_CHECK_LOADED void* ret = _lantern__sparse_sparse_matmul_out_tensor_tensor_tensor(out, self, other); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_mul_out_tensor_tensor_scalar)(void* out, void* self, void* other);
@@ -9751,20 +9500,18 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_batch_norm_update_stats_out_tensor_tensor_tensor_tensor_tensor_double(void* out0, void* out1, void* input, void* running_mean, void* running_var, void* momentum) { LANTERN_CHECK_LOADED void* ret = _lantern_batch_norm_update_stats_out_tensor_tensor_tensor_tensor_tensor_double(out0, out1, input, running_mean, running_var, momentum); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__nnpack_spatial_convolution_out_tensor_tensor_tensor_tensor_intarrayref_intarrayref)(void* out, void* input, void* weight, void* bias, void* padding, void* stride);
   HOST_API void* lantern__nnpack_spatial_convolution_out_tensor_tensor_tensor_tensor_intarrayref_intarrayref(void* out, void* input, void* weight, void* bias, void* padding, void* stride) { LANTERN_CHECK_LOADED void* ret = _lantern__nnpack_spatial_convolution_out_tensor_tensor_tensor_tensor_intarrayref_intarrayref(out, input, weight, bias, padding, stride); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_ones_out_tensor_intarrayref_dimnamelist)(void* out, void* size, void* names);
-  HOST_API void* lantern_ones_out_tensor_intarrayref_dimnamelist(void* out, void* size, void* names) { LANTERN_CHECK_LOADED void* ret = _lantern_ones_out_tensor_intarrayref_dimnamelist(out, size, names); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_ones_like_out_tensor_tensor_memoryformat)(void* out, void* self, void* memory_format);
   HOST_API void* lantern_ones_like_out_tensor_tensor_memoryformat(void* out, void* self, void* memory_format) { LANTERN_CHECK_LOADED void* ret = _lantern_ones_like_out_tensor_tensor_memoryformat(out, self, memory_format); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__euclidean_dist_out_tensor_tensor_tensor)(void* out, void* x1, void* x2);
   HOST_API void* lantern__euclidean_dist_out_tensor_tensor_tensor(void* out, void* x1, void* x2) { LANTERN_CHECK_LOADED void* ret = _lantern__euclidean_dist_out_tensor_tensor_tensor(out, x1, x2); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__cdist_forward_out_tensor_tensor_tensor_double_intt)(void* out, void* x1, void* x2, void* p, void* compute_mode);
   HOST_API void* lantern__cdist_forward_out_tensor_tensor_tensor_double_intt(void* out, void* x1, void* x2, void* p, void* compute_mode) { LANTERN_CHECK_LOADED void* ret = _lantern__cdist_forward_out_tensor_tensor_tensor_double_intt(out, x1, x2, p, compute_mode); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern__cdist_backward_out_tensor_tensor_tensor_tensor_double_tensor)(void* out, void* grad, void* x1, void* x2, void* p, void* cdist);
-  HOST_API void* lantern__cdist_backward_out_tensor_tensor_tensor_tensor_double_tensor(void* out, void* grad, void* x1, void* x2, void* p, void* cdist) { LANTERN_CHECK_LOADED void* ret = _lantern__cdist_backward_out_tensor_tensor_tensor_tensor_double_tensor(out, grad, x1, x2, p, cdist); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__cdist_backward_out_tensor_tensor_tensor_tensor_double_tensor)(void* out, void* grad_output, void* x1, void* x2, void* p, void* cdist);
+  HOST_API void* lantern__cdist_backward_out_tensor_tensor_tensor_tensor_double_tensor(void* out, void* grad_output, void* x1, void* x2, void* p, void* cdist) { LANTERN_CHECK_LOADED void* ret = _lantern__cdist_backward_out_tensor_tensor_tensor_tensor_double_tensor(out, grad_output, x1, x2, p, cdist); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__pdist_forward_out_tensor_tensor_double)(void* out, void* self, void* p);
   HOST_API void* lantern__pdist_forward_out_tensor_tensor_double(void* out, void* self, void* p) { LANTERN_CHECK_LOADED void* ret = _lantern__pdist_forward_out_tensor_tensor_double(out, self, p); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern__pdist_backward_out_tensor_tensor_tensor_double_tensor)(void* out, void* grad, void* self, void* p, void* pdist);
-  HOST_API void* lantern__pdist_backward_out_tensor_tensor_tensor_double_tensor(void* out, void* grad, void* self, void* p, void* pdist) { LANTERN_CHECK_LOADED void* ret = _lantern__pdist_backward_out_tensor_tensor_tensor_double_tensor(out, grad, self, p, pdist); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__pdist_backward_out_tensor_tensor_tensor_double_tensor)(void* out, void* grad_output, void* self, void* p, void* pdist);
+  HOST_API void* lantern__pdist_backward_out_tensor_tensor_tensor_double_tensor(void* out, void* grad_output, void* self, void* p, void* pdist) { LANTERN_CHECK_LOADED void* ret = _lantern__pdist_backward_out_tensor_tensor_tensor_double_tensor(out, grad_output, self, p, pdist); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_pixel_shuffle_out_tensor_tensor_intt)(void* out, void* self, void* upscale_factor);
   HOST_API void* lantern_pixel_shuffle_out_tensor_tensor_intt(void* out, void* self, void* upscale_factor) { LANTERN_CHECK_LOADED void* ret = _lantern_pixel_shuffle_out_tensor_tensor_intt(out, self, upscale_factor); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_pixel_unshuffle_out_tensor_tensor_intt)(void* out, void* self, void* downscale_factor);
@@ -9775,24 +9522,26 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern__pin_memory_out_tensor_tensor_device(void* out, void* self, void* device) { LANTERN_CHECK_LOADED void* ret = _lantern__pin_memory_out_tensor_tensor_device(out, self, device); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_scalar_tensor_out_tensor_scalar)(void* out, void* s);
   HOST_API void* lantern_scalar_tensor_out_tensor_scalar(void* out, void* s) { LANTERN_CHECK_LOADED void* ret = _lantern_scalar_tensor_out_tensor_scalar(out, s); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_rand_out_tensor_intarrayref_dimnamelist)(void* out, void* size, void* names);
-  HOST_API void* lantern_rand_out_tensor_intarrayref_dimnamelist(void* out, void* size, void* names) { LANTERN_CHECK_LOADED void* ret = _lantern_rand_out_tensor_intarrayref_dimnamelist(out, size, names); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_rand_out_tensor_intarrayref_generator_dimnamelist)(void* out, void* size, void* generator, void* names);
-  HOST_API void* lantern_rand_out_tensor_intarrayref_generator_dimnamelist(void* out, void* size, void* generator, void* names) { LANTERN_CHECK_LOADED void* ret = _lantern_rand_out_tensor_intarrayref_generator_dimnamelist(out, size, generator, names); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_rand_like_out_tensor_tensor_memoryformat)(void* out, void* self, void* memory_format);
   HOST_API void* lantern_rand_like_out_tensor_tensor_memoryformat(void* out, void* self, void* memory_format) { LANTERN_CHECK_LOADED void* ret = _lantern_rand_like_out_tensor_tensor_memoryformat(out, self, memory_format); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_rand_like_out_tensor_tensor_generator_memoryformat)(void* out, void* self, void* generator, void* memory_format);
+  HOST_API void* lantern_rand_like_out_tensor_tensor_generator_memoryformat(void* out, void* self, void* generator, void* memory_format) { LANTERN_CHECK_LOADED void* ret = _lantern_rand_like_out_tensor_tensor_generator_memoryformat(out, self, generator, memory_format); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_randint_like_out_tensor_tensor_intt_memoryformat)(void* out, void* self, void* high, void* memory_format);
   HOST_API void* lantern_randint_like_out_tensor_tensor_intt_memoryformat(void* out, void* self, void* high, void* memory_format) { LANTERN_CHECK_LOADED void* ret = _lantern_randint_like_out_tensor_tensor_intt_memoryformat(out, self, high, memory_format); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_randint_like_out_tensor_tensor_intt_generator_memoryformat)(void* out, void* self, void* high, void* generator, void* memory_format);
+  HOST_API void* lantern_randint_like_out_tensor_tensor_intt_generator_memoryformat(void* out, void* self, void* high, void* generator, void* memory_format) { LANTERN_CHECK_LOADED void* ret = _lantern_randint_like_out_tensor_tensor_intt_generator_memoryformat(out, self, high, generator, memory_format); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_randint_like_out_tensor_tensor_tensor_memoryformat)(void* out, void* self, void* high, void* memory_format);
   HOST_API void* lantern_randint_like_out_tensor_tensor_tensor_memoryformat(void* out, void* self, void* high, void* memory_format) { LANTERN_CHECK_LOADED void* ret = _lantern_randint_like_out_tensor_tensor_tensor_memoryformat(out, self, high, memory_format); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_randint_like_out_tensor_tensor_tensor_generator_memoryformat)(void* out, void* self, void* high, void* generator, void* memory_format);
+  HOST_API void* lantern_randint_like_out_tensor_tensor_tensor_generator_memoryformat(void* out, void* self, void* high, void* generator, void* memory_format) { LANTERN_CHECK_LOADED void* ret = _lantern_randint_like_out_tensor_tensor_tensor_generator_memoryformat(out, self, high, generator, memory_format); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_randint_like_out_tensor_tensor_intt_intt_memoryformat)(void* out, void* self, void* low, void* high, void* memory_format);
   HOST_API void* lantern_randint_like_out_tensor_tensor_intt_intt_memoryformat(void* out, void* self, void* low, void* high, void* memory_format) { LANTERN_CHECK_LOADED void* ret = _lantern_randint_like_out_tensor_tensor_intt_intt_memoryformat(out, self, low, high, memory_format); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_randn_out_tensor_intarrayref_dimnamelist)(void* out, void* size, void* names);
-  HOST_API void* lantern_randn_out_tensor_intarrayref_dimnamelist(void* out, void* size, void* names) { LANTERN_CHECK_LOADED void* ret = _lantern_randn_out_tensor_intarrayref_dimnamelist(out, size, names); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_randn_out_tensor_intarrayref_generator_dimnamelist)(void* out, void* size, void* generator, void* names);
-  HOST_API void* lantern_randn_out_tensor_intarrayref_generator_dimnamelist(void* out, void* size, void* generator, void* names) { LANTERN_CHECK_LOADED void* ret = _lantern_randn_out_tensor_intarrayref_generator_dimnamelist(out, size, generator, names); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_randint_like_out_tensor_tensor_intt_intt_generator_memoryformat)(void* out, void* self, void* low, void* high, void* generator, void* memory_format);
+  HOST_API void* lantern_randint_like_out_tensor_tensor_intt_intt_generator_memoryformat(void* out, void* self, void* low, void* high, void* generator, void* memory_format) { LANTERN_CHECK_LOADED void* ret = _lantern_randint_like_out_tensor_tensor_intt_intt_generator_memoryformat(out, self, low, high, generator, memory_format); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_randn_like_out_tensor_tensor_memoryformat)(void* out, void* self, void* memory_format);
   HOST_API void* lantern_randn_like_out_tensor_tensor_memoryformat(void* out, void* self, void* memory_format) { LANTERN_CHECK_LOADED void* ret = _lantern_randn_like_out_tensor_tensor_memoryformat(out, self, memory_format); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_randn_like_out_tensor_tensor_generator_memoryformat)(void* out, void* self, void* generator, void* memory_format);
+  HOST_API void* lantern_randn_like_out_tensor_tensor_generator_memoryformat(void* out, void* self, void* generator, void* memory_format) { LANTERN_CHECK_LOADED void* ret = _lantern_randn_like_out_tensor_tensor_generator_memoryformat(out, self, generator, memory_format); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_repeat_out_tensor_tensor_intarrayref)(void* out, void* self, void* repeats);
   HOST_API void* lantern_repeat_out_tensor_tensor_intarrayref(void* out, void* self, void* repeats) { LANTERN_CHECK_LOADED void* ret = _lantern_repeat_out_tensor_tensor_intarrayref(out, self, repeats); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_repeat_interleave_out_tensor_tensor_intt)(void* out, void* repeats, void* output_size);
@@ -9873,8 +9622,6 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern__weight_norm_interface_out_tensor_tensor_tensor_tensor_intt(void* out0, void* out1, void* v, void* g, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern__weight_norm_interface_out_tensor_tensor_tensor_tensor_intt(out0, out1, v, g, dim); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__weight_norm_interface_backward_out_tensor_tensor_tensor_tensor_tensor_tensor_intt)(void* out0, void* out1, void* grad_w, void* saved_v, void* saved_g, void* saved_norms, void* dim);
   HOST_API void* lantern__weight_norm_interface_backward_out_tensor_tensor_tensor_tensor_tensor_tensor_intt(void* out0, void* out1, void* grad_w, void* saved_v, void* saved_g, void* saved_norms, void* dim) { LANTERN_CHECK_LOADED void* ret = _lantern__weight_norm_interface_backward_out_tensor_tensor_tensor_tensor_tensor_tensor_intt(out0, out1, grad_w, saved_v, saved_g, saved_norms, dim); LANTERN_HOST_HANDLER return ret; }
-  LANTERN_API void* (LANTERN_PTR _lantern_zeros_out_tensor_intarrayref_dimnamelist)(void* out, void* size, void* names);
-  HOST_API void* lantern_zeros_out_tensor_intarrayref_dimnamelist(void* out, void* size, void* names) { LANTERN_CHECK_LOADED void* ret = _lantern_zeros_out_tensor_intarrayref_dimnamelist(out, size, names); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__efficientzerotensor_out_tensor_intarrayref)(void* out, void* size);
   HOST_API void* lantern__efficientzerotensor_out_tensor_intarrayref(void* out, void* size) { LANTERN_CHECK_LOADED void* ret = _lantern__efficientzerotensor_out_tensor_intarrayref(out, size); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_zeros_like_out_tensor_tensor_memoryformat)(void* out, void* self, void* memory_format);
@@ -9883,6 +9630,18 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern__standard_gamma_grad_out_tensor_tensor_tensor(void* out, void* self, void* output) { LANTERN_CHECK_LOADED void* ret = _lantern__standard_gamma_grad_out_tensor_tensor_tensor(out, self, output); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__standard_gamma_out_tensor_tensor_generator)(void* out, void* self, void* generator);
   HOST_API void* lantern__standard_gamma_out_tensor_tensor_generator(void* out, void* self, void* generator) { LANTERN_CHECK_LOADED void* ret = _lantern__standard_gamma_out_tensor_tensor_generator(out, self, generator); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__philox_normal_out_tensor_tensor_tensor_double_double)(void* out, void* self, void* key, void* mean, void* std);
+  HOST_API void* lantern__philox_normal_out_tensor_tensor_tensor_double_double(void* out, void* self, void* key, void* mean, void* std) { LANTERN_CHECK_LOADED void* ret = _lantern__philox_normal_out_tensor_tensor_tensor_double_double(out, self, key, mean, std); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__philox_normal_tensor_tensor_double_double)(void* self, void* key, void* mean, void* std);
+  HOST_API void* lantern__philox_normal_tensor_tensor_double_double(void* self, void* key, void* mean, void* std) { LANTERN_CHECK_LOADED void* ret = _lantern__philox_normal_tensor_tensor_double_double(self, key, mean, std); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__philox_uniform_out_tensor_tensor_tensor_double_double)(void* out, void* self, void* key, void* low, void* high);
+  HOST_API void* lantern__philox_uniform_out_tensor_tensor_tensor_double_double(void* out, void* self, void* key, void* low, void* high) { LANTERN_CHECK_LOADED void* ret = _lantern__philox_uniform_out_tensor_tensor_tensor_double_double(out, self, key, low, high); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__philox_uniform_tensor_tensor_double_double)(void* self, void* key, void* low, void* high);
+  HOST_API void* lantern__philox_uniform_tensor_tensor_double_double(void* self, void* key, void* low, void* high) { LANTERN_CHECK_LOADED void* ret = _lantern__philox_uniform_tensor_tensor_double_double(self, key, low, high); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__philox_randint_out_tensor_tensor_tensor_intt_intt)(void* out, void* self, void* key, void* low, void* high);
+  HOST_API void* lantern__philox_randint_out_tensor_tensor_tensor_intt_intt(void* out, void* self, void* key, void* low, void* high) { LANTERN_CHECK_LOADED void* ret = _lantern__philox_randint_out_tensor_tensor_tensor_intt_intt(out, self, key, low, high); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__philox_randint_tensor_tensor_intt_intt)(void* self, void* key, void* low, void* high);
+  HOST_API void* lantern__philox_randint_tensor_tensor_intt_intt(void* self, void* key, void* low, void* high) { LANTERN_CHECK_LOADED void* ret = _lantern__philox_randint_tensor_tensor_intt_intt(self, key, low, high); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__dirichlet_grad_out_tensor_tensor_tensor_tensor)(void* out, void* x, void* alpha, void* total);
   HOST_API void* lantern__dirichlet_grad_out_tensor_tensor_tensor_tensor(void* out, void* x, void* alpha, void* total) { LANTERN_CHECK_LOADED void* ret = _lantern__dirichlet_grad_out_tensor_tensor_tensor_tensor(out, x, alpha, total); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__sample_dirichlet_out_tensor_tensor_generator)(void* out, void* self, void* generator);
@@ -10275,6 +10034,8 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern__foreach_neg_out_tensorlist_tensorlist(void* out, void* self) { LANTERN_CHECK_LOADED void* ret = _lantern__foreach_neg_out_tensorlist_tensorlist(out, self); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__foreach_norm_out_tensorlist_tensorlist_scalar_scalartype)(void* out, void* self, void* ord, void* dtype);
   HOST_API void* lantern__foreach_norm_out_tensorlist_tensorlist_scalar_scalartype(void* out, void* self, void* ord, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern__foreach_norm_out_tensorlist_tensorlist_scalar_scalartype(out, self, ord, dtype); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__foreach_powsum_out_tensorlist_tensorlist_scalar_scalartype)(void* out, void* self, void* ord, void* dtype);
+  HOST_API void* lantern__foreach_powsum_out_tensorlist_tensorlist_scalar_scalartype(void* out, void* self, void* ord, void* dtype) { LANTERN_CHECK_LOADED void* ret = _lantern__foreach_powsum_out_tensorlist_tensorlist_scalar_scalartype(out, self, ord, dtype); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__foreach_pow_out_tensorlist_tensorlist_tensorlist)(void* out, void* self, void* exponent);
   HOST_API void* lantern__foreach_pow_out_tensorlist_tensorlist_tensorlist(void* out, void* self, void* exponent) { LANTERN_CHECK_LOADED void* ret = _lantern__foreach_pow_out_tensorlist_tensorlist_tensorlist(out, self, exponent); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__foreach_pow_out_tensorlist_tensorlist_scalar)(void* out, void* self, void* exponent);
@@ -10307,6 +10068,8 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern__foreach_zero_out_tensorlist_tensorlist(void* out, void* self) { LANTERN_CHECK_LOADED void* ret = _lantern__foreach_zero_out_tensorlist_tensorlist(out, self); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__foreach_zero_tensorlist)(void* self);
   HOST_API void* lantern__foreach_zero_tensorlist(void* self) { LANTERN_CHECK_LOADED void* ret = _lantern__foreach_zero_tensorlist(self); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern__foreach_clone_out_tensorlist_tensorlist_memoryformat)(void* out, void* self, void* memory_format);
+  HOST_API void* lantern__foreach_clone_out_tensorlist_tensorlist_memoryformat(void* out, void* self, void* memory_format) { LANTERN_CHECK_LOADED void* ret = _lantern__foreach_clone_out_tensorlist_tensorlist_memoryformat(out, self, memory_format); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__foreach_copy_out_tensorlist_tensorlist_tensorlist_bool)(void* out, void* self, void* src, void* non_blocking);
   HOST_API void* lantern__foreach_copy_out_tensorlist_tensorlist_tensorlist_bool(void* out, void* self, void* src, void* non_blocking) { LANTERN_CHECK_LOADED void* ret = _lantern__foreach_copy_out_tensorlist_tensorlist_tensorlist_bool(out, self, src, non_blocking); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_bucketize_out_tensor_scalar_tensor_bool_bool)(void* out, void* self, void* boundaries, void* out_int32, void* right);
@@ -10347,6 +10110,8 @@ HOST_API void lantern_vector_optim_optimizer_group_delete (void* x)
   HOST_API void* lantern_isinf_out_tensor_tensor(void* out, void* self) { LANTERN_CHECK_LOADED void* ret = _lantern_isinf_out_tensor_tensor(out, self); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern_linalg_matrix_exp_out_tensor_tensor)(void* out, void* self);
   HOST_API void* lantern_linalg_matrix_exp_out_tensor_tensor(void* out, void* self) { LANTERN_CHECK_LOADED void* ret = _lantern_linalg_matrix_exp_out_tensor_tensor(out, self); LANTERN_HOST_HANDLER return ret; }
+  LANTERN_API void* (LANTERN_PTR _lantern_linalg_matrix_sqrth_out_tensor_tensor)(void* out, void* self);
+  HOST_API void* lantern_linalg_matrix_sqrth_out_tensor_tensor(void* out, void* self) { LANTERN_CHECK_LOADED void* ret = _lantern_linalg_matrix_sqrth_out_tensor_tensor(out, self); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__test_optional_intlist_out_tensor_tensor_intarrayref)(void* out, void* values, void* addends);
   HOST_API void* lantern__test_optional_intlist_out_tensor_tensor_intarrayref(void* out, void* values, void* addends) { LANTERN_CHECK_LOADED void* ret = _lantern__test_optional_intlist_out_tensor_tensor_intarrayref(out, values, addends); LANTERN_HOST_HANDLER return ret; }
   LANTERN_API void* (LANTERN_PTR _lantern__test_optional_filled_intlist_out_tensor_tensor_intarrayref)(void* out, void* values, void* addends);
@@ -10626,7 +10391,6 @@ bool laternCloseLibrary(void *pLib, std::string *pError)
 
 static bool lanternInitManualSymbols(std::string *pError)
 {
-  LANTERN_OPTIONAL_LOAD_SYMBOL(dimname_list)
   LANTERN_OPTIONAL_LOAD_SYMBOL(generator)
   LANTERN_OPTIONAL_LOAD_SYMBOL(tensor)
   LANTERN_OPTIONAL_LOAD_SYMBOL(double)
@@ -10710,12 +10474,6 @@ static bool lanternInitManualSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_vector_get);
   LOAD_SYMBOL(_lantern_int64_t);
   LOAD_SYMBOL(_lantern_bool);
-  LOAD_SYMBOL(_lantern_Dimname);
-  LOAD_SYMBOL(_lantern_DimnameList);
-  LOAD_SYMBOL(_lantern_DimnameList_push_back);
-  LOAD_SYMBOL(_lantern_Dimname_to_string);
-  LOAD_SYMBOL(_lantern_DimnameList_size);
-  LOAD_SYMBOL(_lantern_DimnameList_at);
   LOAD_SYMBOL(_lantern_Scalar_nullopt);
   LOAD_SYMBOL(_lantern_Tensor_delete);
   LOAD_SYMBOL(_lantern_bool_delete);
@@ -10732,8 +10490,6 @@ static bool lanternInitManualSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_TensorOptions_print);
   LOAD_SYMBOL(_lantern_TensorOptions_address);
   LOAD_SYMBOL(_lantern_Generator_delete);
-  LOAD_SYMBOL(_lantern_Dimname_delete);
-  LOAD_SYMBOL(_lantern_DimnameList_delete);
   LOAD_SYMBOL(_lantern_MemoryFormat_delete);
   LOAD_SYMBOL(_lantern_Reduction_Sum);
   LOAD_SYMBOL(_lantern_Reduction_None);
@@ -10843,8 +10599,6 @@ static bool lanternInitManualSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_IValue_delete);
   LOAD_SYMBOL(_lantern_vector_string_delete);
   LOAD_SYMBOL(_lantern_Tensor_data_ptr_int64_t);
-  LOAD_SYMBOL(_lantern_Tensor_has_names);
-  LOAD_SYMBOL(_lantern_Tensor_names);
   LOAD_SYMBOL(_lantern_string_new);
   LOAD_SYMBOL(_lantern_string_view_new);
   LOAD_SYMBOL(_lantern_string_delete);
@@ -11164,12 +10918,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern__unpack_dual_tensor_intt)
   LOAD_SYMBOL(_lantern__new_zeros_with_same_feature_meta_tensor_tensor_intt)
   LOAD_SYMBOL(_lantern__has_same_storage_numel_tensor_tensor)
-  LOAD_SYMBOL(_lantern_Tensor_rename__tensor_dimnamelist)
-  LOAD_SYMBOL(_lantern_Tensor_rename_tensor_dimnamelist)
-  LOAD_SYMBOL(_lantern_Tensor_align_to_tensor_dimnamelist)
-  LOAD_SYMBOL(_lantern_Tensor_align_to_tensor_dimnamelist_intt)
-  LOAD_SYMBOL(_lantern_Tensor_align_as_tensor_tensor)
-  LOAD_SYMBOL(_lantern_align_tensors_tensorlist)
   LOAD_SYMBOL(_lantern__assert_async_tensor)
   LOAD_SYMBOL(_lantern__assert_async_tensor_cstringview)
   LOAD_SYMBOL(_lantern__assert_scalar_scalar_cstringview)
@@ -11182,7 +10930,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern__functional_sym_constrain_range_scalar_intt_intt_tensor)
   LOAD_SYMBOL(_lantern__functional_sym_constrain_range_for_size_scalar_intt_intt_tensor)
   LOAD_SYMBOL(_lantern__make_dep_token_tensoroptions_memoryformat)
-  LOAD_SYMBOL(_lantern_Tensor_refine_names_tensor_dimnamelist)
   LOAD_SYMBOL(_lantern__use_cudnn_ctc_loss_tensor_tensor_intarrayref_intarrayref_intt)
   LOAD_SYMBOL(_lantern__use_cudnn_ctc_loss_tensor_tensor_tensor_tensor_intt)
   LOAD_SYMBOL(_lantern__cudnn_ctc_loss_tensor_tensor_intarrayref_intarrayref_intt_bool_bool)
@@ -11297,9 +11044,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_Tensor_all_tensor_intarrayref_bool)
   LOAD_SYMBOL(_lantern_all_out_tensor_tensor_intt_bool)
   LOAD_SYMBOL(_lantern_all_out_tensor_tensor_intarrayref_bool)
-  LOAD_SYMBOL(_lantern_all_tensor_dimname_bool)
-  LOAD_SYMBOL(_lantern_Tensor_all_tensor_dimname_bool)
-  LOAD_SYMBOL(_lantern_all_out_tensor_tensor_dimname_bool)
   LOAD_SYMBOL(_lantern_allclose_tensor_tensor_double_double_bool)
   LOAD_SYMBOL(_lantern_Tensor_allclose_tensor_tensor_double_double_bool)
   LOAD_SYMBOL(_lantern_any_tensor_intt_bool)
@@ -11308,9 +11052,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_Tensor_any_tensor_intarrayref_bool)
   LOAD_SYMBOL(_lantern_any_out_tensor_tensor_intt_bool)
   LOAD_SYMBOL(_lantern_any_out_tensor_tensor_intarrayref_bool)
-  LOAD_SYMBOL(_lantern_any_tensor_dimname_bool)
-  LOAD_SYMBOL(_lantern_Tensor_any_tensor_dimname_bool)
-  LOAD_SYMBOL(_lantern_any_out_tensor_tensor_dimname_bool)
   LOAD_SYMBOL(_lantern_arange_scalar_tensoroptions)
   LOAD_SYMBOL(_lantern_arange_scalar_scalar_tensoroptions)
   LOAD_SYMBOL(_lantern_arange_scalar_scalar_scalar_tensoroptions)
@@ -11453,16 +11194,10 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern__sparse_broadcast_to_tensor_intarrayref)
   LOAD_SYMBOL(_lantern_cat_constitensorlistref_intt)
   LOAD_SYMBOL(_lantern_cat_out_tensor_constitensorlistref_intt)
-  LOAD_SYMBOL(_lantern_cat_tensorlist_dimname)
-  LOAD_SYMBOL(_lantern_cat_out_tensor_tensorlist_dimname)
   LOAD_SYMBOL(_lantern_concat_tensorlist_intt)
   LOAD_SYMBOL(_lantern_concat_out_tensor_tensorlist_intt)
-  LOAD_SYMBOL(_lantern_concat_tensorlist_dimname)
-  LOAD_SYMBOL(_lantern_concat_out_tensor_tensorlist_dimname)
   LOAD_SYMBOL(_lantern_concatenate_tensorlist_intt)
   LOAD_SYMBOL(_lantern_concatenate_out_tensor_tensorlist_intt)
-  LOAD_SYMBOL(_lantern_concatenate_tensorlist_dimname)
-  LOAD_SYMBOL(_lantern_concatenate_out_tensor_tensorlist_dimname)
   LOAD_SYMBOL(_lantern_block_diag_tensorlist)
   LOAD_SYMBOL(_lantern_ceil_tensor)
   LOAD_SYMBOL(_lantern_Tensor_ceil_tensor)
@@ -11573,6 +11308,7 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_cudnn_affine_grid_generator_tensor_intt_intt_intt_intt)
   LOAD_SYMBOL(_lantern_cudnn_affine_grid_generator_backward_tensor_intt_intt_intt_intt)
   LOAD_SYMBOL(_lantern_cudnn_batch_norm_tensor_tensor_tensor_tensor_tensor_bool_double_double)
+  LOAD_SYMBOL(_lantern_cudnn_batch_norm_out_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_bool_double_double)
   LOAD_SYMBOL(_lantern_cudnn_batch_norm_backward_tensor_tensor_tensor_tensor_tensor_tensor_tensor_double_tensor)
   LOAD_SYMBOL(_lantern_cudnn_convolution_tensor_tensor_intarrayref_intarrayref_intarrayref_intt_bool_bool_bool)
   LOAD_SYMBOL(_lantern_cudnn_convolution_out_tensor_tensor_tensor_intarrayref_intarrayref_intarrayref_intt_bool_bool_bool)
@@ -11586,35 +11322,21 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_cummax_tensor_intt)
   LOAD_SYMBOL(_lantern_Tensor_cummax_tensor_intt)
   LOAD_SYMBOL(_lantern_cummax_out_tensor_tensor_tensor_intt)
-  LOAD_SYMBOL(_lantern_cummax_tensor_dimname)
-  LOAD_SYMBOL(_lantern_Tensor_cummax_tensor_dimname)
-  LOAD_SYMBOL(_lantern_cummax_out_tensor_tensor_tensor_dimname)
   LOAD_SYMBOL(_lantern__cummax_helper_tensor_tensor_tensor_intt)
   LOAD_SYMBOL(_lantern_cummin_tensor_intt)
   LOAD_SYMBOL(_lantern_Tensor_cummin_tensor_intt)
   LOAD_SYMBOL(_lantern_cummin_out_tensor_tensor_tensor_intt)
-  LOAD_SYMBOL(_lantern_cummin_tensor_dimname)
-  LOAD_SYMBOL(_lantern_Tensor_cummin_tensor_dimname)
-  LOAD_SYMBOL(_lantern_cummin_out_tensor_tensor_tensor_dimname)
   LOAD_SYMBOL(_lantern__cummin_helper_tensor_tensor_tensor_intt)
   LOAD_SYMBOL(_lantern_cummaxmin_backward_tensor_tensor_tensor_intt)
   LOAD_SYMBOL(_lantern_cumprod_tensor_intt_scalartype)
   LOAD_SYMBOL(_lantern_Tensor_cumprod_tensor_intt_scalartype)
   LOAD_SYMBOL(_lantern_Tensor_cumprod__tensor_intt_scalartype)
   LOAD_SYMBOL(_lantern_cumprod_out_tensor_tensor_intt_scalartype)
-  LOAD_SYMBOL(_lantern_cumprod_tensor_dimname_scalartype)
-  LOAD_SYMBOL(_lantern_Tensor_cumprod_tensor_dimname_scalartype)
-  LOAD_SYMBOL(_lantern_Tensor_cumprod__tensor_dimname_scalartype)
-  LOAD_SYMBOL(_lantern_cumprod_out_tensor_tensor_dimname_scalartype)
   LOAD_SYMBOL(_lantern_cumprod_backward_tensor_tensor_intt_tensor)
   LOAD_SYMBOL(_lantern_cumsum_tensor_intt_scalartype)
   LOAD_SYMBOL(_lantern_Tensor_cumsum_tensor_intt_scalartype)
   LOAD_SYMBOL(_lantern_Tensor_cumsum__tensor_intt_scalartype)
   LOAD_SYMBOL(_lantern_cumsum_out_tensor_tensor_intt_scalartype)
-  LOAD_SYMBOL(_lantern_cumsum_tensor_dimname_scalartype)
-  LOAD_SYMBOL(_lantern_Tensor_cumsum_tensor_dimname_scalartype)
-  LOAD_SYMBOL(_lantern_Tensor_cumsum__tensor_dimname_scalartype)
-  LOAD_SYMBOL(_lantern_cumsum_out_tensor_tensor_dimname_scalartype)
   LOAD_SYMBOL(_lantern_cumulative_trapezoid_tensor_tensor_intt)
   LOAD_SYMBOL(_lantern_cumulative_trapezoid_tensor_scalar_intt)
   LOAD_SYMBOL(_lantern_ctc_loss_tensor_tensor_intarrayref_intarrayref_intt_intt_bool)
@@ -11630,8 +11352,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_diagonal_tensor_intt_intt_intt)
   LOAD_SYMBOL(_lantern_Tensor_diagonal_tensor_intt_intt_intt)
   LOAD_SYMBOL(_lantern_linalg_diagonal_tensor_intt_intt_intt)
-  LOAD_SYMBOL(_lantern_diagonal_tensor_dimname_dimname_dimname_intt)
-  LOAD_SYMBOL(_lantern_Tensor_diagonal_tensor_dimname_dimname_dimname_intt)
   LOAD_SYMBOL(_lantern_diagonal_backward_tensor_intarrayref_intt_intt_intt)
   LOAD_SYMBOL(_lantern_Tensor_fill_diagonal__tensor_scalar_bool)
   LOAD_SYMBOL(_lantern_diff_tensor_intt_intt_tensor_tensor)
@@ -11702,7 +11422,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern__embedding_bag_sparse_backward_tensor_tensor_tensor_tensor_tensor_intt_bool_intt_tensor_intt)
   LOAD_SYMBOL(_lantern__embedding_bag_dense_backward_tensor_tensor_tensor_tensor_tensor_intt_bool_intt_tensor_intt)
   LOAD_SYMBOL(_lantern__embedding_bag_per_sample_weights_backward_tensor_tensor_tensor_tensor_tensor_intt_intt)
-  LOAD_SYMBOL(_lantern_empty_intarrayref_dimnamelist_tensoroptions_memoryformat)
   LOAD_SYMBOL(_lantern_empty_intarrayref_tensoroptions_memoryformat)
   LOAD_SYMBOL(_lantern_empty_permuted_intarrayref_intarrayref_tensoroptions)
   LOAD_SYMBOL(_lantern_Tensor_new_empty_tensor_intarrayref_tensoroptions)
@@ -11751,16 +11470,8 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_eye_out_tensor_intt_intt)
   LOAD_SYMBOL(_lantern_flatten_tensor_intt_intt)
   LOAD_SYMBOL(_lantern_Tensor_flatten_tensor_intt_intt)
-  LOAD_SYMBOL(_lantern_flatten_tensor_intt_intt_dimname)
-  LOAD_SYMBOL(_lantern_Tensor_flatten_tensor_intt_intt_dimname)
-  LOAD_SYMBOL(_lantern_flatten_tensor_dimname_dimname_dimname)
-  LOAD_SYMBOL(_lantern_Tensor_flatten_tensor_dimname_dimname_dimname)
-  LOAD_SYMBOL(_lantern_flatten_tensor_dimnamelist_dimname)
-  LOAD_SYMBOL(_lantern_Tensor_flatten_tensor_dimnamelist_dimname)
   LOAD_SYMBOL(_lantern_unflatten_tensor_intt_intarrayref)
   LOAD_SYMBOL(_lantern_Tensor_unflatten_tensor_intt_intarrayref)
-  LOAD_SYMBOL(_lantern_unflatten_tensor_dimname_intarrayref_dimnamelist)
-  LOAD_SYMBOL(_lantern_Tensor_unflatten_tensor_dimname_intarrayref_dimnamelist)
   LOAD_SYMBOL(_lantern_fill_tensor_scalar)
   LOAD_SYMBOL(_lantern_fill_tensor_tensor)
   LOAD_SYMBOL(_lantern_fill__tensor_scalar)
@@ -11784,7 +11495,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_frac__tensor)
   LOAD_SYMBOL(_lantern_Tensor_frac__tensor)
   LOAD_SYMBOL(_lantern_frac_out_tensor_tensor)
-  LOAD_SYMBOL(_lantern_full_intarrayref_scalar_dimnamelist_tensoroptions)
   LOAD_SYMBOL(_lantern_full_intarrayref_scalar_tensoroptions)
   LOAD_SYMBOL(_lantern_full_out_tensor_intarrayref_scalar)
   LOAD_SYMBOL(_lantern_full_like_tensor_scalar_tensoroptions_memoryformat)
@@ -11840,9 +11550,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_Tensor_index_copy__tensor_intt_tensor_tensor)
   LOAD_SYMBOL(_lantern_index_copy_tensor_intt_tensor_tensor)
   LOAD_SYMBOL(_lantern_Tensor_index_copy_tensor_intt_tensor_tensor)
-  LOAD_SYMBOL(_lantern_Tensor_index_copy__tensor_dimname_tensor_tensor)
-  LOAD_SYMBOL(_lantern_index_copy_tensor_dimname_tensor_tensor)
-  LOAD_SYMBOL(_lantern_Tensor_index_copy_tensor_dimname_tensor_tensor)
   LOAD_SYMBOL(_lantern_index_put__tensor_constcliststdoptionaltensor_tensor_bool)
   LOAD_SYMBOL(_lantern_Tensor_index_put__tensor_constcliststdoptionaltensor_tensor_bool)
   LOAD_SYMBOL(_lantern_index_put_tensor_constcliststdoptionaltensor_tensor_bool)
@@ -11882,6 +11589,12 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_Tensor_is_signed_tensor)
   LOAD_SYMBOL(_lantern_is_inference_tensor)
   LOAD_SYMBOL(_lantern_Tensor_is_inference_tensor)
+  LOAD_SYMBOL(_lantern_Tensor_numel_tensor)
+  LOAD_SYMBOL(_lantern_Tensor_dim_tensor)
+  LOAD_SYMBOL(_lantern_Tensor_get_device_tensor)
+  LOAD_SYMBOL(_lantern_Tensor_storage_offset_tensor)
+  LOAD_SYMBOL(_lantern_Tensor_is_contiguous_tensor)
+  LOAD_SYMBOL(_lantern_Tensor_is_contiguous_tensor_memoryformat)
   LOAD_SYMBOL(_lantern_kl_div_tensor_tensor_intt_bool)
   LOAD_SYMBOL(_lantern_kron_tensor_tensor)
   LOAD_SYMBOL(_lantern_Tensor_kron_tensor_tensor)
@@ -11889,14 +11602,12 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_kthvalue_tensor_intt_intt_bool)
   LOAD_SYMBOL(_lantern_Tensor_kthvalue_tensor_intt_intt_bool)
   LOAD_SYMBOL(_lantern_kthvalue_out_tensor_tensor_tensor_intt_intt_bool)
-  LOAD_SYMBOL(_lantern_kthvalue_tensor_intt_dimname_bool)
-  LOAD_SYMBOL(_lantern_Tensor_kthvalue_tensor_intt_dimname_bool)
-  LOAD_SYMBOL(_lantern_kthvalue_out_tensor_tensor_tensor_intt_dimname_bool)
   LOAD_SYMBOL(_lantern_layer_norm_tensor_intarrayref_tensor_tensor_double_bool)
   LOAD_SYMBOL(_lantern_native_layer_norm_tensor_intarrayref_tensor_tensor_double)
   LOAD_SYMBOL(_lantern_native_layer_norm_backward_tensor_tensor_intarrayref_tensor_tensor_tensor_tensor_stdarraybool)
   LOAD_SYMBOL(_lantern_rms_norm_tensor_intarrayref_tensor_double)
-  LOAD_SYMBOL(_lantern__fused_rms_norm_tensor_intt_tensor_double)
+  LOAD_SYMBOL(_lantern__fused_rms_norm_tensor_intarrayref_tensor_double)
+  LOAD_SYMBOL(_lantern__fused_rms_norm_backward_tensor_tensor_intarrayref_tensor_tensor_stdarraybool)
   LOAD_SYMBOL(_lantern_nan_to_num_tensor_double_double_double)
   LOAD_SYMBOL(_lantern_Tensor_nan_to_num_tensor_double_double_double)
   LOAD_SYMBOL(_lantern_nan_to_num__tensor_double_double_double)
@@ -11926,7 +11637,9 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern__wrapped_linear_prepack_tensor_tensor_tensor_tensor)
   LOAD_SYMBOL(_lantern__wrapped_quantized_linear_prepacked_tensor_tensor_tensor_tensor_tensor_tensor_intt)
   LOAD_SYMBOL(_lantern_fbgemm_linear_fp16_weight_fp32_activation_tensor_tensor_tensor)
+  LOAD_SYMBOL(_lantern_fbgemm_linear_fp16_weight_fp32_activation_tensor_tensor_tensor_tensor)
   LOAD_SYMBOL(_lantern_fbgemm_linear_fp16_weight_tensor_tensor_tensor)
+  LOAD_SYMBOL(_lantern_fbgemm_linear_fp16_weight_tensor_tensor_tensor_tensor)
   LOAD_SYMBOL(_lantern_fbgemm_pack_quantized_matrix_tensor)
   LOAD_SYMBOL(_lantern_fbgemm_pack_quantized_matrix_tensor_intt_intt)
   LOAD_SYMBOL(_lantern_ldexp_tensor_tensor)
@@ -11991,8 +11704,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_log_softmax_tensor_intt_scalartype)
   LOAD_SYMBOL(_lantern_Tensor_log_softmax_tensor_intt_scalartype)
   LOAD_SYMBOL(_lantern_log_softmax_out_tensor_tensor_intt_scalartype)
-  LOAD_SYMBOL(_lantern_log_softmax_tensor_dimname_scalartype)
-  LOAD_SYMBOL(_lantern_Tensor_log_softmax_tensor_dimname_scalartype)
   LOAD_SYMBOL(_lantern__log_softmax_tensor_intt_bool)
   LOAD_SYMBOL(_lantern__log_softmax_out_tensor_tensor_intt_bool)
   LOAD_SYMBOL(_lantern__log_softmax_backward_data_tensor_tensor_intt_scalartype)
@@ -12002,15 +11713,9 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_logcumsumexp_tensor_intt)
   LOAD_SYMBOL(_lantern_Tensor_logcumsumexp_tensor_intt)
   LOAD_SYMBOL(_lantern_logcumsumexp_out_tensor_tensor_intt)
-  LOAD_SYMBOL(_lantern_logcumsumexp_tensor_dimname)
-  LOAD_SYMBOL(_lantern_Tensor_logcumsumexp_tensor_dimname)
-  LOAD_SYMBOL(_lantern_logcumsumexp_out_tensor_tensor_dimname)
   LOAD_SYMBOL(_lantern_logsumexp_tensor_intarrayref_bool)
   LOAD_SYMBOL(_lantern_Tensor_logsumexp_tensor_intarrayref_bool)
   LOAD_SYMBOL(_lantern_logsumexp_out_tensor_tensor_intarrayref_bool)
-  LOAD_SYMBOL(_lantern_logsumexp_tensor_dimnamelist_bool)
-  LOAD_SYMBOL(_lantern_Tensor_logsumexp_tensor_dimnamelist_bool)
-  LOAD_SYMBOL(_lantern_logsumexp_out_tensor_tensor_dimnamelist_bool)
   LOAD_SYMBOL(_lantern_margin_ranking_loss_tensor_tensor_tensor_double_intt)
   LOAD_SYMBOL(_lantern_matmul_tensor_tensor)
   LOAD_SYMBOL(_lantern_Tensor_matmul_tensor_tensor)
@@ -12032,9 +11737,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_max_tensor_intt_bool)
   LOAD_SYMBOL(_lantern_Tensor_max_tensor_intt_bool)
   LOAD_SYMBOL(_lantern_max_out_tensor_tensor_tensor_intt_bool)
-  LOAD_SYMBOL(_lantern_max_tensor_dimname_bool)
-  LOAD_SYMBOL(_lantern_Tensor_max_tensor_dimname_bool)
-  LOAD_SYMBOL(_lantern_max_out_tensor_tensor_tensor_dimname_bool)
   LOAD_SYMBOL(_lantern_value_selecting_reduction_backward_tensor_intt_tensor_intarrayref_bool)
   LOAD_SYMBOL(_lantern_amax_tensor_intarrayref_bool)
   LOAD_SYMBOL(_lantern_Tensor_amax_tensor_intarrayref_bool)
@@ -12057,9 +11759,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_mean_tensor_intarrayref_bool_scalartype)
   LOAD_SYMBOL(_lantern_Tensor_mean_tensor_intarrayref_bool_scalartype)
   LOAD_SYMBOL(_lantern_mean_out_tensor_tensor_intarrayref_bool_scalartype)
-  LOAD_SYMBOL(_lantern_mean_tensor_dimnamelist_bool_scalartype)
-  LOAD_SYMBOL(_lantern_Tensor_mean_tensor_dimnamelist_bool_scalartype)
-  LOAD_SYMBOL(_lantern_mean_out_tensor_tensor_dimnamelist_bool_scalartype)
   LOAD_SYMBOL(_lantern_nanmean_tensor_intarrayref_bool_scalartype)
   LOAD_SYMBOL(_lantern_Tensor_nanmean_tensor_intarrayref_bool_scalartype)
   LOAD_SYMBOL(_lantern_nanmean_out_tensor_tensor_intarrayref_bool_scalartype)
@@ -12068,23 +11767,14 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_median_tensor_intt_bool)
   LOAD_SYMBOL(_lantern_Tensor_median_tensor_intt_bool)
   LOAD_SYMBOL(_lantern_median_out_tensor_tensor_tensor_intt_bool)
-  LOAD_SYMBOL(_lantern_median_tensor_dimname_bool)
-  LOAD_SYMBOL(_lantern_Tensor_median_tensor_dimname_bool)
-  LOAD_SYMBOL(_lantern_median_out_tensor_tensor_tensor_dimname_bool)
   LOAD_SYMBOL(_lantern_nanmedian_tensor)
   LOAD_SYMBOL(_lantern_Tensor_nanmedian_tensor)
   LOAD_SYMBOL(_lantern_nanmedian_tensor_intt_bool)
   LOAD_SYMBOL(_lantern_Tensor_nanmedian_tensor_intt_bool)
   LOAD_SYMBOL(_lantern_nanmedian_out_tensor_tensor_tensor_intt_bool)
-  LOAD_SYMBOL(_lantern_nanmedian_tensor_dimname_bool)
-  LOAD_SYMBOL(_lantern_Tensor_nanmedian_tensor_dimname_bool)
-  LOAD_SYMBOL(_lantern_nanmedian_out_tensor_tensor_tensor_dimname_bool)
   LOAD_SYMBOL(_lantern_min_tensor_intt_bool)
   LOAD_SYMBOL(_lantern_Tensor_min_tensor_intt_bool)
   LOAD_SYMBOL(_lantern_min_out_tensor_tensor_tensor_intt_bool)
-  LOAD_SYMBOL(_lantern_min_tensor_dimname_bool)
-  LOAD_SYMBOL(_lantern_Tensor_min_tensor_dimname_bool)
-  LOAD_SYMBOL(_lantern_min_out_tensor_tensor_tensor_dimname_bool)
   LOAD_SYMBOL(_lantern_amin_tensor_intarrayref_bool)
   LOAD_SYMBOL(_lantern_Tensor_amin_tensor_intarrayref_bool)
   LOAD_SYMBOL(_lantern_amin_out_tensor_tensor_intarrayref_bool)
@@ -12102,6 +11792,10 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_miopen_convolution_add_relu_tensor_tensor_tensor_scalar_tensor_intarrayref_intarrayref_intarrayref_intt)
   LOAD_SYMBOL(_lantern_miopen_rnn_tensor_tensorlist_intt_tensor_tensor_intt_intt_intt_bool_double_bool_bool_intarrayref_tensor)
   LOAD_SYMBOL(_lantern_miopen_rnn_backward_tensor_tensorlist_intt_tensor_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_intt_bool_double_bool_bool_intarrayref_tensor_tensor_stdarraybool)
+  LOAD_SYMBOL(_lantern__use_miopen_ctc_loss_tensor_tensor_intarrayref_intarrayref_intt)
+  LOAD_SYMBOL(_lantern__use_miopen_ctc_loss_tensor_tensor_tensor_tensor_intt)
+  LOAD_SYMBOL(_lantern_miopen_ctc_loss_tensor_tensor_intarrayref_intarrayref_intt_bool_bool)
+  LOAD_SYMBOL(_lantern_miopen_ctc_loss_tensor_tensor_tensor_tensor_intt_bool_bool)
   LOAD_SYMBOL(_lantern_mm_tensor_tensor)
   LOAD_SYMBOL(_lantern_Tensor_mm_tensor_tensor)
   LOAD_SYMBOL(_lantern_mm_out_tensor_tensor_tensor)
@@ -12123,9 +11817,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_mode_tensor_intt_bool)
   LOAD_SYMBOL(_lantern_Tensor_mode_tensor_intt_bool)
   LOAD_SYMBOL(_lantern_mode_out_tensor_tensor_tensor_intt_bool)
-  LOAD_SYMBOL(_lantern_mode_tensor_dimname_bool)
-  LOAD_SYMBOL(_lantern_Tensor_mode_tensor_dimname_bool)
-  LOAD_SYMBOL(_lantern_mode_out_tensor_tensor_tensor_dimname_bool)
   LOAD_SYMBOL(_lantern_mul_tensor_tensor)
   LOAD_SYMBOL(_lantern_Tensor_mul_tensor_tensor)
   LOAD_SYMBOL(_lantern_Tensor_mul__tensor_tensor)
@@ -12173,7 +11864,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_is_vulkan_available)
   LOAD_SYMBOL(_lantern__nnpack_available)
   LOAD_SYMBOL(_lantern__nnpack_spatial_convolution_tensor_tensor_tensor_intarrayref_intarrayref)
-  LOAD_SYMBOL(_lantern_ones_intarrayref_dimnamelist_tensoroptions)
   LOAD_SYMBOL(_lantern_ones_intarrayref_tensoroptions)
   LOAD_SYMBOL(_lantern_ones_out_tensor_intarrayref)
   LOAD_SYMBOL(_lantern_ones_like_tensor_tensoroptions_memoryformat)
@@ -12223,13 +11913,12 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_Tensor_deg2rad__tensor)
   LOAD_SYMBOL(_lantern_deg2rad_out_tensor_tensor)
   LOAD_SYMBOL(_lantern_scalar_tensor_scalar_tensoroptions)
-  LOAD_SYMBOL(_lantern_rand_intarrayref_dimnamelist_tensoroptions)
-  LOAD_SYMBOL(_lantern_rand_intarrayref_generator_dimnamelist_tensoroptions)
   LOAD_SYMBOL(_lantern_rand_intarrayref_tensoroptions)
   LOAD_SYMBOL(_lantern_rand_intarrayref_generator_tensoroptions)
   LOAD_SYMBOL(_lantern_rand_out_tensor_intarrayref)
   LOAD_SYMBOL(_lantern_rand_out_tensor_intarrayref_generator)
   LOAD_SYMBOL(_lantern_rand_like_tensor_tensoroptions_memoryformat)
+  LOAD_SYMBOL(_lantern_rand_like_tensor_generator_tensoroptions_memoryformat)
   LOAD_SYMBOL(_lantern_randint_intt_intarrayref_tensoroptions)
   LOAD_SYMBOL(_lantern_randint_intt_intarrayref_generator_tensoroptions)
   LOAD_SYMBOL(_lantern_randint_intt_intt_intarrayref_tensoroptions)
@@ -12239,15 +11928,17 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_randint_out_tensor_intt_intt_intarrayref)
   LOAD_SYMBOL(_lantern_randint_out_tensor_intt_intt_intarrayref_generator)
   LOAD_SYMBOL(_lantern_randint_like_tensor_intt_tensoroptions_memoryformat)
+  LOAD_SYMBOL(_lantern_randint_like_tensor_intt_generator_tensoroptions_memoryformat)
   LOAD_SYMBOL(_lantern_randint_like_tensor_tensor_tensoroptions_memoryformat)
+  LOAD_SYMBOL(_lantern_randint_like_tensor_tensor_generator_tensoroptions_memoryformat)
   LOAD_SYMBOL(_lantern_randint_like_tensor_intt_intt_tensoroptions_memoryformat)
+  LOAD_SYMBOL(_lantern_randint_like_tensor_intt_intt_generator_tensoroptions_memoryformat)
   LOAD_SYMBOL(_lantern_randn_intarrayref_tensoroptions)
   LOAD_SYMBOL(_lantern_randn_intarrayref_generator_tensoroptions)
-  LOAD_SYMBOL(_lantern_randn_intarrayref_dimnamelist_tensoroptions)
-  LOAD_SYMBOL(_lantern_randn_intarrayref_generator_dimnamelist_tensoroptions)
   LOAD_SYMBOL(_lantern_randn_out_tensor_intarrayref)
   LOAD_SYMBOL(_lantern_randn_out_tensor_intarrayref_generator)
   LOAD_SYMBOL(_lantern_randn_like_tensor_tensoroptions_memoryformat)
+  LOAD_SYMBOL(_lantern_randn_like_tensor_generator_tensoroptions_memoryformat)
   LOAD_SYMBOL(_lantern_randperm_intt_tensoroptions)
   LOAD_SYMBOL(_lantern_randperm_intt_generator_tensoroptions)
   LOAD_SYMBOL(_lantern_randperm_out_tensor_intt)
@@ -12325,8 +12016,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_rsqrt__tensor)
   LOAD_SYMBOL(_lantern_Tensor_rsqrt__tensor)
   LOAD_SYMBOL(_lantern_rsqrt_out_tensor_tensor)
-  LOAD_SYMBOL(_lantern_select_tensor_dimname_intt)
-  LOAD_SYMBOL(_lantern_Tensor_select_tensor_dimname_intt)
   LOAD_SYMBOL(_lantern_select_tensor_intt_intt)
   LOAD_SYMBOL(_lantern_Tensor_select_tensor_intt_intt)
   LOAD_SYMBOL(_lantern_select_backward_tensor_intarrayref_intt_intt)
@@ -12374,8 +12063,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_detach__tensor)
   LOAD_SYMBOL(_lantern_Tensor_detach__tensor)
   LOAD_SYMBOL(_lantern_size_tensor_intt)
-  LOAD_SYMBOL(_lantern_size_tensor_dimname)
-  LOAD_SYMBOL(_lantern_Tensor_size_tensor_dimname)
   LOAD_SYMBOL(_lantern_slice_tensor_intt_intt_intt_intt)
   LOAD_SYMBOL(_lantern_Tensor_slice_tensor_intt_intt_intt_intt)
   LOAD_SYMBOL(_lantern_slice_backward_tensor_intarrayref_intt_intt_intt_intt)
@@ -12394,8 +12081,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_softmax_tensor_intt_scalartype)
   LOAD_SYMBOL(_lantern_Tensor_softmax_tensor_intt_scalartype)
   LOAD_SYMBOL(_lantern_softmax_out_tensor_tensor_intt_scalartype)
-  LOAD_SYMBOL(_lantern_softmax_tensor_dimname_scalartype)
-  LOAD_SYMBOL(_lantern_Tensor_softmax_tensor_dimname_scalartype)
   LOAD_SYMBOL(_lantern__softmax_tensor_intt_bool)
   LOAD_SYMBOL(_lantern__softmax_out_tensor_tensor_intt_bool)
   LOAD_SYMBOL(_lantern__softmax_backward_data_tensor_tensor_intt_scalartype)
@@ -12426,14 +12111,11 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_Tensor_squeeze_tensor)
   LOAD_SYMBOL(_lantern_squeeze_tensor_intt)
   LOAD_SYMBOL(_lantern_Tensor_squeeze_tensor_intt)
-  LOAD_SYMBOL(_lantern_squeeze_tensor_dimname)
-  LOAD_SYMBOL(_lantern_Tensor_squeeze_tensor_dimname)
   LOAD_SYMBOL(_lantern_squeeze_tensor_intarrayref)
   LOAD_SYMBOL(_lantern_Tensor_squeeze_tensor_intarrayref)
   LOAD_SYMBOL(_lantern_Tensor_squeeze__tensor)
   LOAD_SYMBOL(_lantern_Tensor_squeeze__tensor_intt)
   LOAD_SYMBOL(_lantern_Tensor_squeeze__tensor_intarrayref)
-  LOAD_SYMBOL(_lantern_Tensor_squeeze__tensor_dimname)
   LOAD_SYMBOL(_lantern_sspaddmm_tensor_tensor_tensor_scalar_scalar)
   LOAD_SYMBOL(_lantern_Tensor_sspaddmm_tensor_tensor_tensor_scalar_scalar)
   LOAD_SYMBOL(_lantern_sspaddmm_out_tensor_tensor_tensor_tensor_scalar_scalar)
@@ -12457,20 +12139,18 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_Tensor_istft_tensor_intt_intt_intt_tensor_bool_bool_bool_intt_bool)
   LOAD_SYMBOL(_lantern_stride_tensor_intt)
   LOAD_SYMBOL(_lantern_Tensor_stride_tensor_intt)
-  LOAD_SYMBOL(_lantern_stride_tensor_dimname)
-  LOAD_SYMBOL(_lantern_Tensor_stride_tensor_dimname)
   LOAD_SYMBOL(_lantern_sum_tensor_scalartype)
   LOAD_SYMBOL(_lantern_Tensor_sum_tensor_scalartype)
   LOAD_SYMBOL(_lantern_sum_tensor_intarrayref_bool_scalartype)
   LOAD_SYMBOL(_lantern_Tensor_sum_tensor_intarrayref_bool_scalartype)
-  LOAD_SYMBOL(_lantern_sum_tensor_dimnamelist_bool_scalartype)
-  LOAD_SYMBOL(_lantern_Tensor_sum_tensor_dimnamelist_bool_scalartype)
   LOAD_SYMBOL(_lantern_sum_out_tensor_tensor_intarrayref_bool_scalartype)
-  LOAD_SYMBOL(_lantern_sum_out_tensor_tensor_dimnamelist_bool_scalartype)
   LOAD_SYMBOL(_lantern__nested_sum_backward_tensor_tensor_intarrayref_bool)
   LOAD_SYMBOL(_lantern_nansum_tensor_intarrayref_bool_scalartype)
   LOAD_SYMBOL(_lantern_Tensor_nansum_tensor_intarrayref_bool_scalartype)
   LOAD_SYMBOL(_lantern_nansum_out_tensor_tensor_intarrayref_bool_scalartype)
+  LOAD_SYMBOL(_lantern_hash_tensor_tensor_intarrayref_bool_intt)
+  LOAD_SYMBOL(_lantern_Tensor_hash_tensor_tensor_intarrayref_bool_intt)
+  LOAD_SYMBOL(_lantern_hash_tensor_out_tensor_tensor_intarrayref_bool_intt)
   LOAD_SYMBOL(_lantern_Tensor_sum_to_size_tensor_intarrayref)
   LOAD_SYMBOL(_lantern_sqrt_tensor)
   LOAD_SYMBOL(_lantern_Tensor_sqrt_tensor)
@@ -12491,24 +12171,13 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_std_mean_tensor_bool)
   LOAD_SYMBOL(_lantern_std_mean_tensor_intarrayref_bool_bool)
   LOAD_SYMBOL(_lantern_std_mean_tensor_intarrayref_scalar_bool)
-  LOAD_SYMBOL(_lantern_std_mean_tensor_dimnamelist_bool_bool)
-  LOAD_SYMBOL(_lantern_std_mean_tensor_dimnamelist_scalar_bool)
   LOAD_SYMBOL(_lantern_std_out_tensor_tensor_intarrayref_bool_bool)
   LOAD_SYMBOL(_lantern_std_out_tensor_tensor_intarrayref_scalar_bool)
-  LOAD_SYMBOL(_lantern_std_tensor_dimnamelist_bool_bool)
-  LOAD_SYMBOL(_lantern_Tensor_std_tensor_dimnamelist_bool_bool)
-  LOAD_SYMBOL(_lantern_std_out_tensor_tensor_dimnamelist_bool_bool)
-  LOAD_SYMBOL(_lantern_std_tensor_dimnamelist_scalar_bool)
-  LOAD_SYMBOL(_lantern_Tensor_std_tensor_dimnamelist_scalar_bool)
-  LOAD_SYMBOL(_lantern_std_out_tensor_tensor_dimnamelist_scalar_bool)
   LOAD_SYMBOL(_lantern_prod_tensor_scalartype)
   LOAD_SYMBOL(_lantern_Tensor_prod_tensor_scalartype)
   LOAD_SYMBOL(_lantern_prod_tensor_intt_bool_scalartype)
   LOAD_SYMBOL(_lantern_Tensor_prod_tensor_intt_bool_scalartype)
   LOAD_SYMBOL(_lantern_prod_out_tensor_tensor_intt_bool_scalartype)
-  LOAD_SYMBOL(_lantern_prod_tensor_dimname_bool_scalartype)
-  LOAD_SYMBOL(_lantern_Tensor_prod_tensor_dimname_bool_scalartype)
-  LOAD_SYMBOL(_lantern_prod_out_tensor_tensor_dimname_bool_scalartype)
   LOAD_SYMBOL(_lantern_t_tensor)
   LOAD_SYMBOL(_lantern_Tensor_t_tensor)
   LOAD_SYMBOL(_lantern_Tensor_t__tensor)
@@ -12533,8 +12202,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_Tensor_tile_tensor_intarrayref)
   LOAD_SYMBOL(_lantern_transpose_tensor_intt_intt)
   LOAD_SYMBOL(_lantern_Tensor_transpose_tensor_intt_intt)
-  LOAD_SYMBOL(_lantern_transpose_tensor_dimname_dimname)
-  LOAD_SYMBOL(_lantern_Tensor_transpose_tensor_dimname_dimname)
   LOAD_SYMBOL(_lantern__mkldnn_transpose_tensor_intt_intt)
   LOAD_SYMBOL(_lantern_Tensor_transpose__tensor_intt_intt)
   LOAD_SYMBOL(_lantern__mkldnn_transpose__tensor_intt_intt)
@@ -12606,17 +12273,9 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_Tensor_var_tensor_intarrayref_scalar_bool)
   LOAD_SYMBOL(_lantern_var_out_tensor_tensor_intarrayref_bool_bool)
   LOAD_SYMBOL(_lantern_var_out_tensor_tensor_intarrayref_scalar_bool)
-  LOAD_SYMBOL(_lantern_var_tensor_dimnamelist_bool_bool)
-  LOAD_SYMBOL(_lantern_Tensor_var_tensor_dimnamelist_bool_bool)
-  LOAD_SYMBOL(_lantern_var_out_tensor_tensor_dimnamelist_bool_bool)
-  LOAD_SYMBOL(_lantern_var_tensor_dimnamelist_scalar_bool)
-  LOAD_SYMBOL(_lantern_Tensor_var_tensor_dimnamelist_scalar_bool)
-  LOAD_SYMBOL(_lantern_var_out_tensor_tensor_dimnamelist_scalar_bool)
   LOAD_SYMBOL(_lantern_var_mean_tensor_bool)
   LOAD_SYMBOL(_lantern_var_mean_tensor_intarrayref_bool_bool)
   LOAD_SYMBOL(_lantern_var_mean_tensor_intarrayref_scalar_bool)
-  LOAD_SYMBOL(_lantern_var_mean_tensor_dimnamelist_bool_bool)
-  LOAD_SYMBOL(_lantern_var_mean_tensor_dimnamelist_scalar_bool)
   LOAD_SYMBOL(_lantern_Tensor_view_as_tensor_tensor)
   LOAD_SYMBOL(_lantern_where_tensor_tensor_tensor)
   LOAD_SYMBOL(_lantern_Tensor_where_tensor_tensor_tensor)
@@ -12631,13 +12290,21 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern__weight_norm_interface_tensor_tensor_intt)
   LOAD_SYMBOL(_lantern__weight_norm_interface_backward_tensor_tensor_tensor_tensor_intt)
   LOAD_SYMBOL(_lantern__weight_norm_differentiable_backward_tensor_tensor_tensor_tensor_intt)
-  LOAD_SYMBOL(_lantern_zeros_intarrayref_dimnamelist_tensoroptions)
   LOAD_SYMBOL(_lantern__efficientzerotensor_intarrayref_tensoroptions)
   LOAD_SYMBOL(_lantern_zeros_intarrayref_tensoroptions)
   LOAD_SYMBOL(_lantern_zeros_out_tensor_intarrayref)
   LOAD_SYMBOL(_lantern_zeros_like_tensor_tensoroptions_memoryformat)
   LOAD_SYMBOL(_lantern__standard_gamma_grad_tensor_tensor)
   LOAD_SYMBOL(_lantern__standard_gamma_tensor_generator)
+  LOAD_SYMBOL(_lantern__philox_key_split_tensor_intt)
+  LOAD_SYMBOL(_lantern__philox_key_fold_in_tensor_intt)
+  LOAD_SYMBOL(_lantern__philox_key_fold_in_tensor_tensor)
+  LOAD_SYMBOL(_lantern__philox_normal__tensor_tensor_double_double)
+  LOAD_SYMBOL(_lantern_Tensor__philox_normal__tensor_tensor_double_double)
+  LOAD_SYMBOL(_lantern__philox_uniform__tensor_tensor_double_double)
+  LOAD_SYMBOL(_lantern_Tensor__philox_uniform__tensor_tensor_double_double)
+  LOAD_SYMBOL(_lantern__philox_randint__tensor_tensor_intt_intt)
+  LOAD_SYMBOL(_lantern_Tensor__philox_randint__tensor_tensor_intt_intt)
   LOAD_SYMBOL(_lantern__dirichlet_grad_tensor_tensor_tensor)
   LOAD_SYMBOL(_lantern__sample_dirichlet_tensor_generator)
   LOAD_SYMBOL(_lantern_poisson_tensor_generator)
@@ -12656,11 +12323,9 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern__sparse_csr_sum_tensor_intarrayref_bool_scalartype)
   LOAD_SYMBOL(_lantern__sparse_csr_prod_tensor_intarrayref_bool_scalartype)
   LOAD_SYMBOL(_lantern__sparse_softmax_tensor_intt_scalartype)
-  LOAD_SYMBOL(_lantern__sparse_softmax_tensor_dimname_scalartype)
   LOAD_SYMBOL(_lantern__sparse_softmax_tensor_intt_bool)
   LOAD_SYMBOL(_lantern__sparse_softmax_backward_data_tensor_tensor_intt_tensor)
   LOAD_SYMBOL(_lantern__sparse_log_softmax_tensor_intt_scalartype)
-  LOAD_SYMBOL(_lantern__sparse_log_softmax_tensor_dimname_scalartype)
   LOAD_SYMBOL(_lantern__sparse_log_softmax_tensor_intt_bool)
   LOAD_SYMBOL(_lantern__sparse_log_softmax_backward_data_tensor_tensor_intt_tensor)
   LOAD_SYMBOL(_lantern__spdiags_tensor_tensor_intarrayref_layout)
@@ -12674,12 +12339,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_Tensor_norm_tensor_scalar_intarrayref_bool)
   LOAD_SYMBOL(_lantern_norm_out_tensor_tensor_scalar_intarrayref_bool_scalartype)
   LOAD_SYMBOL(_lantern_norm_out_tensor_tensor_scalar_intarrayref_bool)
-  LOAD_SYMBOL(_lantern_norm_tensor_scalar_dimnamelist_bool_scalartype)
-  LOAD_SYMBOL(_lantern_Tensor_norm_tensor_scalar_dimnamelist_bool_scalartype)
-  LOAD_SYMBOL(_lantern_norm_tensor_scalar_dimnamelist_bool)
-  LOAD_SYMBOL(_lantern_Tensor_norm_tensor_scalar_dimnamelist_bool)
-  LOAD_SYMBOL(_lantern_norm_out_tensor_tensor_scalar_dimnamelist_bool_scalartype)
-  LOAD_SYMBOL(_lantern_norm_out_tensor_tensor_scalar_dimnamelist_bool)
   LOAD_SYMBOL(_lantern_frexp_tensor)
   LOAD_SYMBOL(_lantern_Tensor_frexp_tensor)
   LOAD_SYMBOL(_lantern_frexp_out_tensor_tensor_tensor)
@@ -12735,7 +12394,14 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_Tensor__addmm_activation_tensor_tensor_tensor_scalar_scalar_bool)
   LOAD_SYMBOL(_lantern__scaled_mm_tensor_tensor_tensor_tensor_tensor_tensor_scalartype_bool)
   LOAD_SYMBOL(_lantern__scaled_mm_out_tensor_tensor_tensor_tensor_tensor_tensor_tensor_scalartype_bool)
+  LOAD_SYMBOL(_lantern__scaled_mm_v2_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_tensor_scalartype_intarrayref_bool)
+  LOAD_SYMBOL(_lantern__scaled_mm_v2_out_tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_tensor_scalartype_intarrayref_bool)
+  LOAD_SYMBOL(_lantern__scaled_addmm_tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_intarrayref_scalar_scalar_bool)
+  LOAD_SYMBOL(_lantern__scaled_addmm__tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_intarrayref_scalar_scalar_bool)
+  LOAD_SYMBOL(_lantern__scaled_addmm_out_tensor_tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_intarrayref_scalar_scalar_bool)
   LOAD_SYMBOL(_lantern__scaled_grouped_mm_tensor_tensor_tensor_tensor_tensor_tensor_tensor_scalartype_bool)
+  LOAD_SYMBOL(_lantern__scaled_grouped_mm_v2_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_tensor_tensor_scalartype_intarrayref_bool)
+  LOAD_SYMBOL(_lantern__scaled_grouped_mm_v2_out_tensor_tensor_tensor_constitensorlistref_intarrayref_intarrayref_constitensorlistref_intarrayref_intarrayref_tensor_tensor_scalartype_intarrayref_bool)
   LOAD_SYMBOL(_lantern__grouped_mm_tensor_tensor_tensor_tensor_scalartype)
   LOAD_SYMBOL(_lantern__sparse_compressed_tensor_with_dims_intt_intt_intarrayref_intarrayref_scalartype_tensoroptions)
   LOAD_SYMBOL(_lantern_sparse_compressed_tensor_tensor_tensor_tensor_intarrayref_tensoroptions)
@@ -12795,8 +12461,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_copy_sparse_to_sparse__tensor_tensor_bool)
   LOAD_SYMBOL(_lantern_unbind_tensor_intt)
   LOAD_SYMBOL(_lantern_Tensor_unbind_tensor_intt)
-  LOAD_SYMBOL(_lantern_unbind_tensor_dimname)
-  LOAD_SYMBOL(_lantern_Tensor_unbind_tensor_dimname)
   LOAD_SYMBOL(_lantern_Tensor_to_sparse_tensor_intt)
   LOAD_SYMBOL(_lantern_Tensor__to_sparse_tensor_intt)
   LOAD_SYMBOL(_lantern_Tensor_to_sparse_tensor_layout_intarrayref_intt)
@@ -12931,8 +12595,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_Tensor_index_add__tensor_intt_tensor_tensor_scalar)
   LOAD_SYMBOL(_lantern_index_add_tensor_intt_tensor_tensor_scalar)
   LOAD_SYMBOL(_lantern_Tensor_index_add_tensor_intt_tensor_tensor_scalar)
-  LOAD_SYMBOL(_lantern_index_add_tensor_dimname_tensor_tensor_scalar)
-  LOAD_SYMBOL(_lantern_Tensor_index_add_tensor_dimname_tensor_tensor_scalar)
   LOAD_SYMBOL(_lantern_index_reduce_out_tensor_tensor_intt_tensor_tensor_cstringview_bool)
   LOAD_SYMBOL(_lantern_Tensor_index_reduce__tensor_intt_tensor_tensor_cstringview_bool)
   LOAD_SYMBOL(_lantern_index_reduce_tensor_intt_tensor_tensor_cstringview_bool)
@@ -12943,12 +12605,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_Tensor_index_fill__tensor_intt_tensor_tensor)
   LOAD_SYMBOL(_lantern_index_fill_tensor_intt_tensor_tensor)
   LOAD_SYMBOL(_lantern_Tensor_index_fill_tensor_intt_tensor_tensor)
-  LOAD_SYMBOL(_lantern_Tensor_index_fill__tensor_dimname_tensor_scalar)
-  LOAD_SYMBOL(_lantern_Tensor_index_fill__tensor_dimname_tensor_tensor)
-  LOAD_SYMBOL(_lantern_index_fill_tensor_dimname_tensor_scalar)
-  LOAD_SYMBOL(_lantern_Tensor_index_fill_tensor_dimname_tensor_scalar)
-  LOAD_SYMBOL(_lantern_index_fill_tensor_dimname_tensor_tensor)
-  LOAD_SYMBOL(_lantern_Tensor_index_fill_tensor_dimname_tensor_tensor)
   LOAD_SYMBOL(_lantern_scatter_tensor_intt_tensor_tensor)
   LOAD_SYMBOL(_lantern_Tensor_scatter_tensor_intt_tensor_tensor)
   LOAD_SYMBOL(_lantern_Tensor_scatter__tensor_intt_tensor_tensor)
@@ -12965,16 +12621,10 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_Tensor_scatter_tensor_intt_tensor_scalar_cstringview)
   LOAD_SYMBOL(_lantern_Tensor_scatter__tensor_intt_tensor_scalar_cstringview)
   LOAD_SYMBOL(_lantern_scatter_out_tensor_tensor_intt_tensor_scalar_cstringview)
-  LOAD_SYMBOL(_lantern_scatter_tensor_dimname_tensor_tensor)
-  LOAD_SYMBOL(_lantern_Tensor_scatter_tensor_dimname_tensor_tensor)
-  LOAD_SYMBOL(_lantern_scatter_tensor_dimname_tensor_scalar)
-  LOAD_SYMBOL(_lantern_Tensor_scatter_tensor_dimname_tensor_scalar)
   LOAD_SYMBOL(_lantern_scatter_add_tensor_intt_tensor_tensor)
   LOAD_SYMBOL(_lantern_Tensor_scatter_add_tensor_intt_tensor_tensor)
   LOAD_SYMBOL(_lantern_Tensor_scatter_add__tensor_intt_tensor_tensor)
   LOAD_SYMBOL(_lantern_scatter_add_out_tensor_tensor_intt_tensor_tensor)
-  LOAD_SYMBOL(_lantern_scatter_add_tensor_dimname_tensor_tensor)
-  LOAD_SYMBOL(_lantern_Tensor_scatter_add_tensor_dimname_tensor_tensor)
   LOAD_SYMBOL(_lantern_scatter_reduce_tensor_intt_tensor_tensor_cstringview_bool)
   LOAD_SYMBOL(_lantern_Tensor_scatter_reduce_tensor_intt_tensor_tensor_cstringview_bool)
   LOAD_SYMBOL(_lantern_Tensor_scatter_reduce__tensor_intt_tensor_tensor_cstringview_bool)
@@ -13185,9 +12835,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_index_select_out_tensor_tensor_intt_tensor)
   LOAD_SYMBOL(_lantern_index_select_tensor_intt_tensor)
   LOAD_SYMBOL(_lantern_Tensor_index_select_tensor_intt_tensor)
-  LOAD_SYMBOL(_lantern_index_select_out_tensor_tensor_dimname_tensor)
-  LOAD_SYMBOL(_lantern_index_select_tensor_dimname_tensor)
-  LOAD_SYMBOL(_lantern_Tensor_index_select_tensor_dimname_tensor)
   LOAD_SYMBOL(_lantern_index_select_backward_tensor_intarrayref_intt_tensor)
   LOAD_SYMBOL(_lantern_masked_select_out_tensor_tensor_tensor)
   LOAD_SYMBOL(_lantern_masked_select_tensor_tensor)
@@ -13207,9 +12854,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_gather_tensor_intt_tensor_bool)
   LOAD_SYMBOL(_lantern_Tensor_gather_tensor_intt_tensor_bool)
   LOAD_SYMBOL(_lantern_gather_backward_tensor_tensor_intt_tensor_bool)
-  LOAD_SYMBOL(_lantern_gather_out_tensor_tensor_dimname_tensor_bool)
-  LOAD_SYMBOL(_lantern_gather_tensor_dimname_tensor_bool)
-  LOAD_SYMBOL(_lantern_Tensor_gather_tensor_dimname_tensor_bool)
   LOAD_SYMBOL(_lantern__gather_sparse_backward_tensor_intt_tensor_tensor)
   LOAD_SYMBOL(_lantern_addcmul_out_tensor_tensor_tensor_tensor_scalar)
   LOAD_SYMBOL(_lantern_addcmul_tensor_tensor_tensor_scalar)
@@ -13236,9 +12880,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_swapdims_tensor_intt_intt)
   LOAD_SYMBOL(_lantern_Tensor_swapdims_tensor_intt_intt)
   LOAD_SYMBOL(_lantern_Tensor_swapdims__tensor_intt_intt)
-  LOAD_SYMBOL(_lantern_cholesky_out_tensor_tensor_bool)
-  LOAD_SYMBOL(_lantern_cholesky_tensor_bool)
-  LOAD_SYMBOL(_lantern_Tensor_cholesky_tensor_bool)
   LOAD_SYMBOL(_lantern_cholesky_solve_out_tensor_tensor_tensor_bool)
   LOAD_SYMBOL(_lantern_cholesky_solve_tensor_tensor_bool)
   LOAD_SYMBOL(_lantern_Tensor_cholesky_solve_tensor_tensor_bool)
@@ -13246,9 +12887,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_cholesky_inverse_tensor_bool)
   LOAD_SYMBOL(_lantern_Tensor_cholesky_inverse_tensor_bool)
   LOAD_SYMBOL(_lantern_cholesky_inverse_out_tensor_tensor_bool)
-  LOAD_SYMBOL(_lantern_qr_out_tensor_tensor_tensor_bool)
-  LOAD_SYMBOL(_lantern_qr_tensor_bool)
-  LOAD_SYMBOL(_lantern_Tensor_qr_tensor_bool)
   LOAD_SYMBOL(_lantern_geqrf_out_tensor_tensor_tensor)
   LOAD_SYMBOL(_lantern_geqrf_tensor)
   LOAD_SYMBOL(_lantern_Tensor_geqrf_tensor)
@@ -13398,12 +13036,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_Tensor_sort_tensor_intt_bool)
   LOAD_SYMBOL(_lantern_sort_tensor_bool_intt_bool)
   LOAD_SYMBOL(_lantern_Tensor_sort_tensor_bool_intt_bool)
-  LOAD_SYMBOL(_lantern_sort_out_tensor_tensor_tensor_dimname_bool)
-  LOAD_SYMBOL(_lantern_sort_out_tensor_tensor_tensor_bool_dimname_bool)
-  LOAD_SYMBOL(_lantern_sort_tensor_dimname_bool)
-  LOAD_SYMBOL(_lantern_Tensor_sort_tensor_dimname_bool)
-  LOAD_SYMBOL(_lantern_sort_tensor_bool_dimname_bool)
-  LOAD_SYMBOL(_lantern_Tensor_sort_tensor_bool_dimname_bool)
   LOAD_SYMBOL(_lantern_msort_out_tensor_tensor)
   LOAD_SYMBOL(_lantern_msort_tensor)
   LOAD_SYMBOL(_lantern_Tensor_msort_tensor)
@@ -13412,8 +13044,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_argsort_tensor_bool_intt_bool)
   LOAD_SYMBOL(_lantern_Tensor_argsort_tensor_bool_intt_bool)
   LOAD_SYMBOL(_lantern_argsort_out_tensor_tensor_bool_intt_bool)
-  LOAD_SYMBOL(_lantern_argsort_tensor_dimname_bool)
-  LOAD_SYMBOL(_lantern_Tensor_argsort_tensor_dimname_bool)
   LOAD_SYMBOL(_lantern_topk_out_tensor_tensor_tensor_intt_intt_bool_bool)
   LOAD_SYMBOL(_lantern_topk_tensor_intt_intt_bool_bool)
   LOAD_SYMBOL(_lantern_Tensor_topk_tensor_intt_intt_bool_bool)
@@ -13573,6 +13203,7 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern__foreach_neg_tensorlist)
   LOAD_SYMBOL(_lantern__foreach_neg__tensorlist)
   LOAD_SYMBOL(_lantern__foreach_norm_tensorlist_scalar_scalartype)
+  LOAD_SYMBOL(_lantern__foreach_powsum_tensorlist_scalar_scalartype)
   LOAD_SYMBOL(_lantern__foreach_pow_tensorlist_tensorlist)
   LOAD_SYMBOL(_lantern__foreach_pow_tensorlist_scalar)
   LOAD_SYMBOL(_lantern__foreach_pow_tensorlist_arrayrefscalar)
@@ -13603,8 +13234,10 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern__foreach_trunc_tensorlist)
   LOAD_SYMBOL(_lantern__foreach_trunc__tensorlist)
   LOAD_SYMBOL(_lantern__foreach_zero__tensorlist)
+  LOAD_SYMBOL(_lantern__foreach_clone_tensorlist_memoryformat)
   LOAD_SYMBOL(_lantern__foreach_copy__tensorlist_tensorlist_bool)
   LOAD_SYMBOL(_lantern__foreach_copy_tensorlist_tensorlist_bool)
+  LOAD_SYMBOL(_lantern__foreach_mm_tensorlist_tensorlist)
   LOAD_SYMBOL(_lantern_bucketize_tensor_tensor_bool_bool)
   LOAD_SYMBOL(_lantern_bucketize_out_tensor_tensor_tensor_bool_bool)
   LOAD_SYMBOL(_lantern_bucketize_scalar_tensor_bool_bool)
@@ -13785,6 +13418,7 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_upsample_trilinear3d_tensor_intarrayref_bool_arrayrefdouble)
   LOAD_SYMBOL(_lantern_upsample_bicubic2d_tensor_intarrayref_bool_arrayrefdouble)
   LOAD_SYMBOL(_lantern__upsample_bicubic2d_aa_tensor_intarrayref_bool_arrayrefdouble)
+  LOAD_SYMBOL(_lantern__upsample_lanczos2d_aa_tensor_intarrayref_bool_arrayrefdouble)
   LOAD_SYMBOL(_lantern_upsample_nearest1d_tensor_intarrayref_arrayrefdouble)
   LOAD_SYMBOL(_lantern__upsample_nearest_exact1d_tensor_intarrayref_arrayrefdouble)
   LOAD_SYMBOL(_lantern_upsample_nearest2d_tensor_intarrayref_arrayrefdouble)
@@ -13811,6 +13445,10 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern__upsample_bicubic2d_aa_tensor_intarrayref_bool_double_double)
   LOAD_SYMBOL(_lantern__upsample_bicubic2d_aa_backward_out_tensor_tensor_intarrayref_intarrayref_bool_double_double)
   LOAD_SYMBOL(_lantern__upsample_bicubic2d_aa_backward_tensor_intarrayref_intarrayref_bool_double_double)
+  LOAD_SYMBOL(_lantern__upsample_lanczos2d_aa_out_tensor_tensor_intarrayref_bool_double_double)
+  LOAD_SYMBOL(_lantern__upsample_lanczos2d_aa_tensor_intarrayref_bool_double_double)
+  LOAD_SYMBOL(_lantern__upsample_lanczos2d_aa_backward_out_tensor_tensor_intarrayref_intarrayref_bool_double_double)
+  LOAD_SYMBOL(_lantern__upsample_lanczos2d_aa_backward_tensor_intarrayref_intarrayref_bool_double_double)
   LOAD_SYMBOL(_lantern_upsample_trilinear3d_out_tensor_tensor_intarrayref_bool_double_double_double)
   LOAD_SYMBOL(_lantern_upsample_trilinear3d_tensor_intarrayref_bool_double_double_double)
   LOAD_SYMBOL(_lantern_upsample_trilinear3d_backward_out_tensor_tensor_intarrayref_intarrayref_bool_double_double_double)
@@ -14031,6 +13669,7 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_linalg_vecdot_tensor_tensor_intt)
   LOAD_SYMBOL(_lantern_linalg_vecdot_out_tensor_tensor_tensor_intt)
   LOAD_SYMBOL(_lantern_linalg_matrix_exp_tensor)
+  LOAD_SYMBOL(_lantern_linalg_matrix_sqrth_tensor)
   LOAD_SYMBOL(_lantern__linalg_slogdet_tensor)
   LOAD_SYMBOL(_lantern__linalg_slogdet_out_tensor_tensor_tensor_tensor_tensor)
   LOAD_SYMBOL(_lantern_linalg_slogdet_tensor)
@@ -14075,6 +13714,7 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_linalg_norm_out_tensor_tensor_cstringview_intarrayref_bool_scalartype)
   LOAD_SYMBOL(_lantern_linalg_vector_norm_tensor_scalar_intarrayref_bool_scalartype)
   LOAD_SYMBOL(_lantern_linalg_vector_norm_out_tensor_tensor_scalar_intarrayref_bool_scalartype)
+  LOAD_SYMBOL(_lantern_linalg__powsum_tensor_scalar_intarrayref_bool_scalartype)
   LOAD_SYMBOL(_lantern_linalg_matrix_norm_tensor_scalar_intarrayref_bool_scalartype)
   LOAD_SYMBOL(_lantern_linalg_matrix_norm_out_tensor_tensor_scalar_intarrayref_bool_scalartype)
   LOAD_SYMBOL(_lantern_linalg_matrix_norm_tensor_cstringview_intarrayref_bool_scalartype)
@@ -14110,6 +13750,8 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_linalg_tensorsolve_out_tensor_tensor_tensor_intarrayref)
   LOAD_SYMBOL(_lantern_linalg_qr_tensor_cstringview)
   LOAD_SYMBOL(_lantern_linalg_qr_out_tensor_tensor_tensor_cstringview)
+  LOAD_SYMBOL(_lantern_linalg_polar_tensor)
+  LOAD_SYMBOL(_lantern_linalg_polar_out_tensor_tensor_tensor)
   LOAD_SYMBOL(_lantern_linalg_matrix_power_tensor_intt)
   LOAD_SYMBOL(_lantern_linalg_matrix_power_out_tensor_tensor_intt)
   LOAD_SYMBOL(_lantern_linalg_matrix_rank_tensor_tensor_tensor_bool)
@@ -14192,8 +13834,9 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_scaled_dot_product_attention_tensor_tensor_tensor_tensor_double_bool_double_bool)
   LOAD_SYMBOL(_lantern__fused_sdp_choice_tensor_tensor_tensor_tensor_double_bool_double_bool)
   LOAD_SYMBOL(_lantern__scaled_dot_product_attention_math_tensor_tensor_tensor_tensor_double_bool_tensor_double_bool)
-  LOAD_SYMBOL(_lantern__scaled_dot_product_attention_math_for_mps_tensor_tensor_tensor_tensor_double_bool_tensor_double)
+  LOAD_SYMBOL(_lantern__scaled_dot_product_attention_math_for_mps_tensor_tensor_tensor_tensor_double_bool_tensor_double_bool)
   LOAD_SYMBOL(_lantern__scaled_dot_product_flash_attention_tensor_tensor_tensor_double_bool_bool_double)
+  LOAD_SYMBOL(_lantern__scaled_dot_product_flash_attention_tensor_tensor_tensor_tensor_tensor_tensor_double_bool_bool_double)
   LOAD_SYMBOL(_lantern__scaled_dot_product_flash_attention_for_cpu_tensor_tensor_tensor_double_bool_tensor_double)
   LOAD_SYMBOL(_lantern__scaled_dot_product_fused_attention_overrideable_tensor_tensor_tensor_tensor_double_bool_bool_double)
   LOAD_SYMBOL(_lantern__scaled_dot_product_flash_attention_backward_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_tensor_tensor_double)
@@ -14203,11 +13846,15 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern__scaled_dot_product_efficient_attention_backward_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_double_stdarraybool_bool_double)
   LOAD_SYMBOL(_lantern__scaled_dot_product_cudnn_attention_tensor_tensor_tensor_tensor_bool_double_bool_bool_double)
   LOAD_SYMBOL(_lantern__scaled_dot_product_cudnn_attention_backward_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_double)
-  LOAD_SYMBOL(_lantern__flash_attention_forward_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_bool_double_intt_intt_tensor_tensor)
+  LOAD_SYMBOL(_lantern__flash_attention_forward_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_bool_double_intt_intt_tensor_tensor_tensor_intt)
+  LOAD_SYMBOL(_lantern__flash_attention_forward_no_dropout_inplace_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_bool_double_intt_intt_tensor_tensor_tensor_intt)
+  LOAD_SYMBOL(_lantern__flash_attention_forward_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_bool_tensor_tensor_tensor_double_intt_intt_tensor_tensor)
   LOAD_SYMBOL(_lantern__flash_attention_backward_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_tensor_tensor_double_intt_intt)
   LOAD_SYMBOL(_lantern__efficient_attention_forward_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_double_intt_bool_double_tensor_intt)
   LOAD_SYMBOL(_lantern__efficient_attention_backward_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_tensor_double_tensor_tensor_intt_bool_double_intt_intt_bool)
-  LOAD_SYMBOL(_lantern__cudnn_attention_forward_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_bool_double_bool_bool_double)
+  LOAD_SYMBOL(_lantern__cudnn_attention_forward_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_bool_double_bool_bool_double_tensor_tensor)
+  LOAD_SYMBOL(_lantern__cudnn_attention_forward_no_dropout_inplace_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_bool_double_tensor_tensor)
+  LOAD_SYMBOL(_lantern__cudnn_attention_backward_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_double_bool_double)
   LOAD_SYMBOL(_lantern__triton_scaled_dot_attention_tensor_tensor_tensor_double)
   LOAD_SYMBOL(_lantern__fill_mem_eff_dropout_mask__tensor_double_intt_intt)
   LOAD_SYMBOL(_lantern__triton_multi_head_attention_tensor_tensor_tensor_intt_intt_tensor_tensor_tensor_tensor_tensor)
@@ -14359,7 +14006,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_count_nonzero_out_tensor_tensor_intt)
   LOAD_SYMBOL(_lantern_cudnn_affine_grid_generator_out_tensor_tensor_intt_intt_intt_intt)
   LOAD_SYMBOL(_lantern_cudnn_affine_grid_generator_backward_out_tensor_tensor_intt_intt_intt_intt)
-  LOAD_SYMBOL(_lantern_cudnn_batch_norm_out_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_bool_double_double)
   LOAD_SYMBOL(_lantern_cudnn_batch_norm_backward_out_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_double_tensor)
   LOAD_SYMBOL(_lantern_cudnn_convolution_transpose_out_tensor_tensor_tensor_intarrayref_intarrayref_intarrayref_intarrayref_intt_bool_bool_bool)
   LOAD_SYMBOL(_lantern__mps_convolution_transpose_out_tensor_tensor_tensor_intarrayref_intarrayref_intarrayref_intarrayref_intt)
@@ -14383,7 +14029,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern__embedding_bag_out_tensor_tensor_tensor_tensor_tensor_tensor_tensor_bool_intt_bool_tensor_bool_intt)
   LOAD_SYMBOL(_lantern__embedding_bag_dense_backward_out_tensor_tensor_tensor_tensor_tensor_tensor_intt_bool_intt_tensor_intt)
   LOAD_SYMBOL(_lantern__embedding_bag_per_sample_weights_backward_out_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt)
-  LOAD_SYMBOL(_lantern_empty_out_tensor_intarrayref_dimnamelist_memoryformat)
   LOAD_SYMBOL(_lantern_empty_permuted_out_tensor_intarrayref_intarrayref)
   LOAD_SYMBOL(_lantern_new_empty_out_tensor_tensor_intarrayref)
   LOAD_SYMBOL(_lantern_new_empty_strided_out_tensor_tensor_intarrayref_intarrayref)
@@ -14402,7 +14047,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_fill_out_tensor_tensor_scalar)
   LOAD_SYMBOL(_lantern_fill_out_tensor_tensor_tensor)
   LOAD_SYMBOL(_lantern_floor_divide_out_tensor_tensor_scalar)
-  LOAD_SYMBOL(_lantern_full_out_tensor_intarrayref_scalar_dimnamelist)
   LOAD_SYMBOL(_lantern_full_like_out_tensor_tensor_scalar_memoryformat)
   LOAD_SYMBOL(_lantern_from_file_out_tensor_cstringview_bool_intt)
   LOAD_SYMBOL(_lantern_grid_sampler_2d_out_tensor_tensor_tensor_intt_intt_bool)
@@ -14457,6 +14101,7 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_miopen_depthwise_convolution_out_tensor_tensor_tensor_tensor_intarrayref_intarrayref_intarrayref_intt_bool_bool)
   LOAD_SYMBOL(_lantern_miopen_rnn_out_tensor_tensor_tensor_tensor_tensor_tensor_tensorlist_intt_tensor_tensor_intt_intt_intt_bool_double_bool_bool_intarrayref_tensor)
   LOAD_SYMBOL(_lantern_miopen_rnn_backward_out_tensor_tensor_tensor_tensorlist_tensor_tensorlist_intt_tensor_tensor_tensor_tensor_tensor_tensor_tensor_intt_intt_intt_bool_double_bool_bool_intarrayref_tensor_tensor_stdarraybool)
+  LOAD_SYMBOL(_lantern_miopen_ctc_loss_out_tensor_tensor_tensor_tensor_intarrayref_intarrayref_intt_bool_bool)
   LOAD_SYMBOL(_lantern__sparse_sparse_matmul_out_tensor_tensor_tensor)
   LOAD_SYMBOL(_lantern_mul_out_tensor_tensor_scalar)
   LOAD_SYMBOL(_lantern__native_batch_norm_legit_functional_tensor_tensor_tensor_tensor_tensor_bool_double_double)
@@ -14469,7 +14114,6 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_batch_norm_backward_elemt_out_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor_tensor)
   LOAD_SYMBOL(_lantern_batch_norm_update_stats_out_tensor_tensor_tensor_tensor_tensor_double)
   LOAD_SYMBOL(_lantern__nnpack_spatial_convolution_out_tensor_tensor_tensor_tensor_intarrayref_intarrayref)
-  LOAD_SYMBOL(_lantern_ones_out_tensor_intarrayref_dimnamelist)
   LOAD_SYMBOL(_lantern_ones_like_out_tensor_tensor_memoryformat)
   LOAD_SYMBOL(_lantern__euclidean_dist_out_tensor_tensor_tensor)
   LOAD_SYMBOL(_lantern__cdist_forward_out_tensor_tensor_tensor_double_intt)
@@ -14481,15 +14125,16 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_channel_shuffle_out_tensor_tensor_intt)
   LOAD_SYMBOL(_lantern__pin_memory_out_tensor_tensor_device)
   LOAD_SYMBOL(_lantern_scalar_tensor_out_tensor_scalar)
-  LOAD_SYMBOL(_lantern_rand_out_tensor_intarrayref_dimnamelist)
-  LOAD_SYMBOL(_lantern_rand_out_tensor_intarrayref_generator_dimnamelist)
   LOAD_SYMBOL(_lantern_rand_like_out_tensor_tensor_memoryformat)
+  LOAD_SYMBOL(_lantern_rand_like_out_tensor_tensor_generator_memoryformat)
   LOAD_SYMBOL(_lantern_randint_like_out_tensor_tensor_intt_memoryformat)
+  LOAD_SYMBOL(_lantern_randint_like_out_tensor_tensor_intt_generator_memoryformat)
   LOAD_SYMBOL(_lantern_randint_like_out_tensor_tensor_tensor_memoryformat)
+  LOAD_SYMBOL(_lantern_randint_like_out_tensor_tensor_tensor_generator_memoryformat)
   LOAD_SYMBOL(_lantern_randint_like_out_tensor_tensor_intt_intt_memoryformat)
-  LOAD_SYMBOL(_lantern_randn_out_tensor_intarrayref_dimnamelist)
-  LOAD_SYMBOL(_lantern_randn_out_tensor_intarrayref_generator_dimnamelist)
+  LOAD_SYMBOL(_lantern_randint_like_out_tensor_tensor_intt_intt_generator_memoryformat)
   LOAD_SYMBOL(_lantern_randn_like_out_tensor_tensor_memoryformat)
+  LOAD_SYMBOL(_lantern_randn_like_out_tensor_tensor_generator_memoryformat)
   LOAD_SYMBOL(_lantern_repeat_out_tensor_tensor_intarrayref)
   LOAD_SYMBOL(_lantern_repeat_interleave_out_tensor_tensor_intt)
   LOAD_SYMBOL(_lantern__mkldnn_reshape_out_tensor_tensor_intarrayref)
@@ -14530,11 +14175,16 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_var_mean_out_tensor_tensor_tensor_intarrayref_scalar_bool)
   LOAD_SYMBOL(_lantern__weight_norm_interface_out_tensor_tensor_tensor_tensor_intt)
   LOAD_SYMBOL(_lantern__weight_norm_interface_backward_out_tensor_tensor_tensor_tensor_tensor_tensor_intt)
-  LOAD_SYMBOL(_lantern_zeros_out_tensor_intarrayref_dimnamelist)
   LOAD_SYMBOL(_lantern__efficientzerotensor_out_tensor_intarrayref)
   LOAD_SYMBOL(_lantern_zeros_like_out_tensor_tensor_memoryformat)
   LOAD_SYMBOL(_lantern__standard_gamma_grad_out_tensor_tensor_tensor)
   LOAD_SYMBOL(_lantern__standard_gamma_out_tensor_tensor_generator)
+  LOAD_SYMBOL(_lantern__philox_normal_out_tensor_tensor_tensor_double_double)
+  LOAD_SYMBOL(_lantern__philox_normal_tensor_tensor_double_double)
+  LOAD_SYMBOL(_lantern__philox_uniform_out_tensor_tensor_tensor_double_double)
+  LOAD_SYMBOL(_lantern__philox_uniform_tensor_tensor_double_double)
+  LOAD_SYMBOL(_lantern__philox_randint_out_tensor_tensor_tensor_intt_intt)
+  LOAD_SYMBOL(_lantern__philox_randint_tensor_tensor_intt_intt)
   LOAD_SYMBOL(_lantern__dirichlet_grad_out_tensor_tensor_tensor_tensor)
   LOAD_SYMBOL(_lantern__sample_dirichlet_out_tensor_tensor_generator)
   LOAD_SYMBOL(_lantern_poisson_out_tensor_tensor_generator)
@@ -14731,6 +14381,7 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern__foreach_max_out_tensorlist_tensorlist)
   LOAD_SYMBOL(_lantern__foreach_neg_out_tensorlist_tensorlist)
   LOAD_SYMBOL(_lantern__foreach_norm_out_tensorlist_tensorlist_scalar_scalartype)
+  LOAD_SYMBOL(_lantern__foreach_powsum_out_tensorlist_tensorlist_scalar_scalartype)
   LOAD_SYMBOL(_lantern__foreach_pow_out_tensorlist_tensorlist_tensorlist)
   LOAD_SYMBOL(_lantern__foreach_pow_out_tensorlist_tensorlist_scalar)
   LOAD_SYMBOL(_lantern__foreach_pow_out_tensorlist_tensorlist_arrayrefscalar)
@@ -14747,6 +14398,7 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern__foreach_trunc_out_tensorlist_tensorlist)
   LOAD_SYMBOL(_lantern__foreach_zero_out_tensorlist_tensorlist)
   LOAD_SYMBOL(_lantern__foreach_zero_tensorlist)
+  LOAD_SYMBOL(_lantern__foreach_clone_out_tensorlist_tensorlist_memoryformat)
   LOAD_SYMBOL(_lantern__foreach_copy_out_tensorlist_tensorlist_tensorlist_bool)
   LOAD_SYMBOL(_lantern_bucketize_out_tensor_scalar_tensor_bool_bool)
   LOAD_SYMBOL(_lantern_glu_jvp_out_tensor_tensor_tensor_tensor_intt)
@@ -14767,6 +14419,7 @@ static bool lanternInitAutogenSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_slow_conv_dilated3d_out_tensor_tensor_tensor_intarrayref_tensor_intarrayref_intarrayref_intarrayref)
   LOAD_SYMBOL(_lantern_isinf_out_tensor_tensor)
   LOAD_SYMBOL(_lantern_linalg_matrix_exp_out_tensor_tensor)
+  LOAD_SYMBOL(_lantern_linalg_matrix_sqrth_out_tensor_tensor)
   LOAD_SYMBOL(_lantern__test_optional_intlist_out_tensor_tensor_intarrayref)
   LOAD_SYMBOL(_lantern__test_optional_filled_intlist_out_tensor_tensor_intarrayref)
   LOAD_SYMBOL(_lantern__test_optional_floatlist_out_tensor_tensor_arrayrefdouble)

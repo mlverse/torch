@@ -1,4 +1,4 @@
-FROM nvidia/cuda:12.8.1-cudnn-devel-ubuntu22.04
+FROM nvidia/cuda:13.2.1-devel-ubuntu24.04
 
 ENV DEBIAN_FRONTEND=noninteractive
 
@@ -37,12 +37,15 @@ ENV LANTERN_BASE_URL=${LANTERN_BASE_URL}
 ARG TORCH_URL=""
 ENV TORCH_URL=${TORCH_URL}
 ENV TORCH_INSTALL=1
+# Load the dependencies bundled with LibTorch until the cudatoolkit test job
+# explicitly selects the R package. That package is tested independently.
+ENV TORCH_CUDATOOLKIT=FALSE
 
 # Install pak, R dependencies, and cudatoolkit
 RUN Rscript -e "\
     install.packages('pak', repos = 'https://r-lib.github.io/p/pak/devel/'); \
     pak::local_install_deps('/build', dependencies = TRUE); \
-    pak::pkg_install('mlverse/cudatoolkit/cuda12.8')" \
+    pak::pkg_install('mlverse/cudatoolkit/cuda13.2')" \
     && rm -rf /tmp/* /root/.cache
 
 # Install torch with tests

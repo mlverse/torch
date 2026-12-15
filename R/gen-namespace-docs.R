@@ -1308,7 +1308,6 @@ NULL
 #' @param offset (int, optional) which diagonal to consider. Default: 0        (main diagonal).
 #' @param dim1 (int, optional) first dimension with respect to which to        take diagonal. Default: 0.
 #' @param dim2 (int, optional) second dimension with respect to which to        take diagonal. Default: 1.
-#' @param outdim dimension name if `self` is a named tensor.
 #'
 #' @name torch_diagonal
 #'
@@ -1427,7 +1426,8 @@ NULL
 #' @param layout (`torch.layout`, optional) the desired layout of returned Tensor.        Default: `torch_strided`.
 #' @param device (`torch.device`, optional) the desired device of returned tensor.        Default: if `NULL`, uses the current device for the default tensor type        (see `torch_set_default_tensor_type`). `device` will be the CPU        for CPU tensor types and the current CUDA device for CUDA tensor types.
 #' @param requires_grad (bool, optional) If autograd should record operations on the        returned tensor. Default: `FALSE`.
-#' @param names optional character vector naming each dimension.
+#' @param names Must be `NULL`. Named tensors were removed in LibTorch 2.13;
+#'   use integer dimension indices instead.
 #' 
 #' @name torch_empty
 #'
@@ -1601,9 +1601,6 @@ NULL
 #' @param self (Tensor) the input tensor.
 #' @param start_dim (int) the first dim to flatten
 #' @param end_dim (int) the last dim to flatten
-#' @param dims if tensor is named you can pass the name of the dimensions to 
-#'   flatten
-#' @param out_dim the name of the resulting dimension if a named tensor.
 #'
 #' @name torch_flatten
 #'
@@ -1695,7 +1692,8 @@ NULL
 #' @param layout (`torch.layout`, optional) the desired layout of returned Tensor.        Default: `torch_strided`.
 #' @param device (`torch.device`, optional) the desired device of returned tensor.        Default: if `NULL`, uses the current device for the default tensor type        (see `torch_set_default_tensor_type`). `device` will be the CPU        for CPU tensor types and the current CUDA device for CUDA tensor types.
 #' @param requires_grad (bool, optional) If autograd should record operations on the        returned tensor. Default: `FALSE`.
-#' @param names optional names of the dimensions
+#' @param names Must be `NULL`. Named tensors were removed in LibTorch 2.13;
+#'   use integer dimension indices instead.
 #'
 #' @name torch_full
 #'
@@ -2722,7 +2720,8 @@ NULL
 #' @param layout (`torch.layout`, optional) the desired layout of returned Tensor.        Default: `torch_strided`.
 #' @param device (`torch.device`, optional) the desired device of returned tensor.        Default: if `NULL`, uses the current device for the default tensor type        (see `torch_set_default_tensor_type`). `device` will be the CPU        for CPU tensor types and the current CUDA device for CUDA tensor types.
 #' @param requires_grad (bool, optional) If autograd should record operations on the        returned tensor. Default: `FALSE`.
-#' @param names optional names for the dimensions
+#' @param names Must be `NULL`. Named tensors were removed in LibTorch 2.13;
+#'   use integer dimension indices instead.
 #'
 #' @name torch_ones
 #'
@@ -2887,7 +2886,8 @@ NULL
 #' @param layout (`torch.layout`, optional) the desired layout of returned Tensor.        Default: `torch_strided`.
 #' @param device (`torch.device`, optional) the desired device of returned tensor.        Default: if `NULL`, uses the current device for the default tensor type        (see `torch_set_default_tensor_type`). `device` will be the CPU        for CPU tensor types and the current CUDA device for CUDA tensor types.
 #' @param requires_grad (bool, optional) If autograd should record operations on the        returned tensor. Default: `FALSE`.
-#' @param names optional dimension names
+#' @param names Must be `NULL`. Named tensors were removed in LibTorch 2.13;
+#'   use integer dimension indices instead.
 #'
 #' @name torch_rand
 #'
@@ -3000,7 +3000,8 @@ NULL
 #' @param layout (`torch.layout`, optional) the desired layout of returned Tensor.        Default: `torch_strided`.
 #' @param device (`torch.device`, optional) the desired device of returned tensor.        Default: if `NULL`, uses the current device for the default tensor type        (see `torch_set_default_tensor_type`). `device` will be the CPU        for CPU tensor types and the current CUDA device for CUDA tensor types.
 #' @param requires_grad (bool, optional) If autograd should record operations on the        returned tensor. Default: `FALSE`.
-#' @param names optional names for the dimensions
+#' @param names Must be `NULL`. Named tensors were removed in LibTorch 2.13;
+#'   use integer dimension indices instead.
 #'
 #' @name torch_randn
 #'
@@ -4132,7 +4133,8 @@ NULL
 #' @param layout (`torch.layout`, optional) the desired layout of returned Tensor.        Default: `torch_strided`.
 #' @param device (`torch.device`, optional) the desired device of returned tensor.        Default: if `NULL`, uses the current device for the default tensor type        (see `torch_set_default_tensor_type`). `device` will be the CPU        for CPU tensor types and the current CUDA device for CUDA tensor types.
 #' @param requires_grad (bool, optional) If autograd should record operations on the        returned tensor. Default: `FALSE`.
-#' @param names optional dimension names
+#' @param names Must be `NULL`. Named tensors were removed in LibTorch 2.13;
+#'   use integer dimension indices instead.
 #' 
 #' @name torch_zeros
 #'

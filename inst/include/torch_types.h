@@ -227,48 +227,6 @@ class XPtrTorchDtype : public XPtrTorch {
   operator SEXP() const;
 };
 
-class XPtrTorchDimname : public XPtrTorch {
- public:
-  XPtrTorchDimname(void* x) : XPtrTorch(x, delete_dimname) {}
-  explicit XPtrTorchDimname(std::shared_ptr<void> x) : XPtrTorch(x) {}
-  XPtrTorchDimname(const XPtrTorchDimname& x) : XPtrTorch(x.get_shared()) {}
-  XPtrTorchDimname(XPtrTorchDimname&&) = default;
-  XPtrTorchDimname& operator=(const XPtrTorchDimname&) = default;
-  XPtrTorchDimname& operator=(XPtrTorchDimname&&) = default;
-  explicit XPtrTorchDimname(SEXP x);
-  explicit XPtrTorchDimname(const std::string& x)
-      : XPtrTorchDimname(Rcpp::wrap(x)) {}
-  operator SEXP() const;
-};
-
-class XPtrTorchDimnameList : public XPtrTorch {
- public:
-  XPtrTorchDimnameList(void* x) : XPtrTorch(x, delete_dimname_list) {}
-  explicit XPtrTorchDimnameList(std::shared_ptr<void> x) : XPtrTorch(x) {}
-  XPtrTorchDimnameList(const XPtrTorchDimnameList& x)
-      : XPtrTorch(x.get_shared()) {}
-  XPtrTorchDimnameList(XPtrTorchDimnameList&&) = default;
-  XPtrTorchDimnameList& operator=(const XPtrTorchDimnameList&) = default;
-  XPtrTorchDimnameList& operator=(XPtrTorchDimnameList&&) = default;
-  explicit XPtrTorchDimnameList(SEXP x);
-  operator SEXP() const;
-};
-
-class XPtrTorchOptionalDimnameList : public XPtrTorch {
- public:
-  XPtrTorchOptionalDimnameList(void* x)
-      : XPtrTorch(x, delete_optional_dimname_list) {}
-  explicit XPtrTorchOptionalDimnameList(std::shared_ptr<void> x)
-      : XPtrTorch(x) {}
-  XPtrTorchOptionalDimnameList(const XPtrTorchOptionalDimnameList& x)
-      : XPtrTorch(x.get_shared()) {}
-  XPtrTorchOptionalDimnameList(XPtrTorchOptionalDimnameList&&) = default;
-  XPtrTorchOptionalDimnameList& operator=(const XPtrTorchOptionalDimnameList&) = default;
-  XPtrTorchOptionalDimnameList& operator=(XPtrTorchOptionalDimnameList&&) = default;
-  explicit XPtrTorchOptionalDimnameList(SEXP x);
-  operator SEXP() const;
-};
-
 class XPtrTorchjit_named_parameter_list : public XPtrTorch {
  public:
   XPtrTorchjit_named_parameter_list(void* x)
@@ -907,8 +865,6 @@ using Scalar = XPtrTorchScalar;
 using TensorOptions = XPtrTorchTensorOptions;
 using Device = XPtrTorchDevice;
 using Dtype = XPtrTorchDtype;
-using Dimname = XPtrTorchDimname;
-using DimnameList = XPtrTorchDimnameList;
 using Generator = XPtrTorchGenerator;
 using MemoryFormat = XPtrTorchMemoryFormat;
 using IntArrayRef = XPtrTorchIntArrayRef;

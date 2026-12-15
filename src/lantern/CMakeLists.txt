@@ -1,7 +1,11 @@
-cmake_minimum_required(VERSION 3.19.2)
+cmake_minimum_required(VERSION 3.27)
 project(lantern)
 
-set(TORCH_VERSION "2.8.0")
+set(TORCH_VERSION "2.15.0")
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CUDA_STANDARD 20)
+set(CMAKE_CUDA_STANDARD_REQUIRED ON)
 
 if (NOT DEFINED TORCH_PATH)
     if (DEFINED ENV{TORCH_PATH})
@@ -13,13 +17,17 @@ endif()
 
 message(STATUS "TORCH_PATH: ${TORCH_PATH}")
 
-if (DEFINED ENV{CUDA} AND NOT "$ENV{CUDA}" STREQUAL "")
+if (DEFINED ENV{CUDA} AND NOT "$ENV{CUDA}" STREQUAL "" AND NOT "$ENV{CUDA}" STREQUAL "cpu")
     string(REPLACE "\." "" CUDA_VERSION_NUMBER "$ENV{CUDA}")
     set(CUDA_VERSION "$ENV{CUDA}")
     message(STATUS "CUDA VERSION: $ENV{CUDA} | ${CUDA_VERSION} | ${CUDA_VERSION_NUMBER}")
     
     set(CAFFE2_USE_CUDNN 1)
-    set(ENV{TORCH_CUDA_ARCH_LIST} "5.0 5.2 6.0 6.1 7.0 7.5 8.0 8.6 9.0+PTX")
+    # CUDA 13 no longer compiles kernels for pre-Turing GPUs. Keep sm_75
+    # for the T4 test runner and allow builders to select other targets.
+    if (NOT DEFINED ENV{TORCH_CUDA_ARCH_LIST})
+        set(ENV{TORCH_CUDA_ARCH_LIST} "7.5 8.0 8.6 8.9 9.0+PTX")
+    endif()
 endif()
 
 if (NOT EXISTS "${TORCH_PATH}")
@@ -85,7 +93,9 @@ if (DEFINED CUDA_VERSION_NUMBER)
 endif()
 
 set(CMAKE_PREFIX_PATH ${CMAKE_PREFIX_PATH} "${TORCH_PATH}")
-find_package(Torch REQUIRED)
+# Fail early if TORCH_PATH or a reused build directory still contains an older
+# runtime. Lantern and its generated bindings must use the same LibTorch release.
+find_package(Torch ${TORCH_VERSION} EXACT REQUIRED)
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${TORCH_CXX_FLAGS}")
 
 ############################################################
@@ -104,7 +114,6 @@ set(LANTERN_SRC
     src/QScheme.cpp
     src/TensorList.cpp
     src/Scalar.cpp
-    src/Dimname.cpp
     src/Delete.cpp
     src/Reduction.cpp
     src/Quantization.cpp
@@ -138,7 +147,7 @@ if(APPLE)
   endif()
 endif()
 
-if(DEFINED ENV{CUDA} AND NOT '$ENV{CUDA}' STREQUAL '')
+if(DEFINED CUDA_VERSION_NUMBER)
  
   set(LANTERN_SRC 
       ${LANTERN_SRC} 
@@ -154,9 +163,9 @@ if(DEFINED ENV{CUDA} AND NOT '$ENV{CUDA}' STREQUAL '')
 
   if (WIN32)  
     set_property(TARGET lantern PROPERTY CUDA_SEPARABLE_COMPILATION ON)
-    set_property(TARGET lantern PROPERTY CUDA_STANDARD 17)
+    set_property(TARGET lantern PROPERTY CUDA_STANDARD 20)
   else()
-    set_property(TARGET lantern PROPERTY CUDA_STANDARD 17)
+    set_property(TARGET lantern PROPERTY CUDA_STANDARD 20)
   endif()
   
 else()
@@ -191,7 +200,7 @@ set_property(TARGET lantern
 
 target_link_libraries(lantern ${TORCH_LIBRARIES})
 
-set_property(TARGET lantern PROPERTY CXX_STANDARD 17)
+set_property(TARGET lantern PROPERTY CXX_STANDARD 20)
 
 ## CPack
 
@@ -273,3 +282,10 @@ target_include_directories(lanterntest PUBLIC
 )
 
 target_link_libraries(lanterntest ${CMAKE_DL_LIBS})
+
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    # lanternInit uses RTLD_DEEPBIND. A copy relocation for std::cout in the
+    # test executable gives it a different stream object from LibTorch and
+    # can crash the loader smoke test. -fPIE alone does not prevent this.
+    target_compile_options(lanterntest PRIVATE -fPIC)
+endif()

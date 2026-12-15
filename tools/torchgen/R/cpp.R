@@ -688,6 +688,7 @@ SKIP_R_BINDIND <- c(
   "_cufft_set_plan_cache_max_size",
   "_cufft_clear_plan_cache",
   "sym_size",
+  "sym_is_contiguous",
   "sym_numel",
   "sym_stride",
   "sym_storage_offset",

@@ -38,15 +38,6 @@ std::string cpp_arg_to_torch_type(SEXP obj,
     return "Scalar";
   }
 
-  bool e_dimname_list = is_in("DimnameList", etypes);
-  if (e_dimname_list && Rf_inherits(obj, "torch_dimname_list")) {
-    return "DimnameList";
-  }
-  
-  if (is_in("Dimname", etypes) && is_character) {
-    return "Dimname";
-  }
-
   bool is_list = Rf_isNewList(obj);
   if (is_in("TensorOptions", etypes) &&
       (Rf_inherits(obj, "torch_tensor_options") || is_list || is_null)) {
@@ -93,14 +84,6 @@ std::string cpp_arg_to_torch_type(SEXP obj,
 
   if (e_tensor && is_atomic && !is_null) {
     return "Tensor";
-  }
-
-  if (e_dimname_list && is_character) {
-    return "DimnameList";
-  }
-
-  if (e_dimname_list && is_null) {
-    return "DimnameList";
   }
 
   bool is_numeric_or_list_or_null = is_numeric || is_list || is_null;

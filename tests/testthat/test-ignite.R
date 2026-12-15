@@ -267,3 +267,73 @@ test_that("can specify additional param_groups", {
   expect_equal(o$state_dict()$param_groups[[1]]$initial_lr, 0.1)
   expect_equal(o$state_dict()$param_groups[[2]]$initial_lr, 0.2)
 })
+
+
+test_that("added Ignite groups retain explicitly default-valued options", {
+  cases <- list(
+    list(
+      optimizer = optim_ignite_adagrad,
+      defaults = list(lr = 0.01, lr_decay = 0, weight_decay = 0,
+                      initial_accumulator_value = 0, eps = 1e-10),
+      first = list(lr = 0.02, lr_decay = 0.1, weight_decay = 0.2,
+                   initial_accumulator_value = 0.3, eps = 1e-6)
+    ),
+    list(
+      optimizer = optim_ignite_adam,
+      defaults = list(lr = 0.001, betas = c(0.9, 0.999), eps = 1e-8,
+                      weight_decay = 0, amsgrad = FALSE),
+      first = list(lr = 0.02, betas = c(0.8, 0.95), eps = 1e-6,
+                   weight_decay = 0.2, amsgrad = TRUE)
+    ),
+    list(
+      optimizer = optim_ignite_adamw,
+      defaults = list(lr = 0.001, betas = c(0.9, 0.999), eps = 1e-8,
+                      weight_decay = 0.01, amsgrad = FALSE),
+      first = list(lr = 0.02, betas = c(0.8, 0.95), eps = 1e-6,
+                   weight_decay = 0.2, amsgrad = TRUE)
+    ),
+    list(
+      optimizer = optim_ignite_rmsprop,
+      defaults = list(lr = 0.01, alpha = 0.99, eps = 1e-8,
+                      weight_decay = 0, momentum = 0, centered = FALSE),
+      first = list(lr = 0.02, alpha = 0.9, eps = 1e-6,
+                   weight_decay = 0.2, momentum = 0.8, centered = TRUE)
+    ),
+    list(
+      optimizer = optim_ignite_sgd,
+      defaults = list(lr = 0.001, momentum = 0, dampening = 0,
+                      weight_decay = 0, nesterov = FALSE),
+      first = list(lr = 0.02, momentum = 0.8, dampening = 0,
+                   weight_decay = 0.2, nesterov = TRUE)
+    )
+  )
+
+  for (case in cases) {
+    first <- c(list(params = list(torch_tensor(1, requires_grad = TRUE))), case$first)
+    optim <- do.call(case$optimizer, c(list(params = list(first)), case$defaults))
+    optim$add_param_group(c(
+      list(params = list(torch_tensor(2, requires_grad = TRUE))), case$defaults
+    ))
+    optim$add_param_group(list(params = list(torch_tensor(3, requires_grad = TRUE))))
+
+    groups <- optim$param_groups
+    expect_equal(groups[[1]][names(case$first)], case$first)
+    expect_equal(groups[[2]][names(case$defaults)], case$defaults)
+    expect_equal(groups[[3]][names(case$defaults)], case$defaults)
+  }
+})
+
+test_that("SGD steps use explicit zero momentum and default learning rate", {
+  first <- torch_tensor(1, dtype = torch_float64(), requires_grad = TRUE)
+  second <- torch_tensor(2, dtype = torch_float64(), requires_grad = TRUE)
+  optim <- optim_ignite_sgd(
+    list(first), lr = 0.02, momentum = 0.8, nesterov = TRUE
+  )
+  optim$add_param_group(list(
+    params = list(second), lr = 0.001, momentum = 0, nesterov = FALSE
+  ))
+
+  (first + second)$backward()
+  optim$step()
+  expect_equal_to_r(second, 1.999, tolerance = 1e-10)
+})

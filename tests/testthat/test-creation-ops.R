@@ -50,7 +50,7 @@ test_that("randn", {
   x <- torch_randn(2, 2)
   expect_equal(dim(as_array(x)), c(2, 2))
 
-  x <- torch_randn(c(2, 2), names = c("a", "b"))
+  x <- torch_randn(c(2, 2), names = NULL)
   expect_equal(dim(as_array(x)), c(2, 2))
 })
 
@@ -69,7 +69,7 @@ test_that("zeros", {
   x <- torch_zeros(2, 2)
   expect_equal(dim(as_array(x)), c(2, 2))
 
-  x <- torch_zeros(c(2, 2), names = c("a", "b"))
+  x <- torch_zeros(c(2, 2), names = NULL)
   expect_equal(dim(as_array(x)), c(2, 2))
 })
 
@@ -80,10 +80,10 @@ test_that("zeros_like", {
 })
 
 test_that("empty", {
-  x <- torch_zeros(2, 2)
+  x <- torch_empty(2, 2)
   expect_equal(dim(as_array(x)), c(2, 2))
 
-  x <- torch_zeros(c(2, 2), names = c("a", "b"))
+  x <- torch_empty(c(2, 2), names = NULL)
   expect_equal(dim(as_array(x)), c(2, 2))
 })
 
@@ -196,7 +196,7 @@ test_that("full", {
   x <- torch_full(c(2, 2), fill_value = 2)
   expect_equal(dim(as_array(x)), c(2, 2))
 
-  x <- torch_full(c(2, 2), fill_value = 2, names = c("a", "b"))
+  x <- torch_full(c(2, 2), fill_value = 2, names = NULL)
   expect_equal(dim(as_array(x)), c(2, 2))
 })
 
@@ -233,4 +233,26 @@ test_that("scalar_tensor is a leaf when requires_grad = TRUE (#1368)", {
   w <- z^2
   w$backward()
   expect_equal(as.numeric(z$grad), 4)
+})
+
+test_that("creation ops reject removed dimension names", {
+  creators <- list(torch_ones, torch_rand, torch_randn, torch_zeros, torch_empty, torch_full)
+
+  for (create in creators) {
+    args <- list(size = c(2, 3))
+    if (identical(create, torch_full)) {
+      args$fill_value <- 1
+    }
+    expect_error(
+      do.call(create, c(args, list(names = c("row", "column")))),
+      "Use integer dimension indices and omit dimension names",
+      class = "runtime_error"
+    )
+    expect_error(
+      do.call(create, c(args, list(names = character()))),
+      "Named tensors are no longer supported",
+      class = "runtime_error"
+    )
+    expect_tensor_shape(do.call(create, c(args, list(names = NULL))), c(2, 3))
+  }
 })

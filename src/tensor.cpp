@@ -502,17 +502,6 @@ bool cpp_tensor_is_contiguous(Rcpp::XPtr<torch::Tensor> self) {
 }
 
 // [[Rcpp::export]]
-bool cpp_tensor_has_names(Rcpp::XPtr<torch::Tensor> self) {
-  return lantern_Tensor_has_names(self->get());
-}
-
-// [[Rcpp::export]]
-Rcpp::XPtr<XPtrTorchDimnameList> cpp_tensor_names(
-    Rcpp::XPtr<torch::Tensor> self) {
-  return make_xptr<XPtrTorchDimnameList>(lantern_Tensor_names(self->get()));
-}
-
-// [[Rcpp::export]]
 void cpp_set_num_threads(int n) { lantern_set_num_threads(n); }
 
 // [[Rcpp::export]]
@@ -584,5 +573,10 @@ bool cpp_method_Tensor_is_sparse_csr (torch::Tensor x) {
 
 // [[Rcpp::export]]
 void torch_tensor_free(Rcpp::XPtr<torch::Tensor> x) {
+  // Explicit release clears the external pointer before the R finalizer runs.
+  // Remove its weak identity entry while the native tensor is still alive.
+  if (x.get()) {
+    lantern_tensor_set_pyobj(x->get(), nullptr);
+  }
   x.release();
 }

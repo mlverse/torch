@@ -15,7 +15,7 @@ parse_output <- function(lines) {
 
 # Check if uv is available for running Python benchmarks
 python_available <- tryCatch({
-  out <- system2("uv", c("run", "--with", "torch==2.8.0", "--with", "numpy",
+  out <- system2("uv", c("run", "--with", "torch==2.15.0", "--with", "numpy",
                           "python", "-c", "import torch; print(torch.__version__)"),
                  stdout = TRUE, stderr = TRUE)
   length(out) > 0 && !any(grepl("Error|error|No module", out))
@@ -44,7 +44,7 @@ for (latent in latent_sizes) {
 
   if (python_available) {
     cat(sprintf("Running: latent=%d Python\n", latent))
-    out <- system2("uv", c("run", "--with", "torch==2.8.0", "--with", "numpy",
+    out <- system2("uv", c("run", "--with", "torch==2.15.0", "--with", "numpy",
                             "python", benchmark_py, sprintf("--latent=%d", latent)),
                    stdout = TRUE, stderr = TRUE)
     cat(out, sep = "\n")
