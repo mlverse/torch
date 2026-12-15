@@ -76,6 +76,7 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           cache: false
+          pak-version: ${{ env.PAK_VERSION || 'stable' }}
           extra-packages: any::rcmdcheck
           needs: check
 
