@@ -80,7 +80,8 @@ jobs:
           cd src/lantern/
           mkdir build
           cd build
-          cmake .. ${{ matrix.config.cmake }}
+          # Single-config generators select optimization flags at configure time.
+          cmake .. -DCMAKE_BUILD_TYPE=Release ${{ matrix.config.cmake }}
 
       - name: Build libs
         id: build
