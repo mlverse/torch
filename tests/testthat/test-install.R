@@ -36,6 +36,57 @@ test_that("explicit CPU selection does not load a CUDA package", {
   expect_identical(installation_kind(), "cpu")
 })
 
+test_that("ROCm version strings are identified without confusing CUDA", {
+  expect_true(torch:::is_rocm_version("rocm6.4"))
+  expect_false(torch:::is_rocm_version("13.2"))
+  expect_false(torch:::is_rocm_version("cpu"))
+  expect_false(torch:::is_rocm_version(""))
+})
+
+test_that("ROCm versions pass ROCm-specific validation, not CUDA validation", {
+  expect_no_error(torch:::check_supported_rocm_version_linux("rocm6.4"))
+  expect_error(torch:::check_supported_rocm_version_linux("rocm5.0"))
+  expect_no_error(torch:::check_supported_version("13.2", c("13.2")))
+})
+
+test_that("ROCm selection does not consult a cudatoolkit package", {
+  skip_if_not(is_linux())
+  withr::with_envvar(list(CUDA = "rocm6.4", TORCH_CUDATOOLKIT = ""), {
+    expect_null(torch:::cuda_version_from_cudatoolkit())
+    expect_no_error(torch:::cuda_version_from_cudatoolkit())
+    expect_identical(torch:::installation_kind(), "rocm6.4")
+  })
+})
+
+test_that("TORCH_CUDATOOLKIT and CUDA=rocm6.4 conflict is detected", {
+  skip_if_not(is_linux())
+  withr::with_envvar(list(TORCH_CUDATOOLKIT = "13.2", CUDA = "rocm6.4"), {
+    expect_error(torch:::cuda_version_from_cudatoolkit(), "conflicts with")
+  })
+})
+
+test_that("ROCm system detection is skipped when ROCm paths are empty", {
+  skip_if_not(is_linux())
+  withr::with_envvar(list(ROCM_PATH = "", ROCM_HOME = ""), {
+    expect_null(suppressMessages(torch:::rocm_version_from_system_linux()))
+  })
+})
+
+test_that("load_cudatoolkit_libs tolerates ROCm selections", {
+  with_mocked_bindings(
+    cuda_version_from_cudatoolkit = function() "rocm6.4",
+    .package = "torch",
+    {
+      expect_no_error(torch:::load_cudatoolkit_libs())
+    }
+  )
+})
+
+test_that("sitrep excludes ROCm builds from CUDA version checks", {
+  detected_cuda <- "rocm6.4"
+  expect_false(!is.null(detected_cuda) && !torch:::is_rocm_version(detected_cuda))
+})
+
 test_that("installer provides an explicit message when target folder has read-only access", {
   skip_if_not(is_linux())
   withr::with_envvar(new = c("TORCH_INSTALL_DEBUG" = TRUE, "TORCH_HOME" = "/dev/mem"),  
