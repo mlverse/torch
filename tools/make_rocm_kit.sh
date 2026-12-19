@@ -18,7 +18,7 @@
 #
 # Usage:
 #   ./tools/make_rocm_kit.sh --from-venv ~/python/vision/.venv
-#   ./tools/make_rocm_kit.sh --from-zip  /path/to/libtorch-...+rocm6.4.zip
+#   ./tools/make_rocm_kit.sh --from-zip  /path/to/libtorch-...+rocm10.0.zip
 #   ./tools/make_rocm_kit.sh --install    (install the staged libtorch+lantern
 #                                         into the R library, reinstall=TRUE)
 #   ./tools/make_rocm_kit.sh --unpatch    (removes the hip-shim block from CMakeLists)
@@ -226,7 +226,7 @@ ensure_nvrtc_stub
 # Hermetize the staged tree BEFORE the build: every wheel library gets
 # DT_RPATH=$ORIGIN, which has PRIORITY over LD_LIBRARY_PATH and the ld.so
 # cache (DT_RUNPATH does not). This kills the load-time soname swap that
-# rebuilt the 6.4/7.2 chimera even though every link-time gate passed.
+# rebuilt the 10.0/7.2 chimera even though every link-time gate passed.
 hermetize_libs "$LIBTORCH_DIR/lib"
 log "staged libtorch $(staged_torch_version) -- staged + hermetized: $LIBTORCH_DIR"
 
@@ -258,7 +258,7 @@ ensure_hip_compat
 
 # Hip shim: appended AFTER find_package(Torch) -- re-aligns hip::* to the
 # HIP runtime EMBEDDED in the wheel (prevents mixing system 7.x with wheel
-# 6.4), or creates the targets as a fallback (wheel-only machines).
+# 10.0), or creates the targets as a fallback (wheel-only machines).
 apply_hip_shim "$LANTERN_SRC/CMakeLists.txt"
 
 cmake -S "$LANTERN_SRC" -B "$BUILD_DIR" \
@@ -443,12 +443,12 @@ EOF
 
 warn "Reminder: if the first kernel launch dies with 'HIP error: invalid
 device function', run ./tools/make_rocm_kit.sh --doctor and read gpu_arch. The
-wheel DOES ship gfx900 code objects (torch 2.8.0+rocm6.4), but a Ryzen APU is
+wheel DOES ship gfx900 code objects (torch 2.15.0+rocm10.0), but a Ryzen APU is
 usually gfx90c (Renoir/Cezanne), which the wheel does NOT ship: the fix is
 HSA_OVERRIDE_GFX_VERSION=9.0.0 in ~/.Renviron (a ~/.bashrc export is NOT read by
 RStudio/desktop launchers -- the usual trap). That unblocks elementwise/pointwise
 ops; GEMM (matmul/linear/conv) still needs a rocBLAS Tensile library for the
 mapped arch (gfx900/906), which the wheel does NOT ship -> ROCm 5.7 container or
-a rocBLAS/Tensile rebuild. Never mix ROCm 6.4 and 7.2 apt packages, and never
+a rocBLAS/Tensile rebuild. Never mix ROCm 10.0 and 7.2 apt packages, and never
 define __HIP_PLATFORM_NVIDIA__ together with __HIP_PLATFORM_AMD__ (the shim
 defines the AMD pair for the lantern target)."

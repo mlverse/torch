@@ -75,7 +75,7 @@ apply_hip_shim() {
 # hits this; a downstream g++ build does. The compat dir shadows those
 # includes with HIP-backed equivalents. The token map is the EXACT cuda*
 # closure of {ATen/cuda/CUDAContext.h, ATen/cuda/detail/CUDAHooks.h,
-# c10/cuda/CUDACachingAllocator.h} in torch 2.8.0 (27 cuda* tokens; verified
+# c10/cuda/CUDACachingAllocator.h} in torch 2.15.0 (27 cuda* tokens; verified
 # programmatically) + the math-handle/status aliases the ROCm headers do NOT
 # provide. It also snapshots the HIP SDK math headers the shims forward to
 # (the wheel bundles only the hip/ runtime subset), supports both the flat
@@ -83,7 +83,7 @@ apply_hip_shim() {
 # closure via a g++ -fsyntax-only probe. Gated on a ROCm wheel staging so
 # CUDA/CPU trees are untouched.
 
-# major.minor components of a HIP/SDK version string (6.4.43482-... -> 6.4).
+# major.minor components of a HIP/SDK version string (10.0.43482-... -> 10.0).
 hip_mm() {
   local v="$1"
   [[ "$v" =~ ^([0-9]+)\.([0-9]+) ]] || return 0
@@ -215,7 +215,7 @@ ensure_hip_compat() {
   done
   [[ -z "$missing_req" ]] || die "HIP SDK headers missing (searched $sdk recursively):$missing_req
      (hipsparse.h + hipblas.h + hipblaslt.h + hipsolver.h are hard
-     requirements: torch 2.8.0 includes <cusparse.h>/<cublas_v2.h>/<cublasLt.h>
+     requirements: torch 2.15.0 includes <cusparse.h>/<cublas_v2.h>/<cublasLt.h>
      unguarded and the shims forward to these; CUDAContextLight.h:24 and
      Exceptions.h:10 additionally include <hipsolver/hipsolver.h> under
      USE_ROCM, which the kit pins). ROCm 7.x ships them in per-component
@@ -229,7 +229,7 @@ ensure_hip_compat() {
   # catches it otherwise.
   sdk_snap hipblas-common.h || \
     warn "hipblas-common.h not in $sdk -- left to the probe self-heal"
-  # Flat-SDK bridge: torch 2.8.0 includes <hipsolver/hipsolver.h>
+  # Flat-SDK bridge: torch 2.15.0 includes <hipsolver/hipsolver.h>
   # PER-COMPONENT (ATen/cuda/CUDAContextLight.h:24, ATen/cuda/Exceptions.h:10
   # under "#if defined(USE_ROCM)"). sdk_snap ships the per-component dir on
   # 7.x layouts, but on flat <=6.x layouts only the wrapper <hipsolver.h>
@@ -238,7 +238,7 @@ ensure_hip_compat() {
   if [[ ! -f "$dir/hipsolver/hipsolver.h" && -f "$dir/hipsolver.h" ]]; then
     mkdir -p "$dir/hipsolver"
     cp "$dir/hipsolver.h" "$dir/hipsolver/hipsolver.h"
-    warn "flat SDK: mirrored hipsolver.h -> hipsolver/hipsolver.h (torch 2.8.0 includes <hipsolver/hipsolver.h> under USE_ROCM)"
+    warn "flat SDK: mirrored hipsolver.h -> hipsolver/hipsolver.h (torch 2.15.0 includes <hipsolver/hipsolver.h> under USE_ROCM)"
   elif [[ ! -f "$dir/hipsolver/hipsolver.h" && ! -f "$LIBTORCH_DIR/include/hipsolver/hipsolver.h" ]]; then
     warn "<hipsolver/hipsolver.h> unresolvable -- ATen/cuda/CUDAContextLight.h:24 (USE_ROCM branch) will fail; install hipsolver-dev"
   fi
@@ -253,7 +253,7 @@ ensure_hip_compat() {
   # needed 15).
   local probe="$dir/compat-probe.cpp" plog="$dir/compat-probe.log"
   cat > "$probe" <<'EOF'
-/* make_rocm_kit.sh: cuda->HIP compat probe -- the torch 2.8.0 header closure
+/* make_rocm_kit.sh: cuda->HIP compat probe -- the torch 2.15.0 header closure
  * of lantern's src/Cuda.cpp. Compiled with -fsyntax-only by the kit
  * (g++ <defines> <includes> compat-probe.cpp) so a missing/broken HIP SDK
  * header or a missing CUDA-named alias dies HERE, in seconds, instead of at
@@ -270,7 +270,7 @@ EOF
   if [[ -f "$dir/hipsolver.h" || -f "$LIBTORCH_DIR/include/hipsolver.h" ]]; then
     echo '#include <cusolverDn.h>' >> "$probe"
   fi
-  # and only the closure headers the STAGED tree actually ships (torch 2.8.0
+  # and only the closure headers the STAGED tree actually ships (torch 2.15.0
   # wheels carry all of them; fake/partial stagings must not false-kill the
   # post-configure gate on headers that would never be compiled anyway).
   local _ti
@@ -338,14 +338,14 @@ $(grep -E 'error:' "$plog" | head -8 | sed 's/^/       /' || true)
     warn "g++ not found -- compat probe skipped (cmake will judge)"
   fi
 
-  echo "    [compat] wrote 9 cuda->HIP shim headers in $dir + HIP SDK snapshot/probe (torch 2.8.0 closure: 27 cuda* tokens + 4 handle aliases + 2 status aliases + 2 self-contained cusolver types + the CUDACachingAllocator namespace redirect)"
+  echo "    [compat] wrote 9 cuda->HIP shim headers in $dir + HIP SDK snapshot/probe (torch 2.15.0 closure: 27 cuda* tokens + 4 handle aliases + 2 status aliases + 2 self-contained cusolver types + the CUDACachingAllocator namespace redirect)"
 }
 
 # --- SONAME symlink repair -----------------------------------------------------
 # The linker records in DT_NEEDED the SONAME stored INSIDE the ELF it links,
 # but dlopen() looks for a FILE named exactly like that SONAME in the RUNPATH
 # dirs. Wheels/staging trees sometimes ship a library only under a versioned
-# or unversioned name (e.g. libamdhip64.so.6.4.43482, libamdhip64.so) -> link
+# or unversioned name (e.g. libamdhip64.so.10.0.43482, libamdhip64.so) -> link
 # OK, load KO ("libamdhip64.so.6: cannot open shared object file"). This scans
 # the staged lib dir and creates the missing "<SONAME> -> <file>" symlinks.
 ensure_soname_links() {
@@ -615,7 +615,7 @@ apply_cuda_r_block() {
 # --- bridge for the hipified nvrtc loader ------------------------------------
 # libtorch_hip.so dlopens "libcaffe2_nvrtc.so" lazily (device RNG state --
 # observed in the field with torch::cuda_get_rng_state() -- and JIT kernel
-# compilation). Some ROCm wheels ship it (torch 2.8.0+rocm6.4 does: a real
+# compilation). Some ROCm wheels ship it (torch 2.15.0+rocm10.0 does: a real
 # ELF exporting load_nvrtc); older 6.x wheels do not (see
 # tile-ai/tilelang#3711). When absent, the equivalent C API family (hiprtc*)
 # lives in libamdhiprtc, so a symlink named libcaffe2_nvrtc.so pointing at
@@ -687,7 +687,7 @@ ROCM_HOSTILE_LIB="/opt/rocm/lib"
 # resolved is consulted BEFORE LD_LIBRARY_PATH and the ld.so cache, while
 # DT_RUNPATH is consulted AFTER LD_LIBRARY_PATH. A shell exporting
 # LD_LIBRARY_PATH=/opt/rocm/lib (or ROCm's ld.so.conf cache entry) can
-# therefore silently swap any soname shared between the wheel 6.4 chain and
+# therefore silently swap any soname shared between the wheel 10.0 chain and
 # the system 7.x chain -- the exact mechanism that rebuilt the chimera at
 # load time even though every link-time gate passed. With DT_RPATH=$ORIGIN
 # on every wheel library, no ambient environment can override the staged
@@ -721,7 +721,7 @@ hermetize_libs() {
 #              DT_RPATH hermetization nothing may move to /opt/rocm. This is
 #              the regime the loader audit could not see (it prepended <staged> to
 #              the INHERITED LD_LIBRARY_PATH, masking the swap).
-# Any resolution into the system ROCm means the wheel 6.4 chain and the 7.x
+# Any resolution into the system ROCm means the wheel 10.0 chain and the 7.x
 # chain would end up in ONE process (the "undefined symbol ... version ROCR_1"
 # crash class); a "not found" line is a guaranteed load failure. Both die,
 # with the offending lines shown.
@@ -750,7 +750,7 @@ check_trace() {
   bad=$(echo "$trace" | grep -F "$ROCM_MARK" || true)
   if [[ -n "$bad" ]]; then
     echo "$bad" | sed 's/^/    /'
-    die "closure audit [$regime]: $(basename "$lib") resolves dependencies from $ROCM_MARK -- the wheel 6.4 chain and the system ROCm 7.x would be mixed at load time (undefined-symbol class)"
+    die "closure audit [$regime]: $(basename "$lib") resolves dependencies from $ROCM_MARK -- the wheel 10.0 chain and the system ROCm 7.x would be mixed at load time (undefined-symbol class)"
   fi
 }
 
@@ -845,7 +845,7 @@ on_fail_quarantine() {
     warn "preserved stale artifacts are in $BUILD_DIR/quarantine/ -- CI must upload them with 'if: always()'"
   fi
   warn "'R CMD INSTALL .' reuses the PREVIOUS inst/lib/liblantern.so ('*** Skip building lantern.'),"
-  warn "so a stale copy would resurrect the 6.4/7.2 chimera (undefined symbol ... ROCR_1)."
+  warn "so a stale copy would resurrect the 10.0/7.2 chimera (undefined symbol ... ROCR_1)."
   warn "Fix the failure above, then rerun this script and R CMD INSTALL."
 }
 

@@ -3,13 +3,13 @@ description: "Build liblantern.so from a ROCm libtorch archive using the ROCm to
 
 inputs:
   rocm-version:
-    description: "ROCm major.minor version (e.g. 6.4). Selects the cudatoolkit ROCm package (rocm6.4)."
+    description: "ROCm major.minor version (e.g. 10.0). Selects the cudatoolkit ROCm package (rocm10.0). LibTorch 2.15.0 only supports ROCm 10.0."
     required: false
-    default: "6.4"
+    default: "10.0"
   torch-version:
-    description: "libtorch version to download (e.g. 2.8.0)."
+    description: "libtorch version to download (e.g. 2.15.0)."
     required: false
-    default: "2.8.0"
+    default: "2.15.0"
   rocm-components:
     description: "Comma-separated ROCm components for the rocm<version> package (empty = package default, 'all' = everything)."
     required: false
@@ -21,7 +21,7 @@ inputs:
   cudatoolkit-ref:
     description: "Git ref of mlverse/cudatoolkit that provides the ROCm package."
     required: false
-    default: "rocm6.4"
+    default: "rocm10.0"
   lantern-src:
     description: "Override the lantern source directory (passed as --lantern-src when non-empty)."
     required: false

@@ -46,7 +46,7 @@ Any failing gate QUARANTINES `inst/lib/liblantern.so` and
 `torch-rocm-kit/lantern/lib/liblantern.so` before exiting. `R CMD INSTALL .`
 goes through `{torch}`'s dummylantern target ("*** Skip building lantern.")
 and reinstalls the PREVIOUS `inst/lib/liblantern.so`: a stale pre-alignment
-binary is what resurrected the 6.4/7.2 chimera (undefined symbol ...
+binary is what resurrected the 10.0/7.2 chimera (undefined symbol ...
 version ROCR_1). After a quarantine the failure is loud (`liblantern.so`
 missing), never silent.
 
@@ -118,7 +118,7 @@ engine and YAML only orchestrates it.
     scripts, then `./tools/test-kit.sh` (no GPU, no ROCm).
   - `build` (ubuntu-22.04): the `build-rocm-lantern` composite action.
 - `.github/actions/build-rocm-lantern/action.yml`: installs `cmake rsync
-  patchelf unzip ...`, installs the ROCm toolkit from the `rocm6.4` R package
+  patchelf unzip ...`, installs the ROCm toolkit from the `rocm10.0` R package
   (the ROCm branch of `{cudatoolkit}`, which extracts the ROCm `.deb` files
   without root), caches and downloads the official libtorch ROCm archive
   (`download.pytorch.org`), then runs
@@ -127,8 +127,8 @@ engine and YAML only orchestrates it.
 - `--ci` is the CI contract: plain ASCII (no ANSI), `cp` without `-v`, and
   stale artifacts are moved to `build-lantern/quarantine/` instead of deleted
   so the workflow can upload them with `if: always()`.
-- Version pinning: the `rocm6.4` package pins the versioned repo
-  `https://repo.radeon.com/rocm/apt/6.4` (Ubuntu codename suite) in
+- Version pinning: the `rocm10.0` package pins the versioned repo
+  `https://repo.radeon.com/rocm/apt/10.0` (Ubuntu codename suite) in
   `inst/components.tsv`, and `ensure_hip_compat` fails when the toolkit
   major.minor differs from the archive's `+rocmX.Y`; override only with
   `--allow-hip-header-mismatch`.
@@ -161,14 +161,14 @@ missing `lib/liblantern.so` or `lib/libtorch.so`. Two rules keep it quiet:
   JIT bridge (`libcaffe2_nvrtc.so -> libamdhiprtc.so`) is staged as well.
 - `R/cuda.R` (marked block): `cuda_synchronize(NULL)` now uses the current
   device (the -1 path crashes inside the wheel's HIP CUDAHooks) and
-  `cuda_runtime_version()` decodes the HIP encoding (6.4.43482-style).
+  `cuda_runtime_version()` decodes the HIP encoding (10.0.43482-style).
   Rerun `R CMD INSTALL` / `devtools::load_all` to pick these up.
 
 ## GPU ISA caveat
 
 If the first kernel launch dies with `HIP error: invalid device function`,
 run `./tools/make_rocm_kit.sh --doctor` and read `gpu_arch`. The wheel DOES
-ship gfx900 code objects (torch 2.8.0+rocm6.4), but a Ryzen APU is usually
+ship gfx900 code objects (torch 2.15.0+rocm10.0), but a Ryzen APU is usually
 gfx90c (Renoir/Cezanne), which the wheel does NOT ship. The usual trap is an
 `HSA_OVERRIDE_GFX_VERSION=9.0.0` exported from `~/.bashrc`: a shell-launched
 R sees gfx900 and works, while R/RStudio started from a GUI/desktop launcher
@@ -181,6 +181,6 @@ the wheel does NOT ship -> ROCm 5.7 container or a rocBLAS/Tensile rebuild.
 `gpu_arch` now reads the real offload bundle ids with
 `llvm-objdump --offloading` (strings fallback kept) and judges matmul by the
 actual Tensile/kernel files (`rocblas/library`, `hipblaslt`), not by `.so`
-strings. Never mix ROCm 6.4 and 7.2 apt packages, and never define
+strings. Never mix ROCm 10.0 and 7.2 apt packages, and never define
 `__HIP_PLATFORM_NVIDIA__` together with `__HIP_PLATFORM_AMD__` (the shim
 defines the AMD pair for the lantern target).

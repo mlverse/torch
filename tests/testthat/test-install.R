@@ -37,30 +37,37 @@ test_that("explicit CPU selection does not load a CUDA package", {
 })
 
 test_that("ROCm version strings are identified without confusing CUDA", {
-  expect_true(torch:::is_rocm_version("rocm6.4"))
+  expect_true(torch:::is_rocm_version("rocm10.0"))
   expect_false(torch:::is_rocm_version("13.2"))
   expect_false(torch:::is_rocm_version("cpu"))
   expect_false(torch:::is_rocm_version(""))
 })
 
 test_that("ROCm versions pass ROCm-specific validation, not CUDA validation", {
-  expect_no_error(torch:::check_supported_rocm_version_linux("rocm6.4"))
+  expect_no_error(torch:::check_supported_rocm_version_linux("rocm10.0"))
+  expect_error(torch:::check_supported_rocm_version_linux("rocm6.4"))
   expect_error(torch:::check_supported_rocm_version_linux("rocm5.0"))
   expect_no_error(torch:::check_supported_version("13.2", c("13.2")))
 })
 
 test_that("ROCm selection does not consult a cudatoolkit package", {
   skip_if_not(is_linux())
-  withr::with_envvar(list(CUDA = "rocm6.4", TORCH_CUDATOOLKIT = ""), {
-    expect_null(torch:::cuda_version_from_cudatoolkit())
-    expect_no_error(torch:::cuda_version_from_cudatoolkit())
-    expect_identical(torch:::installation_kind(), "rocm6.4")
-  })
+  with_mocked_bindings(
+    requireNamespace = function(...) FALSE,
+    .package = "base",
+    {
+      withr::with_envvar(list(CUDA = "rocm10.0", TORCH_CUDATOOLKIT = ""), {
+        expect_null(torch:::cuda_version_from_cudatoolkit())
+        expect_no_error(torch:::cuda_version_from_cudatoolkit())
+        expect_identical(torch:::installation_kind(), "rocm10.0")
+      })
+    }
+  )
 })
 
-test_that("TORCH_CUDATOOLKIT and CUDA=rocm6.4 conflict is detected", {
+test_that("TORCH_CUDATOOLKIT and CUDA=rocm10.0 conflict is detected", {
   skip_if_not(is_linux())
-  withr::with_envvar(list(TORCH_CUDATOOLKIT = "13.2", CUDA = "rocm6.4"), {
+  withr::with_envvar(list(TORCH_CUDATOOLKIT = "13.2", CUDA = "rocm10.0"), {
     expect_error(torch:::cuda_version_from_cudatoolkit(), "conflicts with")
   })
 })
@@ -72,18 +79,35 @@ test_that("ROCm system detection is skipped when ROCm paths are empty", {
   })
 })
 
+test_that("ROCm libtorch URL is built for the supported rocm10.0 build", {
+  skip_if_not(is_linux())
+  withr::with_envvar(c(
+    CUDA = "rocm10.0", TORCH_CUDATOOLKIT = "FALSE",
+    TORCH_URL = NA, LANTERN_URL = NA
+  ), {
+    expect_match(torch:::libtorch_url(), "/rocm10.0/")
+    expect_match(torch:::libtorch_url(), "2.15.0%2Brocm10.0.zip", fixed = TRUE)
+  })
+})
+
 test_that("load_cudatoolkit_libs tolerates ROCm selections", {
   with_mocked_bindings(
-    cuda_version_from_cudatoolkit = function() "rocm6.4",
-    .package = "torch",
+    requireNamespace = function(...) FALSE,
+    .package = "base",
     {
-      expect_no_error(torch:::load_cudatoolkit_libs())
+      with_mocked_bindings(
+        cuda_version_from_cudatoolkit = function() "rocm10.0",
+        .package = "torch",
+        {
+          expect_no_error(torch:::load_cudatoolkit_libs())
+        }
+      )
     }
   )
 })
 
 test_that("sitrep excludes ROCm builds from CUDA version checks", {
-  detected_cuda <- "rocm6.4"
+  detected_cuda <- "rocm10.0"
   expect_false(!is.null(detected_cuda) && !torch:::is_rocm_version(detected_cuda))
 })
 

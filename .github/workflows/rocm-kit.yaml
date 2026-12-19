@@ -4,15 +4,15 @@ on:
   workflow_call:
     inputs:
       rocm-version:
-        description: "ROCm major.minor version (e.g. 6.4)."
+        description: "ROCm major.minor version (e.g. 10.0)."
         type: string
         required: false
-        default: "6.4"
+        default: "10.0"
       torch-version:
-        description: "libtorch version (e.g. 2.8.0)."
+        description: "libtorch version (e.g. 2.15.0)."
         type: string
         required: false
-        default: "2.8.0"
+        default: "2.15.0"
       rocm-components:
         description: "ROCm components for the rocm<version> package (empty = default, all = everything)."
         type: string
@@ -27,7 +27,7 @@ on:
         description: "cudatoolkit git ref providing the ROCm package."
         type: string
         required: false
-        default: "rocm6.4"
+        default: "rocm10.0"
       force:
         description: "Reapply source patches over local edits."
         type: boolean
@@ -41,15 +41,15 @@ on:
   workflow_dispatch:
     inputs:
       rocm-version:
-        description: "ROCm major.minor version (e.g. 6.4)."
+        description: "ROCm major.minor version (e.g. 10.0)."
         type: string
         required: false
-        default: "6.4"
+        default: "10.0"
       torch-version:
-        description: "libtorch version (e.g. 2.8.0)."
+        description: "libtorch version (e.g. 2.15.0)."
         type: string
         required: false
-        default: "2.8.0"
+        default: "2.15.0"
       rocm-components:
         description: "ROCm components (empty = default, all = everything)."
         type: string
@@ -64,7 +64,7 @@ on:
         description: "cudatoolkit git ref providing the ROCm package."
         type: string
         required: false
-        default: "rocm6.4"
+        default: "rocm10.0"
       force:
         description: "Reapply source patches over local edits."
         type: boolean
@@ -126,7 +126,7 @@ jobs:
         shell: bash
 
   build:
-    name: "build (${{ inputs.rocm-version || '6.4' }} / libtorch ${{ inputs.torch-version || '2.8.0' }})"
+    name: "build (${{ inputs.rocm-version || '10.0' }} / libtorch ${{ inputs.torch-version || '2.15.0' }})"
     needs: unit
     runs-on: ubuntu-22.04
     timeout-minutes: 120
@@ -140,11 +140,11 @@ jobs:
       - name: Build liblantern from libtorch plus the ROCm toolkit
         uses: ./.github/actions/build-rocm-lantern
         with:
-          rocm-version: ${{ inputs.rocm-version || '6.4' }}
-          torch-version: ${{ inputs.torch-version || '2.8.0' }}
+          rocm-version: ${{ inputs.rocm-version || '10.0' }}
+          torch-version: ${{ inputs.torch-version || '2.15.0' }}
           rocm-components: ${{ inputs.rocm-components || '' }}
           libtorch-url: ${{ inputs.libtorch-url || '' }}
-          cudatoolkit-ref: ${{ inputs.cudatoolkit-ref || 'rocm6.4' }}
+          cudatoolkit-ref: ${{ inputs.cudatoolkit-ref || 'rocm10.0' }}
           force: ${{ inputs.force || 'false' }}
           lantern-src: ${{ inputs.lantern-src || '' }}
 

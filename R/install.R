@@ -33,8 +33,9 @@ torch_version <- "2.15.0"
 #' - `CUDA`: We try to automatically detect the CUDA version installed in your system,
 #'   but you might want to manually set it here. You can also disable CUDA installation
 #'   by setting it to 'cpu'. To install the AMD GPU ROCm backend (Linux x86_64 only),
-#'   set it to `'rocm<version>'`, e.g. `'rocm6.4'`. This downloads the ROCm-enabled
-#'   libtorch from PyTorch and the matching lantern binary.
+#'   set it to `'rocm<version>'`, e.g. `'rocm10.0'`. This downloads the ROCm-enabled
+#'   libtorch from PyTorch and the matching lantern binary. For LibTorch 2.15.0,
+#'   only ROCm 10.0 is supported.
 #' - `ROCM_PATH` / `ROCM_HOME`: Conventional path where ROCm is installed on the system
 #'   (e.g. `/opt/rocm`). Used by auto-detection when `CUDA` is not set.
 #' - `TORCH_R_VERSION`: The R torch version. It's unlikely that you need to change it,
@@ -431,7 +432,8 @@ installation_kind <- function() {
 # Upstream also publishes cu134, but we do not build Lantern for it yet.
 supported_cuda_versions_windows <- c("13.2")
 supported_cuda_versions_linux <- c("13.2")
-supported_rocm_versions_linux <- c("6.4")
+# ROCm version is tied to the selected LibTorch build. LibTorch 2.15.0 ships ROCm 10.0.
+supported_rocm_versions_linux <- c("10.0")
 
 is_rocm_version <- function(x) {
   grepl("^rocm", x, ignore.case = FALSE)
