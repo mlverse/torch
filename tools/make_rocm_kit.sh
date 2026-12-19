@@ -122,13 +122,16 @@ kit_cp() {
   fi
 }
 
-# Version of the staged libtorch, read from the wheel's version.py
-# (__version__, falling back to git_version, then "unknown").
+# Version of the staged libtorch. PyTorch ROCm wheels ship version.py; libtorch
+# archives ship build-version (e.g. "2.15.0+rocm10.0").
 staged_torch_version() {
-  local vf="$LIBTORCH_DIR/version.py" v=""
+  local vf="$LIBTORCH_DIR/version.py" bv="$LIBTORCH_DIR/build-version" v=""
   if [[ -f "$vf" ]]; then
     v=$(sed -n -E "/^[[:space:]]*__version__[[:space:]]*=/{s|^[[:space:]]*__version__[[:space:]]*=[[:space:]]*[\"']?([^\"']+)[\"']?.*|\1|p;q;}" "$vf")
     [[ -n "$v" ]] || v=$(sed -n -E "/^[[:space:]]*git_version[[:space:]]*=/{s|^[[:space:]]*git_version[[:space:]]*=[[:space:]]*[\"']?([^\"']+)[\"']?.*|\1|p;q;}" "$vf")
+  fi
+  if [[ -z "$v" && -f "$bv" ]]; then
+    v="$(tr -d '[:space:]' < "$bv")"
   fi
   printf '%s' "${v:-unknown}"
 }

@@ -38,7 +38,11 @@ SCRIPT_DIR="$HERE"
 # shellcheck source=kit-lib.sh
 source "$HERE/kit-lib.sh" || { printf 'FATAL: cannot source %s\n' "$HERE/kit-lib.sh" >&2; exit 1; }
 
-for helper in strip_hip_shim apply_hip_shim patch_cuda_hip verdict_for_arch; do
+# staged_torch_version() is defined in make_rocm_kit.sh (not kit-lib.sh); extract it for tests.
+eval "$(awk '/^staged_torch_version\(\) \{/{p=1} p{print; if($0=="}") exit}' "$SCRIPT")"
+
+
+for helper in strip_hip_shim apply_hip_shim patch_cuda_hip verdict_for_arch wheel_hip_mm staged_torch_version; do
   if ! declare -F "$helper" >/dev/null 2>&1; then
     printf 'FATAL: helper %s is not a function after sourcing kit-lib.sh\n' "$helper" >&2
     exit 1
@@ -46,6 +50,41 @@ for helper in strip_hip_shim apply_hip_shim patch_cuda_hip verdict_for_arch; do
 done
 
 have() { command -v "$1" >/dev/null 2>&1; }
+
+# -----------------------------------------------------------------------------
+# 0) wheel_hip_mm / staged_torch_version: read version.py OR build-version
+# -----------------------------------------------------------------------------
+LIBTORCH_DIR="$TMP/libtorch_ver"
+  BUILD_DIR="$TMP/build_ver"
+  mkdir -p "$LIBTORCH_DIR/lib"
+  touch "$LIBTORCH_DIR/lib/libtorch_hip.so"
+  echo "2.15.0+rocm10.0" > "$LIBTORCH_DIR/build-version"
+  got="$(wheel_hip_mm)"
+  [[ "$got" == "10.0" ]] && ok "wheel_hip_mm reads +rocmX.Y from build-version (archive path)" \
+    || bad "wheel_hip_mm(build-version): expected 10.0 got '$got'"
+  gotv="$(staged_torch_version)"
+  [[ "$gotv" == "2.15.0+rocm10.0" ]] && ok "staged_torch_version reads build-version" \
+    || bad "staged_torch_version(build-version): got '$gotv'"
+  # version.py takes precedence / is also supported
+  cat > "$LIBTORCH_DIR/version.py" <<'PYV'
+__version__ = '2.15.0+rocm10.0'
+git_version = 'deadbeef'
+PYV
+  got2="$(wheel_hip_mm)"
+  [[ "$got2" == "10.0" ]] && ok "wheel_hip_mm reads +rocmX.Y from version.py" \
+    || bad "wheel_hip_mm(version.py): expected 10.0 got '$got2'"
+  gotv2="$(staged_torch_version)"
+  [[ "$gotv2" == "2.15.0+rocm10.0" ]] && ok "staged_torch_version prefers version.py __version__" \
+    || bad "staged_torch_version(version.py): got '$gotv2'"
+  rm -f "$LIBTORCH_DIR/version.py" "$LIBTORCH_DIR/build-version"
+  got3="$(wheel_hip_mm)"
+  [[ -z "$got3" ]] && ok "wheel_hip_mm returns empty when no version metadata exists" \
+    || bad "wheel_hip_mm(no metadata): expected empty got '$got3'"
+  # ensure it also reads 2.15.0+rocm10.0 from build-version (the real archive case)
+  echo "2.15.0+rocm10.0" > "$LIBTORCH_DIR/build-version"
+  got4="$(wheel_hip_mm)"
+  [[ "$got4" == "10.0" ]] && ok "wheel_hip_mm parses 2.15.0+rocm10.0 build-version" \
+    || bad "wheel_hip_mm(rocm10.0): expected 10.0 got '$got4'"
 
 # -----------------------------------------------------------------------------
 # 1) strip_hip_shim: idempotent, keeps the rest, cleans trailing blanks

@@ -90,12 +90,21 @@ hip_mm() {
   printf '%s.%s' "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}"
 }
 
-# major.minor of the wheel's HIP variant from version.py (+rocmX.Y); empty if none.
+# major.minor of the wheel's HIP variant (+rocmX.Y). PyTorch ROCm wheels ship
+# version.py; libtorch archives ship build-version. Reading both makes the
+# --from-zip path (archives) produce a real mismatch signal instead of "".
 wheel_hip_mm() {
-  local vf="$1" v
-  [[ -f "$vf" ]] || return 0
-  v="$(sed -nE 's/.*\+rocm([0-9]+\.[0-9]+).*/\1/p' "$vf" 2>/dev/null || true)"
-  printf '%s' "${v%%$'\n'*}"
+  local v=""
+  local f
+  for f in "$LIBTORCH_DIR/version.py" "$LIBTORCH_DIR/build-version"; do
+    [[ -f "$f" ]] || continue
+    v="$(grep -oE '\+rocm([0-9]+\.[0-9]+)' "$f" 2>/dev/null | head -n1 | sed 's/^+rocm//' || true)"
+    if [[ -n "$v" ]]; then
+      printf '%s' "$v"
+      return 0
+    fi
+  done
+  return 0
 }
 
 ensure_hip_compat() {
@@ -151,7 +160,7 @@ ensure_hip_compat() {
   done
   [[ -n "$sdk" ]] || die "no HIP SDK headers found (searched recursively in: ${sdk_cands[*]})
      The cuda->HIP shims forward to hipsparse.h/hipblas.h/hipblaslt.h, which
-     the wheel does not bundle. ROCm 7.x ships them in per-component subdirs
+     the wheel does not bundle. ROCm 7.x+ (including ROCm 10.0) ships them in per-component subdirs
      (<sdk>/hipsparse/hipsparse.h, <sdk>/hipblas/hipblas.h,
      <sdk>/hipblaslt/hipblaslt.h) from hipblas-dev/hipsparse-dev/hipblaslt-dev
      (all pulled by rocm-hip-sdk). Install the SDK dev headers:
@@ -163,13 +172,13 @@ ensure_hip_compat() {
   # system SDK's headers is a header/ABI mismatch (field: undefined ROCR_1
   # symbols, or headers that only compile against the wheel's own HIP).
   # Fatal by default; --allow-hip-header-mismatch sets ALLOW_HIP_MISMATCH=1.
-  wheel_mm="$(wheel_hip_mm "$LIBTORCH_DIR/version.py")"
+  wheel_mm="$(wheel_hip_mm)"
   sdk_mm="$(hip_mm "$sdkver")"
   if [[ -n "$wheel_mm" && -n "$sdk_mm" && "$sdk_mm" != "$wheel_mm" ]]; then
     if [[ "${ALLOW_HIP_MISMATCH:-}" == "1" ]]; then
       warn "HIP SDK $sdk_mm != wheel HIP $wheel_mm -- continuing (ALLOW_HIP_MISMATCH=1)"
     else
-      die "HIP SDK/wheel version mismatch: system SDK $sdk_mm at $sdk (version: $sdkver) != staged wheel HIP $wheel_mm (from $LIBTORCH_DIR/version.py).
+      die "HIP SDK/wheel version mismatch: system SDK $sdk_mm at $sdk (version: $sdkver) != staged wheel HIP $wheel_mm (from $LIBTORCH_DIR/version.py or build-version).
      Compiling against a different HIP SDK than the wheel bundles risks a header/ABI mismatch (e.g. undefined ROCR_1 symbols, or SDK headers incompatible with the wheel's HIP).
      Install the matching HIP SDK, or rerun with --allow-hip-header-mismatch to override."
     fi
