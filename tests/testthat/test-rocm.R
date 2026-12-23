@@ -96,11 +96,23 @@ test_that("matmul works on the HIP device", {
     return(invisible(NULL))
   }
 
-  detail <- grep("rocBLAS error|HIP error|Error", probe$output, value = TRUE)
-  detail <- if (length(detail)) sub("\n.*", "", detail[[1]]) else "no detail"
-  if (grepl("TensileLibrary", detail, fixed = TRUE)) {
-    skip(paste("known gfx900 limitation: rocBLAS has no Tensile kernels --",
-               detail))
+  detail_lines <- grep("rocBLAS error|HIP error|Error|TensileLibrary", probe$output, value = TRUE)
+  detail <- if (length(detail_lines)) sub("\n.*", "", detail_lines[[1]]) else "no detail"
+
+  # Only skip the known ROCm 6.4/gfx900-family Tensile gap on unsupported arches.
+  # On supported arches a missing/corrupt Tensile library is a real failure.
+  arch <- tryCatch({
+    out <- system2("rocminfo", stdout = TRUE, stderr = TRUE)
+    m <- regmatches(out, regexec("gfx[0-9a-f]+", out))
+    vals <- unique(unlist(m))
+    if (length(vals)) vals[[1]] else NA_character_
+  }, error = function(e) NA_character_)
+
+  known_no_tensile_arch <- !is.na(arch) && arch %in% c("gfx900", "gfx90c")
+  no_tensile_msg <- grepl("TensileLibrary", detail, fixed = TRUE) ||
+    any(grepl("No solutions found|no tensile", probe$output, ignore.case = TRUE))
+  if (known_no_tensile_arch && no_tensile_msg) {
+    skip(paste("known limitation: rocBLAS/Tensile has no kernels for", arch, "--", detail))
   }
-  fail(paste0("matmul probe failed (status ", probe$status, "): ", detail))
+  fail(paste0("matmul probe failed (status ", probe$status, ", arch ", arch, "): ", detail))
 })

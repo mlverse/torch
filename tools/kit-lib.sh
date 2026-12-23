@@ -816,14 +816,15 @@ audit_kit_layout() {
 # the process at load time. Quarantining turns that silent
 # chimera into a loud "liblantern.so not found".
 quarantine_stale_libs() {
-  local f dest qdir
+  local f dest qdir seq=0
   for f in "$TREE/inst/lib/liblantern.so" "$KIT_DIR/lantern/lib/liblantern.so" \
            "$TREE/inst/lib/libcaffe2_nvrtc.so" "$KIT_DIR/lantern/lib/libcaffe2_nvrtc.so"; do
     [[ -e "$f" ]] || continue
     if [[ "${KIT_KEEP_ARTIFACTS:-0}" == "1" ]]; then
       qdir="$BUILD_DIR/quarantine"
       mkdir -p "$qdir"
-      dest="$qdir/$(basename "$f").$(date +%s)"
+      seq=$((seq + 1))
+      dest="$qdir/$(basename "$f").$(date +%s).$$.${seq}"
       if mv -f "$f" "$dest"; then
         echo "    [quarantine] preserved stale artifact: $dest"
       else

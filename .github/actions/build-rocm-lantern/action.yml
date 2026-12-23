@@ -82,8 +82,10 @@ runs:
         lib="$RUNNER_TEMP/Rlib"
         rm -rf "$src"
         mkdir -p "$lib"
-        git clone --depth 1 --branch "$CUDATOOLKIT_REF" \
-          https://github.com/mlverse/cudatoolkit "$src"
+        if ! git clone --depth 1 --branch "$CUDATOOLKIT_REF" https://github.com/mlverse/cudatoolkit "$src"; then
+          echo "::error::Could not clone mlverse/cudatoolkit ref '$CUDATOOLKIT_REF'. The ROCm toolkit package (rocm${ROCM_VERSION}) must be published on that ref."
+          exit 1
+        fi
         R CMD INSTALL --library="$lib" "$src/$pkg"
         export R_LIBS_USER="$lib"
 
@@ -94,7 +96,9 @@ runs:
         fi
         echo "R_LIBS_USER=$lib" >> "$GITHUB_ENV"
         echo "ROCM_PATH=$rocm_path" >> "$GITHUB_ENV"
-        echo "LD_LIBRARY_PATH=$rocm_path/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
+        # Do not export LD_LIBRARY_PATH globally: the hermetized kit libs use
+        # DT_RPATH=$ORIGIN, and the kit's audits intentionally run without a
+        # hostile/ambient LD_LIBRARY_PATH override.
         echo "ROCm toolkit: $rocm_path"
       shell: bash
 
@@ -104,8 +108,16 @@ runs:
         ROCM_VERSION: ${{ inputs.rocm-version }}
         TORCH_VERSION: ${{ inputs.torch-version }}
         LIBTORCH_URL: ${{ inputs.libtorch-url }}
+        CUDATOOLKIT_REF: ${{ inputs.cudatoolkit-ref }}
       run: |
         set -euo pipefail
+        if [[ ! "$ROCM_VERSION" =~ ^[0-9]+\.[0-9]+$ ]]; then
+          echo "::error::rocm-version must be major.minor (got '$ROCM_VERSION')"
+          exit 1
+        fi
+        if [[ -n "$CUDATOOLKIT_REF" && "$CUDATOOLKIT_REF" != "rocm${ROCM_VERSION}" ]]; then
+          echo "::warning::cudatoolkit-ref '$CUDATOOLKIT_REF' does not match rocm-version '$ROCM_VERSION'"
+        fi
         url="$LIBTORCH_URL"
         if [[ -z "$url" ]]; then
           url="https://download.pytorch.org/libtorch/rocm${ROCM_VERSION}/libtorch-shared-with-deps-${TORCH_VERSION}%2Brocm${ROCM_VERSION}.zip"
@@ -129,6 +141,23 @@ runs:
         set -euo pipefail
         curl -fL --retry 3 --retry-delay 5 \
           -o "$RUNNER_TEMP/libtorch-rocm.zip" "$LIBTORCH_URL"
+      shell: bash
+
+    - name: Validate libtorch archive
+      run: |
+        set -euo pipefail
+        zip="$RUNNER_TEMP/libtorch-rocm.zip"
+        if [[ ! -s "$zip" ]]; then
+          echo "::error::missing libtorch archive: $zip"
+          exit 1
+        fi
+        bytes="$(stat -c%s "$zip")"
+        if [[ "$bytes" -lt 100000000 ]]; then
+          echo "::error::libtorch archive is unexpectedly small (${bytes} bytes): $zip"
+          exit 1
+        fi
+        unzip -tq "$zip" >/dev/null
+        df -h "$RUNNER_TEMP" || true
       shell: bash
 
     - name: Run make_rocm_kit.sh (--ci --from-zip)
