@@ -23,10 +23,12 @@ if (DEFINED ENV{CUDA} AND NOT "$ENV{CUDA}" STREQUAL "" AND NOT "$ENV{CUDA}" STRE
     message(STATUS "CUDA VERSION: $ENV{CUDA} | ${CUDA_VERSION} | ${CUDA_VERSION_NUMBER}")
     
     set(CAFFE2_USE_CUDNN 1)
-    # CUDA 13 no longer compiles kernels for pre-Turing GPUs. Keep sm_75
-    # for the T4 test runner and allow builders to select other targets.
     if (NOT DEFINED ENV{TORCH_CUDA_ARCH_LIST})
-        set(ENV{TORCH_CUDA_ARCH_LIST} "7.5 8.0 8.6 8.9 9.0+PTX")
+        if (CUDA_VERSION VERSION_LESS 13)
+            set(ENV{TORCH_CUDA_ARCH_LIST} "6.1 7.5 8.0 8.6 8.9 9.0+PTX")
+        else()
+            set(ENV{TORCH_CUDA_ARCH_LIST} "7.5 8.0 8.6 8.9 9.0+PTX")
+        endif()
     endif()
 endif()
 
@@ -51,7 +53,9 @@ if (NOT EXISTS "${TORCH_PATH}")
                 set(TORCH_URL "https://download.pytorch.org/libtorch/cpu/libtorch-win-shared-with-deps-${TORCH_VERSION}%2Bcpu.zip")
             endif()
         elseif(UNIX)
-            if (DEFINED CUDA_VERSION_NUMBER)
+            if (CUDA_VERSION_NUMBER MATCHES "^12[89]$")
+                set(TORCH_URL "https://github.com/mlverse/libtorch-mac-m1/releases/download/LibTorch-for-R/libtorch-linux-cuda${CUDA_VERSION_NUMBER}-Release-x86_64-v${TORCH_VERSION}.zip")
+            elseif (DEFINED CUDA_VERSION_NUMBER)
                 set(TORCH_URL "https://download.pytorch.org/libtorch/cu${CUDA_VERSION_NUMBER}/libtorch-shared-with-deps-${TORCH_VERSION}%2Bcu${CUDA_VERSION_NUMBER}.zip")
             else()
                 set(TORCH_URL "https://download.pytorch.org/libtorch/cpu/libtorch-shared-with-deps-${TORCH_VERSION}%2Bcpu.zip")
