@@ -62,7 +62,13 @@ if (NOT EXISTS "${TORCH_PATH}")
     # now download torch
     message(STATUS "Downloading LibTorch from URL: ${TORCH_URL}")
     set(TORCH_DOWNLOAD_PATH "${CMAKE_CURRENT_BINARY_DIR}/libtorch.zip")
-    file(DOWNLOAD "${TORCH_URL}" "${TORCH_DOWNLOAD_PATH}")
+    file(DOWNLOAD "${TORCH_URL}" "${TORCH_DOWNLOAD_PATH}" STATUS torch_download_status)
+    list(GET torch_download_status 0 torch_download_code)
+    if (NOT torch_download_code EQUAL 0)
+        list(GET torch_download_status 1 torch_download_message)
+        file(REMOVE "${TORCH_DOWNLOAD_PATH}")
+        message(FATAL_ERROR "Failed to download LibTorch from ${TORCH_URL}: ${torch_download_message}")
+    endif()
     file(ARCHIVE_EXTRACT INPUT "${TORCH_DOWNLOAD_PATH}"  DESTINATION "${CMAKE_CURRENT_BINARY_DIR}")
     file(REMOVE "${TORCH_DOWNLOAD_PATH}") # cleanup the zip after extraction to save some space
 
@@ -163,6 +169,11 @@ if(DEFINED CUDA_VERSION_NUMBER)
 
   if (WIN32)  
     set_property(TARGET lantern PROPERTY CUDA_SEPARABLE_COMPILATION ON)
+    if (CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
+      # CUDA 13.2 CCCL headers reject MSVC's traditional preprocessor.
+      # Forward the conforming preprocessor flag through NVCC to MSVC.
+      target_compile_options(lantern PRIVATE "$<$<COMPILE_LANGUAGE:CUDA>:-Xcompiler=/Zc:preprocessor>")
+    endif()
     set_property(TARGET lantern PROPERTY CUDA_STANDARD 20)
   else()
     set_property(TARGET lantern PROPERTY CUDA_STANDARD 20)
