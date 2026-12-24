@@ -252,6 +252,34 @@ install(
 
 option(BUNDLE_DEPENDENCIES "On or off" OFF)
 if (BUNDLE_DEPENDENCIES)
+    # The upstream Linux CUDA 13.2 archive is missing cuDNN's lazy-loaded
+    # components. Include the matching runtime in self-contained packages.
+    file(GLOB INSTALLED_CUDNN_COMPONENTS "${TORCH_PATH}/lib/libcudnn_*.so.9")
+    list(LENGTH INSTALLED_CUDNN_COMPONENTS installed_cudnn_component_count)
+    if (UNIX AND NOT APPLE AND CUDA_VERSION_NUMBER STREQUAL "132" AND
+        TORCH_URL STREQUAL "https://download.pytorch.org/libtorch/cu132/libtorch-shared-with-deps-2.15.0%2Bcu132.zip" AND
+        installed_cudnn_component_count LESS 9)
+        set(CUDNN_ARCHIVE "${CMAKE_CURRENT_BINARY_DIR}/cudnn.zip")
+        file(DOWNLOAD
+            "https://files.pythonhosted.org/packages/ac/1b/ea72dd62f26ce3e0a7870b85148b75a5987507629b712deebeb87f7cce9a/nvidia_cudnn_cu13-9.26.0.51-py3-none-manylinux_2_27_x86_64.whl"
+            "${CUDNN_ARCHIVE}" STATUS cudnn_download_status)
+        list(GET cudnn_download_status 0 cudnn_download_code)
+        if (NOT cudnn_download_code EQUAL 0)
+            file(REMOVE "${CUDNN_ARCHIVE}")
+            message(FATAL_ERROR "Failed to download cuDNN: ${cudnn_download_status}")
+        endif()
+        file(ARCHIVE_EXTRACT INPUT "${CUDNN_ARCHIVE}"
+            DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/cudnn-wheel"
+            PATTERNS "nvidia/cudnn/lib/libcudnn_*.so.9")
+        file(GLOB CUDNN_COMPONENTS "${CMAKE_CURRENT_BINARY_DIR}/cudnn-wheel/nvidia/cudnn/lib/libcudnn_*.so.9")
+        list(LENGTH CUDNN_COMPONENTS cudnn_component_count)
+        if (NOT cudnn_component_count EQUAL 9)
+            message(FATAL_ERROR "The cuDNN runtime archive is incomplete.")
+        endif()
+        file(COPY ${CUDNN_COMPONENTS} DESTINATION "${TORCH_PATH}/lib")
+        file(REMOVE "${CUDNN_ARCHIVE}")
+        file(REMOVE_RECURSE "${CMAKE_CURRENT_BINARY_DIR}/cudnn-wheel")
+    endif()
     install(DIRECTORY ${TORCH_PATH} DESTINATION .)
     install(TARGETS lantern RUNTIME_DEPENDENCY_SET lantern_deps)
     install(RUNTIME_DEPENDENCY_SET lantern_deps
