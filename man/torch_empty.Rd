@@ -17,7 +17,8 @@ torch_empty(
 \arguments{
 \item{...}{a sequence of integers defining the shape of the output tensor.}
 
-\item{names}{optional character vector naming each dimension.}
+\item{names}{Must be \code{NULL}. Named tensors were removed in LibTorch 2.13;
+use integer dimension indices instead.}
 
 \item{dtype}{(\code{torch.dtype}, optional) the desired data type of returned tensor.        Default: if \code{NULL}, uses a global default (see \code{torch_set_default_tensor_type}).}
 

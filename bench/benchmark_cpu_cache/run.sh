@@ -23,5 +23,5 @@ for LATENT in $LATENT_SIZES; do
 
   echo ""
   echo "--- Python PyTorch ---"
-  uv run --with torch==2.8.0 --with numpy python "$DIR/benchmark.py" --latent="$LATENT"
+  uv run --with torch==2.15.0 --with numpy python "$DIR/benchmark.py" --latent="$LATENT"
 done

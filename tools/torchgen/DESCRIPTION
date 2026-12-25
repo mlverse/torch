@@ -20,5 +20,8 @@ Imports:
     dplyr,
     tibble,
     rlang,
-    styler
+    styler,
+    readr,
+    stringr,
+    progress
 RoxygenNote: 7.0.2

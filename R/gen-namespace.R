@@ -323,14 +323,14 @@ torch__cast_Short <- function(self, non_blocking = FALSE) {
 
 
 #' @rdname torch__cdist_backward
-torch__cdist_backward <- function(grad, x1, x2, p, cdist) {
-  cpp_torch_namespace__cdist_backward_grad_Tensor_x1_Tensor_x2_Tensor_p_double_cdist_Tensor(grad, x1, x2, p, cdist)
+torch__cdist_backward <- function(grad_output, x1, x2, p, cdist) {
+  cpp_torch_namespace__cdist_backward_grad_output_Tensor_x1_Tensor_x2_Tensor_p_double_cdist_Tensor(grad_output, x1, x2, p, cdist)
 }
 
 
 #' @rdname torch__cdist_backward_out
-torch__cdist_backward_out <- function(out, grad, x1, x2, p, cdist) {
-  cpp_torch_namespace__cdist_backward_out_out_Tensor_grad_Tensor_x1_Tensor_x2_Tensor_p_double_cdist_Tensor(out, grad, x1, x2, p, cdist)
+torch__cdist_backward_out <- function(out, grad_output, x1, x2, p, cdist) {
+  cpp_torch_namespace__cdist_backward_out_out_Tensor_grad_output_Tensor_x1_Tensor_x2_Tensor_p_double_cdist_Tensor(out, grad_output, x1, x2, p, cdist)
 }
 
 
@@ -580,9 +580,21 @@ torch__ctc_loss_out <- function(out0, out1, log_probs, targets, input_lengths, t
 }
 
 
+#' @rdname torch__cudnn_attention_backward
+torch__cudnn_attention_backward <- function(grad_out, query, key, value, out, logsumexp, philox_seed, philox_offset, attn_bias, cum_seq_q, cum_seq_k, max_q, max_k, dropout_p, is_causal, scale = NULL) {
+  cpp_torch_namespace__cudnn_attention_backward_grad_out_Tensor_query_Tensor_key_Tensor_value_Tensor_out_Tensor_logsumexp_Tensor_philox_seed_Tensor_philox_offset_Tensor_attn_bias_Tensor_cum_seq_q_Tensor_cum_seq_k_Tensor_max_q_int64_t_max_k_int64_t_dropout_p_double_is_causal_bool(grad_out, query, key, value, out, logsumexp, philox_seed, philox_offset, attn_bias, cum_seq_q, cum_seq_k, max_q, max_k, dropout_p, is_causal, scale)
+}
+
+
 #' @rdname torch__cudnn_attention_forward
-torch__cudnn_attention_forward <- function(query, key, value, attn_bias, cum_seq_q, cum_seq_k, max_q, max_k, compute_log_sumexp, dropout_p = 0L, is_causal = FALSE, return_debug_mask = FALSE, scale = NULL) {
-  cpp_torch_namespace__cudnn_attention_forward_query_Tensor_key_Tensor_value_Tensor_attn_bias_Tensor_cum_seq_q_Tensor_cum_seq_k_Tensor_max_q_int64_t_max_k_int64_t_compute_log_sumexp_bool(query, key, value, attn_bias, cum_seq_q, cum_seq_k, max_q, max_k, compute_log_sumexp, dropout_p, is_causal, return_debug_mask, scale)
+torch__cudnn_attention_forward <- function(query, key, value, attn_bias, cum_seq_q, cum_seq_k, max_q, max_k, compute_log_sumexp, dropout_p = 0L, is_causal = FALSE, return_debug_mask = FALSE, scale = NULL, seqused_k = list(), block_table = list()) {
+  cpp_torch_namespace__cudnn_attention_forward_query_Tensor_key_Tensor_value_Tensor_attn_bias_Tensor_cum_seq_q_Tensor_cum_seq_k_Tensor_max_q_int64_t_max_k_int64_t_compute_log_sumexp_bool(query, key, value, attn_bias, cum_seq_q, cum_seq_k, max_q, max_k, compute_log_sumexp, dropout_p, is_causal, return_debug_mask, scale, seqused_k, block_table)
+}
+
+
+#' @rdname torch__cudnn_attention_forward_no_dropout_inplace
+torch__cudnn_attention_forward_no_dropout_inplace <- function(out, query, key, value, cum_seq_q, cum_seq_k, max_q, max_k, is_causal = FALSE, scale = NULL, seqused_k = list(), block_table = list()) {
+  cpp_torch_namespace__cudnn_attention_forward_no_dropout_inplace_out_Tensor_query_Tensor_key_Tensor_value_Tensor_cum_seq_q_Tensor_cum_seq_k_Tensor_max_q_int64_t_max_k_int64_t(out, query, key, value, cum_seq_q, cum_seq_k, max_q, max_k, is_causal, scale, seqused_k, block_table)
 }
 
 
@@ -911,8 +923,14 @@ torch__flash_attention_backward <- function(grad_out, query, key, value, out, lo
 
 
 #' @rdname torch__flash_attention_forward
-torch__flash_attention_forward <- function(query, key, value, cum_seq_q, cum_seq_k, max_q, max_k, dropout_p, is_causal, return_debug_mask, scale = NULL, window_size_left = NULL, window_size_right = NULL, seqused_k = list(), alibi_slopes = list()) {
-  cpp_torch_namespace__flash_attention_forward_query_Tensor_key_Tensor_value_Tensor_cum_seq_q_Tensor_cum_seq_k_Tensor_max_q_int64_t_max_k_int64_t_dropout_p_double_is_causal_bool_return_debug_mask_bool(query, key, value, cum_seq_q, cum_seq_k, max_q, max_k, dropout_p, is_causal, return_debug_mask, scale, window_size_left, window_size_right, seqused_k, alibi_slopes)
+torch__flash_attention_forward <- function(query, key, value, cum_seq_q, cum_seq_k, max_q, max_k, dropout_p, is_causal, return_debug_mask, q_descale, k_descale, v_descale, scale = NULL, window_size_left = NULL, block_table = list(), window_size_right = NULL, num_splits = NULL, seqused_k = list(), alibi_slopes = list()) {
+  cpp_torch_dispatch_namespace__flash_attention_forward(mget(x = c("query", "key", "value", "cum_seq_q", "cum_seq_k", "max_q", "max_k", "dropout_p", "is_causal", "return_debug_mask", "q_descale", "k_descale", "v_descale", "scale", "window_size_left", "block_table", "window_size_right", "num_splits", "seqused_k", "alibi_slopes")))
+}
+
+
+#' @rdname torch__flash_attention_forward_no_dropout_inplace
+torch__flash_attention_forward_no_dropout_inplace <- function(out, query, key, value, cum_seq_q, cum_seq_k, max_q, max_k, dropout_p, is_causal, return_debug_mask, scale = NULL, window_size_left = NULL, window_size_right = NULL, seqused_k = list(), alibi_slopes = list(), block_table = list(), num_splits = NULL) {
+  cpp_torch_namespace__flash_attention_forward_no_dropout_inplace_out_Tensor_query_Tensor_key_Tensor_value_Tensor_cum_seq_q_Tensor_cum_seq_k_Tensor_max_q_int64_t_max_k_int64_t_dropout_p_double_is_causal_bool_return_debug_mask_bool(out, query, key, value, cum_seq_q, cum_seq_k, max_q, max_k, dropout_p, is_causal, return_debug_mask, scale, window_size_left, window_size_right, seqused_k, alibi_slopes, block_table, num_splits)
 }
 
 
@@ -1105,6 +1123,18 @@ torch__foreach_clamp_min_ <- function(self, other, scalar, scalars) {
 #' @rdname torch__foreach_clamp_min_out
 torch__foreach_clamp_min_out <- function(out, self, other, scalar, scalars) {
   cpp_torch_dispatch_namespace__foreach_clamp_min_out(mget(x = c("out", "self", "other", "scalar", "scalars")))
+}
+
+
+#' @rdname torch__foreach_clone
+torch__foreach_clone <- function(self, memory_format = NULL) {
+  cpp_torch_namespace__foreach_clone_self_TensorList(self, memory_format)
+}
+
+
+#' @rdname torch__foreach_clone_out
+torch__foreach_clone_out <- function(out, self, memory_format = NULL) {
+  cpp_torch_namespace__foreach_clone_out_out_TensorList_self_TensorList(out, self, memory_format)
 }
 
 
@@ -1444,6 +1474,12 @@ torch__foreach_minimum_out <- function(out, self, other, scalar, scalars) {
 }
 
 
+#' @rdname torch__foreach_mm
+torch__foreach_mm <- function(self, mat2) {
+  cpp_torch_namespace__foreach_mm_self_TensorList_mat2_TensorList(self, mat2)
+}
+
+
 #' @rdname torch__foreach_mul
 torch__foreach_mul <- function(self, other, scalar, scalars) {
   cpp_torch_dispatch_namespace__foreach_mul(mget(x = c("self", "other", "scalar", "scalars")))
@@ -1507,6 +1543,18 @@ torch__foreach_pow_ <- function(self, exponent) {
 #' @rdname torch__foreach_pow_out
 torch__foreach_pow_out <- function(out, self, exponent) {
   cpp_torch_dispatch_namespace__foreach_pow_out(mget(x = c("out", "self", "exponent")))
+}
+
+
+#' @rdname torch__foreach_powsum
+torch__foreach_powsum <- function(self, ord = 2L, dtype = NULL) {
+  cpp_torch_namespace__foreach_powsum_self_TensorList(self, ord, dtype)
+}
+
+
+#' @rdname torch__foreach_powsum_out
+torch__foreach_powsum_out <- function(out, self, ord = 2L, dtype = NULL) {
+  cpp_torch_namespace__foreach_powsum_out_out_TensorList_self_TensorList(out, self, ord, dtype)
 }
 
 
@@ -1853,8 +1901,14 @@ torch__fused_moving_avg_obs_fq_helper_out <- function(out0, out1, self, observer
 
 
 #' @rdname torch__fused_rms_norm
-torch__fused_rms_norm <- function(input, normalized_shape_ndim, weight, eps) {
-  cpp_torch_namespace__fused_rms_norm_input_Tensor_normalized_shape_ndim_int64_t_weight_Tensor_eps_double(input, normalized_shape_ndim, weight, eps)
+torch__fused_rms_norm <- function(input, normalized_shape, weight, eps) {
+  cpp_torch_namespace__fused_rms_norm_input_Tensor_normalized_shape_IntArrayRef_weight_Tensor_eps_double(input, normalized_shape, weight, eps)
+}
+
+
+#' @rdname torch__fused_rms_norm_backward
+torch__fused_rms_norm_backward <- function(grad_out, input, normalized_shape, rstd, weight, output_mask) {
+  cpp_torch_namespace__fused_rms_norm_backward_grad_out_Tensor_input_Tensor_normalized_shape_IntArrayRef_rstd_Tensor_weight_Tensor_output_mask_stdarraybool2(grad_out, input, normalized_shape, rstd, weight, output_mask)
 }
 
 
@@ -2633,14 +2687,14 @@ torch__padded_dense_to_jagged_forward <- function(dense, offsets, total_L = NULL
 
 
 #' @rdname torch__pdist_backward
-torch__pdist_backward <- function(grad, self, p, pdist) {
-  cpp_torch_namespace__pdist_backward_grad_Tensor_self_Tensor_p_double_pdist_Tensor(grad, self, p, pdist)
+torch__pdist_backward <- function(grad_output, self, p, pdist) {
+  cpp_torch_namespace__pdist_backward_grad_output_Tensor_self_Tensor_p_double_pdist_Tensor(grad_output, self, p, pdist)
 }
 
 
 #' @rdname torch__pdist_backward_out
-torch__pdist_backward_out <- function(out, grad, self, p, pdist) {
-  cpp_torch_namespace__pdist_backward_out_out_Tensor_grad_Tensor_self_Tensor_p_double_pdist_Tensor(out, grad, self, p, pdist)
+torch__pdist_backward_out <- function(out, grad_output, self, p, pdist) {
+  cpp_torch_namespace__pdist_backward_out_out_Tensor_grad_output_Tensor_self_Tensor_p_double_pdist_Tensor(out, grad_output, self, p, pdist)
 }
 
 
@@ -2653,6 +2707,72 @@ torch__pdist_forward <- function(self, p = 2L) {
 #' @rdname torch__pdist_forward_out
 torch__pdist_forward_out <- function(out, self, p = 2L) {
   cpp_torch_namespace__pdist_forward_out_out_Tensor_self_Tensor(out, self, p)
+}
+
+
+#' @rdname torch__philox_key_fold_in
+torch__philox_key_fold_in <- function(key, data) {
+  cpp_torch_dispatch_namespace__philox_key_fold_in(mget(x = c("key", "data")))
+}
+
+
+#' @rdname torch__philox_key_split
+torch__philox_key_split <- function(key, num_splits) {
+  cpp_torch_namespace__philox_key_split_key_Tensor_num_splits_int64_t(key, num_splits)
+}
+
+
+#' @rdname torch__philox_normal
+torch__philox_normal <- function(self, key, mean = 0L, std = 1L) {
+  cpp_torch_namespace__philox_normal_self_Tensor_key_Tensor(self, key, mean, std)
+}
+
+
+#' @rdname torch__philox_normal_
+torch__philox_normal_ <- function(self, key, mean = 0L, std = 1L) {
+  cpp_torch_namespace__philox_normal__self_Tensor_key_Tensor(self, key, mean, std)
+}
+
+
+#' @rdname torch__philox_normal_out
+torch__philox_normal_out <- function(out, self, key, mean = 0L, std = 1L) {
+  cpp_torch_namespace__philox_normal_out_out_Tensor_self_Tensor_key_Tensor(out, self, key, mean, std)
+}
+
+
+#' @rdname torch__philox_randint
+torch__philox_randint <- function(self, key, low = NULL, high = NULL) {
+  cpp_torch_namespace__philox_randint_self_Tensor_key_Tensor(self, key, low, high)
+}
+
+
+#' @rdname torch__philox_randint_
+torch__philox_randint_ <- function(self, key, low = NULL, high = NULL) {
+  cpp_torch_namespace__philox_randint__self_Tensor_key_Tensor(self, key, low, high)
+}
+
+
+#' @rdname torch__philox_randint_out
+torch__philox_randint_out <- function(out, self, key, low = NULL, high = NULL) {
+  cpp_torch_namespace__philox_randint_out_out_Tensor_self_Tensor_key_Tensor(out, self, key, low, high)
+}
+
+
+#' @rdname torch__philox_uniform
+torch__philox_uniform <- function(self, key, low = 0L, high = 1L) {
+  cpp_torch_namespace__philox_uniform_self_Tensor_key_Tensor(self, key, low, high)
+}
+
+
+#' @rdname torch__philox_uniform_
+torch__philox_uniform_ <- function(self, key, low = 0L, high = 1L) {
+  cpp_torch_namespace__philox_uniform__self_Tensor_key_Tensor(self, key, low, high)
+}
+
+
+#' @rdname torch__philox_uniform_out
+torch__philox_uniform_out <- function(out, self, key, low = 0L, high = 1L) {
+  cpp_torch_namespace__philox_uniform_out_out_Tensor_self_Tensor_key_Tensor(out, self, key, low, high)
 }
 
 
@@ -2776,6 +2896,24 @@ torch__saturate_weight_to_fp16 <- function(weight) {
 }
 
 
+#' @rdname torch__scaled_addmm
+torch__scaled_addmm <- function(self, mat1, mat2, scale_a, recipe_a, swizzle_a, scale_b, recipe_b, swizzle_b, contraction_dim = list(), beta = 1L, alpha = 1L, use_fast_accum = FALSE) {
+  cpp_torch_namespace__scaled_addmm_self_Tensor_mat1_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef(self, mat1, mat2, scale_a, recipe_a, swizzle_a, scale_b, recipe_b, swizzle_b, contraction_dim, beta, alpha, use_fast_accum)
+}
+
+
+#' @rdname torch__scaled_addmm_
+torch__scaled_addmm_ <- function(self, mat1, mat2, scale_a, recipe_a, swizzle_a, scale_b, recipe_b, swizzle_b, contraction_dim = list(), beta = 1L, alpha = 1L, use_fast_accum = FALSE) {
+  cpp_torch_namespace__scaled_addmm__self_Tensor_mat1_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef(self, mat1, mat2, scale_a, recipe_a, swizzle_a, scale_b, recipe_b, swizzle_b, contraction_dim, beta, alpha, use_fast_accum)
+}
+
+
+#' @rdname torch__scaled_addmm_out
+torch__scaled_addmm_out <- function(out, self, mat1, mat2, scale_a, recipe_a, swizzle_a, scale_b, recipe_b, swizzle_b, contraction_dim = list(), beta = 1L, alpha = 1L, use_fast_accum = FALSE) {
+  cpp_torch_namespace__scaled_addmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef(out, self, mat1, mat2, scale_a, recipe_a, swizzle_a, scale_b, recipe_b, swizzle_b, contraction_dim, beta, alpha, use_fast_accum)
+}
+
+
 #' @rdname torch__scaled_dot_product_attention_math
 torch__scaled_dot_product_attention_math <- function(query, key, value, attn_mask = list(), dropout_p = 0L, is_causal = FALSE, dropout_mask = list(), scale = NULL, enable_gqa = FALSE) {
   cpp_torch_namespace__scaled_dot_product_attention_math_query_Tensor_key_Tensor_value_Tensor(query, key, value, attn_mask, dropout_p, is_causal, dropout_mask, scale, enable_gqa)
@@ -2783,8 +2921,8 @@ torch__scaled_dot_product_attention_math <- function(query, key, value, attn_mas
 
 
 #' @rdname torch__scaled_dot_product_attention_math_for_mps
-torch__scaled_dot_product_attention_math_for_mps <- function(query, key, value, attn_mask = list(), dropout_p = 0L, is_causal = FALSE, dropout_mask = list(), scale = NULL) {
-  cpp_torch_namespace__scaled_dot_product_attention_math_for_mps_query_Tensor_key_Tensor_value_Tensor(query, key, value, attn_mask, dropout_p, is_causal, dropout_mask, scale)
+torch__scaled_dot_product_attention_math_for_mps <- function(query, key, value, attn_mask = list(), dropout_p = 0L, is_causal = FALSE, dropout_mask = list(), scale = NULL, enable_gqa = FALSE) {
+  cpp_torch_namespace__scaled_dot_product_attention_math_for_mps_query_Tensor_key_Tensor_value_Tensor(query, key, value, attn_mask, dropout_p, is_causal, dropout_mask, scale, enable_gqa)
 }
 
 
@@ -2813,8 +2951,8 @@ torch__scaled_dot_product_efficient_attention_backward <- function(grad_out_, qu
 
 
 #' @rdname torch__scaled_dot_product_flash_attention
-torch__scaled_dot_product_flash_attention <- function(query, key, value, dropout_p = 0L, is_causal = FALSE, return_debug_mask = FALSE, scale = NULL) {
-  cpp_torch_namespace__scaled_dot_product_flash_attention_query_Tensor_key_Tensor_value_Tensor(query, key, value, dropout_p, is_causal, return_debug_mask, scale)
+torch__scaled_dot_product_flash_attention <- function(query, key, value, q_descale, k_descale, v_descale, dropout_p = 0L, is_causal = FALSE, return_debug_mask = FALSE, scale = NULL) {
+  cpp_torch_dispatch_namespace__scaled_dot_product_flash_attention(mget(x = c("query", "key", "value", "q_descale", "k_descale", "v_descale", "dropout_p", "is_causal", "return_debug_mask", "scale")))
 }
 
 
@@ -2854,6 +2992,18 @@ torch__scaled_grouped_mm <- function(self, mat2, scale_a, scale_b, offs = list()
 }
 
 
+#' @rdname torch__scaled_grouped_mm_v2
+torch__scaled_grouped_mm_v2 <- function(self, mat2, scale_a, recipe_a, swizzle_a, scale_b, recipe_b, swizzle_b, offs = list(), bias = list(), out_dtype = NULL, contraction_dim = list(), use_fast_accum = FALSE) {
+  cpp_torch_namespace__scaled_grouped_mm_v2_self_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef(self, mat2, scale_a, recipe_a, swizzle_a, scale_b, recipe_b, swizzle_b, offs, bias, out_dtype, contraction_dim, use_fast_accum)
+}
+
+
+#' @rdname torch__scaled_grouped_mm_v2_out
+torch__scaled_grouped_mm_v2_out <- function(out, self, mat2, scale_a, recipe_a, swizzle_a, scale_b, recipe_b, swizzle_b, offs = list(), bias = list(), out_dtype = NULL, contraction_dim = list(), use_fast_accum = FALSE) {
+  cpp_torch_namespace__scaled_grouped_mm_v2_out_out_Tensor_self_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef(out, self, mat2, scale_a, recipe_a, swizzle_a, scale_b, recipe_b, swizzle_b, offs, bias, out_dtype, contraction_dim, use_fast_accum)
+}
+
+
 #' @rdname torch__scaled_mm
 torch__scaled_mm <- function(self, mat2, scale_a, scale_b, bias = list(), scale_result = list(), out_dtype = NULL, use_fast_accum = FALSE) {
   cpp_torch_namespace__scaled_mm_self_Tensor_mat2_Tensor_scale_a_Tensor_scale_b_Tensor(self, mat2, scale_a, scale_b, bias, scale_result, out_dtype, use_fast_accum)
@@ -2863,6 +3013,18 @@ torch__scaled_mm <- function(self, mat2, scale_a, scale_b, bias = list(), scale_
 #' @rdname torch__scaled_mm_out
 torch__scaled_mm_out <- function(out, self, mat2, scale_a, scale_b, bias = list(), scale_result = list(), out_dtype = NULL, use_fast_accum = FALSE) {
   cpp_torch_namespace__scaled_mm_out_out_Tensor_self_Tensor_mat2_Tensor_scale_a_Tensor_scale_b_Tensor(out, self, mat2, scale_a, scale_b, bias, scale_result, out_dtype, use_fast_accum)
+}
+
+
+#' @rdname torch__scaled_mm_v2
+torch__scaled_mm_v2 <- function(self, mat2, scale_a, recipe_a, swizzle_a, scale_b, recipe_b, swizzle_b, bias, out_dtype, contraction_dim = list(), use_fast_accum = FALSE) {
+  cpp_torch_namespace__scaled_mm_v2_self_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef_bias_Tensor_out_dtype_ScalarType(self, mat2, scale_a, recipe_a, swizzle_a, scale_b, recipe_b, swizzle_b, bias, out_dtype, contraction_dim, use_fast_accum)
+}
+
+
+#' @rdname torch__scaled_mm_v2_out
+torch__scaled_mm_v2_out <- function(out, self, mat2, scale_a, recipe_a, swizzle_a, scale_b, recipe_b, swizzle_b, bias, out_dtype, contraction_dim = list(), use_fast_accum = FALSE) {
+  cpp_torch_namespace__scaled_mm_v2_out_out_Tensor_self_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef_bias_Tensor_out_dtype_ScalarType(out, self, mat2, scale_a, recipe_a, swizzle_a, scale_b, recipe_b, swizzle_b, bias, out_dtype, contraction_dim, use_fast_accum)
 }
 
 
@@ -3682,6 +3844,30 @@ torch__upsample_bilinear2d_aa_out <- function(out, self, output_size, align_corn
 }
 
 
+#' @rdname torch__upsample_lanczos2d_aa
+torch__upsample_lanczos2d_aa <- function(input, self, output_size, align_corners, scale_factors, scales_h = NULL, scales_w = NULL) {
+  cpp_torch_dispatch_namespace__upsample_lanczos2d_aa(mget(x = c("input", "self", "output_size", "align_corners", "scale_factors", "scales_h", "scales_w")))
+}
+
+
+#' @rdname torch__upsample_lanczos2d_aa_backward
+torch__upsample_lanczos2d_aa_backward <- function(grad_output, output_size, input_size, align_corners, scales_h = NULL, scales_w = NULL) {
+  cpp_torch_namespace__upsample_lanczos2d_aa_backward_grad_output_Tensor_output_size_IntArrayRef_input_size_IntArrayRef_align_corners_bool(grad_output, output_size, input_size, align_corners, scales_h, scales_w)
+}
+
+
+#' @rdname torch__upsample_lanczos2d_aa_backward_out
+torch__upsample_lanczos2d_aa_backward_out <- function(grad_input, grad_output, output_size, input_size, align_corners, scales_h = NULL, scales_w = NULL) {
+  cpp_torch_namespace__upsample_lanczos2d_aa_backward_out_grad_input_Tensor_grad_output_Tensor_output_size_IntArrayRef_input_size_IntArrayRef_align_corners_bool(grad_input, grad_output, output_size, input_size, align_corners, scales_h, scales_w)
+}
+
+
+#' @rdname torch__upsample_lanczos2d_aa_out
+torch__upsample_lanczos2d_aa_out <- function(out, self, output_size, align_corners, scales_h = NULL, scales_w = NULL) {
+  cpp_torch_namespace__upsample_lanczos2d_aa_out_out_Tensor_self_Tensor_output_size_IntArrayRef_align_corners_bool(out, self, output_size, align_corners, scales_h, scales_w)
+}
+
+
 #' @rdname torch__upsample_nearest_exact1d
 torch__upsample_nearest_exact1d <- function(input, self, output_size, scale_factors, scales = NULL) {
   cpp_torch_dispatch_namespace__upsample_nearest_exact1d(mget(x = c("input", "self", "output_size", "scale_factors", "scales")))
@@ -3757,6 +3943,12 @@ torch__upsample_nearest_exact3d_out <- function(out, self, output_size, scales_d
 #' @rdname torch__use_cudnn_ctc_loss
 torch__use_cudnn_ctc_loss <- function(log_probs, targets, input_lengths, target_lengths, blank) {
   cpp_torch_dispatch_namespace__use_cudnn_ctc_loss(mget(x = c("log_probs", "targets", "input_lengths", "target_lengths", "blank")))
+}
+
+
+#' @rdname torch__use_miopen_ctc_loss
+torch__use_miopen_ctc_loss <- function(log_probs, targets, input_lengths, target_lengths, blank) {
+  cpp_torch_dispatch_namespace__use_miopen_ctc_loss(mget(x = c("log_probs", "targets", "input_lengths", "target_lengths", "blank")))
 }
 
 
@@ -4185,12 +4377,6 @@ torch_alias_copy <- function(self) {
 #' @rdname torch_alias_copy_out
 torch_alias_copy_out <- function(out, self) {
   cpp_torch_namespace_alias_copy_out_out_Tensor_self_Tensor(out, self)
-}
-
-
-#' @rdname torch_align_tensors
-torch_align_tensors <- function(tensors) {
-  cpp_torch_namespace_align_tensors_tensors_TensorList(tensors)
 }
 
 
@@ -5008,21 +5194,13 @@ torch_cartesian_prod <- function(tensors) {
 
 #' @rdname torch_cat
 torch_cat <- function(tensors, dim = 1L) {
-  if (!is.character(dim)) {
-  cpp_torch_namespace_cat_tensors_TensorList_dim_int64_t(tensors, dim)
-} else {
-  cpp_torch_namespace_cat_tensors_TensorList_dim_Dimname(tensors, dim)
-}
+  cpp_torch_namespace_cat_tensors_TensorList(tensors, dim)
 }
 
 
 #' @rdname torch_cat_out
 torch_cat_out <- function(out, tensors, dim = 1L) {
-  if (!is.character(dim)) {
-  cpp_torch_namespace_cat_out_out_Tensor_tensors_TensorList_dim_int64_t(out, tensors, dim)
-} else {
-  cpp_torch_namespace_cat_out_out_Tensor_tensors_TensorList_dim_Dimname(out, tensors, dim)
-}
+  cpp_torch_namespace_cat_out_out_Tensor_tensors_TensorList(out, tensors, dim)
 }
 
 
@@ -5116,12 +5294,6 @@ torch_channel_shuffle_out <- function(out, self, groups) {
 }
 
 
-#' @rdname torch_cholesky
-torch_cholesky <- function(self, upper = FALSE) {
-  cpp_torch_namespace_cholesky_self_Tensor(self, upper)
-}
-
-
 #' @rdname torch_cholesky_inverse
 torch_cholesky_inverse <- function(self, upper = FALSE) {
   cpp_torch_namespace_cholesky_inverse_self_Tensor(self, upper)
@@ -5131,12 +5303,6 @@ torch_cholesky_inverse <- function(self, upper = FALSE) {
 #' @rdname torch_cholesky_inverse_out
 torch_cholesky_inverse_out <- function(out, self, upper = FALSE) {
   cpp_torch_namespace_cholesky_inverse_out_out_Tensor_self_Tensor(out, self, upper)
-}
-
-
-#' @rdname torch_cholesky_out
-torch_cholesky_out <- function(out, self, upper = FALSE) {
-  cpp_torch_namespace_cholesky_out_out_Tensor_self_Tensor(out, self, upper)
 }
 
 
@@ -5328,41 +5494,25 @@ torch_complex_out <- function(out, real, imag) {
 
 #' @rdname torch_concat
 torch_concat <- function(tensors, dim = 1L) {
-  if (!is.character(dim)) {
-  cpp_torch_namespace_concat_tensors_TensorList_dim_int64_t(tensors, dim)
-} else {
-  cpp_torch_namespace_concat_tensors_TensorList_dim_Dimname(tensors, dim)
-}
+  cpp_torch_namespace_concat_tensors_TensorList(tensors, dim)
 }
 
 
 #' @rdname torch_concat_out
 torch_concat_out <- function(out, tensors, dim = 1L) {
-  if (!is.character(dim)) {
-  cpp_torch_namespace_concat_out_out_Tensor_tensors_TensorList_dim_int64_t(out, tensors, dim)
-} else {
-  cpp_torch_namespace_concat_out_out_Tensor_tensors_TensorList_dim_Dimname(out, tensors, dim)
-}
+  cpp_torch_namespace_concat_out_out_Tensor_tensors_TensorList(out, tensors, dim)
 }
 
 
 #' @rdname torch_concatenate
 torch_concatenate <- function(tensors, dim = 1L) {
-  if (!is.character(dim)) {
-  cpp_torch_namespace_concatenate_tensors_TensorList_dim_int64_t(tensors, dim)
-} else {
-  cpp_torch_namespace_concatenate_tensors_TensorList_dim_Dimname(tensors, dim)
-}
+  cpp_torch_namespace_concatenate_tensors_TensorList(tensors, dim)
 }
 
 
 #' @rdname torch_concatenate_out
 torch_concatenate_out <- function(out, tensors, dim = 1L) {
-  if (!is.character(dim)) {
-  cpp_torch_namespace_concatenate_out_out_Tensor_tensors_TensorList_dim_int64_t(out, tensors, dim)
-} else {
-  cpp_torch_namespace_concatenate_out_out_Tensor_tensors_TensorList_dim_Dimname(out, tensors, dim)
-}
+  cpp_torch_namespace_concatenate_out_out_Tensor_tensors_TensorList(out, tensors, dim)
 }
 
 
@@ -5802,21 +5952,13 @@ torch_cudnn_is_acceptable <- function(self) {
 
 #' @rdname torch_cummax
 torch_cummax <- function(self, dim) {
-  if (!is.character(dim)) {
   cpp_torch_namespace_cummax_self_Tensor_dim_int64_t(self, dim)
-} else {
-  cpp_torch_namespace_cummax_self_Tensor_dim_Dimname(self, dim)
-}
 }
 
 
 #' @rdname torch_cummax_out
 torch_cummax_out <- function(values, indices, self, dim) {
-  if (!is.character(dim)) {
   cpp_torch_namespace_cummax_out_values_Tensor_indices_Tensor_self_Tensor_dim_int64_t(values, indices, self, dim)
-} else {
-  cpp_torch_namespace_cummax_out_values_Tensor_indices_Tensor_self_Tensor_dim_Dimname(values, indices, self, dim)
-}
 }
 
 
@@ -5828,31 +5970,19 @@ torch_cummaxmin_backward <- function(grad, input, indices, dim) {
 
 #' @rdname torch_cummin
 torch_cummin <- function(self, dim) {
-  if (!is.character(dim)) {
   cpp_torch_namespace_cummin_self_Tensor_dim_int64_t(self, dim)
-} else {
-  cpp_torch_namespace_cummin_self_Tensor_dim_Dimname(self, dim)
-}
 }
 
 
 #' @rdname torch_cummin_out
 torch_cummin_out <- function(values, indices, self, dim) {
-  if (!is.character(dim)) {
   cpp_torch_namespace_cummin_out_values_Tensor_indices_Tensor_self_Tensor_dim_int64_t(values, indices, self, dim)
-} else {
-  cpp_torch_namespace_cummin_out_values_Tensor_indices_Tensor_self_Tensor_dim_Dimname(values, indices, self, dim)
-}
 }
 
 
 #' @rdname torch_cumprod
 torch_cumprod <- function(self, dim, dtype = NULL) {
-  if (!is.character(dim)) {
   cpp_torch_namespace_cumprod_self_Tensor_dim_int64_t(self, dim, dtype)
-} else {
-  cpp_torch_namespace_cumprod_self_Tensor_dim_Dimname(self, dim, dtype)
-}
 }
 
 
@@ -5864,31 +5994,19 @@ torch_cumprod_backward <- function(grad, input, dim, output) {
 
 #' @rdname torch_cumprod_out
 torch_cumprod_out <- function(out, self, dim, dtype = NULL) {
-  if (!is.character(dim)) {
   cpp_torch_namespace_cumprod_out_out_Tensor_self_Tensor_dim_int64_t(out, self, dim, dtype)
-} else {
-  cpp_torch_namespace_cumprod_out_out_Tensor_self_Tensor_dim_Dimname(out, self, dim, dtype)
-}
 }
 
 
 #' @rdname torch_cumsum
 torch_cumsum <- function(self, dim, dtype = NULL) {
-  if (!is.character(dim)) {
   cpp_torch_namespace_cumsum_self_Tensor_dim_int64_t(self, dim, dtype)
-} else {
-  cpp_torch_namespace_cumsum_self_Tensor_dim_Dimname(self, dim, dtype)
-}
 }
 
 
 #' @rdname torch_cumsum_out
 torch_cumsum_out <- function(out, self, dim, dtype = NULL) {
-  if (!is.character(dim)) {
   cpp_torch_namespace_cumsum_out_out_Tensor_self_Tensor_dim_int64_t(out, self, dim, dtype)
-} else {
-  cpp_torch_namespace_cumsum_out_out_Tensor_self_Tensor_dim_Dimname(out, self, dim, dtype)
-}
 }
 
 
@@ -5993,8 +6111,8 @@ torch_diagflat <- function(self, offset = 0L) {
 
 
 #' @rdname torch_diagonal
-torch_diagonal <- function(self, outdim, dim1 = 1L, dim2 = 2L, offset = 0L) {
-  cpp_torch_dispatch_namespace_diagonal(mget(x = c("self", "outdim", "dim1", "dim2", "offset")))
+torch_diagonal <- function(self, offset = 0L, dim1 = 1L, dim2 = 2L) {
+  cpp_torch_namespace_diagonal_self_Tensor(self, offset, dim1, dim2)
 }
 
 
@@ -6233,8 +6351,8 @@ torch_embedding_sparse_backward <- function(grad, indices, num_weights, padding_
 
 
 #' @rdname .torch_empty
-.torch_empty <- function(size, names, options = list(), memory_format = NULL) {
-  cpp_torch_dispatch_namespace_empty(mget(x = c("size", "names", "options", "memory_format")))
+.torch_empty <- function(size, options = list(), memory_format = NULL) {
+  cpp_torch_namespace_empty_size_IntArrayRef(size, options, memory_format)
 }
 
 
@@ -6251,8 +6369,8 @@ torch_empty_like_out <- function(out, self, memory_format = NULL) {
 
 
 #' @rdname torch_empty_out
-torch_empty_out <- function(out, size, names, memory_format = NULL) {
-  cpp_torch_dispatch_namespace_empty_out(mget(x = c("out", "size", "names", "memory_format")))
+torch_empty_out <- function(out, size, memory_format = NULL) {
+  cpp_torch_namespace_empty_out_out_Tensor_size_IntArrayRef(out, size, memory_format)
 }
 
 
@@ -6505,14 +6623,14 @@ torch_fake_quantize_per_tensor_affine_cachemask_out <- function(out0, out1, self
 
 
 #' @rdname torch_fbgemm_linear_fp16_weight
-torch_fbgemm_linear_fp16_weight <- function(input, packed_weight, bias) {
-  cpp_torch_namespace_fbgemm_linear_fp16_weight_input_Tensor_packed_weight_Tensor_bias_Tensor(input, packed_weight, bias)
+torch_fbgemm_linear_fp16_weight <- function(input, packed_weight, bias, output) {
+  cpp_torch_dispatch_namespace_fbgemm_linear_fp16_weight(mget(x = c("input", "packed_weight", "bias", "output")))
 }
 
 
 #' @rdname torch_fbgemm_linear_fp16_weight_fp32_activation
-torch_fbgemm_linear_fp16_weight_fp32_activation <- function(input, packed_weight, bias) {
-  cpp_torch_namespace_fbgemm_linear_fp16_weight_fp32_activation_input_Tensor_packed_weight_Tensor_bias_Tensor(input, packed_weight, bias)
+torch_fbgemm_linear_fp16_weight_fp32_activation <- function(input, packed_weight, bias, output) {
+  cpp_torch_dispatch_namespace_fbgemm_linear_fp16_weight_fp32_activation(mget(x = c("input", "packed_weight", "bias", "output")))
 }
 
 
@@ -6871,8 +6989,8 @@ torch_fix_out <- function(out, self) {
 
 
 #' @rdname torch_flatten
-torch_flatten <- function(self, dims, start_dim = 1L, end_dim = -1L, out_dim) {
-  cpp_torch_dispatch_namespace_flatten(mget(x = c("self", "dims", "start_dim", "end_dim", "out_dim")))
+torch_flatten <- function(self, start_dim = 1L, end_dim = -1L) {
+  cpp_torch_namespace_flatten_self_Tensor(self, start_dim, end_dim)
 }
 
 
@@ -7103,8 +7221,8 @@ torch_from_file_out <- function(out, filename, shared = NULL, size = 0L) {
 
 
 #' @rdname .torch_full
-.torch_full <- function(size, fill_value, names, options = list()) {
-  cpp_torch_dispatch_namespace_full(mget(x = c("size", "fill_value", "names", "options")))
+.torch_full <- function(size, fill_value, options = list()) {
+  cpp_torch_namespace_full_size_IntArrayRef_fill_value_Scalar(size, fill_value, options)
 }
 
 
@@ -7121,8 +7239,8 @@ torch_full_like_out <- function(out, self, fill_value, memory_format = NULL) {
 
 
 #' @rdname torch_full_out
-torch_full_out <- function(out, size, fill_value, names) {
-  cpp_torch_dispatch_namespace_full_out(mget(x = c("out", "size", "fill_value", "names")))
+torch_full_out <- function(out, size, fill_value) {
+  cpp_torch_namespace_full_out_out_Tensor_size_IntArrayRef_fill_value_Scalar(out, size, fill_value)
 }
 
 
@@ -7134,11 +7252,7 @@ torch_fused_moving_avg_obs_fake_quant <- function(self, observer_on, fake_quant_
 
 #' @rdname torch_gather
 torch_gather <- function(self, dim, index, sparse_grad = FALSE) {
-  if (!is.character(dim)) {
   cpp_torch_namespace_gather_self_Tensor_dim_int64_t_index_Tensor(self, dim, index, sparse_grad)
-} else {
-  cpp_torch_namespace_gather_self_Tensor_dim_Dimname_index_Tensor(self, dim, index, sparse_grad)
-}
 }
 
 
@@ -7150,11 +7264,7 @@ torch_gather_backward <- function(grad, self, dim, index, sparse_grad) {
 
 #' @rdname torch_gather_out
 torch_gather_out <- function(out, self, dim, index, sparse_grad = FALSE) {
-  if (!is.character(dim)) {
   cpp_torch_namespace_gather_out_out_Tensor_self_Tensor_dim_int64_t_index_Tensor(out, self, dim, index, sparse_grad)
-} else {
-  cpp_torch_namespace_gather_out_out_Tensor_self_Tensor_dim_Dimname_index_Tensor(out, self, dim, index, sparse_grad)
-}
 }
 
 
@@ -7586,6 +7696,18 @@ torch_hardtanh_out <- function(out, self, min_val = -1L, max_val = 1L) {
 }
 
 
+#' @rdname torch_hash_tensor
+torch_hash_tensor <- function(self, dim = list(), keepdim = FALSE, mode = 0L) {
+  cpp_torch_namespace_hash_tensor_self_Tensor(self, dim, keepdim, mode)
+}
+
+
+#' @rdname torch_hash_tensor_out
+torch_hash_tensor_out <- function(out, self, dim = list(), keepdim = FALSE, mode = 0L) {
+  cpp_torch_namespace_hash_tensor_out_out_Tensor_self_Tensor(out, self, dim, keepdim, mode)
+}
+
+
 #' @rdname torch_heaviside
 torch_heaviside <- function(self, values) {
   cpp_torch_namespace_heaviside_self_Tensor_values_Tensor(self, values)
@@ -7768,11 +7890,7 @@ torch_index <- function(self, indices) {
 
 #' @rdname torch_index_add
 torch_index_add <- function(self, dim, index, source, alpha = 1L) {
-  if (!is.character(dim)) {
   cpp_torch_namespace_index_add_self_Tensor_dim_int64_t_index_Tensor_source_Tensor(self, dim, index, source, alpha)
-} else {
-  cpp_torch_namespace_index_add_self_Tensor_dim_Dimname_index_Tensor_source_Tensor(self, dim, index, source, alpha)
-}
 }
 
 
@@ -7784,11 +7902,7 @@ torch_index_add_out <- function(out, self, dim, index, source, alpha = 1L) {
 
 #' @rdname torch_index_copy
 torch_index_copy <- function(self, dim, index, source) {
-  if (!is.character(dim)) {
   cpp_torch_namespace_index_copy_self_Tensor_dim_int64_t_index_Tensor_source_Tensor(self, dim, index, source)
-} else {
-  cpp_torch_namespace_index_copy_self_Tensor_dim_Dimname_index_Tensor_source_Tensor(self, dim, index, source)
-}
 }
 
 
@@ -7800,7 +7914,11 @@ torch_index_copy_out <- function(out, self, dim, index, source) {
 
 #' @rdname torch_index_fill
 torch_index_fill <- function(self, dim, index, value) {
-  cpp_torch_dispatch_namespace_index_fill(mget(x = c("self", "dim", "index", "value")))
+  if (!is_tensor_dispatch(value)) {
+  cpp_torch_namespace_index_fill_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(self, dim, index, value)
+} else {
+  cpp_torch_namespace_index_fill_self_Tensor_dim_int64_t_index_Tensor_value_Tensor(self, dim, index, value)
+}
 }
 
 
@@ -7852,11 +7970,7 @@ torch_index_reduce_out <- function(out, self, dim, index, source, reduce, includ
 
 #' @rdname torch_index_select
 torch_index_select <- function(self, dim, index) {
-  if (!is.character(dim)) {
   cpp_torch_namespace_index_select_self_Tensor_dim_int64_t_index_Tensor(self, dim, index)
-} else {
-  cpp_torch_namespace_index_select_self_Tensor_dim_Dimname_index_Tensor(self, dim, index)
-}
 }
 
 
@@ -7868,11 +7982,7 @@ torch_index_select_backward <- function(grad, self_sizes, dim, index) {
 
 #' @rdname torch_index_select_out
 torch_index_select_out <- function(out, self, dim, index) {
-  if (!is.character(dim)) {
   cpp_torch_namespace_index_select_out_out_Tensor_self_Tensor_dim_int64_t_index_Tensor(out, self, dim, index)
-} else {
-  cpp_torch_namespace_index_select_out_out_Tensor_self_Tensor_dim_Dimname_index_Tensor(out, self, dim, index)
-}
 }
 
 
@@ -8106,21 +8216,13 @@ torch_kron_out <- function(out, self, other) {
 
 #' @rdname torch_kthvalue
 torch_kthvalue <- function(self, k, dim = -1L, keepdim = FALSE) {
-  if (!is.character(dim)) {
-  cpp_torch_namespace_kthvalue_self_Tensor_k_int64_t_dim_int64_t(self, k, dim, keepdim)
-} else {
-  cpp_torch_namespace_kthvalue_self_Tensor_k_int64_t_dim_Dimname(self, k, dim, keepdim)
-}
+  cpp_torch_namespace_kthvalue_self_Tensor_k_int64_t(self, k, dim, keepdim)
 }
 
 
 #' @rdname torch_kthvalue_out
 torch_kthvalue_out <- function(values, indices, self, k, dim = -1L, keepdim = FALSE) {
-  if (!is.character(dim)) {
-  cpp_torch_namespace_kthvalue_out_values_Tensor_indices_Tensor_self_Tensor_k_int64_t_dim_int64_t(values, indices, self, k, dim, keepdim)
-} else {
-  cpp_torch_namespace_kthvalue_out_values_Tensor_indices_Tensor_self_Tensor_k_int64_t_dim_Dimname(values, indices, self, k, dim, keepdim)
-}
+  cpp_torch_namespace_kthvalue_out_values_Tensor_indices_Tensor_self_Tensor_k_int64_t(values, indices, self, k, dim, keepdim)
 }
 
 
@@ -8321,6 +8423,12 @@ torch_lift_fresh_copy_out <- function(out, self) {
 #' @rdname torch_lift_out
 torch_lift_out <- function(out, self) {
   cpp_torch_namespace_lift_out_out_Tensor_self_Tensor(out, self)
+}
+
+
+#' @rdname torch_linalg__powsum
+torch_linalg__powsum <- function(self, ord = 2L, dim = NULL, keepdim = FALSE, dtype = NULL) {
+  cpp_torch_namespace_linalg__powsum_self_Tensor(self, ord, dim, keepdim, dtype)
 }
 
 
@@ -8630,6 +8738,18 @@ torch_linalg_matrix_rank_out <- function(out, input, self, atol = list(), tol, r
 }
 
 
+#' @rdname torch_linalg_matrix_sqrth
+torch_linalg_matrix_sqrth <- function(self) {
+  cpp_torch_namespace_linalg_matrix_sqrth_self_Tensor(self)
+}
+
+
+#' @rdname torch_linalg_matrix_sqrth_out
+torch_linalg_matrix_sqrth_out <- function(out, self) {
+  cpp_torch_namespace_linalg_matrix_sqrth_out_out_Tensor_self_Tensor(out, self)
+}
+
+
 #' @rdname torch_linalg_multi_dot
 torch_linalg_multi_dot <- function(tensors) {
   cpp_torch_namespace_linalg_multi_dot_tensors_TensorList(tensors)
@@ -8663,6 +8783,18 @@ torch_linalg_pinv <- function(self, atol = list(), rcond, rtol = list(), hermiti
 #' @rdname torch_linalg_pinv_out
 torch_linalg_pinv_out <- function(out, self, atol = list(), rcond, rtol = list(), hermitian = FALSE) {
   cpp_torch_dispatch_namespace_linalg_pinv_out(mget(x = c("out", "self", "atol", "rcond", "rtol", "hermitian")))
+}
+
+
+#' @rdname torch_linalg_polar
+torch_linalg_polar <- function(A) {
+  cpp_torch_namespace_linalg_polar_A_Tensor(A)
+}
+
+
+#' @rdname torch_linalg_polar_out
+torch_linalg_polar_out <- function(U, H, A) {
+  cpp_torch_namespace_linalg_polar_out_U_Tensor_H_Tensor_A_Tensor(U, H, A)
 }
 
 
@@ -8908,11 +9040,7 @@ torch_log_sigmoid_out <- function(out, self) {
 
 #' @rdname torch_log_softmax
 torch_log_softmax <- function(self, dim, dtype = NULL) {
-  if (!is.character(dim)) {
   cpp_torch_namespace_log_softmax_self_Tensor_dim_int64_t(self, dim, dtype)
-} else {
-  cpp_torch_namespace_log_softmax_self_Tensor_dim_Dimname(self, dim, dtype)
-}
 }
 
 
@@ -9002,21 +9130,13 @@ torch_logaddexp2_out <- function(out, self, other) {
 
 #' @rdname torch_logcumsumexp
 torch_logcumsumexp <- function(self, dim) {
-  if (!is.character(dim)) {
   cpp_torch_namespace_logcumsumexp_self_Tensor_dim_int64_t(self, dim)
-} else {
-  cpp_torch_namespace_logcumsumexp_self_Tensor_dim_Dimname(self, dim)
-}
 }
 
 
 #' @rdname torch_logcumsumexp_out
 torch_logcumsumexp_out <- function(out, self, dim) {
-  if (!is.character(dim)) {
   cpp_torch_namespace_logcumsumexp_out_out_Tensor_self_Tensor_dim_int64_t(out, self, dim)
-} else {
-  cpp_torch_namespace_logcumsumexp_out_out_Tensor_self_Tensor_dim_Dimname(out, self, dim)
-}
 }
 
 
@@ -9118,21 +9238,13 @@ torch_logspace_out <- function(out, start, end, steps, base = 10) {
 
 #' @rdname torch_logsumexp
 torch_logsumexp <- function(self, dim, keepdim = FALSE) {
-  if (!is.character(dim)) {
   cpp_torch_namespace_logsumexp_self_Tensor_dim_IntArrayRef(self, dim, keepdim)
-} else {
-  cpp_torch_namespace_logsumexp_self_Tensor_dim_DimnameList(self, dim, keepdim)
-}
 }
 
 
 #' @rdname torch_logsumexp_out
 torch_logsumexp_out <- function(out, self, dim, keepdim = FALSE) {
-  if (!is.character(dim)) {
   cpp_torch_namespace_logsumexp_out_out_Tensor_self_Tensor_dim_IntArrayRef(out, self, dim, keepdim)
-} else {
-  cpp_torch_namespace_logsumexp_out_out_Tensor_self_Tensor_dim_DimnameList(out, self, dim, keepdim)
-}
 }
 
 
@@ -9560,6 +9672,18 @@ torch_miopen_convolution_transpose_out <- function(out, self, weight, bias, padd
 }
 
 
+#' @rdname torch_miopen_ctc_loss
+torch_miopen_ctc_loss <- function(log_probs, targets, input_lengths, target_lengths, blank, deterministic, zero_infinity) {
+  cpp_torch_dispatch_namespace_miopen_ctc_loss(mget(x = c("log_probs", "targets", "input_lengths", "target_lengths", "blank", "deterministic", "zero_infinity")))
+}
+
+
+#' @rdname torch_miopen_ctc_loss_out
+torch_miopen_ctc_loss_out <- function(out0, out1, log_probs, targets, input_lengths, target_lengths, blank, deterministic, zero_infinity) {
+  cpp_torch_namespace_miopen_ctc_loss_out_out0_Tensor_out1_Tensor_log_probs_Tensor_targets_Tensor_input_lengths_IntArrayRef_target_lengths_IntArrayRef_blank_int64_t_deterministic_bool_zero_infinity_bool(out0, out1, log_probs, targets, input_lengths, target_lengths, blank, deterministic, zero_infinity)
+}
+
+
 #' @rdname torch_miopen_depthwise_convolution
 torch_miopen_depthwise_convolution <- function(self, weight, bias, padding, stride, dilation, groups, benchmark, deterministic) {
   cpp_torch_namespace_miopen_depthwise_convolution_self_Tensor_weight_Tensor_bias_Tensor_padding_IntArrayRef_stride_IntArrayRef_dilation_IntArrayRef_groups_int64_t_benchmark_bool_deterministic_bool(self, weight, bias, padding, stride, dilation, groups, benchmark, deterministic)
@@ -9814,21 +9938,13 @@ torch_mm_out <- function(out, self, mat2, out_dtype) {
 
 #' @rdname torch_mode
 torch_mode <- function(self, dim = -1L, keepdim = FALSE) {
-  if (!is.character(dim)) {
-  cpp_torch_namespace_mode_self_Tensor_dim_int64_t(self, dim, keepdim)
-} else {
-  cpp_torch_namespace_mode_self_Tensor_dim_Dimname(self, dim, keepdim)
-}
+  cpp_torch_namespace_mode_self_Tensor(self, dim, keepdim)
 }
 
 
 #' @rdname torch_mode_out
 torch_mode_out <- function(values, indices, self, dim = -1L, keepdim = FALSE) {
-  if (!is.character(dim)) {
-  cpp_torch_namespace_mode_out_values_Tensor_indices_Tensor_self_Tensor_dim_int64_t(values, indices, self, dim, keepdim)
-} else {
-  cpp_torch_namespace_mode_out_values_Tensor_indices_Tensor_self_Tensor_dim_Dimname(values, indices, self, dim, keepdim)
-}
+  cpp_torch_namespace_mode_out_values_Tensor_indices_Tensor_self_Tensor(values, indices, self, dim, keepdim)
 }
 
 
@@ -10515,8 +10631,8 @@ torch_nuclear_norm_out <- function(out, self, dim, keepdim = FALSE) {
 
 
 #' @rdname .torch_ones
-.torch_ones <- function(size, names, options = list()) {
-  cpp_torch_dispatch_namespace_ones(mget(x = c("size", "names", "options")))
+.torch_ones <- function(size, options = list()) {
+  cpp_torch_namespace_ones_size_IntArrayRef(size, options)
 }
 
 
@@ -10533,8 +10649,8 @@ torch_ones_like_out <- function(out, self, memory_format = NULL) {
 
 
 #' @rdname torch_ones_out
-torch_ones_out <- function(out, size, names) {
-  cpp_torch_dispatch_namespace_ones_out(mget(x = c("out", "size", "names")))
+torch_ones_out <- function(out, size) {
+  cpp_torch_namespace_ones_out_out_Tensor_size_IntArrayRef(out, size)
 }
 
 
@@ -10778,18 +10894,6 @@ torch_q_zero_point <- function(self) {
 }
 
 
-#' @rdname torch_qr
-torch_qr <- function(self, some = TRUE) {
-  cpp_torch_namespace_qr_self_Tensor(self, some)
-}
-
-
-#' @rdname torch_qr_out
-torch_qr_out <- function(Q, R, self, some = TRUE) {
-  cpp_torch_namespace_qr_out_Q_Tensor_R_Tensor_self_Tensor(Q, R, self, some)
-}
-
-
 #' @rdname torch_quantile
 torch_quantile <- function(self, q, dim = NULL, keepdim = FALSE, interpolation = "linear") {
   cpp_torch_dispatch_namespace_quantile(mget(x = c("self", "q", "dim", "keepdim", "interpolation")))
@@ -10929,26 +11033,26 @@ torch_rad2deg_out <- function(out, self) {
 
 
 #' @rdname .torch_rand
-.torch_rand <- function(size, generator, names, options = list()) {
-  cpp_torch_dispatch_namespace_rand(mget(x = c("size", "generator", "names", "options")))
+.torch_rand <- function(size, generator, options = list()) {
+  cpp_torch_dispatch_namespace_rand(mget(x = c("size", "generator", "options")))
 }
 
 
 #' @rdname .torch_rand_like
-.torch_rand_like <- function(self, options = list(), memory_format = NULL) {
-  cpp_torch_namespace_rand_like_self_Tensor(self, options, memory_format)
+.torch_rand_like <- function(self, generator, options = list(), memory_format = NULL) {
+  cpp_torch_dispatch_namespace_rand_like(mget(x = c("self", "generator", "options", "memory_format")))
 }
 
 
 #' @rdname torch_rand_like_out
-torch_rand_like_out <- function(out, self, memory_format = NULL) {
-  cpp_torch_namespace_rand_like_out_out_Tensor_self_Tensor(out, self, memory_format)
+torch_rand_like_out <- function(out, self, generator, memory_format = NULL) {
+  cpp_torch_dispatch_namespace_rand_like_out(mget(x = c("out", "self", "generator", "memory_format")))
 }
 
 
 #' @rdname torch_rand_out
-torch_rand_out <- function(out, size, generator, names) {
-  cpp_torch_dispatch_namespace_rand_out(mget(x = c("out", "size", "generator", "names")))
+torch_rand_out <- function(out, size, generator) {
+  cpp_torch_dispatch_namespace_rand_out(mget(x = c("out", "size", "generator")))
 }
 
 
@@ -10959,14 +11063,14 @@ torch_rand_out <- function(out, size, generator, names) {
 
 
 #' @rdname .torch_randint_like
-.torch_randint_like <- function(self, low, high, options = list(), memory_format = NULL) {
-  cpp_torch_dispatch_namespace_randint_like(mget(x = c("self", "low", "high", "options", "memory_format")))
+.torch_randint_like <- function(self, low, high, generator, options = list(), memory_format = NULL) {
+  cpp_torch_dispatch_namespace_randint_like(mget(x = c("self", "low", "high", "generator", "options", "memory_format")))
 }
 
 
 #' @rdname torch_randint_like_out
-torch_randint_like_out <- function(out, self, low, high, memory_format = NULL) {
-  cpp_torch_dispatch_namespace_randint_like_out(mget(x = c("out", "self", "low", "high", "memory_format")))
+torch_randint_like_out <- function(out, self, low, high, generator, memory_format = NULL) {
+  cpp_torch_dispatch_namespace_randint_like_out(mget(x = c("out", "self", "low", "high", "generator", "memory_format")))
 }
 
 
@@ -10977,26 +11081,26 @@ torch_randint_out <- function(out, low, high, size, generator) {
 
 
 #' @rdname .torch_randn
-.torch_randn <- function(size, generator, names, options = list()) {
-  cpp_torch_dispatch_namespace_randn(mget(x = c("size", "generator", "names", "options")))
+.torch_randn <- function(size, generator, options = list()) {
+  cpp_torch_dispatch_namespace_randn(mget(x = c("size", "generator", "options")))
 }
 
 
 #' @rdname .torch_randn_like
-.torch_randn_like <- function(self, options = list(), memory_format = NULL) {
-  cpp_torch_namespace_randn_like_self_Tensor(self, options, memory_format)
+.torch_randn_like <- function(self, generator, options = list(), memory_format = NULL) {
+  cpp_torch_dispatch_namespace_randn_like(mget(x = c("self", "generator", "options", "memory_format")))
 }
 
 
 #' @rdname torch_randn_like_out
-torch_randn_like_out <- function(out, self, memory_format = NULL) {
-  cpp_torch_namespace_randn_like_out_out_Tensor_self_Tensor(out, self, memory_format)
+torch_randn_like_out <- function(out, self, generator, memory_format = NULL) {
+  cpp_torch_dispatch_namespace_randn_like_out(mget(x = c("out", "self", "generator", "memory_format")))
 }
 
 
 #' @rdname torch_randn_out
-torch_randn_out <- function(out, size, generator, names) {
-  cpp_torch_dispatch_namespace_randn_out(mget(x = c("out", "size", "generator", "names")))
+torch_randn_out <- function(out, size, generator) {
+  cpp_torch_dispatch_namespace_randn_out(mget(x = c("out", "size", "generator")))
 }
 
 
@@ -11562,11 +11666,7 @@ torch_scatter <- function(self, dim, index, src, value, reduce) {
 
 #' @rdname torch_scatter_add
 torch_scatter_add <- function(self, dim, index, src) {
-  if (!is.character(dim)) {
   cpp_torch_namespace_scatter_add_self_Tensor_dim_int64_t_index_Tensor_src_Tensor(self, dim, index, src)
-} else {
-  cpp_torch_namespace_scatter_add_self_Tensor_dim_Dimname_index_Tensor_src_Tensor(self, dim, index, src)
-}
 }
 
 
@@ -11628,11 +11728,7 @@ torch_segment_reduce_out <- function(out, data, reduce, lengths = list(), indice
 
 #' @rdname torch_select
 torch_select <- function(self, dim, index) {
-  if (is.character(dim)) {
-  cpp_torch_namespace_select_self_Tensor_dim_Dimname_index_int64_t(self, dim, index)
-} else {
   cpp_torch_namespace_select_self_Tensor_dim_int64_t_index_int64_t(self, dim, index)
-}
 }
 
 
@@ -11848,11 +11944,7 @@ torch_sinh_out <- function(out, self) {
 
 #' @rdname torch_size
 torch_size <- function(self, dim) {
-  if (!is.character(dim)) {
   cpp_torch_namespace_size_self_Tensor_dim_int64_t(self, dim)
-} else {
-  cpp_torch_namespace_size_self_Tensor_dim_Dimname(self, dim)
-}
 }
 
 
@@ -12044,11 +12136,7 @@ torch_soft_margin_loss_out <- function(out, self, target, reduction = torch_redu
 
 #' @rdname torch_softmax
 torch_softmax <- function(self, dim, dtype = NULL) {
-  if (!is.character(dim)) {
   cpp_torch_namespace_softmax_self_Tensor_dim_int64_t(self, dim, dtype)
-} else {
-  cpp_torch_namespace_softmax_self_Tensor_dim_Dimname(self, dim, dtype)
-}
 }
 
 
@@ -12984,11 +13072,7 @@ torch_std_mean <- function(self, dim, unbiased = TRUE, keepdim = FALSE) {
 
 #' @rdname torch_std_out
 torch_std_out <- function(out, self, dim, unbiased = TRUE, keepdim = FALSE) {
-  if (!is.character(dim)) {
   cpp_torch_namespace_std_out_out_Tensor_self_Tensor_dim_IntArrayRef(out, self, dim, unbiased, keepdim)
-} else {
-  cpp_torch_namespace_std_out_out_Tensor_self_Tensor_dim_DimnameList(out, self, dim, unbiased, keepdim)
-}
 }
 
 
@@ -13000,11 +13084,7 @@ torch_std_out <- function(out, self, dim, unbiased = TRUE, keepdim = FALSE) {
 
 #' @rdname torch_stride
 torch_stride <- function(self, dim) {
-  if (!is.character(dim)) {
   cpp_torch_namespace_stride_self_Tensor_dim_int64_t(self, dim)
-} else {
-  cpp_torch_namespace_stride_self_Tensor_dim_Dimname(self, dim)
-}
 }
 
 
@@ -13304,7 +13384,7 @@ torch_trace_out <- function(out, self) {
 
 #' @rdname torch_transpose
 torch_transpose <- function(self, dim0, dim1) {
-  cpp_torch_dispatch_namespace_transpose(mget(x = c("self", "dim0", "dim1")))
+  cpp_torch_namespace_transpose_self_Tensor_dim0_int64_t_dim1_int64_t(self, dim0, dim1)
 }
 
 
@@ -13434,11 +13514,7 @@ torch_trunc_out <- function(out, self) {
 
 #' @rdname torch_unbind
 torch_unbind <- function(self, dim = 1L) {
-  if (!is.character(dim)) {
-  cpp_torch_namespace_unbind_self_Tensor_dim_int64_t(self, dim)
-} else {
-  cpp_torch_namespace_unbind_self_Tensor_dim_Dimname(self, dim)
-}
+  cpp_torch_namespace_unbind_self_Tensor(self, dim)
 }
 
 
@@ -13455,12 +13531,8 @@ torch_unbind_copy_out <- function(out, self, dim = 1L) {
 
 
 #' @rdname torch_unflatten
-torch_unflatten <- function(self, dim, sizes, names) {
-  if (!is.character(dim)) {
+torch_unflatten <- function(self, dim, sizes) {
   cpp_torch_namespace_unflatten_self_Tensor_dim_int64_t_sizes_IntArrayRef(self, dim, sizes)
-} else {
-  cpp_torch_namespace_unflatten_self_Tensor_dim_Dimname_sizes_IntArrayRef_names_DimnameList(self, dim, sizes, names)
-}
 }
 
 
@@ -13796,11 +13868,7 @@ torch_var_mean <- function(self, dim, unbiased = TRUE, keepdim = FALSE) {
 
 #' @rdname torch_var_out
 torch_var_out <- function(out, self, dim, unbiased = TRUE, keepdim = FALSE) {
-  if (!is.character(dim)) {
   cpp_torch_namespace_var_out_out_Tensor_self_Tensor_dim_IntArrayRef(out, self, dim, unbiased, keepdim)
-} else {
-  cpp_torch_namespace_var_out_out_Tensor_self_Tensor_dim_DimnameList(out, self, dim, unbiased, keepdim)
-}
 }
 
 
@@ -13935,8 +14003,8 @@ torch_zero_out <- function(out, self) {
 
 
 #' @rdname .torch_zeros
-.torch_zeros <- function(size, names, options = list()) {
-  cpp_torch_dispatch_namespace_zeros(mget(x = c("size", "names", "options")))
+.torch_zeros <- function(size, options = list()) {
+  cpp_torch_namespace_zeros_size_IntArrayRef(size, options)
 }
 
 
@@ -13953,7 +14021,7 @@ torch_zeros_like_out <- function(out, self, memory_format = NULL) {
 
 
 #' @rdname torch_zeros_out
-torch_zeros_out <- function(out, size, names) {
-  cpp_torch_dispatch_namespace_zeros_out(mget(x = c("out", "size", "names")))
+torch_zeros_out <- function(out, size) {
+  cpp_torch_namespace_zeros_out_out_Tensor_size_IntArrayRef(out, size)
 }
 

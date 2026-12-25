@@ -24,8 +24,6 @@ IMPORT_SEXP_OPERATOR(operator_sexp_script_module, XPtrTorchScriptModule)
 IMPORT_SEXP_OPERATOR(operator_sexp_script_method, XPtrTorchScriptMethod)
 IMPORT_SEXP_OPERATOR(operator_sexp_dtype, XPtrTorchDtype)
 IMPORT_SEXP_OPERATOR(operator_sexp_layout, XPtrTorchLayout)
-IMPORT_SEXP_OPERATOR(operator_sexp_dimname, XPtrTorchDimname)
-IMPORT_SEXP_OPERATOR(operator_sexp_dimname_list, XPtrTorchDimnameList)
 IMPORT_SEXP_OPERATOR(operator_sexp_generator, XPtrTorchGenerator)
 IMPORT_SEXP_OPERATOR(operator_sexp_memory_format, XPtrTorchMemoryFormat)
 IMPORT_SEXP_OPERATOR(operator_sexp_vector_string, XPtrTorchvector_string);
@@ -50,8 +48,6 @@ IMPORT_SEXP_OPERATOR(operator_sexp_named_tuple_helper,
 IMPORT_SEXP_OPERATOR(operator_sexp_vector_ivalue, XPtrTorchvector_IValue)
 IMPORT_SEXP_OPERATOR(operator_sexp_generic_dict, XPtrTorchGenericDict)
 IMPORT_SEXP_OPERATOR(operator_sexp_generic_list, XPtrTorchGenericList)
-IMPORT_SEXP_OPERATOR(operator_sexp_optional_dimname_list,
-                     XPtrTorchOptionalDimnameList)
 IMPORT_SEXP_OPERATOR(operator_sexp_optional_generator,
                      XPtrTorchOptionalGenerator)
 IMPORT_SEXP_OPERATOR(operator_sexp_optional_double, XPtrTorchOptionaldouble)
@@ -94,8 +90,6 @@ IMPORT_FROM_SEXP(from_sexp_script_module, XPtrTorchScriptModule)
 IMPORT_FROM_SEXP(from_sexp_script_method, XPtrTorchScriptMethod)
 IMPORT_FROM_SEXP(from_sexp_dtype, XPtrTorchDtype)
 IMPORT_FROM_SEXP(from_sexp_layout, XPtrTorchLayout)
-IMPORT_FROM_SEXP(from_sexp_dimname, XPtrTorchDimname)
-IMPORT_FROM_SEXP(from_sexp_dimname_list, XPtrTorchDimnameList)
 IMPORT_FROM_SEXP(from_sexp_generator, XPtrTorchGenerator)
 IMPORT_FROM_SEXP(from_sexp_memory_format, XPtrTorchMemoryFormat)
 // IMPORT_FROM_SEXP(from_sexp_int_array_ref, XPtrTorchIntArrayRef)
@@ -124,7 +118,6 @@ IMPORT_FROM_SEXP(from_sexp_optional_bool, XPtrTorchoptional_bool)
 IMPORT_FROM_SEXP(from_sexp_bool, XPtrTorchbool)
 IMPORT_FROM_SEXP(from_sexp_optional_double_array_ref,
                  XPtrTorchOptionalDoubleArrayRef)
-IMPORT_FROM_SEXP(from_sexp_optional_dimname_list, XPtrTorchOptionalDimnameList)
 IMPORT_FROM_SEXP(from_sexp_optional_generator, XPtrTorchOptionalGenerator)
 IMPORT_FROM_SEXP(from_sexp_double, XPtrTorchdouble)
 IMPORT_FROM_SEXP(from_sexp_optional_double, XPtrTorchOptionaldouble)
@@ -163,8 +156,6 @@ IMPORT_DELETER(delete_tensor_options)
 IMPORT_DELETER(delete_device)
 IMPORT_DELETER(delete_optional_device)
 IMPORT_DELETER(delete_dtype)
-IMPORT_DELETER(delete_dimname)
-IMPORT_DELETER(delete_dimname_list)
 IMPORT_DELETER(delete_jit_named_parameter_list)
 IMPORT_DELETER(delete_jit_named_buffer_list)
 IMPORT_DELETER(delete_jit_named_module_list)
@@ -207,7 +198,6 @@ IMPORT_DELETER(delete_traceable_function)
 IMPORT_DELETER(delete_vector_void)
 IMPORT_DELETER(delete_optional_bool)
 IMPORT_DELETER(delete_optional_double_array_ref)
-IMPORT_DELETER(delete_optional_dimname_list)
 IMPORT_DELETER(delete_optional_generator)
 IMPORT_DELETER(delete_optional_double)
 IMPORT_DELETER(delete_optional_string)
@@ -243,14 +233,6 @@ void* fixme_new_string(const char* x, int size) {
     fn = (void* (*)(const char*, int))R_GetCCallable("torch", "fixme_new_string");
   }
   return fn(x, size);
-}
-
-void* fixme_new_dimname(const char* x) {
-  static void* (*fn)(const char*) = NULL;
-  if (fn == NULL) {
-    fn = (void* (*)(const char*))R_GetCCallable("torch", "fixme_new_dimname");
-  }
-  return fn(x);
 }
 
 std::string operator_string_string(const XPtrTorchstring* self) {                                  

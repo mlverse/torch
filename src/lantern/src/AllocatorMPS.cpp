@@ -1,37 +1,17 @@
 #include <iostream>
 #define LANTERN_BUILD
+#include <ATen/mps/MPSAllocatorInterface.h>
 #include <torch/torch.h>
 #include "AllocatorUtils.h"
 
-// this implementation is based on CUDACachingAllocator.
-// It utilizes Metal Heaps to improve the performance with buffer allocation.
-// TODO: Unify the logic with CUDACachingAllocator and remove redundant code.
 namespace at {
 namespace mps {
-
-class IMpsAllocatorCallback {
-public:
-  enum class EventType {
-    ALLOCATED, // buffer got allocated to be used immediately
-    RECYCLED,  // buffer pulled from free list to be reused
-    FREED,     // buffer put to free list for future recycling
-    RELEASED,  // buffer memory released
-    ALLOCATION_FAILED // buffer allocation failed
-  };
-  virtual ~IMpsAllocatorCallback() = default;
-  virtual void executeMPSAllocatorCallback(void* ptr, EventType event) = 0;
-};
-
-// MPS allocator will execute every registered callback when a block of memory is freed.
-C10_DECLARE_REGISTRY(MPSAllocatorCallbacksRegistry, IMpsAllocatorCallback);
-#define REGISTER_MPS_ALLOCATOR_CALLBACK(name, ...) \
-C10_REGISTER_CLASS(MPSAllocatorCallbacksRegistry, name, __VA_ARGS__);
 
 class MPSGarbageCollectorCallback : virtual public at::mps::IMpsAllocatorCallback {
     public:
     MPSGarbageCollectorCallback() = default;
     ~MPSGarbageCollectorCallback() = default;
-    void executeMPSAllocatorCallback(void* ptr, EventType event) {
+    void executeMPSAllocatorCallback(void* ptr, EventType event) override {
      switch (event)
      {
         case EventType::ALLOCATED:

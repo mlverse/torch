@@ -11,7 +11,12 @@ test_that("can create tensors on the MPS device", {
 
 test_that("can allocate a bunch of tensors without OOM", {
   expect_no_error({
-    for(i in 1:25) x <- torch_randn(10000, 10000, device="mps")  
+    for (i in 1:25) {
+      x <- torch_randn(10000, 10000, device = "mps")
+      # MPS executes asynchronously. Finish each allocation so the stress test
+      # does not queue 10 GB of work before synchronizing.
+      backends_mps_synchronize()
+    }
   })
 })
 
