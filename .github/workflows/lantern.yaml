@@ -10,9 +10,7 @@ on:
 
 jobs:
   build:
-    # The repository already uses its ARM64 Mac for PR package checks.
-    # Keep published artifacts on the standard hosted macOS runner.
-    runs-on: ${{ matrix.config.version == 'cpu-m1' && github.event_name == 'pull_request' && fromJSON('["self-hosted", "macOS", "ARM64"]') || matrix.config.runner }}
+    runs-on: ${{ matrix.config.runner }}
     container: ${{ matrix.container }}
     name: "os:${{matrix.config.os}} | v:${{matrix.config.version}}"
     permissions:
@@ -26,7 +24,7 @@ jobs:
           # when changing supported versions here, please modify supported versions
           # in install.R
           - {os: macOS, version: cpu-intel, runner: macos-15-intel}
-          - {os: macOS, version: cpu-m1, runner: macos-15}
+          - {os: macOS, version: cpu-m1, runner: macos-latest}
           
           - {os: ubuntu, version: cpu, runner: ubuntu-latest}
           - {os: ubuntu, version: cu12.8, runner: ubuntu-22.04}
