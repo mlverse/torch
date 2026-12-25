@@ -55,14 +55,6 @@ R7Class <- function(classname = NULL, public = list(), private = list(),
   generator
 }
 
-r7_func_factory <- function(self, private, fn) {
-  f <- function(...) {
-    fn(self, private,...)
-  }
-  attr(f, "active") <- attr(fn, "active")
-  f
-}
-
 extract_method <- function(self, name, call = TRUE) {
   if (inherits(self, "R7_private")) {
     self <- attr(self, "r7_slf")
@@ -74,11 +66,24 @@ extract_method <- function(self, name, call = TRUE) {
     method <- .generators[[class(self)[1]]][["methods"]][[name]]
   }
 
-  if (call && isTRUE(attr(method, "active"))) {
-    method(self, self$private)
-  } else {
-    r7_func_factory(self, self$private, method)
+  active <- attr(method, "active")
+  if (call && isTRUE(active)) {
+    return(method(self, self$private))
   }
+
+  # Bind the method here, and create the private receiver only if the method
+  # uses it. Keep it for subsequent calls to a saved bound method.
+  private <- NULL
+  f <- function(...) {
+    method(self, {
+      if (is.null(private)) private <<- self$private
+      private
+    }, ...)
+  }
+  if (!is.null(active)) {
+    attr(f, "active") <- active
+  }
+  f
 }
 
 #' @export
