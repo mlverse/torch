@@ -149,6 +149,7 @@ test_that("is_cuda", {
 
 test_that("ndim", {
   x <- torch_randn(10, 10)
+  expect_identical(x$ndim, x$dim())
   expect_equal(x$ndim, 2)
 })
 

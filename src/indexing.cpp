@@ -70,6 +70,14 @@ std::vector<Rcpp::RObject> evaluate_slices(std::vector<Rcpp::RObject> quosures,
       continue;
     }
 
+    // Literal numeric and logical indices evaluate to themselves. Only
+    // expressions and symbols need the indexing mask for :, N, and newaxis.
+    if (TYPEOF(quosure_c) == INTSXP || TYPEOF(quosure_c) == REALSXP ||
+        TYPEOF(quosure_c) == LGLSXP || TYPEOF(quosure_c) == NILSXP) {
+      out.push_back(quosure_c);
+      continue;
+    }
+
     mask_e = Rcpp::new_env(quosure_e);
     list2env(mask_e, mask);
     out.push_back(Rf_eval(quosure_c, mask_e));

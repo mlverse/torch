@@ -33,7 +33,7 @@ Device <- R7Class(
   ),
   active = list(
     index = function() {
-      index <- cpp_device_index_to_int(self$ptr)
+      index <- cpp_device_index_to_int(self)
 
       if (index == -1) {
         return(NULL)
@@ -42,7 +42,7 @@ Device <- R7Class(
       index
     },
     type = function() {
-      cpp_device_type_to_string(self$ptr)
+      cpp_device_type_to_string(self)
     },
     ptr = function() {
       self

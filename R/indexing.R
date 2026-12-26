@@ -66,7 +66,7 @@ tensor_slice_put_ <- function(tensor, ..., value) {
     value <- torch_tensor(value)
   }
 
-  Tensor_slice_put(tensor$ptr, environment(), value, mask = .d)
+  Tensor_slice_put(tensor, environment(), value, mask = .d)
 }
 
 #' @export

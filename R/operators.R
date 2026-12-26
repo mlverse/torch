@@ -185,7 +185,7 @@
 
 #' @export
 dim.torch_tensor <- function(x) {
-  cpp_tensor_dim(x$ptr)
+  cpp_tensor_dim(x)
 }
 
 #' @export
