@@ -45,7 +45,8 @@ ENV TORCH_CUDATOOLKIT=FALSE
 RUN Rscript -e "\
     install.packages('pak', repos = 'https://r-lib.github.io/p/pak/devel/'); \
     pak::local_install_deps('/build', dependencies = TRUE); \
-    pak::pkg_install('mlverse/cudatoolkit/cuda13.2')" \
+    pak::pkg_install('mlverse/cudatoolkit/cuda13.2@e74ce3defffb3c8933d418ba32f28ea8bb8cd63e'); \
+    stopifnot(file.exists(file.path(cuda13.2::lib_path(), 'libcudnn_adv.so.9')))" \
     && rm -rf /tmp/* /root/.cache
 
 # Install torch with tests

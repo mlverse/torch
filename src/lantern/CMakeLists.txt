@@ -23,10 +23,12 @@ if (DEFINED ENV{CUDA} AND NOT "$ENV{CUDA}" STREQUAL "" AND NOT "$ENV{CUDA}" STRE
     message(STATUS "CUDA VERSION: $ENV{CUDA} | ${CUDA_VERSION} | ${CUDA_VERSION_NUMBER}")
     
     set(CAFFE2_USE_CUDNN 1)
-    # CUDA 13 no longer compiles kernels for pre-Turing GPUs. Keep sm_75
-    # for the T4 test runner and allow builders to select other targets.
     if (NOT DEFINED ENV{TORCH_CUDA_ARCH_LIST})
-        set(ENV{TORCH_CUDA_ARCH_LIST} "7.5 8.0 8.6 8.9 9.0+PTX")
+        if (CUDA_VERSION VERSION_LESS 13)
+            set(ENV{TORCH_CUDA_ARCH_LIST} "6.1 7.5 8.0 8.6 8.9 9.0+PTX")
+        else()
+            set(ENV{TORCH_CUDA_ARCH_LIST} "7.5 8.0 8.6 8.9 9.0+PTX")
+        endif()
     endif()
 endif()
 
@@ -51,7 +53,9 @@ if (NOT EXISTS "${TORCH_PATH}")
                 set(TORCH_URL "https://download.pytorch.org/libtorch/cpu/libtorch-win-shared-with-deps-${TORCH_VERSION}%2Bcpu.zip")
             endif()
         elseif(UNIX)
-            if (DEFINED CUDA_VERSION_NUMBER)
+            if (CUDA_VERSION_NUMBER MATCHES "^12[89]$")
+                set(TORCH_URL "https://github.com/mlverse/libtorch-mac-m1/releases/download/LibTorch-for-R/libtorch-linux-cuda${CUDA_VERSION_NUMBER}-Release-x86_64-v${TORCH_VERSION}.zip")
+            elseif (DEFINED CUDA_VERSION_NUMBER)
                 set(TORCH_URL "https://download.pytorch.org/libtorch/cu${CUDA_VERSION_NUMBER}/libtorch-shared-with-deps-${TORCH_VERSION}%2Bcu${CUDA_VERSION_NUMBER}.zip")
             else()
                 set(TORCH_URL "https://download.pytorch.org/libtorch/cpu/libtorch-shared-with-deps-${TORCH_VERSION}%2Bcpu.zip")
@@ -62,7 +66,13 @@ if (NOT EXISTS "${TORCH_PATH}")
     # now download torch
     message(STATUS "Downloading LibTorch from URL: ${TORCH_URL}")
     set(TORCH_DOWNLOAD_PATH "${CMAKE_CURRENT_BINARY_DIR}/libtorch.zip")
-    file(DOWNLOAD "${TORCH_URL}" "${TORCH_DOWNLOAD_PATH}")
+    file(DOWNLOAD "${TORCH_URL}" "${TORCH_DOWNLOAD_PATH}" STATUS torch_download_status)
+    list(GET torch_download_status 0 torch_download_code)
+    if (NOT torch_download_code EQUAL 0)
+        list(GET torch_download_status 1 torch_download_message)
+        file(REMOVE "${TORCH_DOWNLOAD_PATH}")
+        message(FATAL_ERROR "Failed to download LibTorch from ${TORCH_URL}: ${torch_download_message}")
+    endif()
     file(ARCHIVE_EXTRACT INPUT "${TORCH_DOWNLOAD_PATH}"  DESTINATION "${CMAKE_CURRENT_BINARY_DIR}")
     file(REMOVE "${TORCH_DOWNLOAD_PATH}") # cleanup the zip after extraction to save some space
 
@@ -163,6 +173,11 @@ if(DEFINED CUDA_VERSION_NUMBER)
 
   if (WIN32)  
     set_property(TARGET lantern PROPERTY CUDA_SEPARABLE_COMPILATION ON)
+    if (CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
+      # CUDA 13.2 CCCL headers reject MSVC's traditional preprocessor.
+      # Forward the conforming preprocessor flag through NVCC to MSVC.
+      target_compile_options(lantern PRIVATE "$<$<COMPILE_LANGUAGE:CUDA>:-Xcompiler=/Zc:preprocessor>")
+    endif()
     set_property(TARGET lantern PROPERTY CUDA_STANDARD 20)
   else()
     set_property(TARGET lantern PROPERTY CUDA_STANDARD 20)
@@ -237,6 +252,34 @@ install(
 
 option(BUNDLE_DEPENDENCIES "On or off" OFF)
 if (BUNDLE_DEPENDENCIES)
+    # The upstream Linux CUDA 13.2 archive is missing cuDNN's lazy-loaded
+    # components. Include the matching runtime in self-contained packages.
+    file(GLOB INSTALLED_CUDNN_COMPONENTS "${TORCH_PATH}/lib/libcudnn_*.so.9")
+    list(LENGTH INSTALLED_CUDNN_COMPONENTS installed_cudnn_component_count)
+    if (UNIX AND NOT APPLE AND CUDA_VERSION_NUMBER STREQUAL "132" AND
+        TORCH_URL STREQUAL "https://download.pytorch.org/libtorch/cu132/libtorch-shared-with-deps-2.15.0%2Bcu132.zip" AND
+        installed_cudnn_component_count LESS 9)
+        set(CUDNN_ARCHIVE "${CMAKE_CURRENT_BINARY_DIR}/cudnn.zip")
+        file(DOWNLOAD
+            "https://files.pythonhosted.org/packages/ac/1b/ea72dd62f26ce3e0a7870b85148b75a5987507629b712deebeb87f7cce9a/nvidia_cudnn_cu13-9.26.0.51-py3-none-manylinux_2_27_x86_64.whl"
+            "${CUDNN_ARCHIVE}" STATUS cudnn_download_status)
+        list(GET cudnn_download_status 0 cudnn_download_code)
+        if (NOT cudnn_download_code EQUAL 0)
+            file(REMOVE "${CUDNN_ARCHIVE}")
+            message(FATAL_ERROR "Failed to download cuDNN: ${cudnn_download_status}")
+        endif()
+        file(ARCHIVE_EXTRACT INPUT "${CUDNN_ARCHIVE}"
+            DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/cudnn-wheel"
+            PATTERNS "nvidia/cudnn/lib/libcudnn_*.so.9")
+        file(GLOB CUDNN_COMPONENTS "${CMAKE_CURRENT_BINARY_DIR}/cudnn-wheel/nvidia/cudnn/lib/libcudnn_*.so.9")
+        list(LENGTH CUDNN_COMPONENTS cudnn_component_count)
+        if (NOT cudnn_component_count EQUAL 9)
+            message(FATAL_ERROR "The cuDNN runtime archive is incomplete.")
+        endif()
+        file(COPY ${CUDNN_COMPONENTS} DESTINATION "${TORCH_PATH}/lib")
+        file(REMOVE "${CUDNN_ARCHIVE}")
+        file(REMOVE_RECURSE "${CMAKE_CURRENT_BINARY_DIR}/cudnn-wheel")
+    endif()
     install(DIRECTORY ${TORCH_PATH} DESTINATION .)
     install(TARGETS lantern RUNTIME_DEPENDENCY_SET lantern_deps)
     install(RUNTIME_DEPENDENCY_SET lantern_deps

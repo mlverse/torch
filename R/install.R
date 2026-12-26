@@ -57,6 +57,7 @@ install_torch <- function(reinstall = FALSE, ..., .inform_restart = TRUE) {
   libtorch <- libtorch_url()
 
   install_lib("torch", libtorch, reinstall)
+  install_libtorch_cudnn(libtorch)
   install_lib("lantern", liblantern, reinstall)
   
   if (.inform_restart && have_installed && interactive()) {
@@ -225,6 +226,51 @@ install_lib <- function(libname, url, reinstall = FALSE) {
   ))
 }
 
+# LibTorch 2.15's Linux CUDA 13.2 archive contains the cuDNN dispatcher
+# but omits the libraries it loads on demand (for example, for CUDA RNNs).
+# Use the matching cuDNN release used to build LibTorch.
+install_libtorch_cudnn <- function(libtorch) {
+  if (!is_linux() || as.character(libtorch) != paste0(
+    "https://download.pytorch.org/libtorch/cu132/",
+    "libtorch-shared-with-deps-2.15.0%2Bcu132.zip"
+  )) {
+    return(invisible(NULL))
+  }
+
+  lib_path <- file.path(torch_install_path(check_writable = TRUE), "lib")
+  components <- c(
+    "adv", "cnn", "engines_precompiled", "engines_runtime_compiled",
+    "engines_tensor_ir", "ext", "graph", "heuristic", "ops"
+  )
+  files <- paste0("libcudnn_", components, ".so.9")
+  missing <- files[!file.exists(file.path(lib_path, files))]
+  if (length(missing) == 0L) {
+    return(invisible(NULL))
+  }
+
+  archive <- tempfile(fileext = ".zip")
+  on.exit(unlink(archive))
+  download_file(
+    paste0(
+      "https://files.pythonhosted.org/packages/ac/1b/",
+      "ea72dd62f26ce3e0a7870b85148b75a5987507629b712deebeb87f7cce9a/",
+      "nvidia_cudnn_cu13-9.26.0.51-py3-none-manylinux_2_27_x86_64.whl"
+    ),
+    archive
+  )
+  utils::unzip(
+    archive,
+    files = paste0("nvidia/cudnn/lib/", missing),
+    junkpaths = TRUE,
+    exdir = lib_path
+  )
+  if (!all(file.exists(file.path(lib_path, files)))) {
+    cli_abort("Installation failed: missing cuDNN runtime libraries.")
+  }
+
+  invisible(NULL)
+}
+
 lib_is_installed <- function(libname, install_path) {
   if (file.exists(file.path(install_path, "lib", lib_name(libname))))
     return(TRUE)
@@ -285,7 +331,12 @@ libtorch_url <- function() {
     url <- glue::glue("https://download.pytorch.org/libtorch/{kind}/libtorch-win-shared-with-deps-{torch_version}%2B{kind}.zip")
   }
   if (is_linux()) {
-    url <- glue::glue("https://download.pytorch.org/libtorch/{kind}/libtorch-shared-with-deps-{torch_version}%2B{kind}.zip")
+    if (kind %in% c("cu128", "cu129")) {
+      cuda <- sub("^cu", "", kind)
+      url <- glue::glue("https://github.com/mlverse/libtorch-mac-m1/releases/download/LibTorch-for-R/libtorch-linux-cuda{cuda}-Release-x86_64-v{torch_version}.zip")
+    } else {
+      url <- glue::glue("https://download.pytorch.org/libtorch/{kind}/libtorch-shared-with-deps-{torch_version}%2B{kind}.zip")
+    }
   }
   
   installer_message(c(
@@ -431,8 +482,7 @@ installation_kind <- function() {
 # Keep these in sync with the Lantern and packaging workflow matrices.
 # Upstream also publishes cu134, but we do not build Lantern for it yet.
 supported_cuda_versions_windows <- c("13.2")
-supported_cuda_versions_linux <- c("13.2")
-# ROCm version is tied to the selected LibTorch build. LibTorch 2.15.0 ships ROCm 10.0.
+supported_cuda_versions_linux <- c("12.8", "12.9", "13.2")
 supported_rocm_versions_linux <- c("10.0")
 
 is_rocm_version <- function(x) {

@@ -24,9 +24,11 @@ jobs:
           # when changing supported versions here, please modify supported versions
           # in install.R
           - {os: macOS, version: cpu-intel, runner: macos-15-intel}
-          - {os: macOS, version: cpu-m1, runner: macos-15}
+          - {os: macOS, version: cpu-m1, runner: macos-latest}
           
           - {os: ubuntu, version: cpu, runner: ubuntu-latest}
+          - {os: ubuntu, version: cu12.8, runner: ubuntu-22.04}
+          - {os: ubuntu, version: cu12.9, runner: ubuntu-22.04}
           - {os: ubuntu, version: cu13.2, runner: ubuntu-22.04}
 
           - {os: windows, version: cpu, runner: windows-2022}
@@ -36,6 +38,12 @@ jobs:
           - config: {os: ubuntu}
             container: ubuntu:22.04
           
+          - config: {version: cu12.8}
+            cuda: "12.8"
+            cuda_patch: 1
+          - config: {version: cu12.9}
+            cuda: "12.9"
+            cuda_patch: 0
           - config: {version: cu13.2}
             cuda: "13.2"
             cuda_patch: 2
@@ -61,7 +69,7 @@ jobs:
           cmake-version: "3.30.5"
 
       - name: Install CUDA
-        if: ${{matrix.cuda != ''}}
+        if: ${{ matrix.cuda != '' }}
         uses: Jimver/cuda-toolkit@v0.2.36
         id: cuda-toolkit
         with:
@@ -79,7 +87,8 @@ jobs:
           cd src/lantern/
           mkdir build
           cd build
-          cmake ..
+          # Single-config generators select optimization flags at configure time.
+          cmake .. -DCMAKE_BUILD_TYPE=Release
 
       - name: Build libs
         id: build
