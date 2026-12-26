@@ -1,14 +1,13 @@
 #pragma once
 
-#include <lantern/scalar_argument.h>
-
 #include <cstddef>
+#include <cstdint>
 #include <memory>
 
 // Primitive scalar arguments are short-lived and consumed synchronously by
 // generated Lantern calls. Keep storage with the call instead of creating a
 // shared owner for each numeric value. Existing scalar objects retain their
-// normal ownership and older Lantern libraries use the heap-backed path.
+// normal ownership.
 class TorchScalarArgument {
  public:
   explicit TorchScalarArgument(SEXP x);
@@ -20,7 +19,7 @@ class TorchScalarArgument {
   void* get() const { return ptr_; }
 
  private:
-  void initialize(lantern_scalar_argument::Kind kind, std::int64_t integer,
+  void initialize(LanternScalarKind kind, std::int64_t integer,
                   double real);
 
   // LibTorch scalars can be over-aligned relative to std::max_align_t (for
@@ -28,11 +27,7 @@ class TorchScalarArgument {
   alignas(32) unsigned char storage_[64];
   XPtrTorchScalar owner_{std::shared_ptr<void>{}};
   void* ptr_ = nullptr;
-  lantern_scalar_argument::Destroy destroy_ = nullptr;
 };
-
-extern lantern_scalar_argument::Construct construct_scalar_argument;
-extern lantern_scalar_argument::Destroy destroy_scalar_argument;
 
 namespace Rcpp {
 namespace traits {

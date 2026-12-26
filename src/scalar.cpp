@@ -27,13 +27,13 @@ TorchScalarArgument::TorchScalarArgument(SEXP x) {
   if ((type == INTSXP || type == REALSXP || type == LGLSXP) && XLENGTH(x) == 1) {
     switch (type) {
       case INTSXP:
-        initialize(lantern_scalar_argument::Kind::Integer, INTEGER_ELT(x, 0), 0);
+        initialize(LanternScalarKind::Integer, INTEGER_ELT(x, 0), 0);
         return;
       case REALSXP:
-        initialize(lantern_scalar_argument::Kind::Double, 0, REAL_ELT(x, 0));
+        initialize(LanternScalarKind::Double, 0, REAL_ELT(x, 0));
         return;
       case LGLSXP:
-        initialize(lantern_scalar_argument::Kind::Logical, LOGICAL_ELT(x, 0) != 0, 0);
+        initialize(LanternScalarKind::Logical, LOGICAL_ELT(x, 0) != 0, 0);
         return;
     }
   }
@@ -44,37 +44,16 @@ TorchScalarArgument::TorchScalarArgument(SEXP x) {
   ptr_ = owner_.get();
 }
 
-void TorchScalarArgument::initialize(lantern_scalar_argument::Kind kind,
+void TorchScalarArgument::initialize(LanternScalarKind kind,
                                     std::int64_t integer, double real) {
-  if (construct_scalar_argument) {
-    check_lantern_loaded();
-    if (construct_scalar_argument(storage_, sizeof(storage_), kind, integer, real)) {
-      ptr_ = storage_;
-      destroy_ = destroy_scalar_argument;
-      return;
-    }
+  if (!lantern_Scalar_construct(storage_, sizeof(storage_), kind, integer, real)) {
+    Rcpp::stop("Lantern scalar storage size or alignment is insufficient.");
   }
-
-  switch (kind) {
-    case lantern_scalar_argument::Kind::Integer: {
-      int i = static_cast<int>(integer);
-      ptr_ = lantern_Scalar(&i, "int");
-      break;
-    }
-    case lantern_scalar_argument::Kind::Double:
-      ptr_ = lantern_Scalar(&real, "double");
-      break;
-    case lantern_scalar_argument::Kind::Logical: {
-      bool b = integer != 0;
-      ptr_ = lantern_Scalar(&b, "bool");
-      break;
-    }
-  }
-  destroy_ = delete_scalar;
+  ptr_ = storage_;
 }
 
 TorchScalarArgument::~TorchScalarArgument() {
-  if (destroy_) destroy_(ptr_);
+  if (ptr_ == storage_) lantern_Scalar_destroy(ptr_);
 }
 
 // [[Rcpp::export]]

@@ -56,28 +56,11 @@ std::string cpp_lantern_version() {
   return std::string(lanternVersion());
 }
 
-lantern_scalar_argument::Construct construct_scalar_argument = nullptr;
-lantern_scalar_argument::Destroy destroy_scalar_argument = nullptr;
-
 // [[Rcpp::export]]
 void cpp_lantern_init(std::string path) {
   std::string error;
   if (!lanternInit(path, &error))
     Rcpp::stop(error);
-
-  // These entry points were added after the first LibTorch 2.15 binaries.
-  // A missing symbol is expected when loading an older compatible Lantern.
-  std::string ignored;
-  bool can_construct = laternLoadSymbol(
-      pLibrary, "_lantern_scalar_construct_v1",
-      reinterpret_cast<void**>(&construct_scalar_argument), &ignored);
-  bool can_destroy = laternLoadSymbol(
-      pLibrary, "_lantern_scalar_destroy_v1",
-      reinterpret_cast<void**>(&destroy_scalar_argument), &ignored);
-  if (!can_construct || !can_destroy) {
-    construct_scalar_argument = nullptr;
-    destroy_scalar_argument = nullptr;
-  }
 }
 
 // [[Rcpp::export]]
