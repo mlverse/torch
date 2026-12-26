@@ -5,12 +5,39 @@
 // torch's C API. Most of functions here should not be directly used, but they
 // are called by torch type wrappers.
 
-static inline void tensor_finalizer(SEXP ptr) {
-  auto xptr = Rcpp::as<Rcpp::XPtr<XPtrTorchTensor>>(ptr);
-  // When the the xptr is released, we might call this function with an invalid ptr.
-  if (xptr.get()) {
-    lantern_tensor_set_pyobj(xptr->get(), nullptr);
+// All ordinary tensor wrappers have the same immutable class vector. Keep it
+// rooted for the DLL lifetime so wrapping does not allocate it for every result.
+static SEXP tensor_class = nullptr;
+
+static SEXP get_tensor_class() {
+  if (!tensor_class) {
+    SEXP cls = PROTECT(Rf_allocVector(STRSXP, 2));
+    SET_STRING_ELT(cls, 0, Rf_mkChar("torch_tensor"));
+    SET_STRING_ELT(cls, 1, Rf_mkChar("R7"));
+    MARK_NOT_MUTABLE(cls);
+    R_PreserveObject(cls);
+    tensor_class = cls;
+    UNPROTECT(1);
   }
+  return tensor_class;
+}
+
+RcppExport void R_unload_torchpkg(DllInfo*) {
+  if (tensor_class) {
+    R_ReleaseObject(tensor_class);
+    tensor_class = nullptr;
+  }
+}
+
+static void tensor_finalizer(SEXP ptr) {
+  auto* holder = static_cast<XPtrTorchTensor*>(R_ExternalPtrAddr(ptr));
+  if (!holder) return;
+
+  // Clear the address before releasing the owner and erase the identity entry
+  // while the tensor is still alive. Explicit release already clears it.
+  R_ClearExternalPtr(ptr);
+  lantern_tensor_set_pyobj(holder->get(), nullptr);
+  delete holder;
 }
 
 static inline bool rlang_is_named(SEXP x) {
@@ -117,13 +144,12 @@ SEXP operator_sexp_tensor(const XPtrTorchTensor* self) {
   // Since this will be the only R object that points to that tensor, we also
   // register a finalizer that will erase the reference to the R object in the
   // C++ object whenever this object gets out of scope.
-  auto xptr = make_xptr<XPtrTorchTensor>(*self);
-  xptr.attr("class") = Rcpp::CharacterVector::create("torch_tensor", "R7");
-  SEXP xptr_ = PROTECT(Rcpp::wrap(xptr));
-  R_RegisterCFinalizer(xptr_, tensor_finalizer);
-  lantern_tensor_set_pyobj(self->get(), (void*)xptr_);
-  UNPROTECT(1);
-  return xptr_;
+  Rcpp::Shield<SEXP> xptr(R_MakeExternalPtr(nullptr, R_NilValue, R_NilValue));
+  Rf_setAttrib(xptr, R_ClassSymbol, get_tensor_class());
+  R_RegisterCFinalizer(xptr, tensor_finalizer);
+  R_SetExternalPtrAddr(xptr, new XPtrTorchTensor(*self));
+  lantern_tensor_set_pyobj(self->get(), (void*)(SEXP)xptr);
+  return xptr;
 }
 
 XPtrTorchTensor from_sexp_tensor(SEXP x) {

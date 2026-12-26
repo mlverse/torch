@@ -21,10 +21,17 @@ class XPtrTorch {
   const std::shared_ptr<void>& get_shared() const { return ptr; }
 };
 
+// Tensor owners have a single, fixed deleter. Store it directly in the
+// shared_ptr control block instead of allocating space for std::function.
+struct XPtrTorchTensorDeleter {
+  void operator()(void* x) const { delete_tensor(x); }
+};
+
 class XPtrTorchIndexTensor : public XPtrTorch {
  public:
-  XPtrTorchIndexTensor() : XPtrTorch{NULL} {}
-  XPtrTorchIndexTensor(void* x) : XPtrTorch(x, delete_tensor) {}
+  XPtrTorchIndexTensor() : XPtrTorch(std::shared_ptr<void>{}) {}
+  XPtrTorchIndexTensor(void* x)
+      : XPtrTorch(std::shared_ptr<void>(x, XPtrTorchTensorDeleter{})) {}
   explicit XPtrTorchIndexTensor(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchIndexTensor(const XPtrTorchIndexTensor& x)
       : XPtrTorch(x.get_shared()) {}
@@ -39,8 +46,9 @@ class XPtrTorchTensor : public XPtrTorch {
  public:
   // TODO: we should make this explicit at some point, but not currently
   // possible because we rely on it in too many places.
-  XPtrTorchTensor() : XPtrTorch{NULL} {}
-  XPtrTorchTensor(void* x) : XPtrTorch(x, delete_tensor) {}
+  XPtrTorchTensor() : XPtrTorch(std::shared_ptr<void>{}) {}
+  XPtrTorchTensor(void* x)
+      : XPtrTorch(std::shared_ptr<void>(x, XPtrTorchTensorDeleter{})) {}
   explicit XPtrTorchTensor(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchTensor(const XPtrTorchTensor& x) : XPtrTorch(x.get_shared()) {}
   XPtrTorchTensor(XPtrTorchTensor&&) = default;
