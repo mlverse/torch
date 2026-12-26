@@ -367,6 +367,44 @@ test_that("tensor identity works as expected", {
   expect_equal(rlang::obj_address(x), rlang::obj_address(y))
 })
 
+test_that("tensor wrappers share classes without sharing mutations", {
+  x <- torch_ones(2)
+  y <- torch_zeros(2)
+  expected_class <- c("torch_tensor", "R7")
+
+  class(x)[1] <- "custom_tensor"
+  expect_identical(class(y), expected_class)
+  expect_identical(class(torch_ones(1)), expected_class)
+
+  class(x) <- expected_class
+  expect_identical(x, x$add_(1))
+  expect_equal_to_r(x, c(2, 2))
+})
+
+test_that("collected wrappers can be recreated for saved native tensors", {
+  saved <- NULL
+  capture <- autograd_function(
+    forward = function(ctx, input) {
+      ctx$save_for_backward(input)
+      input * 2
+    },
+    backward = function(ctx, grad_output) {
+      saved <<- ctx$saved_variables[[1]]
+      list(input = 2 * grad_output)
+    }
+  )
+  input <- torch_tensor(3, requires_grad = TRUE)
+  output <- capture(input)
+  rm(input)
+  gc()
+
+  output$backward()
+  expect_equal_to_r(saved, 3)
+  with_no_grad({
+    expect_identical(saved, saved$abs_())
+  })
+})
+
 test_that("explicit release clears identity while a saved native tensor survives", {
   saved <- NULL
   capture <- autograd_function(
