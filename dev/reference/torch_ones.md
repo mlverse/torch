@@ -25,7 +25,8 @@ torch_ones(
 
 - names:
 
-  optional names for the dimensions
+  Must be `NULL`. Named tensors were removed in LibTorch 2.13; use
+  integer dimension indices instead.
 
 - dtype:
 

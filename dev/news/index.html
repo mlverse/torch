@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">torch</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.17.0.9000</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.17.0.9001</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -75,7 +75,10 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="torch-development-version">torch (development version)<a class="anchor" aria-label="anchor" href="#torch-development-version"></a></h2>
-<ul><li><p>Fixed <code><a href="../reference/torch_arange.html">torch_arange()</a></code> dropping the end point when an integer <code>dtype</code> was given as a string, e.g. <code>dtype = "long"</code>. (<a href="https://github.com/mlverse/torch/issues/1063" class="external-link">#1063</a>)</p></li>
+<ul><li><p>Updated to LibTorch 2.15.0. Linux GPU builds support CUDA 12.8, 12.9, and 13.2. Windows GPU builds target CUDA 13.2. Building Lantern from source requires a C++20 compiler and CMake 3.27 or newer.</p></li>
+<li><p>Named tensors are no longer supported, following their removal in LibTorch 2.13. Use integer dimension indices instead. Tensor creation still accepts <code>names = NULL</code>; supplying dimension names or calling <code>$rename()</code> or <code>$rename_()</code> now gives an explanatory error. <code>$has_names()</code> returns <code>FALSE</code> and <code>$names</code> returns <code>NULL</code>. Native Dimname conversion APIs were removed.</p></li>
+<li><p><code><a href="../reference/torch_qr.html">torch_qr()</a></code> and <code><a href="../reference/torch_cholesky.html">torch_cholesky()</a></code>, including their tensor methods and out variants, remain available through compatibility wrappers around the linalg operators. Orthogonal initialization continues to use the supported QR API.</p></li>
+<li><p>Fixed <code><a href="../reference/torch_arange.html">torch_arange()</a></code> dropping the end point when an integer <code>dtype</code> was given as a string, e.g. <code>dtype = "long"</code>. (<a href="https://github.com/mlverse/torch/issues/1063" class="external-link">#1063</a>)</p></li>
 <li><p>The <code><a href="../reference/as_array.html">as_array()</a></code> generic and its methods now take <code>...</code>, so other packages can define methods with extra arguments.</p></li>
 <li>
 <p><code><a href="../reference/nn_multihead_attention.html">nn_multihead_attention()</a></code> and <code><a href="../reference/nnf_multi_head_attention_forward.html">nnf_multi_head_attention_forward()</a></code> are faster and behave like PyTorch (<a href="https://github.com/mlverse/torch/issues/1488" class="external-link">#1488</a>):</p>

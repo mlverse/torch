@@ -48,6 +48,6 @@ m <- distr_normal(loc = 0, scale = 1)
 m$sample() # normally distributed with loc=0 and scale=1
 }
 #> torch_tensor
-#>  2.6260
+#> -0.8032
 #> [ CPUFloatType{1} ]
 ```

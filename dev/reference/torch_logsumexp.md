@@ -48,8 +48,8 @@ a = torch_randn(c(3, 3))
 torch_logsumexp(a, 1)
 }
 #> torch_tensor
-#>  0.5730
-#>  2.1871
-#>  2.1043
+#>  0.6567
+#>  2.0318
+#>  0.8551
 #> [ CPUFloatType{3} ]
 ```

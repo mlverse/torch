@@ -29,7 +29,8 @@ torch_full(
 
 - names:
 
-  optional names of the dimensions
+  Must be `NULL`. Named tensors were removed in LibTorch 2.13; use
+  integer dimension indices instead.
 
 - dtype:
 

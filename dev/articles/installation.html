@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">torch</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.17.0.9000</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.17.0.9001</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -123,6 +123,16 @@ it’s not required to install any additional software. See the <a href="#pre-bu
 for more information.</p>
 <p>We have provide pre-compiled binaries for all major platforms and you
 can find specific installation instructions below.</p>
+<p>The development version uses LibTorch 2.15.0 with a matching Lantern
+build. Linux x86_64 supports CUDA 12.8, 12.9, and 13.2. For CUDA 12.8 or
+12.9, install the matching CUDA and cuDNN runtime libraries and make
+them visible to the dynamic linker. Set <code>CUDA=12.8</code> or
+<code>CUDA=12.9</code> before running
+<code><a href="../reference/install_torch.html">torch::install_torch()</a></code> to select the matching LibTorch and
+Lantern archives. The Windows development build targets CUDA 13.2. To
+use local archives, see <a href="#file-based-download">file-based
+installation</a>. If replacing LibTorch 2.8, use
+<code>install_torch(reinstall = TRUE)</code> and restart R.</p>
 <div class="section level2">
 <h2 id="windows">Windows<a class="anchor" aria-label="anchor" href="#windows"></a>
 </h2>

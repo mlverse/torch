@@ -43,6 +43,6 @@ x = torch_lu_solve(b, out[[1]], out[[2]])
 torch_norm(torch_bmm(A, x) - b)
 }
 #> torch_tensor
-#> 1.399836975224389e-07
+#> 1.2412822059104656e-07
 #> [ CPUFloatType{} ]
 ```

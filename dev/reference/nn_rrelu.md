@@ -52,7 +52,8 @@ input <- torch_randn(2)
 m(input)
 }
 #> torch_tensor
-#> -0.0233
-#>  0.9470
+#> 0.01 *
+#> -3.8545
+#> -3.6358
 #> [ CPUFloatType{2} ]
 ```

@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">torch</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.17.0.9000</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.17.0.9001</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -70,7 +70,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Cholesky</h1>
-      <small class="dont-index">Source: <a href="https://github.com/mlverse/torch/blob/main/R/gen-namespace-docs.R" class="external-link"><code>R/gen-namespace-docs.R</code></a>, <a href="https://github.com/mlverse/torch/blob/main/R/gen-namespace-examples.R" class="external-link"><code>R/gen-namespace-examples.R</code></a>, <a href="https://github.com/mlverse/torch/blob/main/R/gen-namespace.R" class="external-link"><code>R/gen-namespace.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mlverse/torch/blob/main/R/gen-namespace-docs.R" class="external-link"><code>R/gen-namespace-docs.R</code></a>, <a href="https://github.com/mlverse/torch/blob/main/R/gen-namespace-examples.R" class="external-link"><code>R/gen-namespace-examples.R</code></a>, <a href="https://github.com/mlverse/torch/blob/main/R/wrapers.R" class="external-link"><code>R/wrapers.R</code></a></small>
       <div class="d-none name"><code>torch_cholesky.Rd</code></div>
     </div>
 
@@ -97,6 +97,10 @@ batch dimensions consisting of symmetric positive-definite matrices.</p></dd>
 upper or lower triangular matrix. Default: <code>FALSE</code></p></dd>
 
 </dl></div>
+    <div class="section level2">
+    <h2 id="note">Note<a class="anchor" aria-label="anchor" href="#note"></a></h2>
+    <p>This compatibility function delegates to LibTorch's linalg Cholesky operator.</p>
+    </div>
     <div class="section level2">
     <h2 id="cholesky-input-upper-false-out-null-gt-tensor-">cholesky(input, upper=False, out=NULL) -&gt; Tensor <a class="anchor" aria-label="anchor" href="#cholesky-input-upper-false-out-null-gt-tensor-"></a></h2>
 

@@ -30,9 +30,9 @@ a
 torch_asin(a)
 }
 #> torch_tensor
-#>  0.5077
-#>  0.0818
-#>  0.5900
 #>    -nan
+#>    -nan
+#> -1.3946
+#> -1.3997
 #> [ CPUFloatType{4} ]
 ```

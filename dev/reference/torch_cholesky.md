@@ -21,6 +21,11 @@ torch_cholesky(self, upper = FALSE)
   (bool, optional) flag that indicates whether to return a upper or
   lower triangular matrix. Default: `FALSE`
 
+## Note
+
+This compatibility function delegates to LibTorch's linalg Cholesky
+operator.
+
 ## cholesky(input, upper=False, out=NULL) -\> Tensor
 
 Computes the Cholesky decomposition of a symmetric positive-definite

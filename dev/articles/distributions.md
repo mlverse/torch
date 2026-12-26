@@ -188,7 +188,7 @@ for (i in 1:100) {
 #> iter:  70  loss:  1.464229 
 #> iter:  80  loss:  1.464002 
 #> iter:  90  loss:  1.463971 
-#> iter:  100  loss:  1.463967
+#> iter:  100  loss:  1.463966
 ```
 
 We can see the parameter estimates with:

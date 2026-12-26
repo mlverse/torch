@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="../../index.html">torch</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.17.0.9000</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.17.0.9001</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -267,82 +267,22 @@ must be broadcastable with the shape of the underlying tensor</p>
 <div class="section level2">
 <h2 id="align_as">align_as<a class="anchor" aria-label="anchor" href="#align_as"></a>
 </h2>
-<p>align_as(other) -&gt; Tensor</p>
-<p>Permutes the dimensions of the <code>self</code> tensor to match the
-dimension order in the <code>other</code> tensor, adding size-one dims
-for any new names.</p>
-<p>This operation is useful for explicit broadcasting by names (see
-examples).</p>
-<p>All of the dims of <code>self</code> must be named in order to use
-this method. The resulting tensor is a view on the original tensor.</p>
-<p>All dimension names of <code>self</code> must be present in
-<code>other$names</code>. <code>other</code> may contain named
-dimensions that are not in <code>self$names</code>; the output tensor
-has a size-one dimension for each of those new names.</p>
-<p>To align a tensor to a specific order, use
-<code>$align_to</code>.</p>
-<div class="section level3">
-<h3 id="examples">Examples:<a class="anchor" aria-label="anchor" href="#examples"></a>
-</h3>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Example 1: Applying a mask</span></span>
-<span><span class="va">mask</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_randint.html">torch_randint</a></span><span class="op">(</span>low <span class="op">=</span> <span class="fl">0</span>, high <span class="op">=</span> <span class="fl">2</span>, size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">127</span>, <span class="fl">128</span><span class="op">)</span>, dtype<span class="op">=</span><span class="fu"><a href="../../reference/torch_dtype.html">torch_bool</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="fu">refine_names</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">'W'</span>, <span class="st">'H'</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">imgs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_randn.html">torch_randn</a></span><span class="op">(</span><span class="fl">32</span>, <span class="fl">128</span>, <span class="fl">127</span>, <span class="fl">3</span>, names<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">'N'</span>, <span class="st">'H'</span>, <span class="st">'W'</span>, <span class="st">'C'</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">imgs</span><span class="op">$</span><span class="fu">masked_fill_</span><span class="op">(</span><span class="va">mask</span><span class="op">$</span><span class="fu">align_as</span><span class="op">(</span><span class="va">imgs</span><span class="op">)</span>, <span class="fl">0</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Example 2: Applying a per-channel-scale</span></span>
-<span><span class="va">scale_channels</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">input</span>, <span class="va">scale</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">scale</span> <span class="op">&lt;-</span> <span class="va">scale</span><span class="op">$</span><span class="fu">refine_names</span><span class="op">(</span><span class="st">"C"</span><span class="op">)</span></span>
-<span>  <span class="va">input</span> <span class="op">*</span> <span class="va">scale</span><span class="op">$</span><span class="fu">align_as</span><span class="op">(</span><span class="va">input</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span></span>
-<span><span class="va">num_channels</span> <span class="op">&lt;-</span> <span class="fl">3</span></span>
-<span><span class="va">scale</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_randn.html">torch_randn</a></span><span class="op">(</span><span class="va">num_channels</span>, names<span class="op">=</span><span class="st">'C'</span><span class="op">)</span></span>
-<span><span class="va">imgs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_rand.html">torch_rand</a></span><span class="op">(</span><span class="fl">32</span>, <span class="fl">128</span>, <span class="fl">128</span>, <span class="va">num_channels</span>, names<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">'N'</span>, <span class="st">'H'</span>, <span class="st">'W'</span>, <span class="st">'C'</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">more_imgs</span> <span class="op">=</span> <span class="fu"><a href="../../reference/torch_rand.html">torch_rand</a></span><span class="op">(</span><span class="fl">32</span>, <span class="va">num_channels</span>, <span class="fl">128</span>, <span class="fl">128</span>, names<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">'N'</span>, <span class="st">'C'</span>, <span class="st">'H'</span>, <span class="st">'W'</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">videos</span> <span class="op">=</span> <span class="fu"><a href="../../reference/torch_randn.html">torch_randn</a></span><span class="op">(</span><span class="fl">3</span>, <span class="va">num_channels</span>, <span class="fl">128</span>, <span class="fl">128</span>, <span class="fl">128</span>, names<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">'N'</span>, <span class="st">'C'</span>, <span class="st">'H'</span>, <span class="st">'W'</span>, <span class="st">'D'</span><span class="op">)</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># scale_channels is agnostic to the dimension order of the input</span></span>
-<span><span class="fu">scale_channels</span><span class="op">(</span><span class="va">imgs</span>, <span class="va">scale</span><span class="op">)</span></span>
-<span><span class="fu">scale_channels</span><span class="op">(</span><span class="va">more_imgs</span>, <span class="va">scale</span><span class="op">)</span></span>
-<span><span class="fu">scale_channels</span><span class="op">(</span><span class="va">videos</span>, <span class="va">scale</span><span class="op">)</span></span></code></pre></div>
-</div>
-<div class="section level3">
-<h3 id="warning">Warning:<a class="anchor" aria-label="anchor" href="#warning"></a>
-</h3>
-<p>The named tensor API is experimental and subject to change.</p>
-</div>
+<p>Named tensors were removed in LibTorch 2.13, so
+<code>$align_as()</code> is no longer available. Use integer dimension
+indices with <code>$permute()</code> and <code>$unsqueeze()</code> to
+arrange dimensions explicitly before broadcasting.</p>
 </div>
 <div class="section level2">
 <h2 id="align_to">align_to<a class="anchor" aria-label="anchor" href="#align_to"></a>
 </h2>
-<p>Permutes the dimensions of the <code>self</code> tensor to match the
-order specified in <code>names</code>, adding size-one dims for any new
-names.</p>
-<p>All of the dims of <code>self</code> must be named in order to use
-this method. The resulting tensor is a view on the original tensor.</p>
-<p>All dimension names of <code>self</code> must be present in
-<code>names</code>. <code>names</code> may contain additional names that
-are not in <code>self$names</code>; the output tensor has a size-one
-dimension for each of those new names.</p>
-<div class="section level3">
-<h3 id="arguments">Arguments:<a class="anchor" aria-label="anchor" href="#arguments"></a>
-</h3>
-<ul>
-<li>names (iterable of str): The desired dimension ordering of the
-output tensor. May contain up to one Ellipsis that is expanded to all
-unmentioned dim names of <code>self</code>.</li>
-</ul>
-</div>
-<div class="section level3">
-<h3 id="examples-1">Examples:<a class="anchor" aria-label="anchor" href="#examples-1"></a>
-</h3>
-<div class="section level4">
-<h4 id="warning-1">Warning:<a class="anchor" aria-label="anchor" href="#warning-1"></a>
-</h4>
-<p>The named tensor API is experimental and subject to change.</p>
-</div>
-</div>
+<p>Named tensors were removed in LibTorch 2.13, so
+<code>$align_to()</code> is no longer available. Use
+<code>$permute()</code> with integer dimension indices. For example, to
+move the sixth and fifth dimensions of a tensor while keeping the others
+in order:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">tensor</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_randn.html">torch_randn</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">tensor</span><span class="op">$</span><span class="fu">permute</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">6</span>, <span class="fl">3</span>, <span class="fl">5</span>, <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="all">all<a class="anchor" aria-label="anchor" href="#all"></a>
@@ -351,7 +291,7 @@ unmentioned dim names of <code>self</code>.</li>
 <p>Returns TRUE if all elements in the tensor are TRUE, FALSE
 otherwise.</p>
 <div class="section level4">
-<h4 id="examples-2">Examples:<a class="anchor" aria-label="anchor" href="#examples-2"></a>
+<h4 id="examples">Examples:<a class="anchor" aria-label="anchor" href="#examples"></a>
 </h4>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_rand.html">torch_rand</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">$</span><span class="fu">to</span><span class="op">(</span>dtype <span class="op">=</span> <span class="fu"><a href="../../reference/torch_dtype.html">torch_bool</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
@@ -367,7 +307,7 @@ squeezed (see <code>?torch_squeeze()),</code> resulting in the output
 tensor having 1 fewer dimension than <code>input</code>.</p>
 </div>
 <div class="section level4">
-<h4 id="arguments-1">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-1"></a>
+<h4 id="arguments">Arguments:<a class="anchor" aria-label="anchor" href="#arguments"></a>
 </h4>
 <ul>
 <li>dim (int): the dimension to reduce</li>
@@ -377,7 +317,7 @@ retained or not</li>
 </ul>
 </div>
 <div class="section level4">
-<h4 id="examples-3">Examples:<a class="anchor" aria-label="anchor" href="#examples-3"></a>
+<h4 id="examples-1">Examples:<a class="anchor" aria-label="anchor" href="#examples-1"></a>
 </h4>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_rand.html">torch_rand</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">2</span><span class="op">)</span><span class="op">$</span><span class="fu">to</span><span class="op">(</span>dtype <span class="op">=</span> <span class="fu"><a href="../../reference/torch_dtype.html">torch_bool</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
@@ -406,7 +346,7 @@ Tensor</p>
 <p>Returns TRUE if any elements in the tensor are TRUE, FALSE
 otherwise.</p>
 <div class="section level4">
-<h4 id="examples-4">Examples:<a class="anchor" aria-label="anchor" href="#examples-4"></a>
+<h4 id="examples-2">Examples:<a class="anchor" aria-label="anchor" href="#examples-2"></a>
 </h4>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_rand.html">torch_rand</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">$</span><span class="fu">to</span><span class="op">(</span>dtype <span class="op">=</span> <span class="fu"><a href="../../reference/torch_dtype.html">torch_bool</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
@@ -422,7 +362,7 @@ squeezed (see <code>?torch_squeeze()),</code> resulting in the output
 tensor having 1 fewer dimension than <code>input</code>.</p>
 </div>
 <div class="section level4">
-<h4 id="arguments-2">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-2"></a>
+<h4 id="arguments-1">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-1"></a>
 </h4>
 <ul>
 <li>dim (int): the dimension to reduce</li>
@@ -432,7 +372,7 @@ retained or not</li>
 </ul>
 </div>
 <div class="section level4">
-<h4 id="examples-5">Examples:<a class="anchor" aria-label="anchor" href="#examples-5"></a>
+<h4 id="examples-3">Examples:<a class="anchor" aria-label="anchor" href="#examples-3"></a>
 </h4>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_randn.html">torch_randn</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">2</span><span class="op">)</span> <span class="op">&lt;</span> <span class="fl">0</span></span>
@@ -563,7 +503,7 @@ before calling it. See
 <code>Default gradient layouts&lt;default-grad-layouts&gt;</code> for
 details on the memory layout of accumulated gradients.</p>
 <div class="section level4">
-<h4 id="arguments-3">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-3"></a>
+<h4 id="arguments-2">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-2"></a>
 </h4>
 <ul>
 <li>gradient (Tensor or NULL): Gradient w.r.t. the tensor. If it is a
@@ -628,7 +568,7 @@ be used for drawing the binary random number.</p>
 <code>self$bfloat16()</code> is equivalent to
 <code>self$to(torch_bfloat16)</code>. See [to()].</p>
 <div class="section level4">
-<h4 id="arguments-4">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-4"></a>
+<h4 id="arguments-3">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-3"></a>
 </h4>
 <ul>
 <li>memory_format (<code>torch_memory_format</code>, optional): the
@@ -704,7 +644,7 @@ desired memory format of</li>
 <p><code>self$bool()</code> is equivalent to
 <code>self$to(torch_bool)</code>. See [to()].</p>
 <div class="section level4">
-<h4 id="arguments-5">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-5"></a>
+<h4 id="arguments-4">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-4"></a>
 </h4>
 <ul>
 <li>memory_format (<code>torch_memory_format</code>, optional): the
@@ -720,7 +660,7 @@ desired memory format of</li>
 <p><code>self$byte()</code> is equivalent to
 <code>self$to(torch_uint8)</code>. See [to()].</p>
 <div class="section level4">
-<h4 id="arguments-6">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-6"></a>
+<h4 id="arguments-5">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-5"></a>
 </h4>
 <ul>
 <li>memory_format (<code>torch_memory_format</code>, optional): the
@@ -757,7 +697,7 @@ f(x) = \dfrac{1}{\pi} \dfrac{\sigma}{(x - \text{median})^2 + \sigma^2}
 <p><code>self$char()</code> is equivalent to
 <code>self$to(torch_int8)</code>. See [to()].</p>
 <div class="section level4">
-<h4 id="arguments-7">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-7"></a>
+<h4 id="arguments-6">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-6"></a>
 </h4>
 <ul>
 <li>memory_format (<code>torch_memory_format</code>, optional): the
@@ -822,7 +762,7 @@ computation graph. Gradients propagating to the cloned tensor will
 propagate to the original tensor.</p>
 </div>
 <div class="section level4">
-<h4 id="arguments-8">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-8"></a>
+<h4 id="arguments-7">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-7"></a>
 </h4>
 <ul>
 <li>memory_format (<code>torch_memory_format</code>, optional): the
@@ -846,7 +786,7 @@ desired memory format of the returned Tensor. Default:
 specified memory format, this function returns the <code>self</code>
 tensor.</p>
 <div class="section level4">
-<h4 id="arguments-9">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-9"></a>
+<h4 id="arguments-8">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-8"></a>
 </h4>
 <ul>
 <li>memory_format (<code>torch_memory_format</code>, optional): the
@@ -865,7 +805,7 @@ tensor and returns <code>self</code>.</p>
 <code>self</code> tensor. It may be of a different data type or reside
 on a different device.</p>
 <div class="section level4">
-<h4 id="arguments-10">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-10"></a>
+<h4 id="arguments-9">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-9"></a>
 </h4>
 <ul>
 <li>src (Tensor): the source tensor to copy from</li>
@@ -907,7 +847,7 @@ For other cases, this argument has no effect.</li>
 <p>If this object is already in CPU memory and on the correct device,
 then no copy is performed and the original object is returned.</p>
 <div class="section level4">
-<h4 id="arguments-11">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-11"></a>
+<h4 id="arguments-10">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-10"></a>
 </h4>
 <ul>
 <li>memory_format (<code>torch_memory_format</code>, optional): the
@@ -931,7 +871,7 @@ memory_format=torch_preserve_format) -&gt; Tensor</p>
 <p>If this object is already in CUDA memory and on the correct device,
 then no copy is performed and the original object is returned.</p>
 <div class="section level4">
-<h4 id="arguments-12">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-12"></a>
+<h4 id="arguments-11">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-11"></a>
 </h4>
 <ul>
 <li>device (<code>torch_device</code>): The destination GPU device.
@@ -1117,7 +1057,7 @@ Views cannot be detached in-place.</p>
 <p><code>self$double()</code> is equivalent to
 <code>self$to(torch_float64)</code>. See [to()].</p>
 <div class="section level4">
-<h4 id="arguments-13">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-13"></a>
+<h4 id="arguments-12">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-12"></a>
 </h4>
 <ul>
 <li>memory_format (<code>torch_memory_format</code>, optional): the
@@ -1138,7 +1078,7 @@ desired memory format of</li>
 <p>element_size() -&gt; int</p>
 <p>Returns the size in bytes of an individual element.</p>
 <div class="section level4">
-<h4 id="examples-6">Examples:<a class="anchor" aria-label="anchor" href="#examples-6"></a>
+<h4 id="examples-4">Examples:<a class="anchor" aria-label="anchor" href="#examples-4"></a>
 </h4>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../../reference/torch_tensor.html">torch_tensor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="fu">element_size</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
@@ -1227,14 +1167,14 @@ expanded to a larger size by setting the <code>stride</code> to 0. Any
 dimension of size 1 can be expanded to an arbitrary value without
 allocating new memory.</p>
 <div class="section level4">
-<h4 id="arguments-14">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-14"></a>
+<h4 id="arguments-13">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-13"></a>
 </h4>
 <ul>
 <li>sizes (torch_Size or int…): the desired expanded size</li>
 </ul>
 </div>
 <div class="section level4">
-<h4 id="warning-2">Warning:<a class="anchor" aria-label="anchor" href="#warning-2"></a>
+<h4 id="warning">Warning:<a class="anchor" aria-label="anchor" href="#warning"></a>
 </h4>
 <p>More than one element of an expanded tensor may refer to a single
 memory location. As a result, in-place operations (especially ones that
@@ -1242,7 +1182,7 @@ are vectorized) may result in incorrect behavior. If you need to write
 to the tensors, please clone them first.</p>
 </div>
 <div class="section level4">
-<h4 id="examples-7">Examples:<a class="anchor" aria-label="anchor" href="#examples-7"></a>
+<h4 id="examples-5">Examples:<a class="anchor" aria-label="anchor" href="#examples-5"></a>
 </h4>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_tensor.html">torch_tensor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">2</span>,<span class="fl">3</span><span class="op">)</span>, ncol <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
@@ -1261,7 +1201,7 @@ to the tensors, please clone them first.</p>
 <p>Please see <code>$expand</code> for more information about
 <code>expand</code>.</p>
 <div class="section level4">
-<h4 id="arguments-15">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-15"></a>
+<h4 id="arguments-14">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-14"></a>
 </h4>
 <ul>
 <li>other (`$): The result tensor has the same size</li>
@@ -1312,7 +1252,7 @@ When dims&gt;2, all dimensions of input must be of equal length. This
 function modifies the input tensor in-place, and returns the input
 tensor.</p>
 <div class="section level4">
-<h4 id="arguments-16">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-16"></a>
+<h4 id="arguments-15">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-15"></a>
 </h4>
 <ul>
 <li>fill_value (Scalar): the fill value</li>
@@ -1321,7 +1261,7 @@ matrices.</li>
 </ul>
 </div>
 <div class="section level4">
-<h4 id="examples-8">Examples:<a class="anchor" aria-label="anchor" href="#examples-8"></a>
+<h4 id="examples-6">Examples:<a class="anchor" aria-label="anchor" href="#examples-6"></a>
 </h4>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_zeros.html">torch_zeros</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">3</span><span class="op">)</span></span>
@@ -1363,7 +1303,7 @@ matrices.</li>
 <p><code>self$float()</code> is equivalent to
 <code>self$to(torch_float32)</code>. See [to()].</p>
 <div class="section level4">
-<h4 id="arguments-17">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-17"></a>
+<h4 id="arguments-16">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-16"></a>
 </h4>
 <ul>
 <li>memory_format (<code>torch_memory_format</code>, optional): the
@@ -1467,7 +1407,7 @@ f(X=k) = p^{k - 1} (1 - p)
 <p>For CUDA tensors, this function returns the device ordinal of the GPU
 on which the tensor resides. For CPU tensors, an error is thrown.</p>
 <div class="section level4">
-<h4 id="examples-9">Examples:<a class="anchor" aria-label="anchor" href="#examples-9"></a>
+<h4 id="examples-7">Examples:<a class="anchor" aria-label="anchor" href="#examples-7"></a>
 </h4>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_randn.html">torch_randn</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">4</span>, <span class="fl">5</span>, device<span class="op">=</span><span class="st">'cuda:0'</span><span class="op">)</span></span>
@@ -1503,7 +1443,7 @@ gradients into it.</p>
 <p><code>self$half()</code> is equivalent to
 <code>self$to(torch_float16)</code>. See [to()].</p>
 <div class="section level4">
-<h4 id="arguments-18">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-18"></a>
+<h4 id="arguments-17">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-17"></a>
 </h4>
 <ul>
 <li>memory_format (<code>torch_memory_format</code>, optional): the
@@ -1521,8 +1461,8 @@ desired memory format of</li>
 <div class="section level2">
 <h2 id="has_names">has_names<a class="anchor" aria-label="anchor" href="#has_names"></a>
 </h2>
-<p>Is <code>TRUE</code> if any of this tensor’s dimensions are named.
-Otherwise, is <code>FALSE</code>.</p>
+<p>Returns <code>FALSE</code>. Named tensors were removed in LibTorch
+2.13; all tensors are unnamed.</p>
 </div>
 <div class="section level2">
 <h2 id="histc">histc<a class="anchor" aria-label="anchor" href="#histc"></a>
@@ -1543,12 +1483,12 @@ Otherwise, is <code>FALSE</code>.</p>
 <code>self</code> tensor. The returned tensor and <code>self</code>
 share the same underlying storage.</p>
 <div class="section level4">
-<h4 id="warning-3">Warning:<a class="anchor" aria-label="anchor" href="#warning-3"></a>
+<h4 id="warning-1">Warning:<a class="anchor" aria-label="anchor" href="#warning-1"></a>
 </h4>
 <p>[imag()] is only supported for tensors with complex dtypes.</p>
 </div>
 <div class="section level4">
-<h4 id="examples-10">Examples:<a class="anchor" aria-label="anchor" href="#examples-10"></a>
+<h4 id="examples-8">Examples:<a class="anchor" aria-label="anchor" href="#examples-8"></a>
 </h4>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_randn.html">torch_randn</a></span><span class="op">(</span><span class="fl">4</span>, dtype<span class="op">=</span><span class="fu"><a href="../../reference/torch_dtype.html">torch_cfloat</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
@@ -1588,7 +1528,7 @@ deterministic (potentially at a performance cost) by setting
 <code>torch_backends.cudnn.deterministic = TRUE</code>.</p>
 </div>
 <div class="section level4">
-<h4 id="arguments-19">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-19"></a>
+<h4 id="arguments-18">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-18"></a>
 </h4>
 <ul>
 <li>dim (int): dimension along which to index</li>
@@ -1598,7 +1538,7 @@ from</li>
 </ul>
 </div>
 <div class="section level4">
-<h4 id="examples-11">Examples:<a class="anchor" aria-label="anchor" href="#examples-11"></a>
+<h4 id="examples-9">Examples:<a class="anchor" aria-label="anchor" href="#examples-9"></a>
 </h4>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_ones.html">torch_ones</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">3</span><span class="op">)</span></span>
@@ -1630,7 +1570,7 @@ the same size as the length of <code>index</code> (which must be a
 vector), and all other dimensions must match <code>self</code>, or an
 error will be raised.</p>
 <div class="section level4">
-<h4 id="arguments-20">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-20"></a>
+<h4 id="arguments-19">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-19"></a>
 </h4>
 <ul>
 <li>dim (int): dimension along which to index</li>
@@ -1640,7 +1580,7 @@ from</li>
 </ul>
 </div>
 <div class="section level4">
-<h4 id="examples-12">Examples:<a class="anchor" aria-label="anchor" href="#examples-12"></a>
+<h4 id="examples-10">Examples:<a class="anchor" aria-label="anchor" href="#examples-10"></a>
 </h4>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_zeros.html">torch_zeros</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">3</span><span class="op">)</span></span>
@@ -1665,7 +1605,7 @@ from</li>
 <code>val</code> by selecting the indices in the order given in
 <code>index</code>.</p>
 <div class="section level4">
-<h4 id="arguments-21">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-21"></a>
+<h4 id="arguments-20">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-20"></a>
 </h4>
 <ul>
 <li>dim (int): dimension along which to index</li>
@@ -1675,7 +1615,7 @@ in</li>
 </ul>
 </div>
 <div class="section level4">
-<h4 id="examples-13">Examples:<a class="anchor" aria-label="anchor" href="#examples-13"></a>
+<h4 id="examples-11">Examples:<a class="anchor" aria-label="anchor" href="#examples-11"></a>
 </h4>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_tensor.html">torch_tensor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">9</span>, ncol <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>, dtype<span class="op">=</span><span class="fu"><a href="../../reference/torch_dtype.html">torch_float</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
@@ -1704,7 +1644,7 @@ corresponds to <code>self</code> in <code>$index_put_</code>.</p>
 <code>FALSE</code>, the behavior is undefined if indices contain
 duplicate elements.</p>
 <div class="section level4">
-<h4 id="arguments-22">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-22"></a>
+<h4 id="arguments-21">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-21"></a>
 </h4>
 <ul>
 <li>indices (tuple of LongTensor): tensors used to index into
@@ -1742,7 +1682,7 @@ contained indices tensor. Otherwise, this throws an error.</p>
 <p><code>self$int()</code> is equivalent to
 <code>self$to(torch_int32)</code>. See [to()].</p>
 <div class="section level4">
-<h4 id="arguments-23">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-23"></a>
+<h4 id="arguments-22">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-22"></a>
 </h4>
 <ul>
 <li>memory_format (<code>torch_memory_format</code>, optional): the
@@ -1786,7 +1726,7 @@ type.</p>
 <p>Returns TRUE if <code>self</code> tensor is contiguous in memory in
 the order specified by memory format.</p>
 <div class="section level4">
-<h4 id="arguments-24">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-24"></a>
+<h4 id="arguments-23">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-23"></a>
 </h4>
 <ul>
 <li>memory_format (<code>torch_memory_format</code>, optional):
@@ -1821,7 +1761,7 @@ user. This means that they are not the result of an operation and so
 a call to [backward()]. To get <code>grad</code> populated for non-leaf
 Tensors, you can use [retain_grad()].</p>
 <div class="section level4">
-<h4 id="examples-14">Examples:<a class="anchor" aria-label="anchor" href="#examples-14"></a>
+<h4 id="examples-12">Examples:<a class="anchor" aria-label="anchor" href="#examples-12"></a>
 </h4>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_rand.html">torch_rand</a></span><span class="op">(</span><span class="fl">10</span>, requires_grad<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
@@ -1925,7 +1865,7 @@ only works for tensors with one element. For other cases, see
 <code>$tolist</code>.</p>
 <p>This operation is not differentiable.</p>
 <div class="section level4">
-<h4 id="examples-15">Examples:<a class="anchor" aria-label="anchor" href="#examples-15"></a>
+<h4 id="examples-13">Examples:<a class="anchor" aria-label="anchor" href="#examples-13"></a>
 </h4>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_tensor.html">torch_tensor</a></span><span class="op">(</span><span class="fl">1.0</span><span class="op">)</span></span>
@@ -2122,7 +2062,7 @@ f(x) = \dfrac{1}{x \sigma \sqrt{2\pi}}\ e^{-\frac{(\ln x -
 <p><code>self$long()</code> is equivalent to
 <code>self$to(torch_int64)</code>. See [to()].</p>
 <div class="section level4">
-<h4 id="arguments-25">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-25"></a>
+<h4 id="arguments-24">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-24"></a>
 </h4>
 <ul>
 <li>memory_format (<code>torch_memory_format</code>, optional): the
@@ -2182,7 +2122,7 @@ where <code>mask</code> is TRUE. The shape of <code>mask</code> must be
 <code>broadcastable &lt;broadcasting-semantics&gt;</code> with the shape
 of the underlying tensor.</p>
 <div class="section level4">
-<h4 id="arguments-26">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-26"></a>
+<h4 id="arguments-25">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-25"></a>
 </h4>
 <ul>
 <li>mask (BoolTensor): the boolean mask</li>
@@ -2207,7 +2147,7 @@ tensor at positions where the <code>mask</code> is TRUE. The shape of
 shape of the underlying tensor. The <code>source</code> should have at
 least as many elements as the number of ones in <code>mask</code></p>
 <div class="section level4">
-<h4 id="arguments-27">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-27"></a>
+<h4 id="arguments-26">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-26"></a>
 </h4>
 <ul>
 <li>mask (BoolTensor): the boolean mask</li>
@@ -2315,19 +2255,9 @@ Tensor</p>
 <div class="section level2">
 <h2 id="names">names<a class="anchor" aria-label="anchor" href="#names"></a>
 </h2>
-<p>Stores names for each of this tensor’s dimensions.</p>
-<p><code>names[idx]</code> corresponds to the name of tensor dimension
-<code>idx</code>. Names are either a string if the dimension is named or
-<code>NULL</code> if the dimension is unnamed.</p>
-<p>Dimension names may contain characters or underscore. Furthermore, a
-dimension name must be a valid Python variable name (i.e., does not
-start with underscore).</p>
-<p>Tensors may not have two named dimensions with the same name.</p>
-<div class="section level4">
-<h4 id="warning-4">Warning:<a class="anchor" aria-label="anchor" href="#warning-4"></a>
-</h4>
-<p>The named tensor API is experimental and subject to change.</p>
-</div>
+<p>Returns <code>NULL</code>. Named tensors were removed in LibTorch
+2.13. Track dimension meanings separately and use integer dimension
+indices in tensor operations.</p>
 </div>
 <div class="section level2">
 <h2 id="narrow">narrow<a class="anchor" aria-label="anchor" href="#narrow"></a>
@@ -2335,7 +2265,7 @@ start with underscore).</p>
 <p>narrow(dimension, start, length) -&gt; Tensor</p>
 <p>See <code><a href="../../reference/torch_narrow.html">?torch_narrow</a></code></p>
 <div class="section level4">
-<h4 id="examples-16">Examples:<a class="anchor" aria-label="anchor" href="#examples-16"></a>
+<h4 id="examples-14">Examples:<a class="anchor" aria-label="anchor" href="#examples-14"></a>
 </h4>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_tensor.html">torch_tensor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">9</span>, ncol <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
@@ -2405,7 +2335,7 @@ data. By default, the returned Tensor has the same
 <code>torch_dtype</code> and <code>torch_device</code> as this
 tensor.</p>
 <div class="section level4">
-<h4 id="arguments-28">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-28"></a>
+<h4 id="arguments-27">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-27"></a>
 </h4>
 <ul>
 <li>dtype (<code>torch_dtype</code>, optional): the desired type of
@@ -2420,7 +2350,7 @@ on the</li>
 </ul>
 </div>
 <div class="section level4">
-<h4 id="examples-17">Examples:<a class="anchor" aria-label="anchor" href="#examples-17"></a>
+<h4 id="examples-15">Examples:<a class="anchor" aria-label="anchor" href="#examples-15"></a>
 </h4>
 <div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tensor</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_ones.html">torch_ones</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span></span>
@@ -2437,7 +2367,7 @@ requires_grad=FALSE) -&gt; Tensor</p>
 <code>torch_dtype</code> and <code>torch_device</code> as this
 tensor.</p>
 <div class="section level4">
-<h4 id="arguments-29">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-29"></a>
+<h4 id="arguments-28">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-28"></a>
 </h4>
 <ul>
 <li>fill_value (scalar): the number to fill the output tensor with.</li>
@@ -2453,7 +2383,7 @@ on the</li>
 </ul>
 </div>
 <div class="section level4">
-<h4 id="examples-18">Examples:<a class="anchor" aria-label="anchor" href="#examples-18"></a>
+<h4 id="examples-16">Examples:<a class="anchor" aria-label="anchor" href="#examples-16"></a>
 </h4>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tensor</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_ones.html">torch_ones</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span>, dtype<span class="op">=</span><span class="fu"><a href="../../reference/torch_dtype.html">torch_float64</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
@@ -2470,7 +2400,93 @@ Tensor</p>
 <code>torch_dtype</code> and <code>torch_device</code> as this
 tensor.</p>
 <div class="section level4">
+<h4 id="arguments-29">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-29"></a>
+</h4>
+<ul>
+<li>size (int…): a list, tuple, or <code>torch_Size</code> of integers
+defining the</li>
+<li>shape of the output tensor.</li>
+<li>dtype (<code>torch_dtype</code>, optional): the desired type of
+returned tensor. Default: if NULL, same <code>torch_dtype</code> as this
+tensor.</li>
+<li>device (<code>torch_device</code>, optional): the desired device of
+returned tensor. Default: if NULL, same <code>torch_device</code> as
+this tensor.</li>
+<li>requires_grad (bool, optional): If autograd should record operations
+on the</li>
+<li>returned tensor. Default: <code>FALSE</code>.</li>
+</ul>
+</div>
+<div class="section level4">
+<h4 id="examples-17">Examples:<a class="anchor" aria-label="anchor" href="#examples-17"></a>
+</h4>
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">tensor</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_tensor.html">torch_tensor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span>, dtype<span class="op">=</span><span class="fu"><a href="../../reference/torch_dtype.html">torch_int32</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">tensor</span><span class="op">$</span><span class="fu">new_ones</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+</div>
+</div>
+<div class="section level2">
+<h2 id="new_tensor">new_tensor<a class="anchor" aria-label="anchor" href="#new_tensor"></a>
+</h2>
+<p>new_tensor(data, dtype=NULL, device=NULL, requires_grad=FALSE) -&gt;
+Tensor</p>
+<p>Returns a new Tensor with <code>data</code> as the tensor data. By
+default, the returned Tensor has the same <code>torch_dtype</code> and
+<code>torch_device</code> as this tensor.</p>
+<div class="section level4">
+<h4 id="warning-2">Warning:<a class="anchor" aria-label="anchor" href="#warning-2"></a>
+</h4>
+<p><code>new_tensor</code> always copies
+<code>data(). If you have a Tensor</code>data` and want to avoid a copy,
+use [<span class="math inline">\(requires_grad_()]
+or [\)</span>detach()]. If you have a numpy array and want to avoid a
+copy, use [torch_from_numpy()].</p>
+<p>When data is a tensor <code>x</code>, [new_tensor()()] reads out ‘the
+data’ from whatever it is passed, and constructs a leaf variable.
+Therefore <code>tensor$new_tensor(x)</code> is equivalent to
+<code>x$clone()$detach()</code> and
+<code>tensor$new_tensor(x, requires_grad=TRUE)</code> is equivalent to
+<code>x$clone()$detach()$requires_grad_(TRUE)</code>. The equivalents
+using <code>clone()</code> and <code><a href="https://rdrr.io/r/base/detach.html" class="external-link">detach()</a></code> are
+recommended.</p>
+</div>
+<div class="section level4">
 <h4 id="arguments-30">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-30"></a>
+</h4>
+<ul>
+<li>data (array_like): The returned Tensor copies
+<code>data</code>.</li>
+<li>dtype (<code>torch_dtype</code>, optional): the desired type of
+returned tensor. Default: if NULL, same <code>torch_dtype</code> as this
+tensor.</li>
+<li>device (<code>torch_device</code>, optional): the desired device of
+returned tensor. Default: if NULL, same <code>torch_device</code> as
+this tensor.</li>
+<li>requires_grad (bool, optional): If autograd should record operations
+on the</li>
+<li>returned tensor. Default: <code>FALSE</code>.</li>
+</ul>
+</div>
+<div class="section level4">
+<h4 id="examples-18">Examples:<a class="anchor" aria-label="anchor" href="#examples-18"></a>
+</h4>
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">tensor</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_ones.html">torch_ones</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span>, dtype<span class="op">=</span><span class="va">torch_int8</span><span class="op">)</span></span>
+<span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span>, ncol <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">tensor</span><span class="op">$</span><span class="fu">new_tensor</span><span class="op">(</span><span class="va">data</span><span class="op">)</span></span></code></pre></div>
+</div>
+</div>
+<div class="section level2">
+<h2 id="new_zeros">new_zeros<a class="anchor" aria-label="anchor" href="#new_zeros"></a>
+</h2>
+<p>new_zeros(size, dtype=NULL, device=NULL, requires_grad=FALSE) -&gt;
+Tensor</p>
+<p>Returns a Tensor of size <code>size</code> filled with
+<code>0</code>. By default, the returned Tensor has the same
+<code>torch_dtype</code> and <code>torch_device</code> as this
+tensor.</p>
+<div class="section level4">
+<h4 id="arguments-31">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-31"></a>
 </h4>
 <ul>
 <li>size (int…): a list, tuple, or <code>torch_Size</code> of integers
@@ -2489,92 +2505,6 @@ on the</li>
 </div>
 <div class="section level4">
 <h4 id="examples-19">Examples:<a class="anchor" aria-label="anchor" href="#examples-19"></a>
-</h4>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">tensor</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_tensor.html">torch_tensor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span>, dtype<span class="op">=</span><span class="fu"><a href="../../reference/torch_dtype.html">torch_int32</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">tensor</span><span class="op">$</span><span class="fu">new_ones</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-</div>
-</div>
-<div class="section level2">
-<h2 id="new_tensor">new_tensor<a class="anchor" aria-label="anchor" href="#new_tensor"></a>
-</h2>
-<p>new_tensor(data, dtype=NULL, device=NULL, requires_grad=FALSE) -&gt;
-Tensor</p>
-<p>Returns a new Tensor with <code>data</code> as the tensor data. By
-default, the returned Tensor has the same <code>torch_dtype</code> and
-<code>torch_device</code> as this tensor.</p>
-<div class="section level4">
-<h4 id="warning-5">Warning:<a class="anchor" aria-label="anchor" href="#warning-5"></a>
-</h4>
-<p><code>new_tensor</code> always copies
-<code>data(). If you have a Tensor</code>data` and want to avoid a copy,
-use [<span class="math inline">\(requires_grad_()]
-or [\)</span>detach()]. If you have a numpy array and want to avoid a
-copy, use [torch_from_numpy()].</p>
-<p>When data is a tensor <code>x</code>, [new_tensor()()] reads out ‘the
-data’ from whatever it is passed, and constructs a leaf variable.
-Therefore <code>tensor$new_tensor(x)</code> is equivalent to
-<code>x$clone()$detach()</code> and
-<code>tensor$new_tensor(x, requires_grad=TRUE)</code> is equivalent to
-<code>x$clone()$detach()$requires_grad_(TRUE)</code>. The equivalents
-using <code>clone()</code> and <code><a href="https://rdrr.io/r/base/detach.html" class="external-link">detach()</a></code> are
-recommended.</p>
-</div>
-<div class="section level4">
-<h4 id="arguments-31">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-31"></a>
-</h4>
-<ul>
-<li>data (array_like): The returned Tensor copies
-<code>data</code>.</li>
-<li>dtype (<code>torch_dtype</code>, optional): the desired type of
-returned tensor. Default: if NULL, same <code>torch_dtype</code> as this
-tensor.</li>
-<li>device (<code>torch_device</code>, optional): the desired device of
-returned tensor. Default: if NULL, same <code>torch_device</code> as
-this tensor.</li>
-<li>requires_grad (bool, optional): If autograd should record operations
-on the</li>
-<li>returned tensor. Default: <code>FALSE</code>.</li>
-</ul>
-</div>
-<div class="section level4">
-<h4 id="examples-20">Examples:<a class="anchor" aria-label="anchor" href="#examples-20"></a>
-</h4>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">tensor</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_ones.html">torch_ones</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span>, dtype<span class="op">=</span><span class="va">torch_int8</span><span class="op">)</span></span>
-<span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span>, ncol <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
-<span><span class="va">tensor</span><span class="op">$</span><span class="fu">new_tensor</span><span class="op">(</span><span class="va">data</span><span class="op">)</span></span></code></pre></div>
-</div>
-</div>
-<div class="section level2">
-<h2 id="new_zeros">new_zeros<a class="anchor" aria-label="anchor" href="#new_zeros"></a>
-</h2>
-<p>new_zeros(size, dtype=NULL, device=NULL, requires_grad=FALSE) -&gt;
-Tensor</p>
-<p>Returns a Tensor of size <code>size</code> filled with
-<code>0</code>. By default, the returned Tensor has the same
-<code>torch_dtype</code> and <code>torch_device</code> as this
-tensor.</p>
-<div class="section level4">
-<h4 id="arguments-32">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-32"></a>
-</h4>
-<ul>
-<li>size (int…): a list, tuple, or <code>torch_Size</code> of integers
-defining the</li>
-<li>shape of the output tensor.</li>
-<li>dtype (<code>torch_dtype</code>, optional): the desired type of
-returned tensor. Default: if NULL, same <code>torch_dtype</code> as this
-tensor.</li>
-<li>device (<code>torch_device</code>, optional): the desired device of
-returned tensor. Default: if NULL, same <code>torch_device</code> as
-this tensor.</li>
-<li>requires_grad (bool, optional): If autograd should record operations
-on the</li>
-<li>returned tensor. Default: <code>FALSE</code>.</li>
-</ul>
-</div>
-<div class="section level4">
-<h4 id="examples-21">Examples:<a class="anchor" aria-label="anchor" href="#examples-21"></a>
 </h4>
 <div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tensor</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_tensor.html">torch_tensor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>, dtype<span class="op">=</span><span class="fu"><a href="../../reference/torch_dtype.html">torch_float64</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
@@ -2631,14 +2561,14 @@ distribution parameterized by <code>mean</code> and
 <p>Returns a view of the original tensor with its dimensions
 permuted.</p>
 <div class="section level4">
-<h4 id="arguments-33">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-33"></a>
+<h4 id="arguments-32">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-32"></a>
 </h4>
 <ul>
 <li>dims (int…): The desired ordering of dimensions</li>
 </ul>
 </div>
 <div class="section level4">
-<h4 id="examples-22">Examples:<a class="anchor" aria-label="anchor" href="#examples-22"></a>
+<h4 id="examples-20">Examples:<a class="anchor" aria-label="anchor" href="#examples-20"></a>
 </h4>
 <div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_randn.html">torch_randn</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">5</span><span class="op">)</span></span>
@@ -2700,7 +2630,7 @@ tensor is treated as if it were a 1-D tensor.</p>
 <code>FALSE</code>, the behavior is undefined if indices contain
 duplicate elements.</p>
 <div class="section level4">
-<h4 id="arguments-34">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-34"></a>
+<h4 id="arguments-33">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-33"></a>
 </h4>
 <ul>
 <li>indices (LongTensor): the indices into self</li>
@@ -2709,7 +2639,7 @@ duplicate elements.</p>
 </ul>
 </div>
 <div class="section level4">
-<h4 id="examples-23">Examples:<a class="anchor" aria-label="anchor" href="#examples-23"></a>
+<h4 id="examples-21">Examples:<a class="anchor" aria-label="anchor" href="#examples-21"></a>
 </h4>
 <div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">src</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_tensor.html">torch_tensor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fl">3</span><span class="op">:</span><span class="fl">8</span>, ncol <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
@@ -2800,12 +2730,12 @@ uniform in <code>[0, 2^53]</code>.</p>
 tensor. The returned tensor and <code>self</code> share the same
 underlying storage.</p>
 <div class="section level4">
-<h4 id="warning-6">Warning:<a class="anchor" aria-label="anchor" href="#warning-6"></a>
+<h4 id="warning-3">Warning:<a class="anchor" aria-label="anchor" href="#warning-3"></a>
 </h4>
 <p>[real()] is only supported for tensors with complex dtypes.</p>
 </div>
 <div class="section level4">
-<h4 id="examples-24">Examples:<a class="anchor" aria-label="anchor" href="#examples-24"></a>
+<h4 id="examples-22">Examples:<a class="anchor" aria-label="anchor" href="#examples-22"></a>
 </h4>
 <div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_randn.html">torch_randn</a></span><span class="op">(</span><span class="fl">4</span>, dtype<span class="op">=</span><span class="fu"><a href="../../reference/torch_dtype.html">torch_cfloat</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
@@ -2845,34 +2775,10 @@ streams have used the tensor.</p>
 <div class="section level2">
 <h2 id="refine_names">refine_names<a class="anchor" aria-label="anchor" href="#refine_names"></a>
 </h2>
-<p>Refines the dimension names of <code>self</code> according to
-<code>names</code>.</p>
-<p>Refining is a special case of renaming that “lifts” unnamed
-dimensions. A <code>NULL</code> dim can be refined to have any name; a
-named dim can only be refined to have the same name.</p>
-<p>Because named tensors can coexist with unnamed tensors, refining
-names gives a nice way to write named-tensor-aware code that works with
-both named and unnamed tensors.</p>
-<p><code>names</code> may contain up to one Ellipsis (<code>...</code>).
-The Ellipsis is expanded greedily; it is expanded in-place to fill
-<code>names</code> to the same length as <code>self$dim()</code> using
-names from the corresponding indices of <code>self$names</code>.</p>
-<div class="section level4">
-<h4 id="arguments-35">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-35"></a>
-</h4>
-<ul>
-<li>names (iterable of str): The desired names of the output tensor. May
-contain up to one Ellipsis.</li>
-</ul>
-</div>
-<div class="section level4">
-<h4 id="examples-25">Examples:<a class="anchor" aria-label="anchor" href="#examples-25"></a>
-</h4>
-<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">imgs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_randn.html">torch_randn</a></span><span class="op">(</span><span class="fl">32</span>, <span class="fl">3</span>, <span class="fl">128</span>, <span class="fl">128</span><span class="op">)</span></span>
-<span><span class="va">named_imgs</span> <span class="op">&lt;-</span> <span class="va">imgs</span><span class="op">$</span><span class="fu">refine_names</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">'N'</span>, <span class="st">'C'</span>, <span class="st">'H'</span>, <span class="st">'W'</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">named_imgs</span><span class="op">$</span><span class="va">names</span></span></code></pre></div>
-</div>
+<p>Named tensors were removed in LibTorch 2.13, so
+<code>$refine_names()</code> is no longer available. Track dimension
+meanings separately and pass integer dimension indices to tensor
+operations.</p>
 </div>
 <div class="section level2">
 <h2 id="register_hook">register_hook<a class="anchor" aria-label="anchor" href="#register_hook"></a>
@@ -2888,7 +2794,7 @@ a new gradient which will be used in place of <code>grad</code>.</p>
 <div class="section level4">
 <h4 id="example">Example<a class="anchor" aria-label="anchor" href="#example"></a>
 </h4>
-<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">v</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_tensor.html">torch_tensor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.</span>, <span class="fl">0.</span>, <span class="fl">0.</span><span class="op">)</span>, requires_grad<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">h</span> <span class="op">&lt;-</span> <span class="va">v</span><span class="op">$</span><span class="fu">register_hook</span><span class="op">(</span><span class="kw">function</span><span class="op">(</span><span class="va">grad</span><span class="op">)</span> <span class="va">grad</span> <span class="op">*</span> <span class="fl">2</span><span class="op">)</span>  <span class="co"># double the gradient</span></span>
 <span><span class="va">v</span><span class="op">$</span><span class="fu">backward</span><span class="op">(</span><span class="fu"><a href="../../reference/torch_tensor.html">torch_tensor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1.</span>, <span class="fl">2.</span>, <span class="fl">3.</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
@@ -2911,28 +2817,18 @@ a new gradient which will be used in place of <code>grad</code>.</p>
 <div class="section level2">
 <h2 id="rename">rename<a class="anchor" aria-label="anchor" href="#rename"></a>
 </h2>
-<p>Renames dimension names of <code>self</code>.</p>
-<p>There are two main usages:</p>
-<p><code>self$rename(**rename_map)</code> returns a view on tensor that
-has dims renamed as specified in the mapping
-<code>rename_map</code>.</p>
-<p><code>self$rename(*names)</code> returns a view on tensor, renaming
-all dimensions positionally using <code>names</code>. Use
-<code>self$rename(NULL)</code> to drop names on a tensor.</p>
-<p>One cannot specify both positional args <code>names</code> and
-keyword args <code>rename_map</code>.</p>
-<div class="section level4">
-<h4 id="examples-26">Examples:<a class="anchor" aria-label="anchor" href="#examples-26"></a>
-</h4>
-<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">imgs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_rand.html">torch_rand</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">5</span>, <span class="fl">7</span>, names<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">'N'</span>, <span class="st">'C'</span>, <span class="st">'H'</span>, <span class="st">'W'</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">renamed_imgs</span> <span class="op">&lt;-</span> <span class="va">imgs</span><span class="op">$</span><span class="fu">rename</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Batch"</span>, <span class="st">"Channels"</span>, <span class="st">"Height"</span>, <span class="st">"Width"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-</div>
+<p>Named tensors were removed in LibTorch 2.13. <code>$rename()</code>
+now raises an error explaining the removal. Omit the <code>names</code>
+argument when creating a tensor and use integer dimension indices. All
+tensors are unnamed; <code>$has_names()</code> returns
+<code>FALSE</code> and <code>$names</code> returns
+<code>NULL</code>.</p>
 </div>
 <div class="section level2">
 <h2 id="rename_">rename_<a class="anchor" aria-label="anchor" href="#rename_"></a>
 </h2>
-<p>In-place version of <code>$rename</code>.</p>
+<p><code>$rename_()</code> raises the same removal error as
+<code>$rename()</code>.</p>
 </div>
 <div class="section level2">
 <h2 id="renorm">renorm<a class="anchor" aria-label="anchor" href="#renorm"></a>
@@ -2954,7 +2850,7 @@ keyword args <code>rename_map</code>.</p>
 <p>Unlike <code>$expand</code>, this function copies the tensor’s
 data.</p>
 <div class="section level4">
-<h4 id="arguments-36">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-36"></a>
+<h4 id="arguments-34">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-34"></a>
 </h4>
 <ul>
 <li>sizes (torch_Size or int…): The number of times to repeat this
@@ -2963,9 +2859,9 @@ tensor along each</li>
 </ul>
 </div>
 <div class="section level4">
-<h4 id="examples-27">Examples:<a class="anchor" aria-label="anchor" href="#examples-27"></a>
+<h4 id="examples-23">Examples:<a class="anchor" aria-label="anchor" href="#examples-23"></a>
 </h4>
-<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_tensor.html">torch_tensor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">x</span><span class="op">$</span><span class="fu">`repeat`</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">x</span><span class="op">$</span><span class="fu">`repeat`</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">2</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="fu">size</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
@@ -3004,7 +2900,7 @@ obtained through a DataLoader, or required preprocessing or
 initialization), <code>tensor.requires_grad_()</code> makes it so that
 autograd will begin to record operations on <code>tensor</code>.</p>
 <div class="section level4">
-<h4 id="arguments-37">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-37"></a>
+<h4 id="arguments-35">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-35"></a>
 </h4>
 <ul>
 <li>requires_grad (bool): If autograd should record operations on this
@@ -3012,9 +2908,9 @@ tensor. Default: <code>TRUE</code>.</li>
 </ul>
 </div>
 <div class="section level4">
-<h4 id="examples-28">Examples:<a class="anchor" aria-label="anchor" href="#examples-28"></a>
+<h4 id="examples-24">Examples:<a class="anchor" aria-label="anchor" href="#examples-24"></a>
 </h4>
-<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Let's say we want to preprocess some saved weights and use</span></span>
 <span><span class="co"># the result as new weights.</span></span>
 <span><span class="va">saved_weights</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span>, <span class="fl">0.25</span><span class="op">)</span></span>
@@ -3039,7 +2935,7 @@ view if <code>shape</code> is compatible with the current shape. See
 <code>$view</code> on when it is possible to return a view.</p>
 <p>See <code><a href="../../reference/torch_reshape.html">?torch_reshape</a></code></p>
 <div class="section level4">
-<h4 id="arguments-38">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-38"></a>
+<h4 id="arguments-36">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-36"></a>
 </h4>
 <ul>
 <li>shape (tuple of ints or int…): the desired shape</li>
@@ -3058,7 +2954,7 @@ view if <code>shape</code> is compatible with the current shape. See
 <p>Please see <code>reshape</code> for more information about
 <code>reshape</code>.</p>
 <div class="section level4">
-<h4 id="arguments-39">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-39"></a>
+<h4 id="arguments-37">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-37"></a>
 </h4>
 <ul>
 <li>other (`$): The result tensor has the same shape</li>
@@ -3077,7 +2973,7 @@ storage is resized to fit the new number of elements. If the number of
 elements is smaller, the underlying storage is not changed. Existing
 elements are preserved but any new memory is uninitialized.</p>
 <div class="section level4">
-<h4 id="warning-7">Warning:<a class="anchor" aria-label="anchor" href="#warning-7"></a>
+<h4 id="warning-4">Warning:<a class="anchor" aria-label="anchor" href="#warning-4"></a>
 </h4>
 <p>This is a low-level method. The storage is reinterpreted as
 C-contiguous, ignoring the current strides (unless the target size
@@ -3088,7 +2984,7 @@ data if needed. To change the size in-place with custom strides, see
 <code>$set_()</code>.</p>
 </div>
 <div class="section level4">
-<h4 id="arguments-40">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-40"></a>
+<h4 id="arguments-38">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-38"></a>
 </h4>
 <ul>
 <li>sizes (torch_Size or int…): the desired size</li>
@@ -3100,9 +2996,9 @@ matches <code>sizes</code>.</li>
 </ul>
 </div>
 <div class="section level4">
-<h4 id="examples-29">Examples:<a class="anchor" aria-label="anchor" href="#examples-29"></a>
+<h4 id="examples-25">Examples:<a class="anchor" aria-label="anchor" href="#examples-25"></a>
 </h4>
-<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_tensor.html">torch_tensor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">6</span>, ncol <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">x</span><span class="op">$</span><span class="fu">resize_</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -3116,7 +3012,7 @@ Tensor</p>
 specified <code>tensor</code>. This is equivalent to
 <code>self$resize_(tensor.size())</code>.</p>
 <div class="section level4">
-<h4 id="arguments-41">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-41"></a>
+<h4 id="arguments-39">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-39"></a>
 </h4>
 <ul>
 <li>memory_format (<code>torch_memory_format</code>, optional): the
@@ -3206,7 +3102,7 @@ for all dimensions <code>d != dim</code>.</p>
 <code>self$size(dim) - 1</code> inclusive, and all values in a row along
 the specified dimension <code>dim</code> must be unique.</p>
 <div class="section level4">
-<h4 id="arguments-42">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-42"></a>
+<h4 id="arguments-40">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-40"></a>
 </h4>
 <ul>
 <li>dim (int): the axis along which to index</li>
@@ -3220,9 +3116,9 @@ operation returns identity</li>
 </ul>
 </div>
 <div class="section level4">
-<h4 id="examples-30">Examples:<a class="anchor" aria-label="anchor" href="#examples-30"></a>
+<h4 id="examples-26">Examples:<a class="anchor" aria-label="anchor" href="#examples-26"></a>
 </h4>
-<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_rand.html">torch_rand</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">5</span><span class="op">)</span></span>
 <span><span class="va">x</span></span>
 <span><span class="fu"><a href="../../reference/torch_zeros.html">torch_zeros</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">5</span><span class="op">)</span><span class="op">$</span><span class="fu">scatter_</span><span class="op">(</span></span>
@@ -3272,7 +3168,7 @@ deterministic (potentially at a performance cost) by setting
 <code>torch_backends.cudnn.deterministic = TRUE</code>.</p>
 </div>
 <div class="section level4">
-<h4 id="arguments-43">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-43"></a>
+<h4 id="arguments-41">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-41"></a>
 </h4>
 <ul>
 <li>dim (int): the axis along which to index</li>
@@ -3283,9 +3179,9 @@ operation returns identity.</li>
 </ul>
 </div>
 <div class="section level4">
-<h4 id="examples-31">Examples:<a class="anchor" aria-label="anchor" href="#examples-31"></a>
+<h4 id="examples-27">Examples:<a class="anchor" aria-label="anchor" href="#examples-27"></a>
 </h4>
-<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_rand.html">torch_rand</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">5</span><span class="op">)</span></span>
 <span><span class="va">x</span></span>
 <span><span class="fu"><a href="../../reference/torch_ones.html">torch_ones</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">5</span><span class="op">)</span><span class="op">$</span><span class="fu">scatter_add_</span><span class="op">(</span><span class="fl">1</span>, <span class="fu"><a href="../../reference/torch_tensor.html">torch_tensor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">0</span>, <span class="fl">0</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>, <span class="va">x</span><span class="op">)</span></span></code></pre></div>
@@ -3299,7 +3195,7 @@ operation returns identity.</li>
 the given index. This function returns a view of the original tensor
 with the given dimension removed.</p>
 <div class="section level4">
-<h4 id="arguments-44">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-44"></a>
+<h4 id="arguments-42">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-42"></a>
 </h4>
 <ul>
 <li>dim (int): the dimension to slice</li>
@@ -3325,7 +3221,7 @@ Tensor</p>
 same storage and have the same size and strides as <code>source</code>.
 Changes to elements in one tensor will be reflected in the other.</p>
 <div class="section level4">
-<h4 id="arguments-45">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-45"></a>
+<h4 id="arguments-43">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-43"></a>
 </h4>
 <ul>
 <li>source (Tensor or Storage): the tensor or storage to use</li>
@@ -3351,7 +3247,7 @@ and for CUDA tensors. Tensors in shared memory cannot be resized.</p>
 <p><code>self$short()</code> is equivalent to
 <code>self$to(torch_int16)</code>. See [to()].</p>
 <div class="section level4">
-<h4 id="arguments-46">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-46"></a>
+<h4 id="arguments-44">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-44"></a>
 </h4>
 <ul>
 <li>memory_format (<code>torch_memory_format</code>, optional): the
@@ -3415,9 +3311,9 @@ desired memory format of</li>
 <p>Returns the size of the <code>self</code> tensor. The returned value
 is a subclass of <code>tuple</code>.</p>
 <div class="section level4">
-<h4 id="examples-32">Examples:<a class="anchor" aria-label="anchor" href="#examples-32"></a>
+<h4 id="examples-28">Examples:<a class="anchor" aria-label="anchor" href="#examples-28"></a>
 </h4>
-<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../../reference/torch_empty.html">torch_empty</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">4</span>, <span class="fl">5</span><span class="op">)</span><span class="op">$</span><span class="fu">size</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
@@ -3450,7 +3346,7 @@ dimensions. Otherwise, this throws an error.</p>
 filtered by indices of <code>mask</code> and values are ignored.
 <code>input</code> and <code>mask</code> must have the same shape.</p>
 <div class="section level4">
-<h4 id="arguments-47">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-47"></a>
+<h4 id="arguments-45">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-45"></a>
 </h4>
 <ul>
 <li>input (Tensor): an input Tensor</li>
@@ -3524,9 +3420,9 @@ filtered by indices of <code>mask</code> and values are ignored.
 <p>Returns <code>self</code> tensor’s offset in the underlying storage
 in terms of number of storage elements (not bytes).</p>
 <div class="section level4">
-<h4 id="examples-33">Examples:<a class="anchor" aria-label="anchor" href="#examples-33"></a>
+<h4 id="examples-29">Examples:<a class="anchor" aria-label="anchor" href="#examples-29"></a>
 </h4>
-<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_tensor.html">torch_tensor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">4</span>, <span class="fl">5</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">x</span><span class="op">$</span><span class="fu">storage_offset</span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">x</span><span class="op">[</span><span class="fl">3</span><span class="op">:</span><span class="va">N</span><span class="op">]</span><span class="op">$</span><span class="fu">storage_offset</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
@@ -3548,7 +3444,7 @@ in the specified dimension <code>dim</code>. A tuple of all strides is
 returned when no argument is passed in. Otherwise, an integer value is
 returned as the stride in the particular dimension <code>dim</code>.</p>
 <div class="section level4">
-<h4 id="arguments-48">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-48"></a>
+<h4 id="arguments-46">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-46"></a>
 </h4>
 <ul>
 <li>dim (int, optional): the desired dimension in which stride is
@@ -3556,9 +3452,9 @@ required</li>
 </ul>
 </div>
 <div class="section level4">
-<h4 id="examples-34">Examples:<a class="anchor" aria-label="anchor" href="#examples-34"></a>
+<h4 id="examples-30">Examples:<a class="anchor" aria-label="anchor" href="#examples-30"></a>
 </h4>
-<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_tensor.html">torch_tensor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">10</span>, nrow <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">x</span><span class="op">$</span><span class="fu">stride</span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">x</span><span class="op">$</span><span class="fu">stride</span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
@@ -3596,7 +3492,7 @@ the shape of the underlying tensor.</p>
 <p>Sum <code>this</code> tensor to <code>size</code>. <code>size</code>
 must be broadcastable to <code>this</code> tensor size.</p>
 <div class="section level4">
-<h4 id="arguments-49">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-49"></a>
+<h4 id="arguments-47">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-47"></a>
 </h4>
 <ul>
 <li>size (int…): a sequence of integers defining the shape of the output
@@ -3674,7 +3570,7 @@ memory_format=torch_preserve_format) -&gt; Tensor</p>
 <p>Returns a Tensor with the specified <code>dtype</code></p>
 </div>
 <div class="section level4">
-<h4 id="arguments-50">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-50"></a>
+<h4 id="arguments-48">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-48"></a>
 </h4>
 <ul>
 <li>memory_format (<code>torch_memory_format</code>, optional): the
@@ -3693,7 +3589,7 @@ memory to a CUDA Tensor.</p>
 Tensor already matches the desired conversion.</p>
 </div>
 <div class="section level4">
-<h4 id="arguments-51">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-51"></a>
+<h4 id="arguments-49">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-49"></a>
 </h4>
 <ul>
 <li>memory_format (<code>torch_memory_format</code>, optional): the
@@ -3710,9 +3606,9 @@ memory to a CUDA Tensor.</p>
 Tensor already matches the desired conversion.</p>
 </div>
 <div class="section level4">
-<h4 id="examples-35">Examples:<a class="anchor" aria-label="anchor" href="#examples-35"></a>
+<h4 id="examples-31">Examples:<a class="anchor" aria-label="anchor" href="#examples-31"></a>
 </h4>
-<div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tensor</span> <span class="op">&lt;-</span> <span class="fu"><a href="../../reference/torch_randn.html">torch_randn</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span>  <span class="co"># Initially dtype=float32, device=cpu</span></span>
 <span><span class="va">tensor</span><span class="op">$</span><span class="fu">to</span><span class="op">(</span>dtype <span class="op">=</span> <span class="fu"><a href="../../reference/torch_dtype.html">torch_float64</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
@@ -3733,7 +3629,7 @@ Tensor already matches the desired conversion.</p>
 tensor. PyTorch supports sparse tensors in
 <code>coordinate format &lt;sparse-docs&gt;</code>.</p>
 <div class="section level4">
-<h4 id="arguments-52">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-52"></a>
+<h4 id="arguments-50">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-50"></a>
 </h4>
 <ul>
 <li>sparseDims (int, optional): the number of sparse dimensions to
@@ -3839,7 +3735,7 @@ object to the specified type.</p>
 <p>If this is already of the correct type, no copy is performed and the
 original object is returned.</p>
 <div class="section level4">
-<h4 id="arguments-53">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-53"></a>
+<h4 id="arguments-51">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-51"></a>
 </h4>
 <ul>
 <li>dtype (type or string): The desired type</li>
@@ -3864,7 +3760,7 @@ is deprecated.</li>
 <p>This is a no-op if the tensor is already of the correct type. This is
 equivalent to <code>self$type(tensor.type())</code></p>
 <div class="section level4">
-<h4 id="arguments-54">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-54"></a>
+<h4 id="arguments-52">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-52"></a>
 </h4>
 <ul>
 <li>tensor (Tensor): the tensor which has the desired type</li>
@@ -3883,7 +3779,7 @@ equivalent to <code>self$type(tensor.type())</code></p>
 <p>Unflattens the named dimension <code>dim</code>, viewing it in the
 shape specified by <code>namedshape</code>.</p>
 <div class="section level4">
-<h4 id="arguments-55">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-55"></a>
+<h4 id="arguments-53">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-53"></a>
 </h4>
 <ul>
 <li>namedshape: (iterable of <code>(name, size)</code> tuples).</li>
@@ -3905,7 +3801,7 @@ size <code>size</code> from <code>self</code> tensor in the dimension
 <p>An additional dimension of size <code>size</code> is appended in the
 returned tensor.</p>
 <div class="section level4">
-<h4 id="arguments-56">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-56"></a>
+<h4 id="arguments-54">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-54"></a>
 </h4>
 <ul>
 <li>dimension (int): dimension in which unfolding happens</li>
@@ -3993,7 +3889,7 @@ can be performed, it is advisable to use :meth:<code>reshape</code>,
 which returns a view if the shapes are compatible, and copies
 (equivalent to calling <code>contiguous</code>) otherwise.</p>
 <div class="section level4">
-<h4 id="arguments-57">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-57"></a>
+<h4 id="arguments-55">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-55"></a>
 </h4>
 <ul>
 <li>shape (torch_Size or int…): the desired size</li>
@@ -4010,7 +3906,7 @@ which returns a view if the shapes are compatible, and copies
 <p>Please see <code>$view</code> for more information about
 <code>view</code>.</p>
 <div class="section level4">
-<h4 id="arguments-58">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-58"></a>
+<h4 id="arguments-56">Arguments:<a class="anchor" aria-label="anchor" href="#arguments-56"></a>
 </h4>
 <ul>
 <li>other (`$): The result tensor has the same size</li>

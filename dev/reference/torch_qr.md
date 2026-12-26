@@ -30,6 +30,11 @@ While it should always give you a valid decomposition, it may not give
 you the same one across platforms - it will depend on your LAPACK
 implementation.
 
+This compatibility function uses
+[`linalg_qr()`](https://torch.mlverse.org/docs/dev/reference/linalg_qr.md),
+mapping `some = TRUE` to `mode = "reduced"` and `some = FALSE` to
+`mode = "complete"`.
+
 ## qr(input, some=TRUE, out=NULL) -\> (Tensor, Tensor)
 
 Computes the QR decomposition of a matrix or a batch of matrices

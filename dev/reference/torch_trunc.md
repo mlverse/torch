@@ -29,9 +29,9 @@ a
 torch_trunc(a)
 }
 #> torch_tensor
-#> -0
+#> -1
+#>  0
 #> -1
 #> -0
-#>  2
 #> [ CPUFloatType{4} ]
 ```

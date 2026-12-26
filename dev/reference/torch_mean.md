@@ -59,6 +59,6 @@ torch_mean(a, 1)
 torch_mean(a, 1, TRUE)
 }
 #> torch_tensor
-#>  0.1086 -0.2953  0.5772  1.3681
+#> -0.2475  0.0260 -0.3240 -0.2739
 #> [ CPUFloatType{1,4} ]
 ```

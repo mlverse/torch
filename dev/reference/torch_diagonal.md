@@ -5,7 +5,7 @@ Diagonal
 ## Usage
 
 ``` r
-torch_diagonal(self, outdim, dim1 = 1L, dim2 = 2L, offset = 0L)
+torch_diagonal(self, offset = 0L, dim1 = 1L, dim2 = 2L)
 ```
 
 ## Arguments
@@ -14,9 +14,10 @@ torch_diagonal(self, outdim, dim1 = 1L, dim2 = 2L, offset = 0L)
 
   (Tensor) the input tensor. Must be at least 2-dimensional.
 
-- outdim:
+- offset:
 
-  dimension name if `self` is a named tensor.
+  (int, optional) which diagonal to consider. Default: 0 (main
+  diagonal).
 
 - dim1:
 
@@ -27,11 +28,6 @@ torch_diagonal(self, outdim, dim1 = 1L, dim2 = 2L, offset = 0L)
 
   (int, optional) second dimension with respect to which to take
   diagonal. Default: 1.
-
-- offset:
-
-  (int, optional) which diagonal to consider. Default: 0 (main
-  diagonal).
 
 ## diagonal(input, offset=0, dim1=0, dim2=1) -\> Tensor
 
@@ -66,19 +62,19 @@ torch_diagonal(x, offset=-1, dim1=1, dim2=2)
 }
 #> torch_tensor
 #> (1,.,.) = 
-#> -0.3534
-#>   1.4711
+#>  0.4868
+#>   1.6042
 #> 
 #> (2,.,.) = 
-#> -0.1338
-#>   0.9487
+#>  1.7228
+#>  -0.5077
 #> 
 #> (3,.,.) = 
-#> -0.9797
-#>   0.3373
+#>  0.5776
+#>  -1.1852
 #> 
 #> (4,.,.) = 
-#> -0.3826
-#>   0.3871
+#> -1.9503
+#>   2.0068
 #> [ CPUFloatType{4,2,1} ]
 ```

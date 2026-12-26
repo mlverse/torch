@@ -57,7 +57,7 @@ torch_mode(a, 1)
 #> 
 #> [[2]]
 #> torch_tensor
-#> 3
+#> 4
 #> [ CPULongType{} ]
 #> 
 ```

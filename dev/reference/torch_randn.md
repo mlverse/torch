@@ -25,7 +25,8 @@ torch_randn(
 
 - names:
 
-  optional names for the dimensions
+  Must be `NULL`. Named tensors were removed in LibTorch 2.13; use
+  integer dimension indices instead.
 
 - dtype:
 
@@ -69,7 +70,7 @@ torch_randn(c(4))
 torch_randn(c(2, 3))
 }
 #> torch_tensor
-#> -1.4184 -1.6118 -1.9196
-#> -0.8794  0.0681  2.0554
+#>  0.8432 -0.1190 -0.9387
+#>  0.3336  0.8268 -1.8327
 #> [ CPUFloatType{2,3} ]
 ```

@@ -63,8 +63,8 @@ S <- linalg_svdvals(A)
 S
 }
 #> torch_tensor
-#>  3.3784
-#>  2.3425
-#>  0.7318
+#>  2.5436
+#>  1.2962
+#>  0.9014
 #> [ CPUFloatType{3} ]
 ```

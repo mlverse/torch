@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">torch</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.17.0.9000</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.17.0.9001</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -80,7 +80,7 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">torch_diagonal</span><span class="op">(</span><span class="va">self</span>, <span class="va">outdim</span>, dim1 <span class="op">=</span> <span class="fl">1L</span>, dim2 <span class="op">=</span> <span class="fl">2L</span>, offset <span class="op">=</span> <span class="fl">0L</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">torch_diagonal</span><span class="op">(</span><span class="va">self</span>, offset <span class="op">=</span> <span class="fl">0L</span>, dim1 <span class="op">=</span> <span class="fl">1L</span>, dim2 <span class="op">=</span> <span class="fl">2L</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -91,8 +91,8 @@
 <dd><p>(Tensor) the input tensor. Must be at least 2-dimensional.</p></dd>
 
 
-<dt id="arg-outdim">outdim<a class="anchor" aria-label="anchor" href="#arg-outdim"></a></dt>
-<dd><p>dimension name if <code>self</code> is a named tensor.</p></dd>
+<dt id="arg-offset">offset<a class="anchor" aria-label="anchor" href="#arg-offset"></a></dt>
+<dd><p>(int, optional) which diagonal to consider. Default: 0        (main diagonal).</p></dd>
 
 
 <dt id="arg-dim-">dim1<a class="anchor" aria-label="anchor" href="#arg-dim-"></a></dt>
@@ -101,10 +101,6 @@
 
 <dt id="arg-dim-">dim2<a class="anchor" aria-label="anchor" href="#arg-dim-"></a></dt>
 <dd><p>(int, optional) second dimension with respect to which to        take diagonal. Default: 1.</p></dd>
-
-
-<dt id="arg-offset">offset<a class="anchor" aria-label="anchor" href="#arg-offset"></a></dt>
-<dd><p>(int, optional) which diagonal to consider. Default: 0        (main diagonal).</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -137,20 +133,20 @@ dimensions, so those need to be explicitly specified.</p>
 <span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> torch_tensor</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> (1,.,.) = </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> -0.3534</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   1.4711</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.4868</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   1.6042</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> (2,.,.) = </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> -0.1338</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   0.9487</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1.7228</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  -0.5077</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> (3,.,.) = </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> -0.9797</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   0.3373</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.5776</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  -1.1852</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> (4,.,.) = </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> -0.3826</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   0.3871</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> -1.9503</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   2.0068</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [ CPUFloatType{4,2,1} ]</span>
 </code></pre></div>
     </div>

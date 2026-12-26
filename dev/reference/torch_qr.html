@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">torch</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.17.0.9000</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.17.0.9001</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -70,7 +70,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Qr</h1>
-      <small class="dont-index">Source: <a href="https://github.com/mlverse/torch/blob/main/R/gen-namespace-docs.R" class="external-link"><code>R/gen-namespace-docs.R</code></a>, <a href="https://github.com/mlverse/torch/blob/main/R/gen-namespace-examples.R" class="external-link"><code>R/gen-namespace-examples.R</code></a>, <a href="https://github.com/mlverse/torch/blob/main/R/gen-namespace.R" class="external-link"><code>R/gen-namespace.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mlverse/torch/blob/main/R/gen-namespace-docs.R" class="external-link"><code>R/gen-namespace-docs.R</code></a>, <a href="https://github.com/mlverse/torch/blob/main/R/gen-namespace-examples.R" class="external-link"><code>R/gen-namespace-examples.R</code></a>, <a href="https://github.com/mlverse/torch/blob/main/R/wrapers.R" class="external-link"><code>R/wrapers.R</code></a></small>
       <div class="d-none name"><code>torch_qr.Rd</code></div>
     </div>
 
@@ -102,6 +102,8 @@ are large</p>
 <p>While it should always give you a valid decomposition, it may not
 give you the same one across platforms - it will depend on your
 LAPACK implementation.</p>
+<p>This compatibility function uses <code><a href="linalg_qr.html">linalg_qr()</a></code>, mapping <code>some = TRUE</code>
+to <code>mode = "reduced"</code> and <code>some = FALSE</code> to <code>mode = "complete"</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="qr-input-some-true-out-null-gt-tensor-tensor-">qr(input, some=TRUE, out=NULL) -&gt; (Tensor, Tensor) <a class="anchor" aria-label="anchor" href="#qr-input-some-true-out-null-gt-tensor-tensor-"></a></h2>

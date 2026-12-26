@@ -77,8 +77,7 @@ m <- distr_multivariate_normal(torch_zeros(2), torch_eye(2))
 m$sample() # normally distributed with mean=`[0,0]` and covariance_matrix=`I`
 }
 #> torch_tensor
-#> 0.01 *
-#>  9.1674
-#>  3.1370
+#>  0.1333
+#> -0.1956
 #> [ CPUFloatType{2} ]
 ```

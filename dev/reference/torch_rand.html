@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">torch</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.17.0.9000</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.17.0.9001</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -99,7 +99,8 @@
 
 
 <dt id="arg-names">names<a class="anchor" aria-label="anchor" href="#arg-names"></a></dt>
-<dd><p>optional dimension names</p></dd>
+<dd><p>Must be <code>NULL</code>. Named tensors were removed in LibTorch 2.13;
+use integer dimension indices instead.</p></dd>
 
 
 <dt id="arg-dtype">dtype<a class="anchor" aria-label="anchor" href="#arg-dtype"></a></dt>
@@ -136,8 +137,8 @@ on the interval \([0, 1)\)</p>
 <span class="r-in"><span><span class="fu">torch_rand</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> torch_tensor</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.1736  0.2345  0.2896</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.8113  0.1005  0.3847</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.2768  0.1452  0.0371</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.1417  0.7071  0.0465</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [ CPUFloatType{2,3} ]</span>
 </code></pre></div>
     </div>

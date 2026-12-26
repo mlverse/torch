@@ -17,6 +17,17 @@ from pre-built binaries*](#pre-built) session for more information.
 We have provide pre-compiled binaries for all major platforms and you
 can find specific installation instructions below.
 
+The development version uses LibTorch 2.15.0 with a matching Lantern
+build. Linux x86_64 supports CUDA 12.8, 12.9, and 13.2. For CUDA 12.8 or
+12.9, install the matching CUDA and cuDNN runtime libraries and make
+them visible to the dynamic linker. Set `CUDA=12.8` or `CUDA=12.9`
+before running
+[`torch::install_torch()`](https://torch.mlverse.org/docs/dev/reference/install_torch.md)
+to select the matching LibTorch and Lantern archives. The Windows
+development build targets CUDA 13.2. To use local archives, see
+[file-based installation](#file-based-download). If replacing LibTorch
+2.8, use `install_torch(reinstall = TRUE)` and restart R.
+
 ## Windows
 
 ### CPU

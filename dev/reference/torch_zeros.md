@@ -24,7 +24,8 @@ torch_zeros(
 
 - names:
 
-  optional dimension names
+  Must be `NULL`. Named tensors were removed in LibTorch 2.13; use
+  integer dimension indices instead.
 
 - dtype:
 

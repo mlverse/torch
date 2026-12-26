@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">torch</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.17.0.9000</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.17.0.9001</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -99,7 +99,8 @@
 
 
 <dt id="arg-names">names<a class="anchor" aria-label="anchor" href="#arg-names"></a></dt>
-<dd><p>optional names for the dimensions</p></dd>
+<dd><p>Must be <code>NULL</code>. Named tensors were removed in LibTorch 2.13;
+use integer dimension indices instead.</p></dd>
 
 
 <dt id="arg-dtype">dtype<a class="anchor" aria-label="anchor" href="#arg-dtype"></a></dt>
@@ -140,8 +141,8 @@ The shape of the tensor is defined by the variable argument <code>size</code>.</
 <span class="r-in"><span><span class="fu">torch_randn</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> torch_tensor</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> -1.4184 -1.6118 -1.9196</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> -0.8794  0.0681  2.0554</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.8432 -0.1190 -0.9387</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.3336  0.8268 -1.8327</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [ CPUFloatType{2,3} ]</span>
 </code></pre></div>
     </div>

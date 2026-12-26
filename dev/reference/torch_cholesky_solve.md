@@ -56,8 +56,8 @@ torch_cholesky_solve(b, u)
 torch_mm(a$inverse(), b)
 }
 #> torch_tensor
-#>  2.1524 -1.1032
-#> -2.2899  0.6038
-#>  3.2653 -1.4779
+#>  3.4004  2.1098
+#>  3.7440  1.4979
+#>  2.1112  1.7916
 #> [ CPUFloatType{3,2} ]
 ```

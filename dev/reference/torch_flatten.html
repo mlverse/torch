@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">torch</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.17.0.9000</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.17.0.9001</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -80,7 +80,7 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">torch_flatten</span><span class="op">(</span><span class="va">self</span>, <span class="va">dims</span>, start_dim <span class="op">=</span> <span class="fl">1L</span>, end_dim <span class="op">=</span> <span class="op">-</span><span class="fl">1L</span>, <span class="va">out_dim</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">torch_flatten</span><span class="op">(</span><span class="va">self</span>, start_dim <span class="op">=</span> <span class="fl">1L</span>, end_dim <span class="op">=</span> <span class="op">-</span><span class="fl">1L</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -91,21 +91,12 @@
 <dd><p>(Tensor) the input tensor.</p></dd>
 
 
-<dt id="arg-dims">dims<a class="anchor" aria-label="anchor" href="#arg-dims"></a></dt>
-<dd><p>if tensor is named you can pass the name of the dimensions to
-flatten</p></dd>
-
-
 <dt id="arg-start-dim">start_dim<a class="anchor" aria-label="anchor" href="#arg-start-dim"></a></dt>
 <dd><p>(int) the first dim to flatten</p></dd>
 
 
 <dt id="arg-end-dim">end_dim<a class="anchor" aria-label="anchor" href="#arg-end-dim"></a></dt>
 <dd><p>(int) the last dim to flatten</p></dd>
-
-
-<dt id="arg-out-dim">out_dim<a class="anchor" aria-label="anchor" href="#arg-out-dim"></a></dt>
-<dd><p>the name of the resulting dimension if a named tensor.</p></dd>
 
 </dl></div>
     <div class="section level2">

@@ -5,7 +5,7 @@ Flatten
 ## Usage
 
 ``` r
-torch_flatten(self, dims, start_dim = 1L, end_dim = -1L, out_dim)
+torch_flatten(self, start_dim = 1L, end_dim = -1L)
 ```
 
 ## Arguments
@@ -14,10 +14,6 @@ torch_flatten(self, dims, start_dim = 1L, end_dim = -1L, out_dim)
 
   (Tensor) the input tensor.
 
-- dims:
-
-  if tensor is named you can pass the name of the dimensions to flatten
-
 - start_dim:
 
   (int) the first dim to flatten
@@ -25,10 +21,6 @@ torch_flatten(self, dims, start_dim = 1L, end_dim = -1L, out_dim)
 - end_dim:
 
   (int) the last dim to flatten
-
-- out_dim:
-
-  the name of the resulting dimension if a named tensor.
 
 ## flatten(input, start_dim=0, end_dim=-1) -\> Tensor
 
