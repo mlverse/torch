@@ -1124,7 +1124,7 @@ install_kit() {
       [[ -e "$b" ]] || continue
       b=$(basename "$b")
       if [[ -e "$ip/$b" || -L "$ip/$b" ]]; then
-        rm -rf -- "$ip/$b"
+        rm -rf -- "${ip:?}/$b"
         cleared=$((cleared + 1))
       fi
     done

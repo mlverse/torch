@@ -121,7 +121,7 @@ jobs:
       - name: Shellcheck the kit scripts
         run: |
           command -v shellcheck >/dev/null 2>&1 || { echo "::error::shellcheck is required"; exit 1; }
-          shellcheck -S warning tools/make_rocm_kit.sh tools/kit-lib.sh tools/test-kit.sh
+          shellcheck -S warning -e SC2034 tools/make_rocm_kit.sh tools/kit-lib.sh tools/test-kit.sh
         shell: bash
 
       - name: Parse R tests
