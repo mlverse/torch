@@ -268,3 +268,36 @@ cuda_dump_memory_snapshot <- function(filepath) {
   on.exit(close(con))
   writeBin(snapshot, con)
 }
+
+#' Synchronize CUDA device
+#'
+#' @param device CUDA device to synchronize. Pass -1 for all devices
+#'
+#' @returns NULL
+#' @export
+cuda_synchronize <- function(device = NULL) {
+  if (is.null(device)) {
+    device <- cuda_current_device()
+  }
+  cpp_cuda_synchronize(device)
+}
+
+
+#' CUDA runtime version
+#'
+#' @returns the decoded runtime version
+#' @export
+cuda_runtime_version <- function() {
+  v <- cpp_cuda_get_runtime_version()
+  if (v >= 10000000) {
+    major <- trunc(v / 10000000)
+    minor <- trunc((v - major * 10000000) / 100000)
+    patch <- v - major * 10000000 - minor * 100000
+  } else {
+    major <- trunc(v / 1000)
+    minor <- trunc((v - major * 1000) / 10)
+    patch <- v - major * 1000 - minor * 10
+  }
+  numeric_version(paste(major, minor, patch, sep = "."))
+}
+
