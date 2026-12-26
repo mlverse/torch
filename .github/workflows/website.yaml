@@ -4,7 +4,7 @@ on:
       - blogdown
   workflow_dispatch:
   workflow_run:
-    workflows: ["pkgdown"]
+    workflows: ["Test", "pkgdown"]
     branches: ["master", "main"]
     types:
       - completed
@@ -13,6 +13,7 @@ name: Merge websites
 
 jobs:
   pkgdown:
+    if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && (github.event.workflow_run.name == 'pkgdown' || github.event.workflow_run.event == 'push')) }}
     runs-on: macOS-latest
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}

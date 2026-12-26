@@ -1,20 +1,34 @@
 on:
-  push:
-    branches: 
-      - master
-      - main
+  workflow_call:
+  workflow_dispatch:
 
 name: pkgdown
 
 jobs:
   pkgdown:
-    runs-on: macOS-latest
+    if: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master' }}
+    runs-on: macos-latest
+    permissions:
+      contents: write
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       TORCH_TEST: 1
       TORCH_INSTALL: 1
     steps:
       - uses: actions/checkout@v7
+
+      - name: Download Lantern artifact
+        if: ${{ github.event_name == 'push' }}
+        uses: actions/download-artifact@v8
+        with:
+          pattern: lantern-*+cpu+arm64-Darwin.zip
+          path: '${{ runner.temp }}/'
+          merge-multiple: true
+
+      - name: Set Lantern base URL
+        if: ${{ github.event_name == 'push' }}
+        run: echo "LANTERN_BASE_URL=${{ runner.temp }}/" >> "$GITHUB_ENV"
+        shell: bash
 
       - uses: r-lib/actions/setup-r@v2
 
