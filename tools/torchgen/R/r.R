@@ -688,20 +688,13 @@ r_method_body <- function(decls) {
   inline <- r_inline_dispatch(decls, "method")
   if (!is.null(inline)) return(inline)
 
-  # Use C++ dispatcher for remaining multi-overload methods.
-  # Methods need self prepended to the args list.
+  # Collect self and the other arguments in one lookup. mget preserves
+  # missing arguments for overload resolution.
   all_args <- purrr::map_chr(get_arguments_order(decls), r_argument_name)
-  other_args <- all_args[all_args != "self"]
-  if (length(other_args) > 0) {
-    args_mget <- glue::glue('"{other_args}"') %>% glue::glue_collapse(sep = ", ")
-    glue::glue(
-      'args <- mget(x = c({args_mget}))\n',
-      'args <- c(list(self = self), args)\n',
-      'cpp_torch_dispatch_method_{decls[[1]]$name}(args)'
-    )
-  } else {
-    glue::glue('cpp_torch_dispatch_method_{decls[[1]]$name}(list(self = self))')
-  }
+  all_args <- c("self", all_args[all_args != "self"])
+  args_mget <- glue::glue('"{all_args}"') %>% glue::glue_collapse(sep = ", ")
+  dispatcher <- glue::glue("cpp_torch_dispatch_method_{decls[[1]]$name}")
+  glue::glue("{dispatcher}(mget(x = c({args_mget})))")
 
 }
 

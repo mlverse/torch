@@ -49,7 +49,7 @@ Tensor <- R7Class(
       prod(dim(self))
     },
     size = function(dim) {
-      x <- cpp_tensor_dim(self$ptr)
+      x <- cpp_tensor_dim(self)
 
       if (missing(dim)) {
         return(x)
@@ -64,10 +64,10 @@ Tensor <- R7Class(
       }
     },
     element_size = function() {
-      cpp_tensor_element_size(self$ptr)
+      cpp_tensor_element_size(self)
     },
     numel = function() {
-      cpp_tensor_numel(self$ptr)
+      cpp_tensor_numel(self)
     },
     to = function(dtype = NULL, device = NULL, other = NULL, non_blocking = FALSE,
                   copy = FALSE, memory_format = NULL) {
@@ -136,7 +136,7 @@ Tensor <- R7Class(
       }
     },
     is_contiguous = function() {
-      cpp_tensor_is_contiguous(self$ptr)
+      cpp_tensor_is_contiguous(self)
     },
     copy_ = function(src, non_blocking = FALSE) {
       if (is_null_external_pointer(self$ptr)) {
@@ -324,19 +324,19 @@ Tensor <- R7Class(
   ),
   active = list(
     shape = function() {
-      self$size()
+      cpp_tensor_dim(self)
     },
     dtype = function() {
-      torch_dtype$new(ptr = cpp_torch_tensor_dtype(self$ptr))
+      torch_dtype$new(ptr = cpp_torch_tensor_dtype(self))
     },
     device = function() {
-      Device$new(ptr = cpp_tensor_device(self$ptr))
+      Device$new(ptr = cpp_tensor_device(self))
     },
     is_cuda = function() {
       self$device$type == "cuda"
     },
     ndim = function() {
-      self$dim()
+      cpp_torch_method_dim_self_Tensor(self)
     },
     names = function() {
       NULL
@@ -369,7 +369,7 @@ Tensor <- R7Class(
 #' @export
 torch_tensor <- function(data, dtype = NULL, device = NULL, requires_grad = FALSE,
                          pin_memory = FALSE) {
-  Tensor$new(data, dtype, device, requires_grad, pin_memory)
+  torch_tensor_cpp(data, dtype, device, requires_grad, pin_memory)
 }
 
 #' Converts to array
@@ -407,7 +407,9 @@ as_array_impl <- function(x) {
   }
 
   # move tensor to cpu before copying to R
-  x <- x$cpu()
+  if (x$device$type != "cpu") {
+    x <- x$cpu()
+  }
 
   if (x$is_complex()) {
     out <- complex(
@@ -467,7 +469,7 @@ is_torch_tensor <- function(x) {
 #'
 #' @export
 is_undefined_tensor <- function(x) {
-  cpp_tensor_is_undefined(x$ptr)
+  cpp_tensor_is_undefined(x)
 }
 
 #' @importFrom bit64 as.integer64

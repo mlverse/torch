@@ -117,7 +117,7 @@ Tensor$set("active", "grad", function(x) {
 
 Tensor$set("active", "requires_grad", function(requires_grad) {
   if (missing(requires_grad)) {
-    return(cpp_tensor_requires_grad(self$ptr))
+    return(cpp_tensor_requires_grad(self))
   } else {
     self$requires_grad_(requires_grad)
   }
@@ -525,7 +525,7 @@ Node <- R6::R6Class(
 )
 
 Tensor$set("active", "grad_fn", function() {
-  o <- cpp_tensor_grad_fn(self$ptr)
+  o <- cpp_tensor_grad_fn(self)
 
   if (cpp_pointer_is_null(o)) {
     return(NULL)

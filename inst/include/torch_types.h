@@ -4,6 +4,7 @@
 #include <Rcpp.h>
 
 #include <memory>
+#include <utility>
 
 #include "torch_deleters.h"
 
@@ -15,7 +16,7 @@ class XPtrTorch {
   XPtrTorch(
       void* x, std::function<void(void*)> deleter = [](void*) {})
       : XPtrTorch(std::shared_ptr<void>(x, deleter)) {}
-  explicit XPtrTorch(std::shared_ptr<void> x) : ptr(x) {}
+  explicit XPtrTorch(std::shared_ptr<void> x) : ptr(std::move(x)) {}
   void* get() const { return ptr.get(); }
   const std::shared_ptr<void>& get_shared() const { return ptr; }
 };
@@ -24,7 +25,7 @@ class XPtrTorchIndexTensor : public XPtrTorch {
  public:
   XPtrTorchIndexTensor() : XPtrTorch{NULL} {}
   XPtrTorchIndexTensor(void* x) : XPtrTorch(x, delete_tensor) {}
-  explicit XPtrTorchIndexTensor(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchIndexTensor(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchIndexTensor(const XPtrTorchIndexTensor& x)
       : XPtrTorch(x.get_shared()) {}
   XPtrTorchIndexTensor(XPtrTorchIndexTensor&&) = default;
@@ -40,7 +41,7 @@ class XPtrTorchTensor : public XPtrTorch {
   // possible because we rely on it in too many places.
   XPtrTorchTensor() : XPtrTorch{NULL} {}
   XPtrTorchTensor(void* x) : XPtrTorch(x, delete_tensor) {}
-  explicit XPtrTorchTensor(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchTensor(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchTensor(const XPtrTorchTensor& x) : XPtrTorch(x.get_shared()) {}
   XPtrTorchTensor(XPtrTorchTensor&&) = default;
   XPtrTorchTensor& operator=(const XPtrTorchTensor&) = default;
@@ -53,7 +54,7 @@ class XPtrTorchTensor : public XPtrTorch {
 class XPtrTorchScriptModule : public XPtrTorch {
  public:
   XPtrTorchScriptModule(void* x) : XPtrTorch(x, delete_script_module) {}
-  explicit XPtrTorchScriptModule(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchScriptModule(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchScriptModule(const XPtrTorchScriptModule& x)
       : XPtrTorch(x.get_shared()) {}
   XPtrTorchScriptModule(XPtrTorchScriptModule&&) = default;
@@ -68,7 +69,7 @@ class XPtrTorchScriptMethod : public XPtrTorch {
   XPtrTorchScriptMethod(void* x) : XPtrTorch(x, delete_script_method) {}
   XPtrTorchScriptMethod(void* x, std::function<void(void* x)> deleter)
       : XPtrTorch(x, deleter) {}
-  explicit XPtrTorchScriptMethod(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchScriptMethod(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchScriptMethod(const XPtrTorchScriptMethod& x)
       : XPtrTorch(x.get_shared()) {}
   XPtrTorchScriptMethod(XPtrTorchScriptMethod&&) = default;
@@ -81,7 +82,7 @@ class XPtrTorchScriptMethod : public XPtrTorch {
 class XPtrTorchOptionalTensor : public XPtrTorch {
  public:
   XPtrTorchOptionalTensor(void* x) : XPtrTorch(x, delete_optional_tensor) {}
-  explicit XPtrTorchOptionalTensor(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchOptionalTensor(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchOptionalTensor(const XPtrTorchOptionalTensor& x)
       : XPtrTorch(x.get_shared()) {}
   XPtrTorchOptionalTensor(XPtrTorchOptionalTensor&&) = default;
@@ -94,7 +95,7 @@ class XPtrTorchOptionalTensor : public XPtrTorch {
 class XPtrTorchTensorList : public XPtrTorch {
  public:
   XPtrTorchTensorList(void* x) : XPtrTorch(x, delete_tensor_list) {}
-  explicit XPtrTorchTensorList(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchTensorList(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchTensorList(const XPtrTorchTensorList& x)
       : XPtrTorch(x.get_shared()) {}
   XPtrTorchTensorList(XPtrTorchTensorList&&) = default;
@@ -109,7 +110,7 @@ class XPtrTorchOptionalTensorList : public XPtrTorch {
   XPtrTorchOptionalTensorList(void* x)
       : XPtrTorch(x, delete_optional_tensor_list) {}
   explicit XPtrTorchOptionalTensorList(std::shared_ptr<void> x)
-      : XPtrTorch(x) {}
+      : XPtrTorch(std::move(x)) {}
   XPtrTorchOptionalTensorList(const XPtrTorchTensorList& x)
       : XPtrTorch(x.get_shared()) {}
   explicit XPtrTorchOptionalTensorList(SEXP x);
@@ -119,7 +120,7 @@ class XPtrTorchOptionalTensorList : public XPtrTorch {
 class XPtrTorchIndexTensorList : public XPtrTorch {
  public:
   XPtrTorchIndexTensorList(void* x) : XPtrTorch(x, delete_tensor_list) {}
-  explicit XPtrTorchIndexTensorList(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchIndexTensorList(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchIndexTensorList(const XPtrTorchIndexTensorList& x)
       : XPtrTorch(x.get_shared()) {}
   XPtrTorchIndexTensorList(XPtrTorchIndexTensorList&&) = default;
@@ -133,7 +134,7 @@ class XPtrTorchOptionalIndexTensorList : public XPtrTorch {
   XPtrTorchOptionalIndexTensorList(void* x)
       : XPtrTorch(x, delete_optional_tensor_list) {}
   explicit XPtrTorchOptionalIndexTensorList(std::shared_ptr<void> x)
-      : XPtrTorch(x) {}
+      : XPtrTorch(std::move(x)) {}
   XPtrTorchOptionalIndexTensorList(const XPtrTorchOptionalIndexTensorList& x)
       : XPtrTorch(x.get_shared()) {}
   XPtrTorchOptionalIndexTensorList(XPtrTorchOptionalIndexTensorList&&) = default;
@@ -145,7 +146,7 @@ class XPtrTorchOptionalIndexTensorList : public XPtrTorch {
 class XPtrTorchScalarType : public XPtrTorch {
  public:
   XPtrTorchScalarType(void* x) : XPtrTorch(x, delete_scalar_type) {}
-  explicit XPtrTorchScalarType(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchScalarType(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchScalarType(const XPtrTorchScalarType& x)
       : XPtrTorch(x.get_shared()) {}
   XPtrTorchScalarType(XPtrTorchScalarType&&) = default;
@@ -167,7 +168,7 @@ class XPtrTorchScalar : public XPtrTorch {
  public:
   XPtrTorchScalar() : XPtrTorch{NULL} {}
   XPtrTorchScalar(void* x) : XPtrTorch(x, delete_scalar) {}
-  explicit XPtrTorchScalar(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchScalar(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchScalar(const XPtrTorchScalar& x) : XPtrTorch(x.get_shared()) {}
   XPtrTorchScalar(XPtrTorchScalar&&) = default;
   XPtrTorchScalar& operator=(const XPtrTorchScalar&) = default;
@@ -179,7 +180,7 @@ class XPtrTorchScalar : public XPtrTorch {
 class XPtrTorchTensorOptions : public XPtrTorch {
  public:
   XPtrTorchTensorOptions(void* x) : XPtrTorch(x, delete_tensor_options) {}
-  explicit XPtrTorchTensorOptions(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchTensorOptions(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchTensorOptions(const XPtrTorchTensorOptions& x)
       : XPtrTorch(x.get_shared()) {}
   XPtrTorchTensorOptions(XPtrTorchTensorOptions&&) = default;
@@ -192,7 +193,7 @@ class XPtrTorchTensorOptions : public XPtrTorch {
 class XPtrTorchDevice : public XPtrTorch {
  public:
   XPtrTorchDevice(void* x) : XPtrTorch(x, delete_device) {}
-  explicit XPtrTorchDevice(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchDevice(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchDevice(const XPtrTorchDevice& x) : XPtrTorch(x.get_shared()) {}
   XPtrTorchDevice(XPtrTorchDevice&&) = default;
   XPtrTorchDevice& operator=(const XPtrTorchDevice&) = default;
@@ -204,7 +205,7 @@ class XPtrTorchDevice : public XPtrTorch {
 class XPtrTorchOptionalDevice : public XPtrTorch {
  public:
   XPtrTorchOptionalDevice(void* x) : XPtrTorch(x, delete_optional_device) {}
-  explicit XPtrTorchOptionalDevice(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchOptionalDevice(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchOptionalDevice(const XPtrTorchOptionalDevice& x)
       : XPtrTorch(x.get_shared()) {}
   XPtrTorchOptionalDevice(XPtrTorchOptionalDevice&&) = default;
@@ -218,7 +219,7 @@ class XPtrTorchDtype : public XPtrTorch {
  public:
   XPtrTorchDtype() : XPtrTorch{NULL} {}
   XPtrTorchDtype(void* x) : XPtrTorch(x, delete_dtype) {}
-  explicit XPtrTorchDtype(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchDtype(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchDtype(const XPtrTorchDtype& x) : XPtrTorch(x.get_shared()) {}
   XPtrTorchDtype(XPtrTorchDtype&&) = default;
   XPtrTorchDtype& operator=(const XPtrTorchDtype&) = default;
@@ -232,7 +233,7 @@ class XPtrTorchjit_named_parameter_list : public XPtrTorch {
   XPtrTorchjit_named_parameter_list(void* x)
       : XPtrTorch(x, delete_jit_named_parameter_list) {}
   explicit XPtrTorchjit_named_parameter_list(std::shared_ptr<void> x)
-      : XPtrTorch(x) {}
+      : XPtrTorch(std::move(x)) {}
   XPtrTorchjit_named_parameter_list(const XPtrTorchjit_named_parameter_list& x)
       : XPtrTorch(x.get_shared()) {}
   XPtrTorchjit_named_parameter_list(XPtrTorchjit_named_parameter_list&&) = default;
@@ -246,7 +247,7 @@ class XPtrTorchjit_named_buffer_list : public XPtrTorch {
   XPtrTorchjit_named_buffer_list(void* x)
       : XPtrTorch(x, delete_jit_named_buffer_list) {}
   explicit XPtrTorchjit_named_buffer_list(std::shared_ptr<void> x)
-      : XPtrTorch(x) {}
+      : XPtrTorch(std::move(x)) {}
   XPtrTorchjit_named_buffer_list(const XPtrTorchjit_named_buffer_list& x)
       : XPtrTorch(x.get_shared()) {}
   XPtrTorchjit_named_buffer_list(XPtrTorchjit_named_buffer_list&&) = default;
@@ -260,7 +261,7 @@ class XPtrTorchjit_named_module_list : public XPtrTorch {
   XPtrTorchjit_named_module_list(void* x)
       : XPtrTorch(x, delete_jit_named_module_list) {}
   explicit XPtrTorchjit_named_module_list(std::shared_ptr<void> x)
-      : XPtrTorch(x) {}
+      : XPtrTorch(std::move(x)) {}
   XPtrTorchjit_named_module_list(const XPtrTorchjit_named_module_list& x)
       : XPtrTorch(x.get_shared()) {}
   XPtrTorchjit_named_module_list(XPtrTorchjit_named_module_list&&) = default;
@@ -272,7 +273,7 @@ class XPtrTorchjit_named_module_list : public XPtrTorch {
 class XPtrTorchGenerator : public XPtrTorch {
  public:
   XPtrTorchGenerator(void* x) : XPtrTorch(x, delete_generator) {}
-  explicit XPtrTorchGenerator(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchGenerator(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchGenerator(const XPtrTorchGenerator& x) : XPtrTorch(x.get_shared()) {}
   XPtrTorchGenerator(XPtrTorchGenerator&&) = default;
   XPtrTorchGenerator& operator=(const XPtrTorchGenerator&) = default;
@@ -285,7 +286,7 @@ class XPtrTorchOptionalGenerator : public XPtrTorch {
  public:
   XPtrTorchOptionalGenerator(void* x)
       : XPtrTorch(x, delete_optional_generator) {}
-  explicit XPtrTorchOptionalGenerator(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchOptionalGenerator(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchOptionalGenerator(const XPtrTorchOptionalGenerator& x)
       : XPtrTorch(x.get_shared()) {}
   XPtrTorchOptionalGenerator(XPtrTorchOptionalGenerator&&) = default;
@@ -299,7 +300,7 @@ class XPtrTorchMemoryFormat : public XPtrTorch {
  public:
   XPtrTorchMemoryFormat() : XPtrTorch{NULL} {}
   XPtrTorchMemoryFormat(void* x) : XPtrTorch(x, delete_memory_format) {}
-  explicit XPtrTorchMemoryFormat(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchMemoryFormat(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchMemoryFormat(const XPtrTorchMemoryFormat& x)
       : XPtrTorch(x.get_shared()) {}
   XPtrTorchMemoryFormat(XPtrTorchMemoryFormat&&) = default;
@@ -313,7 +314,7 @@ class XPtrTorchIntArrayRef : public XPtrTorch {
  public:
   XPtrTorchIntArrayRef() : XPtrTorch{NULL} {}
   XPtrTorchIntArrayRef(void* x) : XPtrTorch(x, delete_vector_int64_t) {}
-  explicit XPtrTorchIntArrayRef(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchIntArrayRef(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchIntArrayRef(const XPtrTorchIntArrayRef& x)
       : XPtrTorch(x.get_shared()) {}
   XPtrTorchIntArrayRef(XPtrTorchIntArrayRef&&) = default;
@@ -327,7 +328,7 @@ class XPtrTorchSymIntArrayRef : public XPtrTorch {
  public:
   XPtrTorchSymIntArrayRef() : XPtrTorch{NULL} {}
   XPtrTorchSymIntArrayRef(void* x) : XPtrTorch(x, delete_vector_int64_t) {}
-  explicit XPtrTorchSymIntArrayRef(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchSymIntArrayRef(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchSymIntArrayRef(const XPtrTorchSymIntArrayRef& x)
     : XPtrTorch(x.get_shared()) {}
   XPtrTorchSymIntArrayRef(XPtrTorchSymIntArrayRef&&) = default;
@@ -341,7 +342,7 @@ class XPtrTorchSymInt : public XPtrTorch {
  public:
   XPtrTorchSymInt() : XPtrTorch{NULL} {}
   XPtrTorchSymInt(void* x) : XPtrTorch(x, delete_vector_int64_t) {}
-  explicit XPtrTorchSymInt(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchSymInt(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchSymInt(const XPtrTorchSymInt& x)
     : XPtrTorch(x.get_shared()) {}
   XPtrTorchSymInt(XPtrTorchSymInt&&) = default;
@@ -356,7 +357,7 @@ class XPtrTorchFunctionPtr : public XPtrTorch {
   XPtrTorchFunctionPtr(void* x) : XPtrTorch(x, delete_function_ptr) {}
   XPtrTorchFunctionPtr(void* x, std::function<void(void*)> deleter)
       : XPtrTorch(x, deleter) {}
-  explicit XPtrTorchFunctionPtr(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchFunctionPtr(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchFunctionPtr(const XPtrTorchFunctionPtr& x)
       : XPtrTorch(x.get_shared()) {}
   XPtrTorchFunctionPtr(XPtrTorchFunctionPtr&&) = default;
@@ -368,7 +369,7 @@ class XPtrTorchIndexIntArrayRef : public XPtrTorch {
  public:
   XPtrTorchIndexIntArrayRef() : XPtrTorch{NULL} {}
   XPtrTorchIndexIntArrayRef(void* x) : XPtrTorch(x, delete_vector_int64_t) {}
-  explicit XPtrTorchIndexIntArrayRef(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchIndexIntArrayRef(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchIndexIntArrayRef(const XPtrTorchIndexIntArrayRef& x)
       : XPtrTorch(x.get_shared()) {}
   XPtrTorchIndexIntArrayRef(XPtrTorchIndexIntArrayRef&&) = default;
@@ -501,7 +502,7 @@ class XPtrTorchStack : public XPtrTorch {
   XPtrTorchStack(void* x) : XPtrTorch(x, delete_stack) {}
   XPtrTorchStack(void* x, std::function<void(void*)> deleter)
       : XPtrTorch(x, deleter) {}
-  explicit XPtrTorchStack(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchStack(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchStack(SEXP x);
   operator SEXP() const;
 };
@@ -509,7 +510,7 @@ class XPtrTorchStack : public XPtrTorch {
 class XPtrTorchIValue : public XPtrTorch {
  public:
   XPtrTorchIValue(void* x) : XPtrTorch(x, delete_ivalue) {}
-  explicit XPtrTorchIValue(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchIValue(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchIValue(const XPtrTorchIValue& x) : XPtrTorch(x.get_shared()) {}
   XPtrTorchIValue(XPtrTorchIValue&&) = default;
   XPtrTorchIValue& operator=(const XPtrTorchIValue&) = default;
@@ -521,7 +522,7 @@ class XPtrTorchIValue : public XPtrTorch {
 class XPtrTorchFunctionSchema : public XPtrTorch {
  public:
   XPtrTorchFunctionSchema(void* x) : XPtrTorch(x, delete_function_schema) {}
-  explicit XPtrTorchFunctionSchema(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchFunctionSchema(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchFunctionSchema(const XPtrTorchFunctionSchema& x)
     : XPtrTorch(x.get_shared()) {}
   XPtrTorchFunctionSchema(XPtrTorchFunctionSchema&&) = default;
@@ -534,7 +535,7 @@ class XPtrTorchFunctionSchema : public XPtrTorch {
 class XPtrTorchFunctionSchemaList : public XPtrTorch {
  public:
   XPtrTorchFunctionSchemaList(void* x) : XPtrTorch(x, delete_function_schema_list) {}
-  explicit XPtrTorchFunctionSchemaList(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchFunctionSchemaList(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchFunctionSchemaList(const XPtrTorchFunctionSchemaList& x)
     : XPtrTorch(x.get_shared()) {}
   XPtrTorchFunctionSchemaList(XPtrTorchFunctionSchemaList&&) = default;
@@ -547,7 +548,7 @@ class XPtrTorchFunctionSchemaList : public XPtrTorch {
 class XPtrTorchFunctionSchemaArgument : public XPtrTorch {
  public:
   XPtrTorchFunctionSchemaArgument(void* x) : XPtrTorch(x, delete_function_schema_argument) {}
-  explicit XPtrTorchFunctionSchemaArgument(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchFunctionSchemaArgument(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchFunctionSchemaArgument(const XPtrTorchFunctionSchemaArgument& x)
     : XPtrTorch(x.get_shared()) {}
   XPtrTorchFunctionSchemaArgument(XPtrTorchFunctionSchemaArgument&&) = default;
@@ -560,7 +561,7 @@ class XPtrTorchFunctionSchemaArgument : public XPtrTorch {
 class XPtrTorchFunctionSchemaArgumentList : public XPtrTorch {
  public:
   XPtrTorchFunctionSchemaArgumentList(void* x) : XPtrTorch(x, delete_function_schema_argument_list) {}
-  explicit XPtrTorchFunctionSchemaArgumentList(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchFunctionSchemaArgumentList(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchFunctionSchemaArgumentList(const XPtrTorchFunctionSchemaArgumentList& x)
     : XPtrTorch(x.get_shared()) {}
   XPtrTorchFunctionSchemaArgumentList(XPtrTorchFunctionSchemaArgumentList&&) = default;
@@ -651,7 +652,7 @@ class XPtrTorchCompilationUnit : public XPtrTorch {
  public:
   XPtrTorchCompilationUnit(void* x) : XPtrTorch(x, delete_compilation_unit) {}
   XPtrTorchCompilationUnit(SEXP x);
-  explicit XPtrTorchCompilationUnit(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchCompilationUnit(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchCompilationUnit(const XPtrTorchCompilationUnit& x)
       : XPtrTorch(x.get_shared()) {}
   XPtrTorchCompilationUnit(XPtrTorchCompilationUnit&&) = default;
@@ -705,7 +706,7 @@ class XPtrTorchLayout : public XPtrTorch {
   XPtrTorchLayout(void* x) : XPtrTorch(x, delete_layout) {}
   operator SEXP() const;
   XPtrTorchLayout(SEXP x);
-  explicit XPtrTorchLayout(std::shared_ptr<void> x) : XPtrTorch(x) {}
+  explicit XPtrTorchLayout(std::shared_ptr<void> x) : XPtrTorch(std::move(x)) {}
   XPtrTorchLayout() : XPtrTorch{NULL} {}
 };
 

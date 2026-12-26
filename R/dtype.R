@@ -9,12 +9,12 @@ torch_dtype <- R7Class(
       cat("torch_", self$.type(), "\n", sep = "")
     },
     .type = function() {
-      cpp_dtype_to_string(self$ptr)
+      cpp_dtype_to_string(self)
     }
   ),
   active = list(
     is_floating_point = function() {
-      if (cpp_dtype_to_string(self$ptr) %in% c("Float", "Double", "Half", "BFloat16", "Float8_e4m3fn", "Float8_e5m2")) {
+      if (cpp_dtype_to_string(self) %in% c("Float", "Double", "Half", "BFloat16", "Float8_e4m3fn", "Float8_e5m2")) {
         TRUE
       } else {
         FALSE
@@ -28,7 +28,7 @@ torch_dtype <- R7Class(
 
 #' @export
 as.character.torch_dtype <- function(x, ...) {
-  cpp_dtype_to_string(x$ptr)
+  cpp_dtype_to_string(x)
 }
 
 dtype_from_string <- function(str) {
@@ -173,7 +173,7 @@ torch_qint32 <- function() torch_dtype$new(cpp_torch_qint32())
   if (!is_torch_dtype(e1) || !is_torch_dtype(e2)) {
     runtime_error("One of the objects is not a dtype. Comparison is not possible.")
   }
-  cpp_dtype_to_string(e1$ptr) == cpp_dtype_to_string(e2$ptr)
+  cpp_dtype_to_string(e1) == cpp_dtype_to_string(e2)
 }
 
 #' @export
