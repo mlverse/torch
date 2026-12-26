@@ -1308,105 +1308,105 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_add_self_Tensor_other_Tensor
-XPtrTorchTensor cpp_torch_method_add_self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_method_add_self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_method_add_self_Tensor_other_Tensor(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_add_self_Tensor_other_Tensor(self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_add__self_Tensor_other_Tensor
-XPtrTorchTensor cpp_torch_method_add__self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_method_add__self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_method_add__self_Tensor_other_Tensor(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_add__self_Tensor_other_Tensor(self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_add_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_add_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_method_add_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_method_add_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_add_self_Tensor_other_Scalar(self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_add__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_add__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_method_add__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_method_add__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_add__self_Tensor_other_Scalar(self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_addmv_self_Tensor_mat_Tensor_vec_Tensor
-XPtrTorchTensor cpp_torch_method_addmv_self_Tensor_mat_Tensor_vec_Tensor(XPtrTorchTensor self, XPtrTorchTensor mat, XPtrTorchTensor vec, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_method_addmv_self_Tensor_mat_Tensor_vec_Tensor(XPtrTorchTensor self, XPtrTorchTensor mat, XPtrTorchTensor vec, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_method_addmv_self_Tensor_mat_Tensor_vec_Tensor(SEXP selfSEXP, SEXP matSEXP, SEXP vecSEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat(matSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type vec(vecSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_addmv_self_Tensor_mat_Tensor_vec_Tensor(self, mat, vec, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_addmv__self_Tensor_mat_Tensor_vec_Tensor
-XPtrTorchTensor cpp_torch_method_addmv__self_Tensor_mat_Tensor_vec_Tensor(XPtrTorchTensor self, XPtrTorchTensor mat, XPtrTorchTensor vec, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_method_addmv__self_Tensor_mat_Tensor_vec_Tensor(XPtrTorchTensor self, XPtrTorchTensor mat, XPtrTorchTensor vec, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_method_addmv__self_Tensor_mat_Tensor_vec_Tensor(SEXP selfSEXP, SEXP matSEXP, SEXP vecSEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat(matSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type vec(vecSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_addmv__self_Tensor_mat_Tensor_vec_Tensor(self, mat, vec, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_addr_self_Tensor_vec1_Tensor_vec2_Tensor
-XPtrTorchTensor cpp_torch_method_addr_self_Tensor_vec1_Tensor_vec2_Tensor(XPtrTorchTensor self, XPtrTorchTensor vec1, XPtrTorchTensor vec2, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_method_addr_self_Tensor_vec1_Tensor_vec2_Tensor(XPtrTorchTensor self, XPtrTorchTensor vec1, XPtrTorchTensor vec2, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_method_addr_self_Tensor_vec1_Tensor_vec2_Tensor(SEXP selfSEXP, SEXP vec1SEXP, SEXP vec2SEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type vec1(vec1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type vec2(vec2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_addr_self_Tensor_vec1_Tensor_vec2_Tensor(self, vec1, vec2, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_addr__self_Tensor_vec1_Tensor_vec2_Tensor
-XPtrTorchTensor cpp_torch_method_addr__self_Tensor_vec1_Tensor_vec2_Tensor(XPtrTorchTensor self, XPtrTorchTensor vec1, XPtrTorchTensor vec2, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_method_addr__self_Tensor_vec1_Tensor_vec2_Tensor(XPtrTorchTensor self, XPtrTorchTensor vec1, XPtrTorchTensor vec2, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_method_addr__self_Tensor_vec1_Tensor_vec2_Tensor(SEXP selfSEXP, SEXP vec1SEXP, SEXP vec2SEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type vec1(vec1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type vec2(vec2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_addr__self_Tensor_vec1_Tensor_vec2_Tensor(self, vec1, vec2, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
@@ -1744,29 +1744,29 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_baddbmm_self_Tensor_batch1_Tensor_batch2_Tensor
-XPtrTorchTensor cpp_torch_method_baddbmm_self_Tensor_batch1_Tensor_batch2_Tensor(XPtrTorchTensor self, XPtrTorchTensor batch1, XPtrTorchTensor batch2, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_method_baddbmm_self_Tensor_batch1_Tensor_batch2_Tensor(XPtrTorchTensor self, XPtrTorchTensor batch1, XPtrTorchTensor batch2, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_method_baddbmm_self_Tensor_batch1_Tensor_batch2_Tensor(SEXP selfSEXP, SEXP batch1SEXP, SEXP batch2SEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type batch1(batch1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type batch2(batch2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_baddbmm_self_Tensor_batch1_Tensor_batch2_Tensor(self, batch1, batch2, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_baddbmm__self_Tensor_batch1_Tensor_batch2_Tensor
-XPtrTorchTensor cpp_torch_method_baddbmm__self_Tensor_batch1_Tensor_batch2_Tensor(XPtrTorchTensor self, XPtrTorchTensor batch1, XPtrTorchTensor batch2, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_method_baddbmm__self_Tensor_batch1_Tensor_batch2_Tensor(XPtrTorchTensor self, XPtrTorchTensor batch1, XPtrTorchTensor batch2, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_method_baddbmm__self_Tensor_batch1_Tensor_batch2_Tensor(SEXP selfSEXP, SEXP batch1SEXP, SEXP batch2SEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type batch1(batch1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type batch2(batch2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_baddbmm__self_Tensor_batch1_Tensor_batch2_Tensor(self, batch1, batch2, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
@@ -1873,23 +1873,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_copysign_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_copysign_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_copysign_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_copysign_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_copysign_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_copysign__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_copysign__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_copysign__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_copysign__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_copysign__self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -2141,12 +2141,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_clamp_max_self_Tensor_max_Scalar
-XPtrTorchTensor cpp_torch_method_clamp_max_self_Tensor_max_Scalar(XPtrTorchTensor self, XPtrTorchScalar max);
+XPtrTorchTensor cpp_torch_method_clamp_max_self_Tensor_max_Scalar(XPtrTorchTensor self, TorchScalarArgument max);
 RcppExport SEXP _torch_cpp_torch_method_clamp_max_self_Tensor_max_Scalar(SEXP selfSEXP, SEXP maxSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type max(maxSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type max(maxSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_clamp_max_self_Tensor_max_Scalar(self, max));
     return rcpp_result_gen;
 END_RCPP
@@ -2163,12 +2163,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_clamp_max__self_Tensor_max_Scalar
-XPtrTorchTensor cpp_torch_method_clamp_max__self_Tensor_max_Scalar(XPtrTorchTensor self, XPtrTorchScalar max);
+XPtrTorchTensor cpp_torch_method_clamp_max__self_Tensor_max_Scalar(XPtrTorchTensor self, TorchScalarArgument max);
 RcppExport SEXP _torch_cpp_torch_method_clamp_max__self_Tensor_max_Scalar(SEXP selfSEXP, SEXP maxSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type max(maxSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type max(maxSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_clamp_max__self_Tensor_max_Scalar(self, max));
     return rcpp_result_gen;
 END_RCPP
@@ -2185,12 +2185,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_clamp_min_self_Tensor_min_Scalar
-XPtrTorchTensor cpp_torch_method_clamp_min_self_Tensor_min_Scalar(XPtrTorchTensor self, XPtrTorchScalar min);
+XPtrTorchTensor cpp_torch_method_clamp_min_self_Tensor_min_Scalar(XPtrTorchTensor self, TorchScalarArgument min);
 RcppExport SEXP _torch_cpp_torch_method_clamp_min_self_Tensor_min_Scalar(SEXP selfSEXP, SEXP minSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type min(minSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type min(minSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_clamp_min_self_Tensor_min_Scalar(self, min));
     return rcpp_result_gen;
 END_RCPP
@@ -2207,12 +2207,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_clamp_min__self_Tensor_min_Scalar
-XPtrTorchTensor cpp_torch_method_clamp_min__self_Tensor_min_Scalar(XPtrTorchTensor self, XPtrTorchScalar min);
+XPtrTorchTensor cpp_torch_method_clamp_min__self_Tensor_min_Scalar(XPtrTorchTensor self, TorchScalarArgument min);
 RcppExport SEXP _torch_cpp_torch_method_clamp_min__self_Tensor_min_Scalar(SEXP selfSEXP, SEXP minSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type min(minSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type min(minSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_clamp_min__self_Tensor_min_Scalar(self, min));
     return rcpp_result_gen;
 END_RCPP
@@ -2492,12 +2492,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_fill_diagonal__self_Tensor_fill_value_Scalar
-XPtrTorchTensor cpp_torch_method_fill_diagonal__self_Tensor_fill_value_Scalar(XPtrTorchTensor self, XPtrTorchScalar fill_value, XPtrTorchbool wrap);
+XPtrTorchTensor cpp_torch_method_fill_diagonal__self_Tensor_fill_value_Scalar(XPtrTorchTensor self, TorchScalarArgument fill_value, XPtrTorchbool wrap);
 RcppExport SEXP _torch_cpp_torch_method_fill_diagonal__self_Tensor_fill_value_Scalar(SEXP selfSEXP, SEXP fill_valueSEXP, SEXP wrapSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type fill_value(fill_valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type fill_value(fill_valueSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type wrap(wrapSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_fill_diagonal__self_Tensor_fill_value_Scalar(self, fill_value, wrap));
     return rcpp_result_gen;
@@ -2564,46 +2564,46 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_div_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_div_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_div_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_div_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_div_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_div__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_div__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_div__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_div__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_div__self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_div_self_Tensor_other_Scalar_rounding_mode_c10string_view
-XPtrTorchTensor cpp_torch_method_div_self_Tensor_other_Scalar_rounding_mode_c10string_view(XPtrTorchTensor self, XPtrTorchScalar other, XPtrTorchoptional_string_view rounding_mode);
+XPtrTorchTensor cpp_torch_method_div_self_Tensor_other_Scalar_rounding_mode_c10string_view(XPtrTorchTensor self, TorchScalarArgument other, XPtrTorchoptional_string_view rounding_mode);
 RcppExport SEXP _torch_cpp_torch_method_div_self_Tensor_other_Scalar_rounding_mode_c10string_view(SEXP selfSEXP, SEXP otherSEXP, SEXP rounding_modeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_string_view >::type rounding_mode(rounding_modeSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_div_self_Tensor_other_Scalar_rounding_mode_c10string_view(self, other, rounding_mode));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_div__self_Tensor_other_Scalar_rounding_mode_c10string_view
-XPtrTorchTensor cpp_torch_method_div__self_Tensor_other_Scalar_rounding_mode_c10string_view(XPtrTorchTensor self, XPtrTorchScalar other, XPtrTorchoptional_string_view rounding_mode);
+XPtrTorchTensor cpp_torch_method_div__self_Tensor_other_Scalar_rounding_mode_c10string_view(XPtrTorchTensor self, TorchScalarArgument other, XPtrTorchoptional_string_view rounding_mode);
 RcppExport SEXP _torch_cpp_torch_method_div__self_Tensor_other_Scalar_rounding_mode_c10string_view(SEXP selfSEXP, SEXP otherSEXP, SEXP rounding_modeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_string_view >::type rounding_mode(rounding_modeSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_div__self_Tensor_other_Scalar_rounding_mode_c10string_view(self, other, rounding_mode));
     return rcpp_result_gen;
@@ -2632,23 +2632,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_divide_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_divide_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_divide_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_divide_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_divide_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_divide__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_divide__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_divide__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_divide__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_divide__self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -2678,24 +2678,24 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_divide_self_Tensor_other_Scalar_rounding_mode_c10string_view
-XPtrTorchTensor cpp_torch_method_divide_self_Tensor_other_Scalar_rounding_mode_c10string_view(XPtrTorchTensor self, XPtrTorchScalar other, XPtrTorchoptional_string_view rounding_mode);
+XPtrTorchTensor cpp_torch_method_divide_self_Tensor_other_Scalar_rounding_mode_c10string_view(XPtrTorchTensor self, TorchScalarArgument other, XPtrTorchoptional_string_view rounding_mode);
 RcppExport SEXP _torch_cpp_torch_method_divide_self_Tensor_other_Scalar_rounding_mode_c10string_view(SEXP selfSEXP, SEXP otherSEXP, SEXP rounding_modeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_string_view >::type rounding_mode(rounding_modeSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_divide_self_Tensor_other_Scalar_rounding_mode_c10string_view(self, other, rounding_mode));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_divide__self_Tensor_other_Scalar_rounding_mode_c10string_view
-XPtrTorchTensor cpp_torch_method_divide__self_Tensor_other_Scalar_rounding_mode_c10string_view(XPtrTorchTensor self, XPtrTorchScalar other, XPtrTorchoptional_string_view rounding_mode);
+XPtrTorchTensor cpp_torch_method_divide__self_Tensor_other_Scalar_rounding_mode_c10string_view(XPtrTorchTensor self, TorchScalarArgument other, XPtrTorchoptional_string_view rounding_mode);
 RcppExport SEXP _torch_cpp_torch_method_divide__self_Tensor_other_Scalar_rounding_mode_c10string_view(SEXP selfSEXP, SEXP otherSEXP, SEXP rounding_modeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_string_view >::type rounding_mode(rounding_modeSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_divide__self_Tensor_other_Scalar_rounding_mode_c10string_view(self, other, rounding_mode));
     return rcpp_result_gen;
@@ -2724,23 +2724,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_true_divide_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_true_divide_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_true_divide_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_true_divide_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_true_divide_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_true_divide__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_true_divide__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_true_divide__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_true_divide__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_true_divide__self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -2793,13 +2793,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_new_full_self_Tensor_size_IntArrayRef_fill_value_Scalar
-XPtrTorchTensor cpp_torch_method_new_full_self_Tensor_size_IntArrayRef_fill_value_Scalar(XPtrTorchTensor self, XPtrTorchIntArrayRef size, XPtrTorchScalar fill_value, XPtrTorchTensorOptions options);
+XPtrTorchTensor cpp_torch_method_new_full_self_Tensor_size_IntArrayRef_fill_value_Scalar(XPtrTorchTensor self, XPtrTorchIntArrayRef size, TorchScalarArgument fill_value, XPtrTorchTensorOptions options);
 RcppExport SEXP _torch_cpp_torch_method_new_full_self_Tensor_size_IntArrayRef_fill_value_Scalar(SEXP selfSEXP, SEXP sizeSEXP, SEXP fill_valueSEXP, SEXP optionsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIntArrayRef >::type size(sizeSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type fill_value(fill_valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type fill_value(fill_valueSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorOptions >::type options(optionsSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_new_full_self_Tensor_size_IntArrayRef_fill_value_Scalar(self, size, fill_value, options));
     return rcpp_result_gen;
@@ -2989,12 +2989,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_fill__self_Tensor_value_Scalar
-XPtrTorchTensor cpp_torch_method_fill__self_Tensor_value_Scalar(XPtrTorchTensor self, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_method_fill__self_Tensor_value_Scalar(XPtrTorchTensor self, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_method_fill__self_Tensor_value_Scalar(SEXP selfSEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_fill__self_Tensor_value_Scalar(self, value));
     return rcpp_result_gen;
 END_RCPP
@@ -3053,23 +3053,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_floor_divide_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_floor_divide_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_floor_divide_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_floor_divide_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_floor_divide_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_floor_divide__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_floor_divide__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_floor_divide__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_floor_divide__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_floor_divide__self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -3583,12 +3583,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_xlogy_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_xlogy_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_xlogy_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_xlogy_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_xlogy_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -3605,12 +3605,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_xlogy__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_xlogy__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_xlogy__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_xlogy__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_xlogy__self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -3869,23 +3869,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_mul_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_mul_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_mul_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_mul_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_mul_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_mul__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_mul__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_mul__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_mul__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_mul__self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -3913,23 +3913,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_multiply_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_multiply_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_multiply_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_multiply_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_multiply_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_multiply__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_multiply__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_multiply__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_multiply__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_multiply__self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -4403,24 +4403,24 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_hardshrink_self_Tensor
-XPtrTorchTensor cpp_torch_method_hardshrink_self_Tensor(XPtrTorchTensor self, XPtrTorchScalar lambd);
+XPtrTorchTensor cpp_torch_method_hardshrink_self_Tensor(XPtrTorchTensor self, TorchScalarArgument lambd);
 RcppExport SEXP _torch_cpp_torch_method_hardshrink_self_Tensor(SEXP selfSEXP, SEXP lambdSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type lambd(lambdSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type lambd(lambdSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_hardshrink_self_Tensor(self, lambd));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_hardshrink_backward_grad_out_Tensor_self_Tensor_lambd_Scalar
-XPtrTorchTensor cpp_torch_method_hardshrink_backward_grad_out_Tensor_self_Tensor_lambd_Scalar(XPtrTorchTensor grad_out, XPtrTorchTensor self, XPtrTorchScalar lambd);
+XPtrTorchTensor cpp_torch_method_hardshrink_backward_grad_out_Tensor_self_Tensor_lambd_Scalar(XPtrTorchTensor grad_out, XPtrTorchTensor self, TorchScalarArgument lambd);
 RcppExport SEXP _torch_cpp_torch_method_hardshrink_backward_grad_out_Tensor_self_Tensor_lambd_Scalar(SEXP grad_outSEXP, SEXP selfSEXP, SEXP lambdSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type grad_out(grad_outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type lambd(lambdSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type lambd(lambdSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_hardshrink_backward_grad_out_Tensor_self_Tensor_lambd_Scalar(grad_out, self, lambd));
     return rcpp_result_gen;
 END_RCPP
@@ -4878,15 +4878,15 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_sspaddmm_self_Tensor_mat1_Tensor_mat2_Tensor
-XPtrTorchTensor cpp_torch_method_sspaddmm_self_Tensor_mat1_Tensor_mat2_Tensor(XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_method_sspaddmm_self_Tensor_mat1_Tensor_mat2_Tensor(XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_method_sspaddmm_self_Tensor_mat1_Tensor_mat2_Tensor(SEXP selfSEXP, SEXP mat1SEXP, SEXP mat2SEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat1(mat1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat2(mat2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_sspaddmm_self_Tensor_mat1_Tensor_mat2_Tensor(self, mat1, mat2, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
@@ -5391,13 +5391,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_where_condition_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_where_condition_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor condition, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_where_condition_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor condition, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_where_condition_Tensor_self_Tensor_other_Scalar(SEXP conditionSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type condition(conditionSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_where_condition_Tensor_self_Tensor_other_Scalar(condition, self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -5454,12 +5454,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_norm_self_Tensor_p_Scalar
-XPtrTorchTensor cpp_torch_method_norm_self_Tensor_p_Scalar(XPtrTorchTensor self, XPtrTorchScalar p);
+XPtrTorchTensor cpp_torch_method_norm_self_Tensor_p_Scalar(XPtrTorchTensor self, TorchScalarArgument p);
 RcppExport SEXP _torch_cpp_torch_method_norm_self_Tensor_p_Scalar(SEXP selfSEXP, SEXP pSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type p(pSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type p(pSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_norm_self_Tensor_p_Scalar(self, p));
     return rcpp_result_gen;
 END_RCPP
@@ -5556,97 +5556,97 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_sub_self_Tensor_other_Tensor
-XPtrTorchTensor cpp_torch_method_sub_self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_method_sub_self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_method_sub_self_Tensor_other_Tensor(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_sub_self_Tensor_other_Tensor(self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_sub__self_Tensor_other_Tensor
-XPtrTorchTensor cpp_torch_method_sub__self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_method_sub__self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_method_sub__self_Tensor_other_Tensor(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_sub__self_Tensor_other_Tensor(self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_sub_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_sub_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_method_sub_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_method_sub_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_sub_self_Tensor_other_Scalar(self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_sub__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_sub__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_method_sub__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_method_sub__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_sub__self_Tensor_other_Scalar(self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_subtract_self_Tensor_other_Tensor
-XPtrTorchTensor cpp_torch_method_subtract_self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_method_subtract_self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_method_subtract_self_Tensor_other_Tensor(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_subtract_self_Tensor_other_Tensor(self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_subtract__self_Tensor_other_Tensor
-XPtrTorchTensor cpp_torch_method_subtract__self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_method_subtract__self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_method_subtract__self_Tensor_other_Tensor(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_subtract__self_Tensor_other_Tensor(self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_subtract_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_subtract_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_method_subtract_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_method_subtract_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_subtract_self_Tensor_other_Scalar(self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_subtract__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_subtract__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_method_subtract__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_method_subtract__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_subtract__self_Tensor_other_Scalar(self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
@@ -5674,43 +5674,43 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_addmm_self_Tensor_mat1_Tensor_mat2_Tensor
-XPtrTorchTensor cpp_torch_method_addmm_self_Tensor_mat1_Tensor_mat2_Tensor(XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_method_addmm_self_Tensor_mat1_Tensor_mat2_Tensor(XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_method_addmm_self_Tensor_mat1_Tensor_mat2_Tensor(SEXP selfSEXP, SEXP mat1SEXP, SEXP mat2SEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat1(mat1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat2(mat2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_addmm_self_Tensor_mat1_Tensor_mat2_Tensor(self, mat1, mat2, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_addmm__self_Tensor_mat1_Tensor_mat2_Tensor
-XPtrTorchTensor cpp_torch_method_addmm__self_Tensor_mat1_Tensor_mat2_Tensor(XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_method_addmm__self_Tensor_mat1_Tensor_mat2_Tensor(XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_method_addmm__self_Tensor_mat1_Tensor_mat2_Tensor(SEXP selfSEXP, SEXP mat1SEXP, SEXP mat2SEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat1(mat1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat2(mat2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_addmm__self_Tensor_mat1_Tensor_mat2_Tensor(self, mat1, mat2, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method__addmm_activation_self_Tensor_mat1_Tensor_mat2_Tensor
-XPtrTorchTensor cpp_torch_method__addmm_activation_self_Tensor_mat1_Tensor_mat2_Tensor(XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, XPtrTorchScalar beta, XPtrTorchScalar alpha, XPtrTorchbool use_gelu);
+XPtrTorchTensor cpp_torch_method__addmm_activation_self_Tensor_mat1_Tensor_mat2_Tensor(XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, TorchScalarArgument beta, TorchScalarArgument alpha, XPtrTorchbool use_gelu);
 RcppExport SEXP _torch_cpp_torch_method__addmm_activation_self_Tensor_mat1_Tensor_mat2_Tensor(SEXP selfSEXP, SEXP mat1SEXP, SEXP mat2SEXP, SEXP betaSEXP, SEXP alphaSEXP, SEXP use_geluSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat1(mat1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat2(mat2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type use_gelu(use_geluSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method__addmm_activation_self_Tensor_mat1_Tensor_mat2_Tensor(self, mat1, mat2, beta, alpha, use_gelu));
     return rcpp_result_gen;
@@ -6357,25 +6357,25 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_masked_fill__self_Tensor_mask_Tensor_value_Scalar
-XPtrTorchTensor cpp_torch_method_masked_fill__self_Tensor_mask_Tensor_value_Scalar(XPtrTorchTensor self, XPtrTorchTensor mask, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_method_masked_fill__self_Tensor_mask_Tensor_value_Scalar(XPtrTorchTensor self, XPtrTorchTensor mask, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_method_masked_fill__self_Tensor_mask_Tensor_value_Scalar(SEXP selfSEXP, SEXP maskSEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mask(maskSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_masked_fill__self_Tensor_mask_Tensor_value_Scalar(self, mask, value));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_masked_fill_self_Tensor_mask_Tensor_value_Scalar
-XPtrTorchTensor cpp_torch_method_masked_fill_self_Tensor_mask_Tensor_value_Scalar(XPtrTorchTensor self, XPtrTorchTensor mask, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_method_masked_fill_self_Tensor_mask_Tensor_value_Scalar(XPtrTorchTensor self, XPtrTorchTensor mask, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_method_masked_fill_self_Tensor_mask_Tensor_value_Scalar(SEXP selfSEXP, SEXP maskSEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mask(maskSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_masked_fill_self_Tensor_mask_Tensor_value_Scalar(self, mask, value));
     return rcpp_result_gen;
 END_RCPP
@@ -6477,7 +6477,7 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_index_add__self_Tensor_dim_int64_t_index_Tensor_source_Tensor
-XPtrTorchTensor cpp_torch_method_index_add__self_Tensor_dim_int64_t_index_Tensor_source_Tensor(XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchTensor source, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_method_index_add__self_Tensor_dim_int64_t_index_Tensor_source_Tensor(XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchTensor source, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_method_index_add__self_Tensor_dim_int64_t_index_Tensor_source_Tensor(SEXP selfSEXP, SEXP dimSEXP, SEXP indexSEXP, SEXP sourceSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -6485,13 +6485,13 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchindex_int64_t >::type dim(dimSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIndexTensor >::type index(indexSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type source(sourceSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_index_add__self_Tensor_dim_int64_t_index_Tensor_source_Tensor(self, dim, index, source, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_index_add_self_Tensor_dim_int64_t_index_Tensor_source_Tensor
-XPtrTorchTensor cpp_torch_method_index_add_self_Tensor_dim_int64_t_index_Tensor_source_Tensor(XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchTensor source, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_method_index_add_self_Tensor_dim_int64_t_index_Tensor_source_Tensor(XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchTensor source, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_method_index_add_self_Tensor_dim_int64_t_index_Tensor_source_Tensor(SEXP selfSEXP, SEXP dimSEXP, SEXP indexSEXP, SEXP sourceSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -6499,7 +6499,7 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchindex_int64_t >::type dim(dimSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIndexTensor >::type index(indexSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type source(sourceSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_index_add_self_Tensor_dim_int64_t_index_Tensor_source_Tensor(self, dim, index, source, alpha));
     return rcpp_result_gen;
 END_RCPP
@@ -6535,27 +6535,27 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_index_fill__self_Tensor_dim_int64_t_index_Tensor_value_Scalar
-XPtrTorchTensor cpp_torch_method_index_fill__self_Tensor_dim_int64_t_index_Tensor_value_Scalar(XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_method_index_fill__self_Tensor_dim_int64_t_index_Tensor_value_Scalar(XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_method_index_fill__self_Tensor_dim_int64_t_index_Tensor_value_Scalar(SEXP selfSEXP, SEXP dimSEXP, SEXP indexSEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchindex_int64_t >::type dim(dimSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIndexTensor >::type index(indexSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_index_fill__self_Tensor_dim_int64_t_index_Tensor_value_Scalar(self, dim, index, value));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_index_fill_self_Tensor_dim_int64_t_index_Tensor_value_Scalar
-XPtrTorchTensor cpp_torch_method_index_fill_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_method_index_fill_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_method_index_fill_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(SEXP selfSEXP, SEXP dimSEXP, SEXP indexSEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchindex_int64_t >::type dim(dimSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIndexTensor >::type index(indexSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_index_fill_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(self, dim, index, value));
     return rcpp_result_gen;
 END_RCPP
@@ -6613,27 +6613,27 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_scatter_self_Tensor_dim_int64_t_index_Tensor_value_Scalar
-XPtrTorchTensor cpp_torch_method_scatter_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_method_scatter_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_method_scatter_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(SEXP selfSEXP, SEXP dimSEXP, SEXP indexSEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchindex_int64_t >::type dim(dimSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIndexTensor >::type index(indexSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_scatter_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(self, dim, index, value));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_scatter__self_Tensor_dim_int64_t_index_Tensor_value_Scalar
-XPtrTorchTensor cpp_torch_method_scatter__self_Tensor_dim_int64_t_index_Tensor_value_Scalar(XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_method_scatter__self_Tensor_dim_int64_t_index_Tensor_value_Scalar(XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_method_scatter__self_Tensor_dim_int64_t_index_Tensor_value_Scalar(SEXP selfSEXP, SEXP dimSEXP, SEXP indexSEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchindex_int64_t >::type dim(dimSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIndexTensor >::type index(indexSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_scatter__self_Tensor_dim_int64_t_index_Tensor_value_Scalar(self, dim, index, value));
     return rcpp_result_gen;
 END_RCPP
@@ -6667,28 +6667,28 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_scatter_self_Tensor_dim_int64_t_index_Tensor_value_Scalar_reduce_c10string_view
-XPtrTorchTensor cpp_torch_method_scatter_self_Tensor_dim_int64_t_index_Tensor_value_Scalar_reduce_c10string_view(XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchScalar value, XPtrTorchstring_view reduce);
+XPtrTorchTensor cpp_torch_method_scatter_self_Tensor_dim_int64_t_index_Tensor_value_Scalar_reduce_c10string_view(XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, TorchScalarArgument value, XPtrTorchstring_view reduce);
 RcppExport SEXP _torch_cpp_torch_method_scatter_self_Tensor_dim_int64_t_index_Tensor_value_Scalar_reduce_c10string_view(SEXP selfSEXP, SEXP dimSEXP, SEXP indexSEXP, SEXP valueSEXP, SEXP reduceSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchindex_int64_t >::type dim(dimSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIndexTensor >::type index(indexSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     Rcpp::traits::input_parameter< XPtrTorchstring_view >::type reduce(reduceSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_scatter_self_Tensor_dim_int64_t_index_Tensor_value_Scalar_reduce_c10string_view(self, dim, index, value, reduce));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_scatter__self_Tensor_dim_int64_t_index_Tensor_value_Scalar_reduce_c10string_view
-XPtrTorchTensor cpp_torch_method_scatter__self_Tensor_dim_int64_t_index_Tensor_value_Scalar_reduce_c10string_view(XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchScalar value, XPtrTorchstring_view reduce);
+XPtrTorchTensor cpp_torch_method_scatter__self_Tensor_dim_int64_t_index_Tensor_value_Scalar_reduce_c10string_view(XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, TorchScalarArgument value, XPtrTorchstring_view reduce);
 RcppExport SEXP _torch_cpp_torch_method_scatter__self_Tensor_dim_int64_t_index_Tensor_value_Scalar_reduce_c10string_view(SEXP selfSEXP, SEXP dimSEXP, SEXP indexSEXP, SEXP valueSEXP, SEXP reduceSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchindex_int64_t >::type dim(dimSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIndexTensor >::type index(indexSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     Rcpp::traits::input_parameter< XPtrTorchstring_view >::type reduce(reduceSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_scatter__self_Tensor_dim_int64_t_index_Tensor_value_Scalar_reduce_c10string_view(self, dim, index, value, reduce));
     return rcpp_result_gen;
@@ -6751,12 +6751,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_eq__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_eq__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_eq__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_eq__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_eq__self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -6773,12 +6773,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_bitwise_and_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_bitwise_and_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_bitwise_and_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_bitwise_and_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_bitwise_and_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -6795,12 +6795,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_bitwise_and__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_bitwise_and__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_bitwise_and__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_bitwise_and__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_bitwise_and__self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -6817,12 +6817,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method___and___self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method___and___self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method___and___self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method___and___self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method___and___self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -6839,12 +6839,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method___iand___self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method___iand___self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method___iand___self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method___iand___self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method___iand___self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -6861,12 +6861,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_bitwise_or_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_bitwise_or_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_bitwise_or_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_bitwise_or_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_bitwise_or_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -6883,12 +6883,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_bitwise_or__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_bitwise_or__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_bitwise_or__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_bitwise_or__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_bitwise_or__self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -6905,12 +6905,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method___or___self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method___or___self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method___or___self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method___or___self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method___or___self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -6927,12 +6927,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method___ior___self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method___ior___self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method___ior___self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method___ior___self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method___ior___self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -6949,12 +6949,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_bitwise_xor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_bitwise_xor_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_bitwise_xor_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_bitwise_xor_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_bitwise_xor_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -6971,12 +6971,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_bitwise_xor__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_bitwise_xor__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_bitwise_xor__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_bitwise_xor__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_bitwise_xor__self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -6993,12 +6993,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method___xor___self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method___xor___self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method___xor___self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method___xor___self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method___xor___self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -7015,12 +7015,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method___ixor___self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method___ixor___self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method___ixor___self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method___ixor___self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method___ixor___self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -7037,12 +7037,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method___lshift___self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method___lshift___self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method___lshift___self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method___lshift___self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method___lshift___self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -7059,12 +7059,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method___ilshift___self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method___ilshift___self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method___ilshift___self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method___ilshift___self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method___ilshift___self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -7103,34 +7103,34 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_bitwise_left_shift_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_bitwise_left_shift_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_bitwise_left_shift_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_bitwise_left_shift_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_bitwise_left_shift_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_bitwise_left_shift__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_bitwise_left_shift__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_bitwise_left_shift__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_bitwise_left_shift__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_bitwise_left_shift__self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method___rshift___self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method___rshift___self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method___rshift___self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method___rshift___self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method___rshift___self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -7147,12 +7147,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method___irshift___self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method___irshift___self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method___irshift___self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method___irshift___self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method___irshift___self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -7191,23 +7191,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_bitwise_right_shift_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_bitwise_right_shift_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_bitwise_right_shift_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_bitwise_right_shift_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_bitwise_right_shift_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_bitwise_right_shift__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_bitwise_right_shift__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_bitwise_right_shift__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_bitwise_right_shift__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_bitwise_right_shift__self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -7245,13 +7245,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_lerp__self_Tensor_end_Tensor_weight_Scalar
-XPtrTorchTensor cpp_torch_method_lerp__self_Tensor_end_Tensor_weight_Scalar(XPtrTorchTensor self, XPtrTorchTensor end, XPtrTorchScalar weight);
+XPtrTorchTensor cpp_torch_method_lerp__self_Tensor_end_Tensor_weight_Scalar(XPtrTorchTensor self, XPtrTorchTensor end, TorchScalarArgument weight);
 RcppExport SEXP _torch_cpp_torch_method_lerp__self_Tensor_end_Tensor_weight_Scalar(SEXP selfSEXP, SEXP endSEXP, SEXP weightSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type end(endSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type weight(weightSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type weight(weightSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_lerp__self_Tensor_end_Tensor_weight_Scalar(self, end, weight));
     return rcpp_result_gen;
 END_RCPP
@@ -7269,29 +7269,29 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_addbmm__self_Tensor_batch1_Tensor_batch2_Tensor
-XPtrTorchTensor cpp_torch_method_addbmm__self_Tensor_batch1_Tensor_batch2_Tensor(XPtrTorchTensor self, XPtrTorchTensor batch1, XPtrTorchTensor batch2, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_method_addbmm__self_Tensor_batch1_Tensor_batch2_Tensor(XPtrTorchTensor self, XPtrTorchTensor batch1, XPtrTorchTensor batch2, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_method_addbmm__self_Tensor_batch1_Tensor_batch2_Tensor(SEXP selfSEXP, SEXP batch1SEXP, SEXP batch2SEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type batch1(batch1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type batch2(batch2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_addbmm__self_Tensor_batch1_Tensor_batch2_Tensor(self, batch1, batch2, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_addbmm_self_Tensor_batch1_Tensor_batch2_Tensor
-XPtrTorchTensor cpp_torch_method_addbmm_self_Tensor_batch1_Tensor_batch2_Tensor(XPtrTorchTensor self, XPtrTorchTensor batch1, XPtrTorchTensor batch2, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_method_addbmm_self_Tensor_batch1_Tensor_batch2_Tensor(XPtrTorchTensor self, XPtrTorchTensor batch1, XPtrTorchTensor batch2, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_method_addbmm_self_Tensor_batch1_Tensor_batch2_Tensor(SEXP selfSEXP, SEXP batch1SEXP, SEXP batch2SEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type batch1(batch1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type batch2(batch2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_addbmm_self_Tensor_batch1_Tensor_batch2_Tensor(self, batch1, batch2, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
@@ -7451,12 +7451,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_ne_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_ne_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_ne_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_ne_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_ne_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -7473,12 +7473,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_ne__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_ne__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_ne__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_ne__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_ne__self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -7495,12 +7495,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_not_equal_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_not_equal_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_not_equal_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_not_equal_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_not_equal_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -7517,12 +7517,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_not_equal__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_not_equal__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_not_equal__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_not_equal__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_not_equal__self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -7539,12 +7539,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_eq_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_eq_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_eq_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_eq_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_eq_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -7561,12 +7561,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_ge_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_ge_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_ge_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_ge_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_ge_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -7583,12 +7583,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_ge__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_ge__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_ge__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_ge__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_ge__self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -7605,12 +7605,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_greater_equal_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_greater_equal_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_greater_equal_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_greater_equal_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_greater_equal_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -7627,12 +7627,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_greater_equal__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_greater_equal__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_greater_equal__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_greater_equal__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_greater_equal__self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -7649,12 +7649,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_le_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_le_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_le_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_le_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_le_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -7671,12 +7671,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_le__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_le__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_le__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_le__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_le__self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -7693,12 +7693,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_less_equal_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_less_equal_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_less_equal_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_less_equal_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_less_equal_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -7715,12 +7715,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_less_equal__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_less_equal__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_less_equal__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_less_equal__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_less_equal__self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -7737,12 +7737,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_gt_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_gt_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_gt_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_gt_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_gt_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -7759,12 +7759,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_gt__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_gt__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_gt__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_gt__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_gt__self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -7781,12 +7781,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_greater_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_greater_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_greater_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_greater_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_greater_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -7803,12 +7803,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_greater__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_greater__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_greater__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_greater__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_greater__self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -7825,12 +7825,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_lt_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_lt_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_lt_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_lt_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_lt_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -7847,12 +7847,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_lt__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_lt__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_lt__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_lt__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_lt__self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -7869,12 +7869,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_less_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_less_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_less_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_less_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_less_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -7891,12 +7891,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_less__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_less__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_less__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_less__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_less__self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -8014,53 +8014,53 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_addcmul_self_Tensor_tensor1_Tensor_tensor2_Tensor
-XPtrTorchTensor cpp_torch_method_addcmul_self_Tensor_tensor1_Tensor_tensor2_Tensor(XPtrTorchTensor self, XPtrTorchTensor tensor1, XPtrTorchTensor tensor2, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_method_addcmul_self_Tensor_tensor1_Tensor_tensor2_Tensor(XPtrTorchTensor self, XPtrTorchTensor tensor1, XPtrTorchTensor tensor2, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_method_addcmul_self_Tensor_tensor1_Tensor_tensor2_Tensor(SEXP selfSEXP, SEXP tensor1SEXP, SEXP tensor2SEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type tensor1(tensor1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type tensor2(tensor2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_addcmul_self_Tensor_tensor1_Tensor_tensor2_Tensor(self, tensor1, tensor2, value));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_addcmul__self_Tensor_tensor1_Tensor_tensor2_Tensor
-XPtrTorchTensor cpp_torch_method_addcmul__self_Tensor_tensor1_Tensor_tensor2_Tensor(XPtrTorchTensor self, XPtrTorchTensor tensor1, XPtrTorchTensor tensor2, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_method_addcmul__self_Tensor_tensor1_Tensor_tensor2_Tensor(XPtrTorchTensor self, XPtrTorchTensor tensor1, XPtrTorchTensor tensor2, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_method_addcmul__self_Tensor_tensor1_Tensor_tensor2_Tensor(SEXP selfSEXP, SEXP tensor1SEXP, SEXP tensor2SEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type tensor1(tensor1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type tensor2(tensor2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_addcmul__self_Tensor_tensor1_Tensor_tensor2_Tensor(self, tensor1, tensor2, value));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_addcdiv_self_Tensor_tensor1_Tensor_tensor2_Tensor
-XPtrTorchTensor cpp_torch_method_addcdiv_self_Tensor_tensor1_Tensor_tensor2_Tensor(XPtrTorchTensor self, XPtrTorchTensor tensor1, XPtrTorchTensor tensor2, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_method_addcdiv_self_Tensor_tensor1_Tensor_tensor2_Tensor(XPtrTorchTensor self, XPtrTorchTensor tensor1, XPtrTorchTensor tensor2, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_method_addcdiv_self_Tensor_tensor1_Tensor_tensor2_Tensor(SEXP selfSEXP, SEXP tensor1SEXP, SEXP tensor2SEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type tensor1(tensor1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type tensor2(tensor2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_addcdiv_self_Tensor_tensor1_Tensor_tensor2_Tensor(self, tensor1, tensor2, value));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_addcdiv__self_Tensor_tensor1_Tensor_tensor2_Tensor
-XPtrTorchTensor cpp_torch_method_addcdiv__self_Tensor_tensor1_Tensor_tensor2_Tensor(XPtrTorchTensor self, XPtrTorchTensor tensor1, XPtrTorchTensor tensor2, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_method_addcdiv__self_Tensor_tensor1_Tensor_tensor2_Tensor(XPtrTorchTensor self, XPtrTorchTensor tensor1, XPtrTorchTensor tensor2, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_method_addcdiv__self_Tensor_tensor1_Tensor_tensor2_Tensor(SEXP selfSEXP, SEXP tensor1SEXP, SEXP tensor2SEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type tensor1(tensor1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type tensor2(tensor2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_addcdiv__self_Tensor_tensor1_Tensor_tensor2_Tensor(self, tensor1, tensor2, value));
     return rcpp_result_gen;
 END_RCPP
@@ -8334,13 +8334,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_dist_self_Tensor_other_Tensor
-XPtrTorchTensor cpp_torch_method_dist_self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, XPtrTorchScalar p);
+XPtrTorchTensor cpp_torch_method_dist_self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, TorchScalarArgument p);
 RcppExport SEXP _torch_cpp_torch_method_dist_self_Tensor_other_Tensor(SEXP selfSEXP, SEXP otherSEXP, SEXP pSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type p(pSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type p(pSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_dist_self_Tensor_other_Tensor(self, other, p));
     return rcpp_result_gen;
 END_RCPP
@@ -8390,13 +8390,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_lerp_self_Tensor_end_Tensor_weight_Scalar
-XPtrTorchTensor cpp_torch_method_lerp_self_Tensor_end_Tensor_weight_Scalar(XPtrTorchTensor self, XPtrTorchTensor end, XPtrTorchScalar weight);
+XPtrTorchTensor cpp_torch_method_lerp_self_Tensor_end_Tensor_weight_Scalar(XPtrTorchTensor self, XPtrTorchTensor end, TorchScalarArgument weight);
 RcppExport SEXP _torch_cpp_torch_method_lerp_self_Tensor_end_Tensor_weight_Scalar(SEXP selfSEXP, SEXP endSEXP, SEXP weightSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type end(endSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type weight(weightSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type weight(weightSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_lerp_self_Tensor_end_Tensor_weight_Scalar(self, end, weight));
     return rcpp_result_gen;
 END_RCPP
@@ -8414,14 +8414,14 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_histc_self_Tensor
-XPtrTorchTensor cpp_torch_method_histc_self_Tensor(XPtrTorchTensor self, XPtrTorchint64_t bins, XPtrTorchScalar min, XPtrTorchScalar max);
+XPtrTorchTensor cpp_torch_method_histc_self_Tensor(XPtrTorchTensor self, XPtrTorchint64_t bins, TorchScalarArgument min, TorchScalarArgument max);
 RcppExport SEXP _torch_cpp_torch_method_histc_self_Tensor(SEXP selfSEXP, SEXP binsSEXP, SEXP minSEXP, SEXP maxSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchint64_t >::type bins(binsSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type min(minSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type max(maxSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type min(minSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type max(maxSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_histc_self_Tensor(self, bins, min, max));
     return rcpp_result_gen;
 END_RCPP
@@ -8454,23 +8454,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_fmod_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_fmod_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_fmod_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_fmod_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_fmod_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_fmod__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_fmod__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_fmod__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_fmod__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_fmod__self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -8586,23 +8586,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_remainder_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_remainder_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_remainder_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_remainder_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_remainder_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_remainder__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_method_remainder__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_method_remainder__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_method_remainder__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_remainder__self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -8866,27 +8866,27 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_renorm_self_Tensor_p_Scalar_dim_int64_t_maxnorm_Scalar
-XPtrTorchTensor cpp_torch_method_renorm_self_Tensor_p_Scalar_dim_int64_t_maxnorm_Scalar(XPtrTorchTensor self, XPtrTorchScalar p, XPtrTorchindex_int64_t dim, XPtrTorchScalar maxnorm);
+XPtrTorchTensor cpp_torch_method_renorm_self_Tensor_p_Scalar_dim_int64_t_maxnorm_Scalar(XPtrTorchTensor self, TorchScalarArgument p, XPtrTorchindex_int64_t dim, TorchScalarArgument maxnorm);
 RcppExport SEXP _torch_cpp_torch_method_renorm_self_Tensor_p_Scalar_dim_int64_t_maxnorm_Scalar(SEXP selfSEXP, SEXP pSEXP, SEXP dimSEXP, SEXP maxnormSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type p(pSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type p(pSEXP);
     Rcpp::traits::input_parameter< XPtrTorchindex_int64_t >::type dim(dimSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type maxnorm(maxnormSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type maxnorm(maxnormSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_renorm_self_Tensor_p_Scalar_dim_int64_t_maxnorm_Scalar(self, p, dim, maxnorm));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_renorm__self_Tensor_p_Scalar_dim_int64_t_maxnorm_Scalar
-XPtrTorchTensor cpp_torch_method_renorm__self_Tensor_p_Scalar_dim_int64_t_maxnorm_Scalar(XPtrTorchTensor self, XPtrTorchScalar p, XPtrTorchindex_int64_t dim, XPtrTorchScalar maxnorm);
+XPtrTorchTensor cpp_torch_method_renorm__self_Tensor_p_Scalar_dim_int64_t_maxnorm_Scalar(XPtrTorchTensor self, TorchScalarArgument p, XPtrTorchindex_int64_t dim, TorchScalarArgument maxnorm);
 RcppExport SEXP _torch_cpp_torch_method_renorm__self_Tensor_p_Scalar_dim_int64_t_maxnorm_Scalar(SEXP selfSEXP, SEXP pSEXP, SEXP dimSEXP, SEXP maxnormSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type p(pSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type p(pSEXP);
     Rcpp::traits::input_parameter< XPtrTorchindex_int64_t >::type dim(dimSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type maxnorm(maxnormSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type maxnorm(maxnormSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_renorm__self_Tensor_p_Scalar_dim_int64_t_maxnorm_Scalar(self, p, dim, maxnorm));
     return rcpp_result_gen;
 END_RCPP
@@ -8927,23 +8927,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_pow_self_Tensor_exponent_Scalar
-XPtrTorchTensor cpp_torch_method_pow_self_Tensor_exponent_Scalar(XPtrTorchTensor self, XPtrTorchScalar exponent);
+XPtrTorchTensor cpp_torch_method_pow_self_Tensor_exponent_Scalar(XPtrTorchTensor self, TorchScalarArgument exponent);
 RcppExport SEXP _torch_cpp_torch_method_pow_self_Tensor_exponent_Scalar(SEXP selfSEXP, SEXP exponentSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type exponent(exponentSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type exponent(exponentSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_pow_self_Tensor_exponent_Scalar(self, exponent));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_pow__self_Tensor_exponent_Scalar
-XPtrTorchTensor cpp_torch_method_pow__self_Tensor_exponent_Scalar(XPtrTorchTensor self, XPtrTorchScalar exponent);
+XPtrTorchTensor cpp_torch_method_pow__self_Tensor_exponent_Scalar(XPtrTorchTensor self, TorchScalarArgument exponent);
 RcppExport SEXP _torch_cpp_torch_method_pow__self_Tensor_exponent_Scalar(SEXP selfSEXP, SEXP exponentSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type exponent(exponentSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type exponent(exponentSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_pow__self_Tensor_exponent_Scalar(self, exponent));
     return rcpp_result_gen;
 END_RCPP
@@ -8971,23 +8971,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_method_float_power_self_Tensor_exponent_Scalar
-XPtrTorchTensor cpp_torch_method_float_power_self_Tensor_exponent_Scalar(XPtrTorchTensor self, XPtrTorchScalar exponent);
+XPtrTorchTensor cpp_torch_method_float_power_self_Tensor_exponent_Scalar(XPtrTorchTensor self, TorchScalarArgument exponent);
 RcppExport SEXP _torch_cpp_torch_method_float_power_self_Tensor_exponent_Scalar(SEXP selfSEXP, SEXP exponentSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type exponent(exponentSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type exponent(exponentSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_float_power_self_Tensor_exponent_Scalar(self, exponent));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_method_float_power__self_Tensor_exponent_Scalar
-XPtrTorchTensor cpp_torch_method_float_power__self_Tensor_exponent_Scalar(XPtrTorchTensor self, XPtrTorchScalar exponent);
+XPtrTorchTensor cpp_torch_method_float_power__self_Tensor_exponent_Scalar(XPtrTorchTensor self, TorchScalarArgument exponent);
 RcppExport SEXP _torch_cpp_torch_method_float_power__self_Tensor_exponent_Scalar(SEXP selfSEXP, SEXP exponentSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type exponent(exponentSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type exponent(exponentSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_method_float_power__self_Tensor_exponent_Scalar(self, exponent));
     return rcpp_result_gen;
 END_RCPP
@@ -9315,21 +9315,21 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__assert_scalar_self_Scalar_assert_msg_c10string_view
-void cpp_torch_namespace__assert_scalar_self_Scalar_assert_msg_c10string_view(XPtrTorchScalar self, XPtrTorchstring_view assert_msg);
+void cpp_torch_namespace__assert_scalar_self_Scalar_assert_msg_c10string_view(TorchScalarArgument self, XPtrTorchstring_view assert_msg);
 RcppExport SEXP _torch_cpp_torch_namespace__assert_scalar_self_Scalar_assert_msg_c10string_view(SEXP selfSEXP, SEXP assert_msgSEXP) {
 BEGIN_RCPP
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchstring_view >::type assert_msg(assert_msgSEXP);
     cpp_torch_namespace__assert_scalar_self_Scalar_assert_msg_c10string_view(self, assert_msg);
     return R_NilValue;
 END_RCPP
 }
 // cpp_torch_namespace__functional_assert_scalar_self_Scalar_assert_msg_c10string_view_dep_token_Tensor
-XPtrTorchTensor cpp_torch_namespace__functional_assert_scalar_self_Scalar_assert_msg_c10string_view_dep_token_Tensor(XPtrTorchScalar self, XPtrTorchstring_view assert_msg, XPtrTorchTensor dep_token);
+XPtrTorchTensor cpp_torch_namespace__functional_assert_scalar_self_Scalar_assert_msg_c10string_view_dep_token_Tensor(TorchScalarArgument self, XPtrTorchstring_view assert_msg, XPtrTorchTensor dep_token);
 RcppExport SEXP _torch_cpp_torch_namespace__functional_assert_scalar_self_Scalar_assert_msg_c10string_view_dep_token_Tensor(SEXP selfSEXP, SEXP assert_msgSEXP, SEXP dep_tokenSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchstring_view >::type assert_msg(assert_msgSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type dep_token(dep_tokenSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__functional_assert_scalar_self_Scalar_assert_msg_c10string_view_dep_token_Tensor(self, assert_msg, dep_token));
@@ -9372,10 +9372,10 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_sym_constrain_range_size_Scalar
-void cpp_torch_namespace_sym_constrain_range_size_Scalar(XPtrTorchScalar size, XPtrTorchoptional_int64_t min, XPtrTorchoptional_int64_t max);
+void cpp_torch_namespace_sym_constrain_range_size_Scalar(TorchScalarArgument size, XPtrTorchoptional_int64_t min, XPtrTorchoptional_int64_t max);
 RcppExport SEXP _torch_cpp_torch_namespace_sym_constrain_range_size_Scalar(SEXP sizeSEXP, SEXP minSEXP, SEXP maxSEXP) {
 BEGIN_RCPP
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type size(sizeSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type size(sizeSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_int64_t >::type min(minSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_int64_t >::type max(maxSEXP);
     cpp_torch_namespace_sym_constrain_range_size_Scalar(size, min, max);
@@ -9383,10 +9383,10 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_sym_constrain_range_for_size_size_Scalar
-void cpp_torch_namespace_sym_constrain_range_for_size_size_Scalar(XPtrTorchScalar size, XPtrTorchoptional_int64_t min, XPtrTorchoptional_int64_t max);
+void cpp_torch_namespace_sym_constrain_range_for_size_size_Scalar(TorchScalarArgument size, XPtrTorchoptional_int64_t min, XPtrTorchoptional_int64_t max);
 RcppExport SEXP _torch_cpp_torch_namespace_sym_constrain_range_for_size_size_Scalar(SEXP sizeSEXP, SEXP minSEXP, SEXP maxSEXP) {
 BEGIN_RCPP
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type size(sizeSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type size(sizeSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_int64_t >::type min(minSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_int64_t >::type max(maxSEXP);
     cpp_torch_namespace_sym_constrain_range_for_size_size_Scalar(size, min, max);
@@ -9394,11 +9394,11 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__functional_sym_constrain_range_size_Scalar_min_int64_t_max_int64_t_dep_token_Tensor
-XPtrTorchTensor cpp_torch_namespace__functional_sym_constrain_range_size_Scalar_min_int64_t_max_int64_t_dep_token_Tensor(XPtrTorchScalar size, XPtrTorchoptional_int64_t min, XPtrTorchoptional_int64_t max, XPtrTorchTensor dep_token);
+XPtrTorchTensor cpp_torch_namespace__functional_sym_constrain_range_size_Scalar_min_int64_t_max_int64_t_dep_token_Tensor(TorchScalarArgument size, XPtrTorchoptional_int64_t min, XPtrTorchoptional_int64_t max, XPtrTorchTensor dep_token);
 RcppExport SEXP _torch_cpp_torch_namespace__functional_sym_constrain_range_size_Scalar_min_int64_t_max_int64_t_dep_token_Tensor(SEXP sizeSEXP, SEXP minSEXP, SEXP maxSEXP, SEXP dep_tokenSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type size(sizeSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type size(sizeSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_int64_t >::type min(minSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_int64_t >::type max(maxSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type dep_token(dep_tokenSEXP);
@@ -9407,11 +9407,11 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__functional_sym_constrain_range_for_size_size_Scalar_min_int64_t_max_int64_t_dep_token_Tensor
-XPtrTorchTensor cpp_torch_namespace__functional_sym_constrain_range_for_size_size_Scalar_min_int64_t_max_int64_t_dep_token_Tensor(XPtrTorchScalar size, XPtrTorchoptional_int64_t min, XPtrTorchoptional_int64_t max, XPtrTorchTensor dep_token);
+XPtrTorchTensor cpp_torch_namespace__functional_sym_constrain_range_for_size_size_Scalar_min_int64_t_max_int64_t_dep_token_Tensor(TorchScalarArgument size, XPtrTorchoptional_int64_t min, XPtrTorchoptional_int64_t max, XPtrTorchTensor dep_token);
 RcppExport SEXP _torch_cpp_torch_namespace__functional_sym_constrain_range_for_size_size_Scalar_min_int64_t_max_int64_t_dep_token_Tensor(SEXP sizeSEXP, SEXP minSEXP, SEXP maxSEXP, SEXP dep_tokenSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type size(sizeSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type size(sizeSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_int64_t >::type min(minSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_int64_t >::type max(maxSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type dep_token(dep_tokenSEXP);
@@ -10118,133 +10118,133 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_add_self_Tensor_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_add_self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_add_self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_add_self_Tensor_other_Tensor(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_add_self_Tensor_other_Tensor(self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_add_out_out_Tensor_self_Tensor_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_add_out_out_Tensor_self_Tensor_other_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_add_out_out_Tensor_self_Tensor_other_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_add_out_out_Tensor_self_Tensor_other_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_add_out_out_Tensor_self_Tensor_other_Tensor(out, self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace__add_relu_self_Tensor_other_Tensor
-XPtrTorchTensor cpp_torch_namespace__add_relu_self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace__add_relu_self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace__add_relu_self_Tensor_other_Tensor(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__add_relu_self_Tensor_other_Tensor(self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace__add_relu__self_Tensor_other_Tensor
-XPtrTorchTensor cpp_torch_namespace__add_relu__self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace__add_relu__self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace__add_relu__self_Tensor_other_Tensor(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__add_relu__self_Tensor_other_Tensor(self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace__add_relu_out_out_Tensor_self_Tensor_other_Tensor
-XPtrTorchTensor cpp_torch_namespace__add_relu_out_out_Tensor_self_Tensor_other_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace__add_relu_out_out_Tensor_self_Tensor_other_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace__add_relu_out_out_Tensor_self_Tensor_other_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__add_relu_out_out_Tensor_self_Tensor_other_Tensor(out, self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace__add_relu_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace__add_relu_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace__add_relu_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace__add_relu_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__add_relu_self_Tensor_other_Scalar(self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace__add_relu__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace__add_relu__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace__add_relu__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace__add_relu__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__add_relu__self_Tensor_other_Scalar(self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_add_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_add_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_add_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_add_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_add_self_Tensor_other_Scalar(self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_addmv_self_Tensor_mat_Tensor_vec_Tensor
-XPtrTorchTensor cpp_torch_namespace_addmv_self_Tensor_mat_Tensor_vec_Tensor(XPtrTorchTensor self, XPtrTorchTensor mat, XPtrTorchTensor vec, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_addmv_self_Tensor_mat_Tensor_vec_Tensor(XPtrTorchTensor self, XPtrTorchTensor mat, XPtrTorchTensor vec, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_addmv_self_Tensor_mat_Tensor_vec_Tensor(SEXP selfSEXP, SEXP matSEXP, SEXP vecSEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat(matSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type vec(vecSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_addmv_self_Tensor_mat_Tensor_vec_Tensor(self, mat, vec, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_addmv__self_Tensor_mat_Tensor_vec_Tensor
-XPtrTorchTensor cpp_torch_namespace_addmv__self_Tensor_mat_Tensor_vec_Tensor(XPtrTorchTensor self, XPtrTorchTensor mat, XPtrTorchTensor vec, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_addmv__self_Tensor_mat_Tensor_vec_Tensor(XPtrTorchTensor self, XPtrTorchTensor mat, XPtrTorchTensor vec, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_addmv__self_Tensor_mat_Tensor_vec_Tensor(SEXP selfSEXP, SEXP matSEXP, SEXP vecSEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat(matSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type vec(vecSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_addmv__self_Tensor_mat_Tensor_vec_Tensor(self, mat, vec, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_addmv_out_out_Tensor_self_Tensor_mat_Tensor_vec_Tensor
-XPtrTorchTensor cpp_torch_namespace_addmv_out_out_Tensor_self_Tensor_mat_Tensor_vec_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor mat, XPtrTorchTensor vec, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_addmv_out_out_Tensor_self_Tensor_mat_Tensor_vec_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor mat, XPtrTorchTensor vec, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_addmv_out_out_Tensor_self_Tensor_mat_Tensor_vec_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP matSEXP, SEXP vecSEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -10252,28 +10252,28 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat(matSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type vec(vecSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_addmv_out_out_Tensor_self_Tensor_mat_Tensor_vec_Tensor(out, self, mat, vec, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_addr_self_Tensor_vec1_Tensor_vec2_Tensor
-XPtrTorchTensor cpp_torch_namespace_addr_self_Tensor_vec1_Tensor_vec2_Tensor(XPtrTorchTensor self, XPtrTorchTensor vec1, XPtrTorchTensor vec2, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_addr_self_Tensor_vec1_Tensor_vec2_Tensor(XPtrTorchTensor self, XPtrTorchTensor vec1, XPtrTorchTensor vec2, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_addr_self_Tensor_vec1_Tensor_vec2_Tensor(SEXP selfSEXP, SEXP vec1SEXP, SEXP vec2SEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type vec1(vec1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type vec2(vec2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_addr_self_Tensor_vec1_Tensor_vec2_Tensor(self, vec1, vec2, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_addr_out_out_Tensor_self_Tensor_vec1_Tensor_vec2_Tensor
-XPtrTorchTensor cpp_torch_namespace_addr_out_out_Tensor_self_Tensor_vec1_Tensor_vec2_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor vec1, XPtrTorchTensor vec2, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_addr_out_out_Tensor_self_Tensor_vec1_Tensor_vec2_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor vec1, XPtrTorchTensor vec2, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_addr_out_out_Tensor_self_Tensor_vec1_Tensor_vec2_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP vec1SEXP, SEXP vec2SEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -10281,8 +10281,8 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type vec1(vec1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type vec2(vec2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_addr_out_out_Tensor_self_Tensor_vec1_Tensor_vec2_Tensor(out, self, vec1, vec2, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
@@ -10467,49 +10467,49 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_arange_end_Scalar
-XPtrTorchTensor cpp_torch_namespace_arange_end_Scalar(XPtrTorchScalar end, XPtrTorchTensorOptions options);
+XPtrTorchTensor cpp_torch_namespace_arange_end_Scalar(TorchScalarArgument end, XPtrTorchTensorOptions options);
 RcppExport SEXP _torch_cpp_torch_namespace_arange_end_Scalar(SEXP endSEXP, SEXP optionsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type end(endSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type end(endSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorOptions >::type options(optionsSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_arange_end_Scalar(end, options));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_arange_start_Scalar_end_Scalar
-XPtrTorchTensor cpp_torch_namespace_arange_start_Scalar_end_Scalar(XPtrTorchScalar start, XPtrTorchScalar end, XPtrTorchScalar step, XPtrTorchTensorOptions options);
+XPtrTorchTensor cpp_torch_namespace_arange_start_Scalar_end_Scalar(TorchScalarArgument start, TorchScalarArgument end, TorchScalarArgument step, XPtrTorchTensorOptions options);
 RcppExport SEXP _torch_cpp_torch_namespace_arange_start_Scalar_end_Scalar(SEXP startSEXP, SEXP endSEXP, SEXP stepSEXP, SEXP optionsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type start(startSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type end(endSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type step(stepSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type start(startSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type end(endSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type step(stepSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorOptions >::type options(optionsSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_arange_start_Scalar_end_Scalar(start, end, step, options));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_arange_out_out_Tensor_end_Scalar
-XPtrTorchTensor cpp_torch_namespace_arange_out_out_Tensor_end_Scalar(XPtrTorchTensor out, XPtrTorchScalar end);
+XPtrTorchTensor cpp_torch_namespace_arange_out_out_Tensor_end_Scalar(XPtrTorchTensor out, TorchScalarArgument end);
 RcppExport SEXP _torch_cpp_torch_namespace_arange_out_out_Tensor_end_Scalar(SEXP outSEXP, SEXP endSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type end(endSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type end(endSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_arange_out_out_Tensor_end_Scalar(out, end));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_arange_out_out_Tensor_start_Scalar_end_Scalar
-XPtrTorchTensor cpp_torch_namespace_arange_out_out_Tensor_start_Scalar_end_Scalar(XPtrTorchTensor out, XPtrTorchScalar start, XPtrTorchScalar end, XPtrTorchScalar step);
+XPtrTorchTensor cpp_torch_namespace_arange_out_out_Tensor_start_Scalar_end_Scalar(XPtrTorchTensor out, TorchScalarArgument start, TorchScalarArgument end, TorchScalarArgument step);
 RcppExport SEXP _torch_cpp_torch_namespace_arange_out_out_Tensor_start_Scalar_end_Scalar(SEXP outSEXP, SEXP startSEXP, SEXP endSEXP, SEXP stepSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type start(startSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type end(endSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type step(stepSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type start(startSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type end(endSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type step(stepSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_arange_out_out_Tensor_start_Scalar_end_Scalar(out, start, end, step));
     return rcpp_result_gen;
 END_RCPP
@@ -10972,21 +10972,21 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_baddbmm_self_Tensor_batch1_Tensor_batch2_Tensor
-XPtrTorchTensor cpp_torch_namespace_baddbmm_self_Tensor_batch1_Tensor_batch2_Tensor(XPtrTorchTensor self, XPtrTorchTensor batch1, XPtrTorchTensor batch2, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_baddbmm_self_Tensor_batch1_Tensor_batch2_Tensor(XPtrTorchTensor self, XPtrTorchTensor batch1, XPtrTorchTensor batch2, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_baddbmm_self_Tensor_batch1_Tensor_batch2_Tensor(SEXP selfSEXP, SEXP batch1SEXP, SEXP batch2SEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type batch1(batch1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type batch2(batch2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_baddbmm_self_Tensor_batch1_Tensor_batch2_Tensor(self, batch1, batch2, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_baddbmm_out_out_Tensor_self_Tensor_batch1_Tensor_batch2_Tensor
-XPtrTorchTensor cpp_torch_namespace_baddbmm_out_out_Tensor_self_Tensor_batch1_Tensor_batch2_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor batch1, XPtrTorchTensor batch2, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_baddbmm_out_out_Tensor_self_Tensor_batch1_Tensor_batch2_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor batch1, XPtrTorchTensor batch2, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_baddbmm_out_out_Tensor_self_Tensor_batch1_Tensor_batch2_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP batch1SEXP, SEXP batch2SEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -10994,14 +10994,14 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type batch1(batch1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type batch2(batch2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_baddbmm_out_out_Tensor_self_Tensor_batch1_Tensor_batch2_Tensor(out, self, batch1, batch2, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_baddbmm_self_Tensor_batch1_Tensor_batch2_Tensor_out_dtype_ScalarType
-XPtrTorchTensor cpp_torch_namespace_baddbmm_self_Tensor_batch1_Tensor_batch2_Tensor_out_dtype_ScalarType(XPtrTorchTensor self, XPtrTorchTensor batch1, XPtrTorchTensor batch2, XPtrTorchDtype out_dtype, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_baddbmm_self_Tensor_batch1_Tensor_batch2_Tensor_out_dtype_ScalarType(XPtrTorchTensor self, XPtrTorchTensor batch1, XPtrTorchTensor batch2, XPtrTorchDtype out_dtype, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_baddbmm_self_Tensor_batch1_Tensor_batch2_Tensor_out_dtype_ScalarType(SEXP selfSEXP, SEXP batch1SEXP, SEXP batch2SEXP, SEXP out_dtypeSEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -11009,14 +11009,14 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type batch1(batch1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type batch2(batch2SEXP);
     Rcpp::traits::input_parameter< XPtrTorchDtype >::type out_dtype(out_dtypeSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_baddbmm_self_Tensor_batch1_Tensor_batch2_Tensor_out_dtype_ScalarType(self, batch1, batch2, out_dtype, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_baddbmm_out_out_Tensor_self_Tensor_batch1_Tensor_batch2_Tensor_out_dtype_ScalarType
-XPtrTorchTensor cpp_torch_namespace_baddbmm_out_out_Tensor_self_Tensor_batch1_Tensor_batch2_Tensor_out_dtype_ScalarType(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor batch1, XPtrTorchTensor batch2, XPtrTorchDtype out_dtype, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_baddbmm_out_out_Tensor_self_Tensor_batch1_Tensor_batch2_Tensor_out_dtype_ScalarType(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor batch1, XPtrTorchTensor batch2, XPtrTorchDtype out_dtype, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_baddbmm_out_out_Tensor_self_Tensor_batch1_Tensor_batch2_Tensor_out_dtype_ScalarType(SEXP outSEXP, SEXP selfSEXP, SEXP batch1SEXP, SEXP batch2SEXP, SEXP out_dtypeSEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -11025,8 +11025,8 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type batch1(batch1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type batch2(batch2SEXP);
     Rcpp::traits::input_parameter< XPtrTorchDtype >::type out_dtype(out_dtypeSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_baddbmm_out_out_Tensor_self_Tensor_batch1_Tensor_batch2_Tensor_out_dtype_ScalarType(out, self, batch1, batch2, out_dtype, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
@@ -11303,24 +11303,24 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_copysign_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_copysign_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_copysign_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_copysign_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_copysign_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_copysign_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_copysign_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_copysign_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_copysign_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_copysign_out_out_Tensor_self_Tensor_other_Scalar(out, self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -11794,12 +11794,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_clamp_max_self_Tensor_max_Scalar
-XPtrTorchTensor cpp_torch_namespace_clamp_max_self_Tensor_max_Scalar(XPtrTorchTensor self, XPtrTorchScalar max);
+XPtrTorchTensor cpp_torch_namespace_clamp_max_self_Tensor_max_Scalar(XPtrTorchTensor self, TorchScalarArgument max);
 RcppExport SEXP _torch_cpp_torch_namespace_clamp_max_self_Tensor_max_Scalar(SEXP selfSEXP, SEXP maxSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type max(maxSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type max(maxSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_clamp_max_self_Tensor_max_Scalar(self, max));
     return rcpp_result_gen;
 END_RCPP
@@ -11816,12 +11816,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_clamp_max__self_Tensor_max_Scalar
-XPtrTorchTensor cpp_torch_namespace_clamp_max__self_Tensor_max_Scalar(XPtrTorchTensor self, XPtrTorchScalar max);
+XPtrTorchTensor cpp_torch_namespace_clamp_max__self_Tensor_max_Scalar(XPtrTorchTensor self, TorchScalarArgument max);
 RcppExport SEXP _torch_cpp_torch_namespace_clamp_max__self_Tensor_max_Scalar(SEXP selfSEXP, SEXP maxSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type max(maxSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type max(maxSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_clamp_max__self_Tensor_max_Scalar(self, max));
     return rcpp_result_gen;
 END_RCPP
@@ -11838,13 +11838,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_clamp_max_out_out_Tensor_self_Tensor_max_Scalar
-XPtrTorchTensor cpp_torch_namespace_clamp_max_out_out_Tensor_self_Tensor_max_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar max);
+XPtrTorchTensor cpp_torch_namespace_clamp_max_out_out_Tensor_self_Tensor_max_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument max);
 RcppExport SEXP _torch_cpp_torch_namespace_clamp_max_out_out_Tensor_self_Tensor_max_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP maxSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type max(maxSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type max(maxSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_clamp_max_out_out_Tensor_self_Tensor_max_Scalar(out, self, max));
     return rcpp_result_gen;
 END_RCPP
@@ -11862,12 +11862,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_clamp_min_self_Tensor_min_Scalar
-XPtrTorchTensor cpp_torch_namespace_clamp_min_self_Tensor_min_Scalar(XPtrTorchTensor self, XPtrTorchScalar min);
+XPtrTorchTensor cpp_torch_namespace_clamp_min_self_Tensor_min_Scalar(XPtrTorchTensor self, TorchScalarArgument min);
 RcppExport SEXP _torch_cpp_torch_namespace_clamp_min_self_Tensor_min_Scalar(SEXP selfSEXP, SEXP minSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type min(minSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type min(minSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_clamp_min_self_Tensor_min_Scalar(self, min));
     return rcpp_result_gen;
 END_RCPP
@@ -11884,12 +11884,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_clamp_min__self_Tensor_min_Scalar
-XPtrTorchTensor cpp_torch_namespace_clamp_min__self_Tensor_min_Scalar(XPtrTorchTensor self, XPtrTorchScalar min);
+XPtrTorchTensor cpp_torch_namespace_clamp_min__self_Tensor_min_Scalar(XPtrTorchTensor self, TorchScalarArgument min);
 RcppExport SEXP _torch_cpp_torch_namespace_clamp_min__self_Tensor_min_Scalar(SEXP selfSEXP, SEXP minSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type min(minSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type min(minSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_clamp_min__self_Tensor_min_Scalar(self, min));
     return rcpp_result_gen;
 END_RCPP
@@ -11906,13 +11906,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_clamp_min_out_out_Tensor_self_Tensor_min_Scalar
-XPtrTorchTensor cpp_torch_namespace_clamp_min_out_out_Tensor_self_Tensor_min_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar min);
+XPtrTorchTensor cpp_torch_namespace_clamp_min_out_out_Tensor_self_Tensor_min_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument min);
 RcppExport SEXP _torch_cpp_torch_namespace_clamp_min_out_out_Tensor_self_Tensor_min_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP minSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type min(minSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type min(minSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_clamp_min_out_out_Tensor_self_Tensor_min_Scalar(out, self, min));
     return rcpp_result_gen;
 END_RCPP
@@ -12060,13 +12060,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_constant_pad_nd_self_Tensor_pad_IntArrayRef
-XPtrTorchTensor cpp_torch_namespace_constant_pad_nd_self_Tensor_pad_IntArrayRef(XPtrTorchTensor self, XPtrTorchIntArrayRef pad, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_namespace_constant_pad_nd_self_Tensor_pad_IntArrayRef(XPtrTorchTensor self, XPtrTorchIntArrayRef pad, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_namespace_constant_pad_nd_self_Tensor_pad_IntArrayRef(SEXP selfSEXP, SEXP padSEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIntArrayRef >::type pad(padSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_constant_pad_nd_self_Tensor_pad_IntArrayRef(self, pad, value));
     return rcpp_result_gen;
 END_RCPP
@@ -12949,12 +12949,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_cumulative_trapezoid_y_Tensor
-XPtrTorchTensor cpp_torch_namespace_cumulative_trapezoid_y_Tensor(XPtrTorchTensor y, XPtrTorchScalar dx, XPtrTorchindex_int64_t dim);
+XPtrTorchTensor cpp_torch_namespace_cumulative_trapezoid_y_Tensor(XPtrTorchTensor y, TorchScalarArgument dx, XPtrTorchindex_int64_t dim);
 RcppExport SEXP _torch_cpp_torch_namespace_cumulative_trapezoid_y_Tensor(SEXP ySEXP, SEXP dxSEXP, SEXP dimSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type y(ySEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type dx(dxSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type dx(dxSEXP);
     Rcpp::traits::input_parameter< XPtrTorchindex_int64_t >::type dim(dimSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_cumulative_trapezoid_y_Tensor(y, dx, dim));
     return rcpp_result_gen;
@@ -13165,12 +13165,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_gradient_self_Tensor_spacing_Scalar_dim_IntArrayRef
-XPtrTorchTensorList cpp_torch_namespace_gradient_self_Tensor_spacing_Scalar_dim_IntArrayRef(XPtrTorchTensor self, XPtrTorchScalar spacing, XPtrTorchIndexIntArrayRef dim, XPtrTorchint64_t edge_order);
+XPtrTorchTensorList cpp_torch_namespace_gradient_self_Tensor_spacing_Scalar_dim_IntArrayRef(XPtrTorchTensor self, TorchScalarArgument spacing, XPtrTorchIndexIntArrayRef dim, XPtrTorchint64_t edge_order);
 RcppExport SEXP _torch_cpp_torch_namespace_gradient_self_Tensor_spacing_Scalar_dim_IntArrayRef(SEXP selfSEXP, SEXP spacingSEXP, SEXP dimSEXP, SEXP edge_orderSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type spacing(spacingSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type spacing(spacingSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIndexIntArrayRef >::type dim(dimSEXP);
     Rcpp::traits::input_parameter< XPtrTorchint64_t >::type edge_order(edge_orderSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_gradient_self_Tensor_spacing_Scalar_dim_IntArrayRef(self, spacing, dim, edge_order));
@@ -13290,23 +13290,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_div_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_div_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_div_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_div_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_div_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_div_self_Tensor_other_Scalar_rounding_mode_c10string_view
-XPtrTorchTensor cpp_torch_namespace_div_self_Tensor_other_Scalar_rounding_mode_c10string_view(XPtrTorchTensor self, XPtrTorchScalar other, XPtrTorchoptional_string_view rounding_mode);
+XPtrTorchTensor cpp_torch_namespace_div_self_Tensor_other_Scalar_rounding_mode_c10string_view(XPtrTorchTensor self, TorchScalarArgument other, XPtrTorchoptional_string_view rounding_mode);
 RcppExport SEXP _torch_cpp_torch_namespace_div_self_Tensor_other_Scalar_rounding_mode_c10string_view(SEXP selfSEXP, SEXP otherSEXP, SEXP rounding_modeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_string_view >::type rounding_mode(rounding_modeSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_div_self_Tensor_other_Scalar_rounding_mode_c10string_view(self, other, rounding_mode));
     return rcpp_result_gen;
@@ -13336,12 +13336,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_divide_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_divide_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_divide_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_divide_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_divide_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -13372,12 +13372,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_divide_self_Tensor_other_Scalar_rounding_mode_c10string_view
-XPtrTorchTensor cpp_torch_namespace_divide_self_Tensor_other_Scalar_rounding_mode_c10string_view(XPtrTorchTensor self, XPtrTorchScalar other, XPtrTorchoptional_string_view rounding_mode);
+XPtrTorchTensor cpp_torch_namespace_divide_self_Tensor_other_Scalar_rounding_mode_c10string_view(XPtrTorchTensor self, TorchScalarArgument other, XPtrTorchoptional_string_view rounding_mode);
 RcppExport SEXP _torch_cpp_torch_namespace_divide_self_Tensor_other_Scalar_rounding_mode_c10string_view(SEXP selfSEXP, SEXP otherSEXP, SEXP rounding_modeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_string_view >::type rounding_mode(rounding_modeSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_divide_self_Tensor_other_Scalar_rounding_mode_c10string_view(self, other, rounding_mode));
     return rcpp_result_gen;
@@ -13407,12 +13407,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_true_divide_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_true_divide_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_true_divide_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_true_divide_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_true_divide_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -14064,12 +14064,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_fill_self_Tensor_value_Scalar
-XPtrTorchTensor cpp_torch_namespace_fill_self_Tensor_value_Scalar(XPtrTorchTensor self, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_namespace_fill_self_Tensor_value_Scalar(XPtrTorchTensor self, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_namespace_fill_self_Tensor_value_Scalar(SEXP selfSEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_fill_self_Tensor_value_Scalar(self, value));
     return rcpp_result_gen;
 END_RCPP
@@ -14086,12 +14086,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_fill__self_Tensor_value_Scalar
-XPtrTorchTensor cpp_torch_namespace_fill__self_Tensor_value_Scalar(XPtrTorchTensor self, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_namespace_fill__self_Tensor_value_Scalar(XPtrTorchTensor self, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_namespace_fill__self_Tensor_value_Scalar(SEXP selfSEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_fill__self_Tensor_value_Scalar(self, value));
     return rcpp_result_gen;
 END_RCPP
@@ -14162,12 +14162,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_floor_divide_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_floor_divide_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_floor_divide_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_floor_divide_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_floor_divide_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -14204,36 +14204,36 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_full_size_IntArrayRef_fill_value_Scalar
-XPtrTorchTensor cpp_torch_namespace_full_size_IntArrayRef_fill_value_Scalar(XPtrTorchIntArrayRef size, XPtrTorchScalar fill_value, XPtrTorchTensorOptions options);
+XPtrTorchTensor cpp_torch_namespace_full_size_IntArrayRef_fill_value_Scalar(XPtrTorchIntArrayRef size, TorchScalarArgument fill_value, XPtrTorchTensorOptions options);
 RcppExport SEXP _torch_cpp_torch_namespace_full_size_IntArrayRef_fill_value_Scalar(SEXP sizeSEXP, SEXP fill_valueSEXP, SEXP optionsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchIntArrayRef >::type size(sizeSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type fill_value(fill_valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type fill_value(fill_valueSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorOptions >::type options(optionsSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_full_size_IntArrayRef_fill_value_Scalar(size, fill_value, options));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_full_out_out_Tensor_size_IntArrayRef_fill_value_Scalar
-XPtrTorchTensor cpp_torch_namespace_full_out_out_Tensor_size_IntArrayRef_fill_value_Scalar(XPtrTorchTensor out, XPtrTorchIntArrayRef size, XPtrTorchScalar fill_value);
+XPtrTorchTensor cpp_torch_namespace_full_out_out_Tensor_size_IntArrayRef_fill_value_Scalar(XPtrTorchTensor out, XPtrTorchIntArrayRef size, TorchScalarArgument fill_value);
 RcppExport SEXP _torch_cpp_torch_namespace_full_out_out_Tensor_size_IntArrayRef_fill_value_Scalar(SEXP outSEXP, SEXP sizeSEXP, SEXP fill_valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIntArrayRef >::type size(sizeSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type fill_value(fill_valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type fill_value(fill_valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_full_out_out_Tensor_size_IntArrayRef_fill_value_Scalar(out, size, fill_value));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_full_like_self_Tensor_fill_value_Scalar
-XPtrTorchTensor cpp_torch_namespace_full_like_self_Tensor_fill_value_Scalar(XPtrTorchTensor self, XPtrTorchScalar fill_value, XPtrTorchTensorOptions options, XPtrTorchoptional_memory_format memory_format);
+XPtrTorchTensor cpp_torch_namespace_full_like_self_Tensor_fill_value_Scalar(XPtrTorchTensor self, TorchScalarArgument fill_value, XPtrTorchTensorOptions options, XPtrTorchoptional_memory_format memory_format);
 RcppExport SEXP _torch_cpp_torch_namespace_full_like_self_Tensor_fill_value_Scalar(SEXP selfSEXP, SEXP fill_valueSEXP, SEXP optionsSEXP, SEXP memory_formatSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type fill_value(fill_valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type fill_value(fill_valueSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorOptions >::type options(optionsSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_memory_format >::type memory_format(memory_formatSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_full_like_self_Tensor_fill_value_Scalar(self, fill_value, options, memory_format));
@@ -14727,14 +14727,14 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__unsafe_masked_index_self_Tensor_mask_Tensor_indices_constc10ListstdoptionalTensor_fill_Scalar
-XPtrTorchTensor cpp_torch_namespace__unsafe_masked_index_self_Tensor_mask_Tensor_indices_constc10ListstdoptionalTensor_fill_Scalar(XPtrTorchTensor self, XPtrTorchTensor mask, XPtrTorchOptionalIndexTensorList indices, XPtrTorchScalar fill);
+XPtrTorchTensor cpp_torch_namespace__unsafe_masked_index_self_Tensor_mask_Tensor_indices_constc10ListstdoptionalTensor_fill_Scalar(XPtrTorchTensor self, XPtrTorchTensor mask, XPtrTorchOptionalIndexTensorList indices, TorchScalarArgument fill);
 RcppExport SEXP _torch_cpp_torch_namespace__unsafe_masked_index_self_Tensor_mask_Tensor_indices_constc10ListstdoptionalTensor_fill_Scalar(SEXP selfSEXP, SEXP maskSEXP, SEXP indicesSEXP, SEXP fillSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mask(maskSEXP);
     Rcpp::traits::input_parameter< XPtrTorchOptionalIndexTensorList >::type indices(indicesSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type fill(fillSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type fill(fillSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__unsafe_masked_index_self_Tensor_mask_Tensor_indices_constc10ListstdoptionalTensor_fill_Scalar(self, mask, indices, fill));
     return rcpp_result_gen;
 END_RCPP
@@ -14892,13 +14892,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_isin_out_out_Tensor_elements_Tensor_test_element_Scalar
-XPtrTorchTensor cpp_torch_namespace_isin_out_out_Tensor_elements_Tensor_test_element_Scalar(XPtrTorchTensor out, XPtrTorchTensor elements, XPtrTorchScalar test_element, XPtrTorchbool assume_unique, XPtrTorchbool invert);
+XPtrTorchTensor cpp_torch_namespace_isin_out_out_Tensor_elements_Tensor_test_element_Scalar(XPtrTorchTensor out, XPtrTorchTensor elements, TorchScalarArgument test_element, XPtrTorchbool assume_unique, XPtrTorchbool invert);
 RcppExport SEXP _torch_cpp_torch_namespace_isin_out_out_Tensor_elements_Tensor_test_element_Scalar(SEXP outSEXP, SEXP elementsSEXP, SEXP test_elementSEXP, SEXP assume_uniqueSEXP, SEXP invertSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type elements(elementsSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type test_element(test_elementSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type test_element(test_elementSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type assume_unique(assume_uniqueSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type invert(invertSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_isin_out_out_Tensor_elements_Tensor_test_element_Scalar(out, elements, test_element, assume_unique, invert));
@@ -14906,12 +14906,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_isin_elements_Tensor_test_element_Scalar
-XPtrTorchTensor cpp_torch_namespace_isin_elements_Tensor_test_element_Scalar(XPtrTorchTensor elements, XPtrTorchScalar test_element, XPtrTorchbool assume_unique, XPtrTorchbool invert);
+XPtrTorchTensor cpp_torch_namespace_isin_elements_Tensor_test_element_Scalar(XPtrTorchTensor elements, TorchScalarArgument test_element, XPtrTorchbool assume_unique, XPtrTorchbool invert);
 RcppExport SEXP _torch_cpp_torch_namespace_isin_elements_Tensor_test_element_Scalar(SEXP elementsSEXP, SEXP test_elementSEXP, SEXP assume_uniqueSEXP, SEXP invertSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type elements(elementsSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type test_element(test_elementSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type test_element(test_elementSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type assume_unique(assume_uniqueSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type invert(invertSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_isin_elements_Tensor_test_element_Scalar(elements, test_element, assume_unique, invert));
@@ -14919,12 +14919,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_isin_out_out_Tensor_element_Scalar_test_elements_Tensor
-XPtrTorchTensor cpp_torch_namespace_isin_out_out_Tensor_element_Scalar_test_elements_Tensor(XPtrTorchTensor out, XPtrTorchScalar element, XPtrTorchTensor test_elements, XPtrTorchbool assume_unique, XPtrTorchbool invert);
+XPtrTorchTensor cpp_torch_namespace_isin_out_out_Tensor_element_Scalar_test_elements_Tensor(XPtrTorchTensor out, TorchScalarArgument element, XPtrTorchTensor test_elements, XPtrTorchbool assume_unique, XPtrTorchbool invert);
 RcppExport SEXP _torch_cpp_torch_namespace_isin_out_out_Tensor_element_Scalar_test_elements_Tensor(SEXP outSEXP, SEXP elementSEXP, SEXP test_elementsSEXP, SEXP assume_uniqueSEXP, SEXP invertSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type element(elementSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type element(elementSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type test_elements(test_elementsSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type assume_unique(assume_uniqueSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type invert(invertSEXP);
@@ -14933,11 +14933,11 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_isin_element_Scalar_test_elements_Tensor
-XPtrTorchTensor cpp_torch_namespace_isin_element_Scalar_test_elements_Tensor(XPtrTorchScalar element, XPtrTorchTensor test_elements, XPtrTorchbool assume_unique, XPtrTorchbool invert);
+XPtrTorchTensor cpp_torch_namespace_isin_element_Scalar_test_elements_Tensor(TorchScalarArgument element, XPtrTorchTensor test_elements, XPtrTorchbool assume_unique, XPtrTorchbool invert);
 RcppExport SEXP _torch_cpp_torch_namespace_isin_element_Scalar_test_elements_Tensor(SEXP elementSEXP, SEXP test_elementsSEXP, SEXP assume_uniqueSEXP, SEXP invertSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type element(elementSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type element(elementSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type test_elements(test_elementsSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type assume_unique(assume_uniqueSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type invert(invertSEXP);
@@ -15451,7 +15451,7 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__sparse_semi_structured_addmm_input_Tensor_mat1_Tensor_mat1_meta_Tensor_mat2_Tensor
-XPtrTorchTensor cpp_torch_namespace__sparse_semi_structured_addmm_input_Tensor_mat1_Tensor_mat1_meta_Tensor_mat2_Tensor(XPtrTorchTensor input, XPtrTorchTensor mat1, XPtrTorchTensor mat1_meta, XPtrTorchTensor mat2, XPtrTorchScalar alpha, XPtrTorchScalar beta, XPtrTorchoptional_scalar_type out_dtype);
+XPtrTorchTensor cpp_torch_namespace__sparse_semi_structured_addmm_input_Tensor_mat1_Tensor_mat1_meta_Tensor_mat2_Tensor(XPtrTorchTensor input, XPtrTorchTensor mat1, XPtrTorchTensor mat1_meta, XPtrTorchTensor mat2, TorchScalarArgument alpha, TorchScalarArgument beta, XPtrTorchoptional_scalar_type out_dtype);
 RcppExport SEXP _torch_cpp_torch_namespace__sparse_semi_structured_addmm_input_Tensor_mat1_Tensor_mat1_meta_Tensor_mat2_Tensor(SEXP inputSEXP, SEXP mat1SEXP, SEXP mat1_metaSEXP, SEXP mat2SEXP, SEXP alphaSEXP, SEXP betaSEXP, SEXP out_dtypeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -15459,8 +15459,8 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat1(mat1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat1_meta(mat1_metaSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat2(mat2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_scalar_type >::type out_dtype(out_dtypeSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__sparse_semi_structured_addmm_input_Tensor_mat1_Tensor_mat1_meta_Tensor_mat2_Tensor(input, mat1, mat1_meta, mat2, alpha, beta, out_dtype));
     return rcpp_result_gen;
@@ -15481,7 +15481,7 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_fbgemm_linear_int8_weight_fp32_activation_input_Tensor_weight_Tensor_packed_Tensor_col_offsets_Tensor_weight_scale_Scalar_weight_zero_point_Scalar_bias_Tensor
-XPtrTorchTensor cpp_torch_namespace_fbgemm_linear_int8_weight_fp32_activation_input_Tensor_weight_Tensor_packed_Tensor_col_offsets_Tensor_weight_scale_Scalar_weight_zero_point_Scalar_bias_Tensor(XPtrTorchTensor input, XPtrTorchTensor weight, XPtrTorchTensor packed, XPtrTorchTensor col_offsets, XPtrTorchScalar weight_scale, XPtrTorchScalar weight_zero_point, XPtrTorchTensor bias);
+XPtrTorchTensor cpp_torch_namespace_fbgemm_linear_int8_weight_fp32_activation_input_Tensor_weight_Tensor_packed_Tensor_col_offsets_Tensor_weight_scale_Scalar_weight_zero_point_Scalar_bias_Tensor(XPtrTorchTensor input, XPtrTorchTensor weight, XPtrTorchTensor packed, XPtrTorchTensor col_offsets, TorchScalarArgument weight_scale, TorchScalarArgument weight_zero_point, XPtrTorchTensor bias);
 RcppExport SEXP _torch_cpp_torch_namespace_fbgemm_linear_int8_weight_fp32_activation_input_Tensor_weight_Tensor_packed_Tensor_col_offsets_Tensor_weight_scale_Scalar_weight_zero_point_Scalar_bias_Tensor(SEXP inputSEXP, SEXP weightSEXP, SEXP packedSEXP, SEXP col_offsetsSEXP, SEXP weight_scaleSEXP, SEXP weight_zero_pointSEXP, SEXP biasSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -15489,15 +15489,15 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type weight(weightSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type packed(packedSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type col_offsets(col_offsetsSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type weight_scale(weight_scaleSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type weight_zero_point(weight_zero_pointSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type weight_scale(weight_scaleSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type weight_zero_point(weight_zero_pointSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type bias(biasSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_fbgemm_linear_int8_weight_fp32_activation_input_Tensor_weight_Tensor_packed_Tensor_col_offsets_Tensor_weight_scale_Scalar_weight_zero_point_Scalar_bias_Tensor(input, weight, packed, col_offsets, weight_scale, weight_zero_point, bias));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_fbgemm_linear_int8_weight_input_Tensor_weight_Tensor_packed_Tensor_col_offsets_Tensor_weight_scale_Scalar_weight_zero_point_Scalar_bias_Tensor
-XPtrTorchTensor cpp_torch_namespace_fbgemm_linear_int8_weight_input_Tensor_weight_Tensor_packed_Tensor_col_offsets_Tensor_weight_scale_Scalar_weight_zero_point_Scalar_bias_Tensor(XPtrTorchTensor input, XPtrTorchTensor weight, XPtrTorchTensor packed, XPtrTorchTensor col_offsets, XPtrTorchScalar weight_scale, XPtrTorchScalar weight_zero_point, XPtrTorchTensor bias);
+XPtrTorchTensor cpp_torch_namespace_fbgemm_linear_int8_weight_input_Tensor_weight_Tensor_packed_Tensor_col_offsets_Tensor_weight_scale_Scalar_weight_zero_point_Scalar_bias_Tensor(XPtrTorchTensor input, XPtrTorchTensor weight, XPtrTorchTensor packed, XPtrTorchTensor col_offsets, TorchScalarArgument weight_scale, TorchScalarArgument weight_zero_point, XPtrTorchTensor bias);
 RcppExport SEXP _torch_cpp_torch_namespace_fbgemm_linear_int8_weight_input_Tensor_weight_Tensor_packed_Tensor_col_offsets_Tensor_weight_scale_Scalar_weight_zero_point_Scalar_bias_Tensor(SEXP inputSEXP, SEXP weightSEXP, SEXP packedSEXP, SEXP col_offsetsSEXP, SEXP weight_scaleSEXP, SEXP weight_zero_pointSEXP, SEXP biasSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -15505,8 +15505,8 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type weight(weightSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type packed(packedSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type col_offsets(col_offsetsSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type weight_scale(weight_scaleSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type weight_zero_point(weight_zero_pointSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type weight_scale(weight_scaleSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type weight_zero_point(weight_zero_pointSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type bias(biasSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_fbgemm_linear_int8_weight_input_Tensor_weight_Tensor_packed_Tensor_col_offsets_Tensor_weight_scale_Scalar_weight_zero_point_Scalar_bias_Tensor(input, weight, packed, col_offsets, weight_scale, weight_zero_point, bias));
     return rcpp_result_gen;
@@ -15668,12 +15668,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_linspace_start_Scalar_end_Scalar_steps_int64_t
-XPtrTorchTensor cpp_torch_namespace_linspace_start_Scalar_end_Scalar_steps_int64_t(XPtrTorchScalar start, XPtrTorchScalar end, XPtrTorchint64_t steps, XPtrTorchTensorOptions options);
+XPtrTorchTensor cpp_torch_namespace_linspace_start_Scalar_end_Scalar_steps_int64_t(TorchScalarArgument start, TorchScalarArgument end, XPtrTorchint64_t steps, XPtrTorchTensorOptions options);
 RcppExport SEXP _torch_cpp_torch_namespace_linspace_start_Scalar_end_Scalar_steps_int64_t(SEXP startSEXP, SEXP endSEXP, SEXP stepsSEXP, SEXP optionsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type start(startSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type end(endSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type start(startSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type end(endSEXP);
     Rcpp::traits::input_parameter< XPtrTorchint64_t >::type steps(stepsSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorOptions >::type options(optionsSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_linspace_start_Scalar_end_Scalar_steps_int64_t(start, end, steps, options));
@@ -15694,12 +15694,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_linspace_start_Tensor_end_Scalar_steps_int64_t
-XPtrTorchTensor cpp_torch_namespace_linspace_start_Tensor_end_Scalar_steps_int64_t(XPtrTorchTensor start, XPtrTorchScalar end, XPtrTorchint64_t steps, XPtrTorchTensorOptions options);
+XPtrTorchTensor cpp_torch_namespace_linspace_start_Tensor_end_Scalar_steps_int64_t(XPtrTorchTensor start, TorchScalarArgument end, XPtrTorchint64_t steps, XPtrTorchTensorOptions options);
 RcppExport SEXP _torch_cpp_torch_namespace_linspace_start_Tensor_end_Scalar_steps_int64_t(SEXP startSEXP, SEXP endSEXP, SEXP stepsSEXP, SEXP optionsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type start(startSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type end(endSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type end(endSEXP);
     Rcpp::traits::input_parameter< XPtrTorchint64_t >::type steps(stepsSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorOptions >::type options(optionsSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_linspace_start_Tensor_end_Scalar_steps_int64_t(start, end, steps, options));
@@ -15707,11 +15707,11 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_linspace_start_Scalar_end_Tensor_steps_int64_t
-XPtrTorchTensor cpp_torch_namespace_linspace_start_Scalar_end_Tensor_steps_int64_t(XPtrTorchScalar start, XPtrTorchTensor end, XPtrTorchint64_t steps, XPtrTorchTensorOptions options);
+XPtrTorchTensor cpp_torch_namespace_linspace_start_Scalar_end_Tensor_steps_int64_t(TorchScalarArgument start, XPtrTorchTensor end, XPtrTorchint64_t steps, XPtrTorchTensorOptions options);
 RcppExport SEXP _torch_cpp_torch_namespace_linspace_start_Scalar_end_Tensor_steps_int64_t(SEXP startSEXP, SEXP endSEXP, SEXP stepsSEXP, SEXP optionsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type start(startSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type start(startSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type end(endSEXP);
     Rcpp::traits::input_parameter< XPtrTorchint64_t >::type steps(stepsSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorOptions >::type options(optionsSEXP);
@@ -15720,13 +15720,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_linspace_out_out_Tensor_start_Scalar_end_Scalar_steps_int64_t
-XPtrTorchTensor cpp_torch_namespace_linspace_out_out_Tensor_start_Scalar_end_Scalar_steps_int64_t(XPtrTorchTensor out, XPtrTorchScalar start, XPtrTorchScalar end, XPtrTorchint64_t steps);
+XPtrTorchTensor cpp_torch_namespace_linspace_out_out_Tensor_start_Scalar_end_Scalar_steps_int64_t(XPtrTorchTensor out, TorchScalarArgument start, TorchScalarArgument end, XPtrTorchint64_t steps);
 RcppExport SEXP _torch_cpp_torch_namespace_linspace_out_out_Tensor_start_Scalar_end_Scalar_steps_int64_t(SEXP outSEXP, SEXP startSEXP, SEXP endSEXP, SEXP stepsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type start(startSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type end(endSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type start(startSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type end(endSEXP);
     Rcpp::traits::input_parameter< XPtrTorchint64_t >::type steps(stepsSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_linspace_out_out_Tensor_start_Scalar_end_Scalar_steps_int64_t(out, start, end, steps));
     return rcpp_result_gen;
@@ -15746,25 +15746,25 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_linspace_out_out_Tensor_start_Tensor_end_Scalar_steps_int64_t
-XPtrTorchTensor cpp_torch_namespace_linspace_out_out_Tensor_start_Tensor_end_Scalar_steps_int64_t(XPtrTorchTensor out, XPtrTorchTensor start, XPtrTorchScalar end, XPtrTorchint64_t steps);
+XPtrTorchTensor cpp_torch_namespace_linspace_out_out_Tensor_start_Tensor_end_Scalar_steps_int64_t(XPtrTorchTensor out, XPtrTorchTensor start, TorchScalarArgument end, XPtrTorchint64_t steps);
 RcppExport SEXP _torch_cpp_torch_namespace_linspace_out_out_Tensor_start_Tensor_end_Scalar_steps_int64_t(SEXP outSEXP, SEXP startSEXP, SEXP endSEXP, SEXP stepsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type start(startSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type end(endSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type end(endSEXP);
     Rcpp::traits::input_parameter< XPtrTorchint64_t >::type steps(stepsSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_linspace_out_out_Tensor_start_Tensor_end_Scalar_steps_int64_t(out, start, end, steps));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_linspace_out_out_Tensor_start_Scalar_end_Tensor_steps_int64_t
-XPtrTorchTensor cpp_torch_namespace_linspace_out_out_Tensor_start_Scalar_end_Tensor_steps_int64_t(XPtrTorchTensor out, XPtrTorchScalar start, XPtrTorchTensor end, XPtrTorchint64_t steps);
+XPtrTorchTensor cpp_torch_namespace_linspace_out_out_Tensor_start_Scalar_end_Tensor_steps_int64_t(XPtrTorchTensor out, TorchScalarArgument start, XPtrTorchTensor end, XPtrTorchint64_t steps);
 RcppExport SEXP _torch_cpp_torch_namespace_linspace_out_out_Tensor_start_Scalar_end_Tensor_steps_int64_t(SEXP outSEXP, SEXP startSEXP, SEXP endSEXP, SEXP stepsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type start(startSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type start(startSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type end(endSEXP);
     Rcpp::traits::input_parameter< XPtrTorchint64_t >::type steps(stepsSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_linspace_out_out_Tensor_start_Scalar_end_Tensor_steps_int64_t(out, start, end, steps));
@@ -15953,23 +15953,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_xlogy_self_Scalar_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_xlogy_self_Scalar_other_Tensor(XPtrTorchScalar self, XPtrTorchTensor other);
+XPtrTorchTensor cpp_torch_namespace_xlogy_self_Scalar_other_Tensor(TorchScalarArgument self, XPtrTorchTensor other);
 RcppExport SEXP _torch_cpp_torch_namespace_xlogy_self_Scalar_other_Tensor(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_xlogy_self_Scalar_other_Tensor(self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_xlogy_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_xlogy_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_xlogy_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_xlogy_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_xlogy_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -15986,12 +15986,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_xlogy__self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_xlogy__self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_xlogy__self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_xlogy__self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_xlogy__self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -16009,36 +16009,36 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_xlogy_out_out_Tensor_self_Scalar_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_xlogy_out_out_Tensor_self_Scalar_other_Tensor(XPtrTorchTensor out, XPtrTorchScalar self, XPtrTorchTensor other);
+XPtrTorchTensor cpp_torch_namespace_xlogy_out_out_Tensor_self_Scalar_other_Tensor(XPtrTorchTensor out, TorchScalarArgument self, XPtrTorchTensor other);
 RcppExport SEXP _torch_cpp_torch_namespace_xlogy_out_out_Tensor_self_Scalar_other_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_xlogy_out_out_Tensor_self_Scalar_other_Tensor(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_xlogy_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_xlogy_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_xlogy_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_xlogy_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_xlogy_out_out_Tensor_self_Tensor_other_Scalar(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_logspace_start_Scalar_end_Scalar_steps_int64_t
-XPtrTorchTensor cpp_torch_namespace_logspace_start_Scalar_end_Scalar_steps_int64_t(XPtrTorchScalar start, XPtrTorchScalar end, XPtrTorchint64_t steps, XPtrTorchdouble base, XPtrTorchTensorOptions options);
+XPtrTorchTensor cpp_torch_namespace_logspace_start_Scalar_end_Scalar_steps_int64_t(TorchScalarArgument start, TorchScalarArgument end, XPtrTorchint64_t steps, XPtrTorchdouble base, XPtrTorchTensorOptions options);
 RcppExport SEXP _torch_cpp_torch_namespace_logspace_start_Scalar_end_Scalar_steps_int64_t(SEXP startSEXP, SEXP endSEXP, SEXP stepsSEXP, SEXP baseSEXP, SEXP optionsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type start(startSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type end(endSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type start(startSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type end(endSEXP);
     Rcpp::traits::input_parameter< XPtrTorchint64_t >::type steps(stepsSEXP);
     Rcpp::traits::input_parameter< XPtrTorchdouble >::type base(baseSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorOptions >::type options(optionsSEXP);
@@ -16061,12 +16061,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_logspace_start_Tensor_end_Scalar_steps_int64_t
-XPtrTorchTensor cpp_torch_namespace_logspace_start_Tensor_end_Scalar_steps_int64_t(XPtrTorchTensor start, XPtrTorchScalar end, XPtrTorchint64_t steps, XPtrTorchdouble base, XPtrTorchTensorOptions options);
+XPtrTorchTensor cpp_torch_namespace_logspace_start_Tensor_end_Scalar_steps_int64_t(XPtrTorchTensor start, TorchScalarArgument end, XPtrTorchint64_t steps, XPtrTorchdouble base, XPtrTorchTensorOptions options);
 RcppExport SEXP _torch_cpp_torch_namespace_logspace_start_Tensor_end_Scalar_steps_int64_t(SEXP startSEXP, SEXP endSEXP, SEXP stepsSEXP, SEXP baseSEXP, SEXP optionsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type start(startSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type end(endSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type end(endSEXP);
     Rcpp::traits::input_parameter< XPtrTorchint64_t >::type steps(stepsSEXP);
     Rcpp::traits::input_parameter< XPtrTorchdouble >::type base(baseSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorOptions >::type options(optionsSEXP);
@@ -16075,11 +16075,11 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_logspace_start_Scalar_end_Tensor_steps_int64_t
-XPtrTorchTensor cpp_torch_namespace_logspace_start_Scalar_end_Tensor_steps_int64_t(XPtrTorchScalar start, XPtrTorchTensor end, XPtrTorchint64_t steps, XPtrTorchdouble base, XPtrTorchTensorOptions options);
+XPtrTorchTensor cpp_torch_namespace_logspace_start_Scalar_end_Tensor_steps_int64_t(TorchScalarArgument start, XPtrTorchTensor end, XPtrTorchint64_t steps, XPtrTorchdouble base, XPtrTorchTensorOptions options);
 RcppExport SEXP _torch_cpp_torch_namespace_logspace_start_Scalar_end_Tensor_steps_int64_t(SEXP startSEXP, SEXP endSEXP, SEXP stepsSEXP, SEXP baseSEXP, SEXP optionsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type start(startSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type start(startSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type end(endSEXP);
     Rcpp::traits::input_parameter< XPtrTorchint64_t >::type steps(stepsSEXP);
     Rcpp::traits::input_parameter< XPtrTorchdouble >::type base(baseSEXP);
@@ -16089,13 +16089,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_logspace_out_out_Tensor_start_Scalar_end_Scalar_steps_int64_t
-XPtrTorchTensor cpp_torch_namespace_logspace_out_out_Tensor_start_Scalar_end_Scalar_steps_int64_t(XPtrTorchTensor out, XPtrTorchScalar start, XPtrTorchScalar end, XPtrTorchint64_t steps, XPtrTorchdouble base);
+XPtrTorchTensor cpp_torch_namespace_logspace_out_out_Tensor_start_Scalar_end_Scalar_steps_int64_t(XPtrTorchTensor out, TorchScalarArgument start, TorchScalarArgument end, XPtrTorchint64_t steps, XPtrTorchdouble base);
 RcppExport SEXP _torch_cpp_torch_namespace_logspace_out_out_Tensor_start_Scalar_end_Scalar_steps_int64_t(SEXP outSEXP, SEXP startSEXP, SEXP endSEXP, SEXP stepsSEXP, SEXP baseSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type start(startSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type end(endSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type start(startSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type end(endSEXP);
     Rcpp::traits::input_parameter< XPtrTorchint64_t >::type steps(stepsSEXP);
     Rcpp::traits::input_parameter< XPtrTorchdouble >::type base(baseSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_logspace_out_out_Tensor_start_Scalar_end_Scalar_steps_int64_t(out, start, end, steps, base));
@@ -16117,13 +16117,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_logspace_out_out_Tensor_start_Tensor_end_Scalar_steps_int64_t
-XPtrTorchTensor cpp_torch_namespace_logspace_out_out_Tensor_start_Tensor_end_Scalar_steps_int64_t(XPtrTorchTensor out, XPtrTorchTensor start, XPtrTorchScalar end, XPtrTorchint64_t steps, XPtrTorchdouble base);
+XPtrTorchTensor cpp_torch_namespace_logspace_out_out_Tensor_start_Tensor_end_Scalar_steps_int64_t(XPtrTorchTensor out, XPtrTorchTensor start, TorchScalarArgument end, XPtrTorchint64_t steps, XPtrTorchdouble base);
 RcppExport SEXP _torch_cpp_torch_namespace_logspace_out_out_Tensor_start_Tensor_end_Scalar_steps_int64_t(SEXP outSEXP, SEXP startSEXP, SEXP endSEXP, SEXP stepsSEXP, SEXP baseSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type start(startSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type end(endSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type end(endSEXP);
     Rcpp::traits::input_parameter< XPtrTorchint64_t >::type steps(stepsSEXP);
     Rcpp::traits::input_parameter< XPtrTorchdouble >::type base(baseSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_logspace_out_out_Tensor_start_Tensor_end_Scalar_steps_int64_t(out, start, end, steps, base));
@@ -16131,12 +16131,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_logspace_out_out_Tensor_start_Scalar_end_Tensor_steps_int64_t
-XPtrTorchTensor cpp_torch_namespace_logspace_out_out_Tensor_start_Scalar_end_Tensor_steps_int64_t(XPtrTorchTensor out, XPtrTorchScalar start, XPtrTorchTensor end, XPtrTorchint64_t steps, XPtrTorchdouble base);
+XPtrTorchTensor cpp_torch_namespace_logspace_out_out_Tensor_start_Scalar_end_Tensor_steps_int64_t(XPtrTorchTensor out, TorchScalarArgument start, XPtrTorchTensor end, XPtrTorchint64_t steps, XPtrTorchdouble base);
 RcppExport SEXP _torch_cpp_torch_namespace_logspace_out_out_Tensor_start_Scalar_end_Tensor_steps_int64_t(SEXP outSEXP, SEXP startSEXP, SEXP endSEXP, SEXP stepsSEXP, SEXP baseSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type start(startSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type start(startSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type end(endSEXP);
     Rcpp::traits::input_parameter< XPtrTorchint64_t >::type steps(stepsSEXP);
     Rcpp::traits::input_parameter< XPtrTorchdouble >::type base(baseSEXP);
@@ -17507,12 +17507,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_mul_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_mul_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_mul_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_mul_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_mul_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -17541,12 +17541,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_multiply_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_multiply_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_multiply_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_multiply_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_multiply_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -18289,11 +18289,11 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_scalar_tensor_s_Scalar
-XPtrTorchTensor cpp_torch_namespace_scalar_tensor_s_Scalar(XPtrTorchScalar s, XPtrTorchTensorOptions options);
+XPtrTorchTensor cpp_torch_namespace_scalar_tensor_s_Scalar(TorchScalarArgument s, XPtrTorchTensorOptions options);
 RcppExport SEXP _torch_cpp_torch_namespace_scalar_tensor_s_Scalar(SEXP sSEXP, SEXP optionsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type s(sSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type s(sSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorOptions >::type options(optionsSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_scalar_tensor_s_Scalar(s, options));
     return rcpp_result_gen;
@@ -18675,27 +18675,27 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_range_start_Scalar_end_Scalar
-XPtrTorchTensor cpp_torch_namespace_range_start_Scalar_end_Scalar(XPtrTorchScalar start, XPtrTorchScalar end, XPtrTorchScalar step, XPtrTorchTensorOptions options);
+XPtrTorchTensor cpp_torch_namespace_range_start_Scalar_end_Scalar(TorchScalarArgument start, TorchScalarArgument end, TorchScalarArgument step, XPtrTorchTensorOptions options);
 RcppExport SEXP _torch_cpp_torch_namespace_range_start_Scalar_end_Scalar(SEXP startSEXP, SEXP endSEXP, SEXP stepSEXP, SEXP optionsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type start(startSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type end(endSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type step(stepSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type start(startSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type end(endSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type step(stepSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorOptions >::type options(optionsSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_range_start_Scalar_end_Scalar(start, end, step, options));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_range_out_out_Tensor_start_Scalar_end_Scalar
-XPtrTorchTensor cpp_torch_namespace_range_out_out_Tensor_start_Scalar_end_Scalar(XPtrTorchTensor out, XPtrTorchScalar start, XPtrTorchScalar end, XPtrTorchScalar step);
+XPtrTorchTensor cpp_torch_namespace_range_out_out_Tensor_start_Scalar_end_Scalar(XPtrTorchTensor out, TorchScalarArgument start, TorchScalarArgument end, TorchScalarArgument step);
 RcppExport SEXP _torch_cpp_torch_namespace_range_out_out_Tensor_start_Scalar_end_Scalar(SEXP outSEXP, SEXP startSEXP, SEXP endSEXP, SEXP stepSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type start(startSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type end(endSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type step(stepSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type start(startSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type end(endSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type step(stepSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_range_out_out_Tensor_start_Scalar_end_Scalar(out, start, end, step));
     return rcpp_result_gen;
 END_RCPP
@@ -18951,13 +18951,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_rrelu_self_Tensor
-XPtrTorchTensor cpp_torch_namespace_rrelu_self_Tensor(XPtrTorchTensor self, XPtrTorchScalar lower, XPtrTorchScalar upper, XPtrTorchbool training, XPtrTorchOptionalGenerator generator);
+XPtrTorchTensor cpp_torch_namespace_rrelu_self_Tensor(XPtrTorchTensor self, TorchScalarArgument lower, TorchScalarArgument upper, XPtrTorchbool training, XPtrTorchOptionalGenerator generator);
 RcppExport SEXP _torch_cpp_torch_namespace_rrelu_self_Tensor(SEXP selfSEXP, SEXP lowerSEXP, SEXP upperSEXP, SEXP trainingSEXP, SEXP generatorSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type lower(lowerSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type upper(upperSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type lower(lowerSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type upper(upperSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type training(trainingSEXP);
     Rcpp::traits::input_parameter< XPtrTorchOptionalGenerator >::type generator(generatorSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_rrelu_self_Tensor(self, lower, upper, training, generator));
@@ -18965,13 +18965,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_rrelu__self_Tensor
-XPtrTorchTensor cpp_torch_namespace_rrelu__self_Tensor(XPtrTorchTensor self, XPtrTorchScalar lower, XPtrTorchScalar upper, XPtrTorchbool training, XPtrTorchOptionalGenerator generator);
+XPtrTorchTensor cpp_torch_namespace_rrelu__self_Tensor(XPtrTorchTensor self, TorchScalarArgument lower, TorchScalarArgument upper, XPtrTorchbool training, XPtrTorchOptionalGenerator generator);
 RcppExport SEXP _torch_cpp_torch_namespace_rrelu__self_Tensor(SEXP selfSEXP, SEXP lowerSEXP, SEXP upperSEXP, SEXP trainingSEXP, SEXP generatorSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type lower(lowerSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type upper(upperSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type lower(lowerSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type upper(upperSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type training(trainingSEXP);
     Rcpp::traits::input_parameter< XPtrTorchOptionalGenerator >::type generator(generatorSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_rrelu__self_Tensor(self, lower, upper, training, generator));
@@ -19123,49 +19123,49 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_hardshrink_out_out_Tensor_self_Tensor
-XPtrTorchTensor cpp_torch_namespace_hardshrink_out_out_Tensor_self_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar lambd);
+XPtrTorchTensor cpp_torch_namespace_hardshrink_out_out_Tensor_self_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument lambd);
 RcppExport SEXP _torch_cpp_torch_namespace_hardshrink_out_out_Tensor_self_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP lambdSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type lambd(lambdSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type lambd(lambdSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_hardshrink_out_out_Tensor_self_Tensor(out, self, lambd));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_hardshrink_self_Tensor
-XPtrTorchTensor cpp_torch_namespace_hardshrink_self_Tensor(XPtrTorchTensor self, XPtrTorchScalar lambd);
+XPtrTorchTensor cpp_torch_namespace_hardshrink_self_Tensor(XPtrTorchTensor self, TorchScalarArgument lambd);
 RcppExport SEXP _torch_cpp_torch_namespace_hardshrink_self_Tensor(SEXP selfSEXP, SEXP lambdSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type lambd(lambdSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type lambd(lambdSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_hardshrink_self_Tensor(self, lambd));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_hardshrink_backward_out_grad_input_Tensor_grad_out_Tensor_self_Tensor_lambd_Scalar
-XPtrTorchTensor cpp_torch_namespace_hardshrink_backward_out_grad_input_Tensor_grad_out_Tensor_self_Tensor_lambd_Scalar(XPtrTorchTensor grad_input, XPtrTorchTensor grad_out, XPtrTorchTensor self, XPtrTorchScalar lambd);
+XPtrTorchTensor cpp_torch_namespace_hardshrink_backward_out_grad_input_Tensor_grad_out_Tensor_self_Tensor_lambd_Scalar(XPtrTorchTensor grad_input, XPtrTorchTensor grad_out, XPtrTorchTensor self, TorchScalarArgument lambd);
 RcppExport SEXP _torch_cpp_torch_namespace_hardshrink_backward_out_grad_input_Tensor_grad_out_Tensor_self_Tensor_lambd_Scalar(SEXP grad_inputSEXP, SEXP grad_outSEXP, SEXP selfSEXP, SEXP lambdSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type grad_input(grad_inputSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type grad_out(grad_outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type lambd(lambdSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type lambd(lambdSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_hardshrink_backward_out_grad_input_Tensor_grad_out_Tensor_self_Tensor_lambd_Scalar(grad_input, grad_out, self, lambd));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_hardshrink_backward_grad_out_Tensor_self_Tensor_lambd_Scalar
-XPtrTorchTensor cpp_torch_namespace_hardshrink_backward_grad_out_Tensor_self_Tensor_lambd_Scalar(XPtrTorchTensor grad_out, XPtrTorchTensor self, XPtrTorchScalar lambd);
+XPtrTorchTensor cpp_torch_namespace_hardshrink_backward_grad_out_Tensor_self_Tensor_lambd_Scalar(XPtrTorchTensor grad_out, XPtrTorchTensor self, TorchScalarArgument lambd);
 RcppExport SEXP _torch_cpp_torch_namespace_hardshrink_backward_grad_out_Tensor_self_Tensor_lambd_Scalar(SEXP grad_outSEXP, SEXP selfSEXP, SEXP lambdSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type grad_out(grad_outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type lambd(lambdSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type lambd(lambdSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_hardshrink_backward_grad_out_Tensor_self_Tensor_lambd_Scalar(grad_out, self, lambd));
     return rcpp_result_gen;
 END_RCPP
@@ -19260,23 +19260,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_celu_self_Tensor
-XPtrTorchTensor cpp_torch_namespace_celu_self_Tensor(XPtrTorchTensor self, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_celu_self_Tensor(XPtrTorchTensor self, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_celu_self_Tensor(SEXP selfSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_celu_self_Tensor(self, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_celu__self_Tensor
-XPtrTorchTensor cpp_torch_namespace_celu__self_Tensor(XPtrTorchTensor self, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_celu__self_Tensor(XPtrTorchTensor self, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_celu__self_Tensor(SEXP selfSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_celu__self_Tensor(self, alpha));
     return rcpp_result_gen;
 END_RCPP
@@ -19913,21 +19913,21 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_sspaddmm_self_Tensor_mat1_Tensor_mat2_Tensor
-XPtrTorchTensor cpp_torch_namespace_sspaddmm_self_Tensor_mat1_Tensor_mat2_Tensor(XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_sspaddmm_self_Tensor_mat1_Tensor_mat2_Tensor(XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_sspaddmm_self_Tensor_mat1_Tensor_mat2_Tensor(SEXP selfSEXP, SEXP mat1SEXP, SEXP mat2SEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat1(mat1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat2(mat2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_sspaddmm_self_Tensor_mat1_Tensor_mat2_Tensor(self, mat1, mat2, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_sspaddmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor
-XPtrTorchTensor cpp_torch_namespace_sspaddmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_sspaddmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_sspaddmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP mat1SEXP, SEXP mat2SEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -19935,8 +19935,8 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat1(mat1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat2(mat2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_sspaddmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor(out, self, mat1, mat2, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
@@ -20492,63 +20492,63 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_threshold_self_Tensor_threshold_Scalar_value_Scalar
-XPtrTorchTensor cpp_torch_namespace_threshold_self_Tensor_threshold_Scalar_value_Scalar(XPtrTorchTensor self, XPtrTorchScalar threshold, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_namespace_threshold_self_Tensor_threshold_Scalar_value_Scalar(XPtrTorchTensor self, TorchScalarArgument threshold, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_namespace_threshold_self_Tensor_threshold_Scalar_value_Scalar(SEXP selfSEXP, SEXP thresholdSEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type threshold(thresholdSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type threshold(thresholdSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_threshold_self_Tensor_threshold_Scalar_value_Scalar(self, threshold, value));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_threshold__self_Tensor_threshold_Scalar_value_Scalar
-XPtrTorchTensor cpp_torch_namespace_threshold__self_Tensor_threshold_Scalar_value_Scalar(XPtrTorchTensor self, XPtrTorchScalar threshold, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_namespace_threshold__self_Tensor_threshold_Scalar_value_Scalar(XPtrTorchTensor self, TorchScalarArgument threshold, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_namespace_threshold__self_Tensor_threshold_Scalar_value_Scalar(SEXP selfSEXP, SEXP thresholdSEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type threshold(thresholdSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type threshold(thresholdSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_threshold__self_Tensor_threshold_Scalar_value_Scalar(self, threshold, value));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_threshold_out_out_Tensor_self_Tensor_threshold_Scalar_value_Scalar
-XPtrTorchTensor cpp_torch_namespace_threshold_out_out_Tensor_self_Tensor_threshold_Scalar_value_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar threshold, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_namespace_threshold_out_out_Tensor_self_Tensor_threshold_Scalar_value_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument threshold, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_namespace_threshold_out_out_Tensor_self_Tensor_threshold_Scalar_value_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP thresholdSEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type threshold(thresholdSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type threshold(thresholdSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_threshold_out_out_Tensor_self_Tensor_threshold_Scalar_value_Scalar(out, self, threshold, value));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_threshold_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_threshold_Scalar
-XPtrTorchTensor cpp_torch_namespace_threshold_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_threshold_Scalar(XPtrTorchTensor grad_input, XPtrTorchTensor grad_output, XPtrTorchTensor self, XPtrTorchScalar threshold);
+XPtrTorchTensor cpp_torch_namespace_threshold_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_threshold_Scalar(XPtrTorchTensor grad_input, XPtrTorchTensor grad_output, XPtrTorchTensor self, TorchScalarArgument threshold);
 RcppExport SEXP _torch_cpp_torch_namespace_threshold_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_threshold_Scalar(SEXP grad_inputSEXP, SEXP grad_outputSEXP, SEXP selfSEXP, SEXP thresholdSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type grad_input(grad_inputSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type grad_output(grad_outputSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type threshold(thresholdSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type threshold(thresholdSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_threshold_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_threshold_Scalar(grad_input, grad_output, self, threshold));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_threshold_backward_grad_output_Tensor_self_Tensor_threshold_Scalar
-XPtrTorchTensor cpp_torch_namespace_threshold_backward_grad_output_Tensor_self_Tensor_threshold_Scalar(XPtrTorchTensor grad_output, XPtrTorchTensor self, XPtrTorchScalar threshold);
+XPtrTorchTensor cpp_torch_namespace_threshold_backward_grad_output_Tensor_self_Tensor_threshold_Scalar(XPtrTorchTensor grad_output, XPtrTorchTensor self, TorchScalarArgument threshold);
 RcppExport SEXP _torch_cpp_torch_namespace_threshold_backward_grad_output_Tensor_self_Tensor_threshold_Scalar(SEXP grad_outputSEXP, SEXP selfSEXP, SEXP thresholdSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type grad_output(grad_outputSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type threshold(thresholdSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type threshold(thresholdSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_threshold_backward_grad_output_Tensor_self_Tensor_threshold_Scalar(grad_output, self, threshold));
     return rcpp_result_gen;
 END_RCPP
@@ -20679,12 +20679,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_trapezoid_y_Tensor
-XPtrTorchTensor cpp_torch_namespace_trapezoid_y_Tensor(XPtrTorchTensor y, XPtrTorchScalar dx, XPtrTorchindex_int64_t dim);
+XPtrTorchTensor cpp_torch_namespace_trapezoid_y_Tensor(XPtrTorchTensor y, TorchScalarArgument dx, XPtrTorchindex_int64_t dim);
 RcppExport SEXP _torch_cpp_torch_namespace_trapezoid_y_Tensor(SEXP ySEXP, SEXP dxSEXP, SEXP dimSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type y(ySEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type dx(dxSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type dx(dxSEXP);
     Rcpp::traits::input_parameter< XPtrTorchindex_int64_t >::type dim(dimSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_trapezoid_y_Tensor(y, dx, dim));
     return rcpp_result_gen;
@@ -21214,37 +21214,37 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_where_condition_Tensor_self_Scalar_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_where_condition_Tensor_self_Scalar_other_Tensor(XPtrTorchTensor condition, XPtrTorchScalar self, XPtrTorchTensor other);
+XPtrTorchTensor cpp_torch_namespace_where_condition_Tensor_self_Scalar_other_Tensor(XPtrTorchTensor condition, TorchScalarArgument self, XPtrTorchTensor other);
 RcppExport SEXP _torch_cpp_torch_namespace_where_condition_Tensor_self_Scalar_other_Tensor(SEXP conditionSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type condition(conditionSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_where_condition_Tensor_self_Scalar_other_Tensor(condition, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_where_condition_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_where_condition_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor condition, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_where_condition_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor condition, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_where_condition_Tensor_self_Tensor_other_Scalar(SEXP conditionSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type condition(conditionSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_where_condition_Tensor_self_Tensor_other_Scalar(condition, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_where_condition_Tensor_self_Scalar_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_where_condition_Tensor_self_Scalar_other_Scalar(XPtrTorchTensor condition, XPtrTorchScalar self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_where_condition_Tensor_self_Scalar_other_Scalar(XPtrTorchTensor condition, TorchScalarArgument self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_where_condition_Tensor_self_Scalar_other_Scalar(SEXP conditionSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type condition(conditionSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_where_condition_Tensor_self_Scalar_other_Scalar(condition, self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -21509,12 +21509,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_native_norm_self_Tensor_p_Scalar
-XPtrTorchTensor cpp_torch_namespace_native_norm_self_Tensor_p_Scalar(XPtrTorchTensor self, XPtrTorchScalar p);
+XPtrTorchTensor cpp_torch_namespace_native_norm_self_Tensor_p_Scalar(XPtrTorchTensor self, TorchScalarArgument p);
 RcppExport SEXP _torch_cpp_torch_namespace_native_norm_self_Tensor_p_Scalar(SEXP selfSEXP, SEXP pSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type p(pSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type p(pSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_native_norm_self_Tensor_p_Scalar(self, p));
     return rcpp_result_gen;
 END_RCPP
@@ -21787,12 +21787,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_norm_self_Tensor_p_Scalar
-XPtrTorchTensor cpp_torch_namespace_norm_self_Tensor_p_Scalar(XPtrTorchTensor self, XPtrTorchScalar p);
+XPtrTorchTensor cpp_torch_namespace_norm_self_Tensor_p_Scalar(XPtrTorchTensor self, TorchScalarArgument p);
 RcppExport SEXP _torch_cpp_torch_namespace_norm_self_Tensor_p_Scalar(SEXP selfSEXP, SEXP pSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type p(pSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type p(pSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_norm_self_Tensor_p_Scalar(self, p));
     return rcpp_result_gen;
 END_RCPP
@@ -22003,87 +22003,87 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_sub_out_out_Tensor_self_Tensor_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_sub_out_out_Tensor_self_Tensor_other_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_sub_out_out_Tensor_self_Tensor_other_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_sub_out_out_Tensor_self_Tensor_other_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_sub_out_out_Tensor_self_Tensor_other_Tensor(out, self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_sub_self_Tensor_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_sub_self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_sub_self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_sub_self_Tensor_other_Tensor(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_sub_self_Tensor_other_Tensor(self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_sub_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_sub_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_sub_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_sub_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_sub_self_Tensor_other_Scalar(self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_subtract_out_out_Tensor_self_Tensor_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_subtract_out_out_Tensor_self_Tensor_other_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_subtract_out_out_Tensor_self_Tensor_other_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_subtract_out_out_Tensor_self_Tensor_other_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_subtract_out_out_Tensor_self_Tensor_other_Tensor(out, self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_subtract_self_Tensor_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_subtract_self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_subtract_self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_subtract_self_Tensor_other_Tensor(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_subtract_self_Tensor_other_Tensor(self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_subtract_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_subtract_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_subtract_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_subtract_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_subtract_self_Tensor_other_Scalar(self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_rsub_self_Tensor_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_rsub_self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_rsub_self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_rsub_self_Tensor_other_Tensor(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_rsub_self_Tensor_other_Tensor(self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
@@ -22112,33 +22112,33 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_rsub_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_rsub_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_rsub_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_rsub_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_rsub_self_Tensor_other_Scalar(self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace__sparse_addmm_self_Tensor_mat1_Tensor_mat2_Tensor
-XPtrTorchTensor cpp_torch_namespace__sparse_addmm_self_Tensor_mat1_Tensor_mat2_Tensor(XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace__sparse_addmm_self_Tensor_mat1_Tensor_mat2_Tensor(XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace__sparse_addmm_self_Tensor_mat1_Tensor_mat2_Tensor(SEXP selfSEXP, SEXP mat1SEXP, SEXP mat2SEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat1(mat1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat2(mat2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__sparse_addmm_self_Tensor_mat1_Tensor_mat2_Tensor(self, mat1, mat2, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_sparse_sampled_addmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor
-XPtrTorchTensor cpp_torch_namespace_sparse_sampled_addmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_sparse_sampled_addmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_sparse_sampled_addmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP mat1SEXP, SEXP mat2SEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -22146,22 +22146,22 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat1(mat1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat2(mat2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_sparse_sampled_addmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor(out, self, mat1, mat2, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_sparse_sampled_addmm_self_Tensor_mat1_Tensor_mat2_Tensor
-XPtrTorchTensor cpp_torch_namespace_sparse_sampled_addmm_self_Tensor_mat1_Tensor_mat2_Tensor(XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_sparse_sampled_addmm_self_Tensor_mat1_Tensor_mat2_Tensor(XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_sparse_sampled_addmm_self_Tensor_mat1_Tensor_mat2_Tensor(SEXP selfSEXP, SEXP mat1SEXP, SEXP mat2SEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat1(mat1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat2(mat2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_sparse_sampled_addmm_self_Tensor_mat1_Tensor_mat2_Tensor(self, mat1, mat2, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
@@ -22194,7 +22194,7 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_addmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor
-XPtrTorchTensor cpp_torch_namespace_addmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_addmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_addmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP mat1SEXP, SEXP mat2SEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -22202,28 +22202,28 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat1(mat1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat2(mat2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_addmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor(out, self, mat1, mat2, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_addmm_self_Tensor_mat1_Tensor_mat2_Tensor
-XPtrTorchTensor cpp_torch_namespace_addmm_self_Tensor_mat1_Tensor_mat2_Tensor(XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_addmm_self_Tensor_mat1_Tensor_mat2_Tensor(XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_addmm_self_Tensor_mat1_Tensor_mat2_Tensor(SEXP selfSEXP, SEXP mat1SEXP, SEXP mat2SEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat1(mat1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat2(mat2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_addmm_self_Tensor_mat1_Tensor_mat2_Tensor(self, mat1, mat2, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_addmm_self_Tensor_mat1_Tensor_mat2_Tensor_out_dtype_ScalarType
-XPtrTorchTensor cpp_torch_namespace_addmm_self_Tensor_mat1_Tensor_mat2_Tensor_out_dtype_ScalarType(XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, XPtrTorchDtype out_dtype, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_addmm_self_Tensor_mat1_Tensor_mat2_Tensor_out_dtype_ScalarType(XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, XPtrTorchDtype out_dtype, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_addmm_self_Tensor_mat1_Tensor_mat2_Tensor_out_dtype_ScalarType(SEXP selfSEXP, SEXP mat1SEXP, SEXP mat2SEXP, SEXP out_dtypeSEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -22231,14 +22231,14 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat1(mat1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat2(mat2SEXP);
     Rcpp::traits::input_parameter< XPtrTorchDtype >::type out_dtype(out_dtypeSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_addmm_self_Tensor_mat1_Tensor_mat2_Tensor_out_dtype_ScalarType(self, mat1, mat2, out_dtype, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_addmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor_out_dtype_ScalarType
-XPtrTorchTensor cpp_torch_namespace_addmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor_out_dtype_ScalarType(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, XPtrTorchDtype out_dtype, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_addmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor_out_dtype_ScalarType(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, XPtrTorchDtype out_dtype, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_addmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor_out_dtype_ScalarType(SEXP outSEXP, SEXP selfSEXP, SEXP mat1SEXP, SEXP mat2SEXP, SEXP out_dtypeSEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -22247,14 +22247,14 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat1(mat1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat2(mat2SEXP);
     Rcpp::traits::input_parameter< XPtrTorchDtype >::type out_dtype(out_dtypeSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_addmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor_out_dtype_ScalarType(out, self, mat1, mat2, out_dtype, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace__addmm_activation_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor
-XPtrTorchTensor cpp_torch_namespace__addmm_activation_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, XPtrTorchScalar beta, XPtrTorchScalar alpha, XPtrTorchbool use_gelu);
+XPtrTorchTensor cpp_torch_namespace__addmm_activation_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, TorchScalarArgument beta, TorchScalarArgument alpha, XPtrTorchbool use_gelu);
 RcppExport SEXP _torch_cpp_torch_namespace__addmm_activation_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP mat1SEXP, SEXP mat2SEXP, SEXP betaSEXP, SEXP alphaSEXP, SEXP use_geluSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -22262,23 +22262,23 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat1(mat1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat2(mat2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type use_gelu(use_geluSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__addmm_activation_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor(out, self, mat1, mat2, beta, alpha, use_gelu));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace__addmm_activation_self_Tensor_mat1_Tensor_mat2_Tensor
-XPtrTorchTensor cpp_torch_namespace__addmm_activation_self_Tensor_mat1_Tensor_mat2_Tensor(XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, XPtrTorchScalar beta, XPtrTorchScalar alpha, XPtrTorchbool use_gelu);
+XPtrTorchTensor cpp_torch_namespace__addmm_activation_self_Tensor_mat1_Tensor_mat2_Tensor(XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, TorchScalarArgument beta, TorchScalarArgument alpha, XPtrTorchbool use_gelu);
 RcppExport SEXP _torch_cpp_torch_namespace__addmm_activation_self_Tensor_mat1_Tensor_mat2_Tensor(SEXP selfSEXP, SEXP mat1SEXP, SEXP mat2SEXP, SEXP betaSEXP, SEXP alphaSEXP, SEXP use_geluSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat1(mat1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat2(mat2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type use_gelu(use_geluSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__addmm_activation_self_Tensor_mat1_Tensor_mat2_Tensor(self, mat1, mat2, beta, alpha, use_gelu));
     return rcpp_result_gen;
@@ -22363,7 +22363,7 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__scaled_addmm_self_Tensor_mat1_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef
-XPtrTorchTensor cpp_torch_namespace__scaled_addmm_self_Tensor_mat1_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef(XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, XPtrTorchTensorList scale_a, XPtrTorchIntArrayRef recipe_a, XPtrTorchIntArrayRef swizzle_a, XPtrTorchTensorList scale_b, XPtrTorchIntArrayRef recipe_b, XPtrTorchIntArrayRef swizzle_b, XPtrTorchIntArrayRef contraction_dim, XPtrTorchScalar beta, XPtrTorchScalar alpha, XPtrTorchbool use_fast_accum);
+XPtrTorchTensor cpp_torch_namespace__scaled_addmm_self_Tensor_mat1_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef(XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, XPtrTorchTensorList scale_a, XPtrTorchIntArrayRef recipe_a, XPtrTorchIntArrayRef swizzle_a, XPtrTorchTensorList scale_b, XPtrTorchIntArrayRef recipe_b, XPtrTorchIntArrayRef swizzle_b, XPtrTorchIntArrayRef contraction_dim, TorchScalarArgument beta, TorchScalarArgument alpha, XPtrTorchbool use_fast_accum);
 RcppExport SEXP _torch_cpp_torch_namespace__scaled_addmm_self_Tensor_mat1_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef(SEXP selfSEXP, SEXP mat1SEXP, SEXP mat2SEXP, SEXP scale_aSEXP, SEXP recipe_aSEXP, SEXP swizzle_aSEXP, SEXP scale_bSEXP, SEXP recipe_bSEXP, SEXP swizzle_bSEXP, SEXP contraction_dimSEXP, SEXP betaSEXP, SEXP alphaSEXP, SEXP use_fast_accumSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -22377,15 +22377,15 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchIntArrayRef >::type recipe_b(recipe_bSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIntArrayRef >::type swizzle_b(swizzle_bSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIntArrayRef >::type contraction_dim(contraction_dimSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type use_fast_accum(use_fast_accumSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__scaled_addmm_self_Tensor_mat1_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef(self, mat1, mat2, scale_a, recipe_a, swizzle_a, scale_b, recipe_b, swizzle_b, contraction_dim, beta, alpha, use_fast_accum));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace__scaled_addmm__self_Tensor_mat1_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef
-XPtrTorchTensor cpp_torch_namespace__scaled_addmm__self_Tensor_mat1_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef(XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, XPtrTorchTensorList scale_a, XPtrTorchIntArrayRef recipe_a, XPtrTorchIntArrayRef swizzle_a, XPtrTorchTensorList scale_b, XPtrTorchIntArrayRef recipe_b, XPtrTorchIntArrayRef swizzle_b, XPtrTorchIntArrayRef contraction_dim, XPtrTorchScalar beta, XPtrTorchScalar alpha, XPtrTorchbool use_fast_accum);
+XPtrTorchTensor cpp_torch_namespace__scaled_addmm__self_Tensor_mat1_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef(XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, XPtrTorchTensorList scale_a, XPtrTorchIntArrayRef recipe_a, XPtrTorchIntArrayRef swizzle_a, XPtrTorchTensorList scale_b, XPtrTorchIntArrayRef recipe_b, XPtrTorchIntArrayRef swizzle_b, XPtrTorchIntArrayRef contraction_dim, TorchScalarArgument beta, TorchScalarArgument alpha, XPtrTorchbool use_fast_accum);
 RcppExport SEXP _torch_cpp_torch_namespace__scaled_addmm__self_Tensor_mat1_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef(SEXP selfSEXP, SEXP mat1SEXP, SEXP mat2SEXP, SEXP scale_aSEXP, SEXP recipe_aSEXP, SEXP swizzle_aSEXP, SEXP scale_bSEXP, SEXP recipe_bSEXP, SEXP swizzle_bSEXP, SEXP contraction_dimSEXP, SEXP betaSEXP, SEXP alphaSEXP, SEXP use_fast_accumSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -22399,15 +22399,15 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchIntArrayRef >::type recipe_b(recipe_bSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIntArrayRef >::type swizzle_b(swizzle_bSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIntArrayRef >::type contraction_dim(contraction_dimSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type use_fast_accum(use_fast_accumSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__scaled_addmm__self_Tensor_mat1_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef(self, mat1, mat2, scale_a, recipe_a, swizzle_a, scale_b, recipe_b, swizzle_b, contraction_dim, beta, alpha, use_fast_accum));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace__scaled_addmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef
-XPtrTorchTensor cpp_torch_namespace__scaled_addmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, XPtrTorchTensorList scale_a, XPtrTorchIntArrayRef recipe_a, XPtrTorchIntArrayRef swizzle_a, XPtrTorchTensorList scale_b, XPtrTorchIntArrayRef recipe_b, XPtrTorchIntArrayRef swizzle_b, XPtrTorchIntArrayRef contraction_dim, XPtrTorchScalar beta, XPtrTorchScalar alpha, XPtrTorchbool use_fast_accum);
+XPtrTorchTensor cpp_torch_namespace__scaled_addmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, XPtrTorchTensorList scale_a, XPtrTorchIntArrayRef recipe_a, XPtrTorchIntArrayRef swizzle_a, XPtrTorchTensorList scale_b, XPtrTorchIntArrayRef recipe_b, XPtrTorchIntArrayRef swizzle_b, XPtrTorchIntArrayRef contraction_dim, TorchScalarArgument beta, TorchScalarArgument alpha, XPtrTorchbool use_fast_accum);
 RcppExport SEXP _torch_cpp_torch_namespace__scaled_addmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef(SEXP outSEXP, SEXP selfSEXP, SEXP mat1SEXP, SEXP mat2SEXP, SEXP scale_aSEXP, SEXP recipe_aSEXP, SEXP swizzle_aSEXP, SEXP scale_bSEXP, SEXP recipe_bSEXP, SEXP swizzle_bSEXP, SEXP contraction_dimSEXP, SEXP betaSEXP, SEXP alphaSEXP, SEXP use_fast_accumSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -22422,8 +22422,8 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchIntArrayRef >::type recipe_b(recipe_bSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIntArrayRef >::type swizzle_b(swizzle_bSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIntArrayRef >::type contraction_dim(contraction_dimSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type use_fast_accum(use_fast_accumSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__scaled_addmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor_scale_a_TensorList_recipe_a_IntArrayRef_swizzle_a_IntArrayRef_scale_b_TensorList_recipe_b_IntArrayRef_swizzle_b_IntArrayRef(out, self, mat1, mat2, scale_a, recipe_a, swizzle_a, scale_b, recipe_b, swizzle_b, contraction_dim, beta, alpha, use_fast_accum));
     return rcpp_result_gen;
@@ -23505,34 +23505,34 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_result_type_other_Scalar_tensor_Tensor
-XPtrTorchScalarType cpp_torch_namespace_result_type_other_Scalar_tensor_Tensor(XPtrTorchTensor tensor, XPtrTorchScalar other);
+XPtrTorchScalarType cpp_torch_namespace_result_type_other_Scalar_tensor_Tensor(XPtrTorchTensor tensor, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_result_type_other_Scalar_tensor_Tensor(SEXP tensorSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type tensor(tensorSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_result_type_other_Scalar_tensor_Tensor(tensor, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_result_type_scalar_Scalar_tensor_Tensor
-XPtrTorchScalarType cpp_torch_namespace_result_type_scalar_Scalar_tensor_Tensor(XPtrTorchScalar scalar, XPtrTorchTensor tensor);
+XPtrTorchScalarType cpp_torch_namespace_result_type_scalar_Scalar_tensor_Tensor(TorchScalarArgument scalar, XPtrTorchTensor tensor);
 RcppExport SEXP _torch_cpp_torch_namespace_result_type_scalar_Scalar_tensor_Tensor(SEXP scalarSEXP, SEXP tensorSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scalar(scalarSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scalar(scalarSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type tensor(tensorSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_result_type_scalar_Scalar_tensor_Tensor(scalar, tensor));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_result_type_scalar1_Scalar_scalar2_Scalar
-XPtrTorchScalarType cpp_torch_namespace_result_type_scalar1_Scalar_scalar2_Scalar(XPtrTorchScalar scalar1, XPtrTorchScalar scalar2);
+XPtrTorchScalarType cpp_torch_namespace_result_type_scalar1_Scalar_scalar2_Scalar(TorchScalarArgument scalar1, TorchScalarArgument scalar2);
 RcppExport SEXP _torch_cpp_torch_namespace_result_type_scalar1_Scalar_scalar2_Scalar(SEXP scalar1SEXP, SEXP scalar2SEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scalar1(scalar1SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scalar2(scalar2SEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scalar1(scalar1SEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scalar2(scalar2SEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_result_type_scalar1_Scalar_scalar2_Scalar(scalar1, scalar2));
     return rcpp_result_gen;
 END_RCPP
@@ -23918,7 +23918,7 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_quantized_lstm_cell_input_Tensor_hx_TensorList_w_ih_Tensor_w_hh_Tensor_b_ih_Tensor_b_hh_Tensor_packed_ih_Tensor_packed_hh_Tensor_col_offsets_ih_Tensor_col_offsets_hh_Tensor_scale_ih_Scalar_scale_hh_Scalar_zero_point_ih_Scalar_zero_point_hh_Scalar
-Rcpp::List cpp_torch_namespace_quantized_lstm_cell_input_Tensor_hx_TensorList_w_ih_Tensor_w_hh_Tensor_b_ih_Tensor_b_hh_Tensor_packed_ih_Tensor_packed_hh_Tensor_col_offsets_ih_Tensor_col_offsets_hh_Tensor_scale_ih_Scalar_scale_hh_Scalar_zero_point_ih_Scalar_zero_point_hh_Scalar(XPtrTorchTensor input, XPtrTorchTensorList hx, XPtrTorchTensor w_ih, XPtrTorchTensor w_hh, XPtrTorchTensor b_ih, XPtrTorchTensor b_hh, XPtrTorchTensor packed_ih, XPtrTorchTensor packed_hh, XPtrTorchTensor col_offsets_ih, XPtrTorchTensor col_offsets_hh, XPtrTorchScalar scale_ih, XPtrTorchScalar scale_hh, XPtrTorchScalar zero_point_ih, XPtrTorchScalar zero_point_hh);
+Rcpp::List cpp_torch_namespace_quantized_lstm_cell_input_Tensor_hx_TensorList_w_ih_Tensor_w_hh_Tensor_b_ih_Tensor_b_hh_Tensor_packed_ih_Tensor_packed_hh_Tensor_col_offsets_ih_Tensor_col_offsets_hh_Tensor_scale_ih_Scalar_scale_hh_Scalar_zero_point_ih_Scalar_zero_point_hh_Scalar(XPtrTorchTensor input, XPtrTorchTensorList hx, XPtrTorchTensor w_ih, XPtrTorchTensor w_hh, XPtrTorchTensor b_ih, XPtrTorchTensor b_hh, XPtrTorchTensor packed_ih, XPtrTorchTensor packed_hh, XPtrTorchTensor col_offsets_ih, XPtrTorchTensor col_offsets_hh, TorchScalarArgument scale_ih, TorchScalarArgument scale_hh, TorchScalarArgument zero_point_ih, TorchScalarArgument zero_point_hh);
 RcppExport SEXP _torch_cpp_torch_namespace_quantized_lstm_cell_input_Tensor_hx_TensorList_w_ih_Tensor_w_hh_Tensor_b_ih_Tensor_b_hh_Tensor_packed_ih_Tensor_packed_hh_Tensor_col_offsets_ih_Tensor_col_offsets_hh_Tensor_scale_ih_Scalar_scale_hh_Scalar_zero_point_ih_Scalar_zero_point_hh_Scalar(SEXP inputSEXP, SEXP hxSEXP, SEXP w_ihSEXP, SEXP w_hhSEXP, SEXP b_ihSEXP, SEXP b_hhSEXP, SEXP packed_ihSEXP, SEXP packed_hhSEXP, SEXP col_offsets_ihSEXP, SEXP col_offsets_hhSEXP, SEXP scale_ihSEXP, SEXP scale_hhSEXP, SEXP zero_point_ihSEXP, SEXP zero_point_hhSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -23932,16 +23932,16 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type packed_hh(packed_hhSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type col_offsets_ih(col_offsets_ihSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type col_offsets_hh(col_offsets_hhSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scale_ih(scale_ihSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scale_hh(scale_hhSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type zero_point_ih(zero_point_ihSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type zero_point_hh(zero_point_hhSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scale_ih(scale_ihSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scale_hh(scale_hhSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type zero_point_ih(zero_point_ihSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type zero_point_hh(zero_point_hhSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_quantized_lstm_cell_input_Tensor_hx_TensorList_w_ih_Tensor_w_hh_Tensor_b_ih_Tensor_b_hh_Tensor_packed_ih_Tensor_packed_hh_Tensor_col_offsets_ih_Tensor_col_offsets_hh_Tensor_scale_ih_Scalar_scale_hh_Scalar_zero_point_ih_Scalar_zero_point_hh_Scalar(input, hx, w_ih, w_hh, b_ih, b_hh, packed_ih, packed_hh, col_offsets_ih, col_offsets_hh, scale_ih, scale_hh, zero_point_ih, zero_point_hh));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_quantized_gru_cell_input_Tensor_hx_Tensor_w_ih_Tensor_w_hh_Tensor_b_ih_Tensor_b_hh_Tensor_packed_ih_Tensor_packed_hh_Tensor_col_offsets_ih_Tensor_col_offsets_hh_Tensor_scale_ih_Scalar_scale_hh_Scalar_zero_point_ih_Scalar_zero_point_hh_Scalar
-XPtrTorchTensor cpp_torch_namespace_quantized_gru_cell_input_Tensor_hx_Tensor_w_ih_Tensor_w_hh_Tensor_b_ih_Tensor_b_hh_Tensor_packed_ih_Tensor_packed_hh_Tensor_col_offsets_ih_Tensor_col_offsets_hh_Tensor_scale_ih_Scalar_scale_hh_Scalar_zero_point_ih_Scalar_zero_point_hh_Scalar(XPtrTorchTensor input, XPtrTorchTensor hx, XPtrTorchTensor w_ih, XPtrTorchTensor w_hh, XPtrTorchTensor b_ih, XPtrTorchTensor b_hh, XPtrTorchTensor packed_ih, XPtrTorchTensor packed_hh, XPtrTorchTensor col_offsets_ih, XPtrTorchTensor col_offsets_hh, XPtrTorchScalar scale_ih, XPtrTorchScalar scale_hh, XPtrTorchScalar zero_point_ih, XPtrTorchScalar zero_point_hh);
+XPtrTorchTensor cpp_torch_namespace_quantized_gru_cell_input_Tensor_hx_Tensor_w_ih_Tensor_w_hh_Tensor_b_ih_Tensor_b_hh_Tensor_packed_ih_Tensor_packed_hh_Tensor_col_offsets_ih_Tensor_col_offsets_hh_Tensor_scale_ih_Scalar_scale_hh_Scalar_zero_point_ih_Scalar_zero_point_hh_Scalar(XPtrTorchTensor input, XPtrTorchTensor hx, XPtrTorchTensor w_ih, XPtrTorchTensor w_hh, XPtrTorchTensor b_ih, XPtrTorchTensor b_hh, XPtrTorchTensor packed_ih, XPtrTorchTensor packed_hh, XPtrTorchTensor col_offsets_ih, XPtrTorchTensor col_offsets_hh, TorchScalarArgument scale_ih, TorchScalarArgument scale_hh, TorchScalarArgument zero_point_ih, TorchScalarArgument zero_point_hh);
 RcppExport SEXP _torch_cpp_torch_namespace_quantized_gru_cell_input_Tensor_hx_Tensor_w_ih_Tensor_w_hh_Tensor_b_ih_Tensor_b_hh_Tensor_packed_ih_Tensor_packed_hh_Tensor_col_offsets_ih_Tensor_col_offsets_hh_Tensor_scale_ih_Scalar_scale_hh_Scalar_zero_point_ih_Scalar_zero_point_hh_Scalar(SEXP inputSEXP, SEXP hxSEXP, SEXP w_ihSEXP, SEXP w_hhSEXP, SEXP b_ihSEXP, SEXP b_hhSEXP, SEXP packed_ihSEXP, SEXP packed_hhSEXP, SEXP col_offsets_ihSEXP, SEXP col_offsets_hhSEXP, SEXP scale_ihSEXP, SEXP scale_hhSEXP, SEXP zero_point_ihSEXP, SEXP zero_point_hhSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -23955,16 +23955,16 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type packed_hh(packed_hhSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type col_offsets_ih(col_offsets_ihSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type col_offsets_hh(col_offsets_hhSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scale_ih(scale_ihSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scale_hh(scale_hhSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type zero_point_ih(zero_point_ihSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type zero_point_hh(zero_point_hhSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scale_ih(scale_ihSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scale_hh(scale_hhSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type zero_point_ih(zero_point_ihSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type zero_point_hh(zero_point_hhSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_quantized_gru_cell_input_Tensor_hx_Tensor_w_ih_Tensor_w_hh_Tensor_b_ih_Tensor_b_hh_Tensor_packed_ih_Tensor_packed_hh_Tensor_col_offsets_ih_Tensor_col_offsets_hh_Tensor_scale_ih_Scalar_scale_hh_Scalar_zero_point_ih_Scalar_zero_point_hh_Scalar(input, hx, w_ih, w_hh, b_ih, b_hh, packed_ih, packed_hh, col_offsets_ih, col_offsets_hh, scale_ih, scale_hh, zero_point_ih, zero_point_hh));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_quantized_rnn_relu_cell_input_Tensor_hx_Tensor_w_ih_Tensor_w_hh_Tensor_b_ih_Tensor_b_hh_Tensor_packed_ih_Tensor_packed_hh_Tensor_col_offsets_ih_Tensor_col_offsets_hh_Tensor_scale_ih_Scalar_scale_hh_Scalar_zero_point_ih_Scalar_zero_point_hh_Scalar
-XPtrTorchTensor cpp_torch_namespace_quantized_rnn_relu_cell_input_Tensor_hx_Tensor_w_ih_Tensor_w_hh_Tensor_b_ih_Tensor_b_hh_Tensor_packed_ih_Tensor_packed_hh_Tensor_col_offsets_ih_Tensor_col_offsets_hh_Tensor_scale_ih_Scalar_scale_hh_Scalar_zero_point_ih_Scalar_zero_point_hh_Scalar(XPtrTorchTensor input, XPtrTorchTensor hx, XPtrTorchTensor w_ih, XPtrTorchTensor w_hh, XPtrTorchTensor b_ih, XPtrTorchTensor b_hh, XPtrTorchTensor packed_ih, XPtrTorchTensor packed_hh, XPtrTorchTensor col_offsets_ih, XPtrTorchTensor col_offsets_hh, XPtrTorchScalar scale_ih, XPtrTorchScalar scale_hh, XPtrTorchScalar zero_point_ih, XPtrTorchScalar zero_point_hh);
+XPtrTorchTensor cpp_torch_namespace_quantized_rnn_relu_cell_input_Tensor_hx_Tensor_w_ih_Tensor_w_hh_Tensor_b_ih_Tensor_b_hh_Tensor_packed_ih_Tensor_packed_hh_Tensor_col_offsets_ih_Tensor_col_offsets_hh_Tensor_scale_ih_Scalar_scale_hh_Scalar_zero_point_ih_Scalar_zero_point_hh_Scalar(XPtrTorchTensor input, XPtrTorchTensor hx, XPtrTorchTensor w_ih, XPtrTorchTensor w_hh, XPtrTorchTensor b_ih, XPtrTorchTensor b_hh, XPtrTorchTensor packed_ih, XPtrTorchTensor packed_hh, XPtrTorchTensor col_offsets_ih, XPtrTorchTensor col_offsets_hh, TorchScalarArgument scale_ih, TorchScalarArgument scale_hh, TorchScalarArgument zero_point_ih, TorchScalarArgument zero_point_hh);
 RcppExport SEXP _torch_cpp_torch_namespace_quantized_rnn_relu_cell_input_Tensor_hx_Tensor_w_ih_Tensor_w_hh_Tensor_b_ih_Tensor_b_hh_Tensor_packed_ih_Tensor_packed_hh_Tensor_col_offsets_ih_Tensor_col_offsets_hh_Tensor_scale_ih_Scalar_scale_hh_Scalar_zero_point_ih_Scalar_zero_point_hh_Scalar(SEXP inputSEXP, SEXP hxSEXP, SEXP w_ihSEXP, SEXP w_hhSEXP, SEXP b_ihSEXP, SEXP b_hhSEXP, SEXP packed_ihSEXP, SEXP packed_hhSEXP, SEXP col_offsets_ihSEXP, SEXP col_offsets_hhSEXP, SEXP scale_ihSEXP, SEXP scale_hhSEXP, SEXP zero_point_ihSEXP, SEXP zero_point_hhSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -23978,16 +23978,16 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type packed_hh(packed_hhSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type col_offsets_ih(col_offsets_ihSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type col_offsets_hh(col_offsets_hhSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scale_ih(scale_ihSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scale_hh(scale_hhSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type zero_point_ih(zero_point_ihSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type zero_point_hh(zero_point_hhSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scale_ih(scale_ihSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scale_hh(scale_hhSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type zero_point_ih(zero_point_ihSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type zero_point_hh(zero_point_hhSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_quantized_rnn_relu_cell_input_Tensor_hx_Tensor_w_ih_Tensor_w_hh_Tensor_b_ih_Tensor_b_hh_Tensor_packed_ih_Tensor_packed_hh_Tensor_col_offsets_ih_Tensor_col_offsets_hh_Tensor_scale_ih_Scalar_scale_hh_Scalar_zero_point_ih_Scalar_zero_point_hh_Scalar(input, hx, w_ih, w_hh, b_ih, b_hh, packed_ih, packed_hh, col_offsets_ih, col_offsets_hh, scale_ih, scale_hh, zero_point_ih, zero_point_hh));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_quantized_rnn_tanh_cell_input_Tensor_hx_Tensor_w_ih_Tensor_w_hh_Tensor_b_ih_Tensor_b_hh_Tensor_packed_ih_Tensor_packed_hh_Tensor_col_offsets_ih_Tensor_col_offsets_hh_Tensor_scale_ih_Scalar_scale_hh_Scalar_zero_point_ih_Scalar_zero_point_hh_Scalar
-XPtrTorchTensor cpp_torch_namespace_quantized_rnn_tanh_cell_input_Tensor_hx_Tensor_w_ih_Tensor_w_hh_Tensor_b_ih_Tensor_b_hh_Tensor_packed_ih_Tensor_packed_hh_Tensor_col_offsets_ih_Tensor_col_offsets_hh_Tensor_scale_ih_Scalar_scale_hh_Scalar_zero_point_ih_Scalar_zero_point_hh_Scalar(XPtrTorchTensor input, XPtrTorchTensor hx, XPtrTorchTensor w_ih, XPtrTorchTensor w_hh, XPtrTorchTensor b_ih, XPtrTorchTensor b_hh, XPtrTorchTensor packed_ih, XPtrTorchTensor packed_hh, XPtrTorchTensor col_offsets_ih, XPtrTorchTensor col_offsets_hh, XPtrTorchScalar scale_ih, XPtrTorchScalar scale_hh, XPtrTorchScalar zero_point_ih, XPtrTorchScalar zero_point_hh);
+XPtrTorchTensor cpp_torch_namespace_quantized_rnn_tanh_cell_input_Tensor_hx_Tensor_w_ih_Tensor_w_hh_Tensor_b_ih_Tensor_b_hh_Tensor_packed_ih_Tensor_packed_hh_Tensor_col_offsets_ih_Tensor_col_offsets_hh_Tensor_scale_ih_Scalar_scale_hh_Scalar_zero_point_ih_Scalar_zero_point_hh_Scalar(XPtrTorchTensor input, XPtrTorchTensor hx, XPtrTorchTensor w_ih, XPtrTorchTensor w_hh, XPtrTorchTensor b_ih, XPtrTorchTensor b_hh, XPtrTorchTensor packed_ih, XPtrTorchTensor packed_hh, XPtrTorchTensor col_offsets_ih, XPtrTorchTensor col_offsets_hh, TorchScalarArgument scale_ih, TorchScalarArgument scale_hh, TorchScalarArgument zero_point_ih, TorchScalarArgument zero_point_hh);
 RcppExport SEXP _torch_cpp_torch_namespace_quantized_rnn_tanh_cell_input_Tensor_hx_Tensor_w_ih_Tensor_w_hh_Tensor_b_ih_Tensor_b_hh_Tensor_packed_ih_Tensor_packed_hh_Tensor_col_offsets_ih_Tensor_col_offsets_hh_Tensor_scale_ih_Scalar_scale_hh_Scalar_zero_point_ih_Scalar_zero_point_hh_Scalar(SEXP inputSEXP, SEXP hxSEXP, SEXP w_ihSEXP, SEXP w_hhSEXP, SEXP b_ihSEXP, SEXP b_hhSEXP, SEXP packed_ihSEXP, SEXP packed_hhSEXP, SEXP col_offsets_ihSEXP, SEXP col_offsets_hhSEXP, SEXP scale_ihSEXP, SEXP scale_hhSEXP, SEXP zero_point_ihSEXP, SEXP zero_point_hhSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -24001,10 +24001,10 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type packed_hh(packed_hhSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type col_offsets_ih(col_offsets_ihSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type col_offsets_hh(col_offsets_hhSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scale_ih(scale_ihSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scale_hh(scale_hhSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type zero_point_ih(zero_point_ihSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type zero_point_hh(zero_point_hhSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scale_ih(scale_ihSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scale_hh(scale_hhSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type zero_point_ih(zero_point_ihSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type zero_point_hh(zero_point_hhSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_quantized_rnn_tanh_cell_input_Tensor_hx_Tensor_w_ih_Tensor_w_hh_Tensor_b_ih_Tensor_b_hh_Tensor_packed_ih_Tensor_packed_hh_Tensor_col_offsets_ih_Tensor_col_offsets_hh_Tensor_scale_ih_Scalar_scale_hh_Scalar_zero_point_ih_Scalar_zero_point_hh_Scalar(input, hx, w_ih, w_hh, b_ih, b_hh, packed_ih, packed_hh, col_offsets_ih, col_offsets_hh, scale_ih, scale_hh, zero_point_ih, zero_point_hh));
     return rcpp_result_gen;
 END_RCPP
@@ -24035,14 +24035,14 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__pad_packed_sequence_data_Tensor_batch_sizes_Tensor_batch_first_bool_padding_value_Scalar_total_length_int64_t
-Rcpp::List cpp_torch_namespace__pad_packed_sequence_data_Tensor_batch_sizes_Tensor_batch_first_bool_padding_value_Scalar_total_length_int64_t(XPtrTorchTensor data, XPtrTorchTensor batch_sizes, XPtrTorchbool batch_first, XPtrTorchScalar padding_value, XPtrTorchint64_t total_length);
+Rcpp::List cpp_torch_namespace__pad_packed_sequence_data_Tensor_batch_sizes_Tensor_batch_first_bool_padding_value_Scalar_total_length_int64_t(XPtrTorchTensor data, XPtrTorchTensor batch_sizes, XPtrTorchbool batch_first, TorchScalarArgument padding_value, XPtrTorchint64_t total_length);
 RcppExport SEXP _torch_cpp_torch_namespace__pad_packed_sequence_data_Tensor_batch_sizes_Tensor_batch_first_bool_padding_value_Scalar_total_length_int64_t(SEXP dataSEXP, SEXP batch_sizesSEXP, SEXP batch_firstSEXP, SEXP padding_valueSEXP, SEXP total_lengthSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type data(dataSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type batch_sizes(batch_sizesSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type batch_first(batch_firstSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type padding_value(padding_valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type padding_value(padding_valueSEXP);
     Rcpp::traits::input_parameter< XPtrTorchint64_t >::type total_length(total_lengthSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__pad_packed_sequence_data_Tensor_batch_sizes_Tensor_batch_first_bool_padding_value_Scalar_total_length_int64_t(data, batch_sizes, batch_first, padding_value, total_length));
     return rcpp_result_gen;
@@ -24079,13 +24079,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_masked_fill_self_Tensor_mask_Tensor_value_Scalar
-XPtrTorchTensor cpp_torch_namespace_masked_fill_self_Tensor_mask_Tensor_value_Scalar(XPtrTorchTensor self, XPtrTorchTensor mask, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_namespace_masked_fill_self_Tensor_mask_Tensor_value_Scalar(XPtrTorchTensor self, XPtrTorchTensor mask, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_namespace_masked_fill_self_Tensor_mask_Tensor_value_Scalar(SEXP selfSEXP, SEXP maskSEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mask(maskSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_masked_fill_self_Tensor_mask_Tensor_value_Scalar(self, mask, value));
     return rcpp_result_gen;
 END_RCPP
@@ -24166,7 +24166,7 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_index_add_out_out_Tensor_self_Tensor_dim_int64_t_index_Tensor_source_Tensor
-XPtrTorchTensor cpp_torch_namespace_index_add_out_out_Tensor_self_Tensor_dim_int64_t_index_Tensor_source_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchTensor source, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_index_add_out_out_Tensor_self_Tensor_dim_int64_t_index_Tensor_source_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchTensor source, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_index_add_out_out_Tensor_self_Tensor_dim_int64_t_index_Tensor_source_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP dimSEXP, SEXP indexSEXP, SEXP sourceSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -24175,13 +24175,13 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchindex_int64_t >::type dim(dimSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIndexTensor >::type index(indexSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type source(sourceSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_index_add_out_out_Tensor_self_Tensor_dim_int64_t_index_Tensor_source_Tensor(out, self, dim, index, source, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_index_add_self_Tensor_dim_int64_t_index_Tensor_source_Tensor
-XPtrTorchTensor cpp_torch_namespace_index_add_self_Tensor_dim_int64_t_index_Tensor_source_Tensor(XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchTensor source, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_index_add_self_Tensor_dim_int64_t_index_Tensor_source_Tensor(XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchTensor source, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_index_add_self_Tensor_dim_int64_t_index_Tensor_source_Tensor(SEXP selfSEXP, SEXP dimSEXP, SEXP indexSEXP, SEXP sourceSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -24189,7 +24189,7 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchindex_int64_t >::type dim(dimSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIndexTensor >::type index(indexSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type source(sourceSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_index_add_self_Tensor_dim_int64_t_index_Tensor_source_Tensor(self, dim, index, source, alpha));
     return rcpp_result_gen;
 END_RCPP
@@ -24226,14 +24226,14 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_index_fill_self_Tensor_dim_int64_t_index_Tensor_value_Scalar
-XPtrTorchTensor cpp_torch_namespace_index_fill_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_namespace_index_fill_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_namespace_index_fill_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(SEXP selfSEXP, SEXP dimSEXP, SEXP indexSEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchindex_int64_t >::type dim(dimSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIndexTensor >::type index(indexSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_index_fill_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(self, dim, index, value));
     return rcpp_result_gen;
 END_RCPP
@@ -24279,20 +24279,20 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_scatter_self_Tensor_dim_int64_t_index_Tensor_value_Scalar
-XPtrTorchTensor cpp_torch_namespace_scatter_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_namespace_scatter_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_namespace_scatter_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(SEXP selfSEXP, SEXP dimSEXP, SEXP indexSEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchindex_int64_t >::type dim(dimSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIndexTensor >::type index(indexSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_scatter_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(self, dim, index, value));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_scatter_out_out_Tensor_self_Tensor_dim_int64_t_index_Tensor_value_Scalar
-XPtrTorchTensor cpp_torch_namespace_scatter_out_out_Tensor_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_namespace_scatter_out_out_Tensor_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_namespace_scatter_out_out_Tensor_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP dimSEXP, SEXP indexSEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -24300,7 +24300,7 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchindex_int64_t >::type dim(dimSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIndexTensor >::type index(indexSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_scatter_out_out_Tensor_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(out, self, dim, index, value));
     return rcpp_result_gen;
 END_RCPP
@@ -24335,21 +24335,21 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_scatter_self_Tensor_dim_int64_t_index_Tensor_value_Scalar_reduce_c10string_view
-XPtrTorchTensor cpp_torch_namespace_scatter_self_Tensor_dim_int64_t_index_Tensor_value_Scalar_reduce_c10string_view(XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchScalar value, XPtrTorchstring_view reduce);
+XPtrTorchTensor cpp_torch_namespace_scatter_self_Tensor_dim_int64_t_index_Tensor_value_Scalar_reduce_c10string_view(XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, TorchScalarArgument value, XPtrTorchstring_view reduce);
 RcppExport SEXP _torch_cpp_torch_namespace_scatter_self_Tensor_dim_int64_t_index_Tensor_value_Scalar_reduce_c10string_view(SEXP selfSEXP, SEXP dimSEXP, SEXP indexSEXP, SEXP valueSEXP, SEXP reduceSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchindex_int64_t >::type dim(dimSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIndexTensor >::type index(indexSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     Rcpp::traits::input_parameter< XPtrTorchstring_view >::type reduce(reduceSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_scatter_self_Tensor_dim_int64_t_index_Tensor_value_Scalar_reduce_c10string_view(self, dim, index, value, reduce));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_scatter_out_out_Tensor_self_Tensor_dim_int64_t_index_Tensor_value_Scalar_reduce_c10string_view
-XPtrTorchTensor cpp_torch_namespace_scatter_out_out_Tensor_self_Tensor_dim_int64_t_index_Tensor_value_Scalar_reduce_c10string_view(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchScalar value, XPtrTorchstring_view reduce);
+XPtrTorchTensor cpp_torch_namespace_scatter_out_out_Tensor_self_Tensor_dim_int64_t_index_Tensor_value_Scalar_reduce_c10string_view(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, TorchScalarArgument value, XPtrTorchstring_view reduce);
 RcppExport SEXP _torch_cpp_torch_namespace_scatter_out_out_Tensor_self_Tensor_dim_int64_t_index_Tensor_value_Scalar_reduce_c10string_view(SEXP outSEXP, SEXP selfSEXP, SEXP dimSEXP, SEXP indexSEXP, SEXP valueSEXP, SEXP reduceSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -24357,7 +24357,7 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchindex_int64_t >::type dim(dimSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIndexTensor >::type index(indexSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     Rcpp::traits::input_parameter< XPtrTorchstring_view >::type reduce(reduceSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_scatter_out_out_Tensor_self_Tensor_dim_int64_t_index_Tensor_value_Scalar_reduce_c10string_view(out, self, dim, index, value, reduce));
     return rcpp_result_gen;
@@ -24434,34 +24434,34 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_bitwise_and_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_bitwise_and_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_bitwise_and_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_bitwise_and_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_bitwise_and_out_out_Tensor_self_Tensor_other_Scalar(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_bitwise_and_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_bitwise_and_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_bitwise_and_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_bitwise_and_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_bitwise_and_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_bitwise_and_self_Scalar_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_bitwise_and_self_Scalar_other_Tensor(XPtrTorchScalar self, XPtrTorchTensor other);
+XPtrTorchTensor cpp_torch_namespace_bitwise_and_self_Scalar_other_Tensor(TorchScalarArgument self, XPtrTorchTensor other);
 RcppExport SEXP _torch_cpp_torch_namespace_bitwise_and_self_Scalar_other_Tensor(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_bitwise_and_self_Scalar_other_Tensor(self, other));
     return rcpp_result_gen;
@@ -24479,12 +24479,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace___and___self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace___and___self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace___and___self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace___and___self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace___and___self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -24513,34 +24513,34 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_bitwise_or_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_bitwise_or_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_bitwise_or_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_bitwise_or_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_bitwise_or_out_out_Tensor_self_Tensor_other_Scalar(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_bitwise_or_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_bitwise_or_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_bitwise_or_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_bitwise_or_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_bitwise_or_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_bitwise_or_self_Scalar_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_bitwise_or_self_Scalar_other_Tensor(XPtrTorchScalar self, XPtrTorchTensor other);
+XPtrTorchTensor cpp_torch_namespace_bitwise_or_self_Scalar_other_Tensor(TorchScalarArgument self, XPtrTorchTensor other);
 RcppExport SEXP _torch_cpp_torch_namespace_bitwise_or_self_Scalar_other_Tensor(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_bitwise_or_self_Scalar_other_Tensor(self, other));
     return rcpp_result_gen;
@@ -24558,12 +24558,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace___or___self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace___or___self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace___or___self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace___or___self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace___or___self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -24592,34 +24592,34 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_bitwise_xor_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_bitwise_xor_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_bitwise_xor_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_bitwise_xor_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_bitwise_xor_out_out_Tensor_self_Tensor_other_Scalar(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_bitwise_xor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_bitwise_xor_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_bitwise_xor_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_bitwise_xor_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_bitwise_xor_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_bitwise_xor_self_Scalar_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_bitwise_xor_self_Scalar_other_Tensor(XPtrTorchScalar self, XPtrTorchTensor other);
+XPtrTorchTensor cpp_torch_namespace_bitwise_xor_self_Scalar_other_Tensor(TorchScalarArgument self, XPtrTorchTensor other);
 RcppExport SEXP _torch_cpp_torch_namespace_bitwise_xor_self_Scalar_other_Tensor(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_bitwise_xor_self_Scalar_other_Tensor(self, other));
     return rcpp_result_gen;
@@ -24637,12 +24637,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace___xor___self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace___xor___self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace___xor___self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace___xor___self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace___xor___self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -24659,12 +24659,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace___lshift___self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace___lshift___self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace___lshift___self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace___lshift___self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace___lshift___self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -24704,46 +24704,46 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_bitwise_left_shift_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_bitwise_left_shift_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_bitwise_left_shift_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_bitwise_left_shift_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_bitwise_left_shift_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_bitwise_left_shift_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_bitwise_left_shift_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_bitwise_left_shift_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_bitwise_left_shift_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_bitwise_left_shift_out_out_Tensor_self_Tensor_other_Scalar(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_bitwise_left_shift_self_Scalar_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_bitwise_left_shift_self_Scalar_other_Tensor(XPtrTorchScalar self, XPtrTorchTensor other);
+XPtrTorchTensor cpp_torch_namespace_bitwise_left_shift_self_Scalar_other_Tensor(TorchScalarArgument self, XPtrTorchTensor other);
 RcppExport SEXP _torch_cpp_torch_namespace_bitwise_left_shift_self_Scalar_other_Tensor(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_bitwise_left_shift_self_Scalar_other_Tensor(self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace___rshift___self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace___rshift___self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace___rshift___self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace___rshift___self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace___rshift___self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -24783,41 +24783,41 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_bitwise_right_shift_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_bitwise_right_shift_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_bitwise_right_shift_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_bitwise_right_shift_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_bitwise_right_shift_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_bitwise_right_shift_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_bitwise_right_shift_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_bitwise_right_shift_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_bitwise_right_shift_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_bitwise_right_shift_out_out_Tensor_self_Tensor_other_Scalar(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_bitwise_right_shift_self_Scalar_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_bitwise_right_shift_self_Scalar_other_Tensor(XPtrTorchScalar self, XPtrTorchTensor other);
+XPtrTorchTensor cpp_torch_namespace_bitwise_right_shift_self_Scalar_other_Tensor(TorchScalarArgument self, XPtrTorchTensor other);
 RcppExport SEXP _torch_cpp_torch_namespace_bitwise_right_shift_self_Scalar_other_Tensor(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_bitwise_right_shift_self_Scalar_other_Tensor(self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_addbmm_out_out_Tensor_self_Tensor_batch1_Tensor_batch2_Tensor
-XPtrTorchTensor cpp_torch_namespace_addbmm_out_out_Tensor_self_Tensor_batch1_Tensor_batch2_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor batch1, XPtrTorchTensor batch2, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_addbmm_out_out_Tensor_self_Tensor_batch1_Tensor_batch2_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor batch1, XPtrTorchTensor batch2, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_addbmm_out_out_Tensor_self_Tensor_batch1_Tensor_batch2_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP batch1SEXP, SEXP batch2SEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -24825,22 +24825,22 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type batch1(batch1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type batch2(batch2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_addbmm_out_out_Tensor_self_Tensor_batch1_Tensor_batch2_Tensor(out, self, batch1, batch2, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_addbmm_self_Tensor_batch1_Tensor_batch2_Tensor
-XPtrTorchTensor cpp_torch_namespace_addbmm_self_Tensor_batch1_Tensor_batch2_Tensor(XPtrTorchTensor self, XPtrTorchTensor batch1, XPtrTorchTensor batch2, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_addbmm_self_Tensor_batch1_Tensor_batch2_Tensor(XPtrTorchTensor self, XPtrTorchTensor batch1, XPtrTorchTensor batch2, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_addbmm_self_Tensor_batch1_Tensor_batch2_Tensor(SEXP selfSEXP, SEXP batch1SEXP, SEXP batch2SEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type batch1(batch1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type batch2(batch2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_addbmm_self_Tensor_batch1_Tensor_batch2_Tensor(self, batch1, batch2, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
@@ -24987,24 +24987,24 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_ne_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_ne_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_ne_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_ne_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_ne_out_out_Tensor_self_Tensor_other_Scalar(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_ne_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_ne_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_ne_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_ne_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_ne_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -25033,24 +25033,24 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_not_equal_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_not_equal_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_not_equal_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_not_equal_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_not_equal_out_out_Tensor_self_Tensor_other_Scalar(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_not_equal_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_not_equal_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_not_equal_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_not_equal_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_not_equal_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -25079,24 +25079,24 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_eq_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_eq_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_eq_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_eq_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_eq_out_out_Tensor_self_Tensor_other_Scalar(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_eq_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_eq_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_eq_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_eq_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_eq_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -25125,24 +25125,24 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_ge_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_ge_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_ge_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_ge_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_ge_out_out_Tensor_self_Tensor_other_Scalar(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_ge_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_ge_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_ge_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_ge_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_ge_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -25171,24 +25171,24 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_greater_equal_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_greater_equal_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_greater_equal_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_greater_equal_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_greater_equal_out_out_Tensor_self_Tensor_other_Scalar(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_greater_equal_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_greater_equal_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_greater_equal_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_greater_equal_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_greater_equal_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -25217,24 +25217,24 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_le_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_le_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_le_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_le_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_le_out_out_Tensor_self_Tensor_other_Scalar(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_le_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_le_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_le_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_le_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_le_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -25263,24 +25263,24 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_less_equal_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_less_equal_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_less_equal_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_less_equal_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_less_equal_out_out_Tensor_self_Tensor_other_Scalar(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_less_equal_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_less_equal_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_less_equal_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_less_equal_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_less_equal_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -25309,24 +25309,24 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_gt_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_gt_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_gt_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_gt_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_gt_out_out_Tensor_self_Tensor_other_Scalar(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_gt_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_gt_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_gt_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_gt_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_gt_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -25355,24 +25355,24 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_greater_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_greater_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_greater_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_greater_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_greater_out_out_Tensor_self_Tensor_other_Scalar(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_greater_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_greater_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_greater_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_greater_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_greater_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -25401,24 +25401,24 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_lt_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_lt_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_lt_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_lt_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_lt_out_out_Tensor_self_Tensor_other_Scalar(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_lt_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_lt_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_lt_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_lt_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_lt_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -25447,24 +25447,24 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_less_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_less_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_less_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_less_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_less_out_out_Tensor_self_Tensor_other_Scalar(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_less_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_less_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_less_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_less_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_less_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -25734,7 +25734,7 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_addcmul_out_out_Tensor_self_Tensor_tensor1_Tensor_tensor2_Tensor
-XPtrTorchTensor cpp_torch_namespace_addcmul_out_out_Tensor_self_Tensor_tensor1_Tensor_tensor2_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor tensor1, XPtrTorchTensor tensor2, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_namespace_addcmul_out_out_Tensor_self_Tensor_tensor1_Tensor_tensor2_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor tensor1, XPtrTorchTensor tensor2, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_namespace_addcmul_out_out_Tensor_self_Tensor_tensor1_Tensor_tensor2_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP tensor1SEXP, SEXP tensor2SEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -25742,26 +25742,26 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type tensor1(tensor1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type tensor2(tensor2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_addcmul_out_out_Tensor_self_Tensor_tensor1_Tensor_tensor2_Tensor(out, self, tensor1, tensor2, value));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_addcmul_self_Tensor_tensor1_Tensor_tensor2_Tensor
-XPtrTorchTensor cpp_torch_namespace_addcmul_self_Tensor_tensor1_Tensor_tensor2_Tensor(XPtrTorchTensor self, XPtrTorchTensor tensor1, XPtrTorchTensor tensor2, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_namespace_addcmul_self_Tensor_tensor1_Tensor_tensor2_Tensor(XPtrTorchTensor self, XPtrTorchTensor tensor1, XPtrTorchTensor tensor2, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_namespace_addcmul_self_Tensor_tensor1_Tensor_tensor2_Tensor(SEXP selfSEXP, SEXP tensor1SEXP, SEXP tensor2SEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type tensor1(tensor1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type tensor2(tensor2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_addcmul_self_Tensor_tensor1_Tensor_tensor2_Tensor(self, tensor1, tensor2, value));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_addcdiv_out_out_Tensor_self_Tensor_tensor1_Tensor_tensor2_Tensor
-XPtrTorchTensor cpp_torch_namespace_addcdiv_out_out_Tensor_self_Tensor_tensor1_Tensor_tensor2_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor tensor1, XPtrTorchTensor tensor2, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_namespace_addcdiv_out_out_Tensor_self_Tensor_tensor1_Tensor_tensor2_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor tensor1, XPtrTorchTensor tensor2, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_namespace_addcdiv_out_out_Tensor_self_Tensor_tensor1_Tensor_tensor2_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP tensor1SEXP, SEXP tensor2SEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -25769,20 +25769,20 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type tensor1(tensor1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type tensor2(tensor2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_addcdiv_out_out_Tensor_self_Tensor_tensor1_Tensor_tensor2_Tensor(out, self, tensor1, tensor2, value));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_addcdiv_self_Tensor_tensor1_Tensor_tensor2_Tensor
-XPtrTorchTensor cpp_torch_namespace_addcdiv_self_Tensor_tensor1_Tensor_tensor2_Tensor(XPtrTorchTensor self, XPtrTorchTensor tensor1, XPtrTorchTensor tensor2, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_namespace_addcdiv_self_Tensor_tensor1_Tensor_tensor2_Tensor(XPtrTorchTensor self, XPtrTorchTensor tensor1, XPtrTorchTensor tensor2, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_namespace_addcdiv_self_Tensor_tensor1_Tensor_tensor2_Tensor(SEXP selfSEXP, SEXP tensor1SEXP, SEXP tensor2SEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type tensor1(tensor1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type tensor2(tensor2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_addcdiv_self_Tensor_tensor1_Tensor_tensor2_Tensor(self, tensor1, tensor2, value));
     return rcpp_result_gen;
 END_RCPP
@@ -26310,13 +26310,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_dist_self_Tensor_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_dist_self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, XPtrTorchScalar p);
+XPtrTorchTensor cpp_torch_namespace_dist_self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, TorchScalarArgument p);
 RcppExport SEXP _torch_cpp_torch_namespace_dist_self_Tensor_other_Tensor(SEXP selfSEXP, SEXP otherSEXP, SEXP pSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type p(pSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type p(pSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_dist_self_Tensor_other_Tensor(self, other, p));
     return rcpp_result_gen;
 END_RCPP
@@ -26368,14 +26368,14 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_lerp_out_out_Tensor_self_Tensor_end_Tensor_weight_Scalar
-XPtrTorchTensor cpp_torch_namespace_lerp_out_out_Tensor_self_Tensor_end_Tensor_weight_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor end, XPtrTorchScalar weight);
+XPtrTorchTensor cpp_torch_namespace_lerp_out_out_Tensor_self_Tensor_end_Tensor_weight_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor end, TorchScalarArgument weight);
 RcppExport SEXP _torch_cpp_torch_namespace_lerp_out_out_Tensor_self_Tensor_end_Tensor_weight_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP endSEXP, SEXP weightSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type end(endSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type weight(weightSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type weight(weightSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_lerp_out_out_Tensor_self_Tensor_end_Tensor_weight_Scalar(out, self, end, weight));
     return rcpp_result_gen;
 END_RCPP
@@ -26394,13 +26394,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_lerp_self_Tensor_end_Tensor_weight_Scalar
-XPtrTorchTensor cpp_torch_namespace_lerp_self_Tensor_end_Tensor_weight_Scalar(XPtrTorchTensor self, XPtrTorchTensor end, XPtrTorchScalar weight);
+XPtrTorchTensor cpp_torch_namespace_lerp_self_Tensor_end_Tensor_weight_Scalar(XPtrTorchTensor self, XPtrTorchTensor end, TorchScalarArgument weight);
 RcppExport SEXP _torch_cpp_torch_namespace_lerp_self_Tensor_end_Tensor_weight_Scalar(SEXP selfSEXP, SEXP endSEXP, SEXP weightSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type end(endSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type weight(weightSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type weight(weightSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_lerp_self_Tensor_end_Tensor_weight_Scalar(self, end, weight));
     return rcpp_result_gen;
 END_RCPP
@@ -26418,28 +26418,28 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_histc_out_out_Tensor_self_Tensor
-XPtrTorchTensor cpp_torch_namespace_histc_out_out_Tensor_self_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchint64_t bins, XPtrTorchScalar min, XPtrTorchScalar max);
+XPtrTorchTensor cpp_torch_namespace_histc_out_out_Tensor_self_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchint64_t bins, TorchScalarArgument min, TorchScalarArgument max);
 RcppExport SEXP _torch_cpp_torch_namespace_histc_out_out_Tensor_self_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP binsSEXP, SEXP minSEXP, SEXP maxSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchint64_t >::type bins(binsSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type min(minSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type max(maxSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type min(minSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type max(maxSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_histc_out_out_Tensor_self_Tensor(out, self, bins, min, max));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_histc_self_Tensor
-XPtrTorchTensor cpp_torch_namespace_histc_self_Tensor(XPtrTorchTensor self, XPtrTorchint64_t bins, XPtrTorchScalar min, XPtrTorchScalar max);
+XPtrTorchTensor cpp_torch_namespace_histc_self_Tensor(XPtrTorchTensor self, XPtrTorchint64_t bins, TorchScalarArgument min, TorchScalarArgument max);
 RcppExport SEXP _torch_cpp_torch_namespace_histc_self_Tensor(SEXP selfSEXP, SEXP binsSEXP, SEXP minSEXP, SEXP maxSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchint64_t >::type bins(binsSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type min(minSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type max(maxSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type min(minSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type max(maxSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_histc_self_Tensor(self, bins, min, max));
     return rcpp_result_gen;
 END_RCPP
@@ -26586,24 +26586,24 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_fmod_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_fmod_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_fmod_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_fmod_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_fmod_out_out_Tensor_self_Tensor_other_Scalar(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_fmod_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_fmod_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_fmod_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_fmod_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_fmod_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -26724,24 +26724,24 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_remainder_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_remainder_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_remainder_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_remainder_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_remainder_out_out_Tensor_self_Tensor_other_Scalar(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_remainder_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_remainder_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_remainder_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_remainder_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_remainder_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -26770,11 +26770,11 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_remainder_self_Scalar_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_remainder_self_Scalar_other_Tensor(XPtrTorchScalar self, XPtrTorchTensor other);
+XPtrTorchTensor cpp_torch_namespace_remainder_self_Scalar_other_Tensor(TorchScalarArgument self, XPtrTorchTensor other);
 RcppExport SEXP _torch_cpp_torch_namespace_remainder_self_Scalar_other_Tensor(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_remainder_self_Scalar_other_Tensor(self, other));
     return rcpp_result_gen;
@@ -27263,28 +27263,28 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_renorm_out_out_Tensor_self_Tensor_p_Scalar_dim_int64_t_maxnorm_Scalar
-XPtrTorchTensor cpp_torch_namespace_renorm_out_out_Tensor_self_Tensor_p_Scalar_dim_int64_t_maxnorm_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar p, XPtrTorchindex_int64_t dim, XPtrTorchScalar maxnorm);
+XPtrTorchTensor cpp_torch_namespace_renorm_out_out_Tensor_self_Tensor_p_Scalar_dim_int64_t_maxnorm_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument p, XPtrTorchindex_int64_t dim, TorchScalarArgument maxnorm);
 RcppExport SEXP _torch_cpp_torch_namespace_renorm_out_out_Tensor_self_Tensor_p_Scalar_dim_int64_t_maxnorm_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP pSEXP, SEXP dimSEXP, SEXP maxnormSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type p(pSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type p(pSEXP);
     Rcpp::traits::input_parameter< XPtrTorchindex_int64_t >::type dim(dimSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type maxnorm(maxnormSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type maxnorm(maxnormSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_renorm_out_out_Tensor_self_Tensor_p_Scalar_dim_int64_t_maxnorm_Scalar(out, self, p, dim, maxnorm));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_renorm_self_Tensor_p_Scalar_dim_int64_t_maxnorm_Scalar
-XPtrTorchTensor cpp_torch_namespace_renorm_self_Tensor_p_Scalar_dim_int64_t_maxnorm_Scalar(XPtrTorchTensor self, XPtrTorchScalar p, XPtrTorchindex_int64_t dim, XPtrTorchScalar maxnorm);
+XPtrTorchTensor cpp_torch_namespace_renorm_self_Tensor_p_Scalar_dim_int64_t_maxnorm_Scalar(XPtrTorchTensor self, TorchScalarArgument p, XPtrTorchindex_int64_t dim, TorchScalarArgument maxnorm);
 RcppExport SEXP _torch_cpp_torch_namespace_renorm_self_Tensor_p_Scalar_dim_int64_t_maxnorm_Scalar(SEXP selfSEXP, SEXP pSEXP, SEXP dimSEXP, SEXP maxnormSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type p(pSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type p(pSEXP);
     Rcpp::traits::input_parameter< XPtrTorchindex_int64_t >::type dim(dimSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type maxnorm(maxnormSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type maxnorm(maxnormSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_renorm_self_Tensor_p_Scalar_dim_int64_t_maxnorm_Scalar(self, p, dim, maxnorm));
     return rcpp_result_gen;
 END_RCPP
@@ -27338,47 +27338,47 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_pow_out_out_Tensor_self_Scalar_exponent_Tensor
-XPtrTorchTensor cpp_torch_namespace_pow_out_out_Tensor_self_Scalar_exponent_Tensor(XPtrTorchTensor out, XPtrTorchScalar self, XPtrTorchTensor exponent);
+XPtrTorchTensor cpp_torch_namespace_pow_out_out_Tensor_self_Scalar_exponent_Tensor(XPtrTorchTensor out, TorchScalarArgument self, XPtrTorchTensor exponent);
 RcppExport SEXP _torch_cpp_torch_namespace_pow_out_out_Tensor_self_Scalar_exponent_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP exponentSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type exponent(exponentSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_pow_out_out_Tensor_self_Scalar_exponent_Tensor(out, self, exponent));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_pow_self_Scalar_exponent_Tensor
-XPtrTorchTensor cpp_torch_namespace_pow_self_Scalar_exponent_Tensor(XPtrTorchScalar self, XPtrTorchTensor exponent);
+XPtrTorchTensor cpp_torch_namespace_pow_self_Scalar_exponent_Tensor(TorchScalarArgument self, XPtrTorchTensor exponent);
 RcppExport SEXP _torch_cpp_torch_namespace_pow_self_Scalar_exponent_Tensor(SEXP selfSEXP, SEXP exponentSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type exponent(exponentSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_pow_self_Scalar_exponent_Tensor(self, exponent));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_pow_out_out_Tensor_self_Tensor_exponent_Scalar
-XPtrTorchTensor cpp_torch_namespace_pow_out_out_Tensor_self_Tensor_exponent_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar exponent);
+XPtrTorchTensor cpp_torch_namespace_pow_out_out_Tensor_self_Tensor_exponent_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument exponent);
 RcppExport SEXP _torch_cpp_torch_namespace_pow_out_out_Tensor_self_Tensor_exponent_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP exponentSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type exponent(exponentSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type exponent(exponentSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_pow_out_out_Tensor_self_Tensor_exponent_Scalar(out, self, exponent));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_pow_self_Tensor_exponent_Scalar
-XPtrTorchTensor cpp_torch_namespace_pow_self_Tensor_exponent_Scalar(XPtrTorchTensor self, XPtrTorchScalar exponent);
+XPtrTorchTensor cpp_torch_namespace_pow_self_Tensor_exponent_Scalar(XPtrTorchTensor self, TorchScalarArgument exponent);
 RcppExport SEXP _torch_cpp_torch_namespace_pow_self_Tensor_exponent_Scalar(SEXP selfSEXP, SEXP exponentSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type exponent(exponentSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type exponent(exponentSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_pow_self_Tensor_exponent_Scalar(self, exponent));
     return rcpp_result_gen;
 END_RCPP
@@ -27407,47 +27407,47 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_float_power_out_out_Tensor_self_Scalar_exponent_Tensor
-XPtrTorchTensor cpp_torch_namespace_float_power_out_out_Tensor_self_Scalar_exponent_Tensor(XPtrTorchTensor out, XPtrTorchScalar self, XPtrTorchTensor exponent);
+XPtrTorchTensor cpp_torch_namespace_float_power_out_out_Tensor_self_Scalar_exponent_Tensor(XPtrTorchTensor out, TorchScalarArgument self, XPtrTorchTensor exponent);
 RcppExport SEXP _torch_cpp_torch_namespace_float_power_out_out_Tensor_self_Scalar_exponent_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP exponentSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type exponent(exponentSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_float_power_out_out_Tensor_self_Scalar_exponent_Tensor(out, self, exponent));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_float_power_self_Scalar_exponent_Tensor
-XPtrTorchTensor cpp_torch_namespace_float_power_self_Scalar_exponent_Tensor(XPtrTorchScalar self, XPtrTorchTensor exponent);
+XPtrTorchTensor cpp_torch_namespace_float_power_self_Scalar_exponent_Tensor(TorchScalarArgument self, XPtrTorchTensor exponent);
 RcppExport SEXP _torch_cpp_torch_namespace_float_power_self_Scalar_exponent_Tensor(SEXP selfSEXP, SEXP exponentSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type exponent(exponentSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_float_power_self_Scalar_exponent_Tensor(self, exponent));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_float_power_out_out_Tensor_self_Tensor_exponent_Scalar
-XPtrTorchTensor cpp_torch_namespace_float_power_out_out_Tensor_self_Tensor_exponent_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar exponent);
+XPtrTorchTensor cpp_torch_namespace_float_power_out_out_Tensor_self_Tensor_exponent_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument exponent);
 RcppExport SEXP _torch_cpp_torch_namespace_float_power_out_out_Tensor_self_Tensor_exponent_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP exponentSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type exponent(exponentSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type exponent(exponentSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_float_power_out_out_Tensor_self_Tensor_exponent_Scalar(out, self, exponent));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_float_power_self_Tensor_exponent_Scalar
-XPtrTorchTensor cpp_torch_namespace_float_power_self_Tensor_exponent_Scalar(XPtrTorchTensor self, XPtrTorchScalar exponent);
+XPtrTorchTensor cpp_torch_namespace_float_power_self_Tensor_exponent_Scalar(XPtrTorchTensor self, TorchScalarArgument exponent);
 RcppExport SEXP _torch_cpp_torch_namespace_float_power_self_Tensor_exponent_Scalar(SEXP selfSEXP, SEXP exponentSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type exponent(exponentSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type exponent(exponentSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_float_power_self_Tensor_exponent_Scalar(self, exponent));
     return rcpp_result_gen;
 END_RCPP
@@ -27555,45 +27555,45 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_add_self_TensorList_scalar_Scalar
-XPtrTorchTensorList cpp_torch_namespace__foreach_add_self_TensorList_scalar_Scalar(XPtrTorchTensorList self, XPtrTorchScalar scalar);
+XPtrTorchTensorList cpp_torch_namespace__foreach_add_self_TensorList_scalar_Scalar(XPtrTorchTensorList self, TorchScalarArgument scalar);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_add_self_TensorList_scalar_Scalar(SEXP selfSEXP, SEXP scalarSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scalar(scalarSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scalar(scalarSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__foreach_add_self_TensorList_scalar_Scalar(self, scalar));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace__foreach_add__self_TensorList_scalar_Scalar
-void cpp_torch_namespace__foreach_add__self_TensorList_scalar_Scalar(XPtrTorchTensorList self, XPtrTorchScalar scalar);
+void cpp_torch_namespace__foreach_add__self_TensorList_scalar_Scalar(XPtrTorchTensorList self, TorchScalarArgument scalar);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_add__self_TensorList_scalar_Scalar(SEXP selfSEXP, SEXP scalarSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scalar(scalarSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scalar(scalarSEXP);
     cpp_torch_namespace__foreach_add__self_TensorList_scalar_Scalar(self, scalar);
     return R_NilValue;
 END_RCPP
 }
 // cpp_torch_namespace__foreach_add_self_TensorList_other_TensorList
-XPtrTorchTensorList cpp_torch_namespace__foreach_add_self_TensorList_other_TensorList(XPtrTorchTensorList self, XPtrTorchTensorList other, XPtrTorchScalar alpha);
+XPtrTorchTensorList cpp_torch_namespace__foreach_add_self_TensorList_other_TensorList(XPtrTorchTensorList self, XPtrTorchTensorList other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_add_self_TensorList_other_TensorList(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__foreach_add_self_TensorList_other_TensorList(self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace__foreach_add__self_TensorList_other_TensorList
-void cpp_torch_namespace__foreach_add__self_TensorList_other_TensorList(XPtrTorchTensorList self, XPtrTorchTensorList other, XPtrTorchScalar alpha);
+void cpp_torch_namespace__foreach_add__self_TensorList_other_TensorList(XPtrTorchTensorList self, XPtrTorchTensorList other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_add__self_TensorList_other_TensorList(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     cpp_torch_namespace__foreach_add__self_TensorList_other_TensorList(self, other, alpha);
     return R_NilValue;
 END_RCPP
@@ -27620,68 +27620,68 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_add_self_TensorList_other_Tensor
-XPtrTorchTensorList cpp_torch_namespace__foreach_add_self_TensorList_other_Tensor(XPtrTorchTensorList self, XPtrTorchTensor other, XPtrTorchScalar alpha);
+XPtrTorchTensorList cpp_torch_namespace__foreach_add_self_TensorList_other_Tensor(XPtrTorchTensorList self, XPtrTorchTensor other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_add_self_TensorList_other_Tensor(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__foreach_add_self_TensorList_other_Tensor(self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace__foreach_add__self_TensorList_other_Tensor
-void cpp_torch_namespace__foreach_add__self_TensorList_other_Tensor(XPtrTorchTensorList self, XPtrTorchTensor other, XPtrTorchScalar alpha);
+void cpp_torch_namespace__foreach_add__self_TensorList_other_Tensor(XPtrTorchTensorList self, XPtrTorchTensor other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_add__self_TensorList_other_Tensor(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     cpp_torch_namespace__foreach_add__self_TensorList_other_Tensor(self, other, alpha);
     return R_NilValue;
 END_RCPP
 }
 // cpp_torch_namespace__foreach_sub_self_TensorList_scalar_Scalar
-XPtrTorchTensorList cpp_torch_namespace__foreach_sub_self_TensorList_scalar_Scalar(XPtrTorchTensorList self, XPtrTorchScalar scalar);
+XPtrTorchTensorList cpp_torch_namespace__foreach_sub_self_TensorList_scalar_Scalar(XPtrTorchTensorList self, TorchScalarArgument scalar);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_sub_self_TensorList_scalar_Scalar(SEXP selfSEXP, SEXP scalarSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scalar(scalarSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scalar(scalarSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__foreach_sub_self_TensorList_scalar_Scalar(self, scalar));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace__foreach_sub__self_TensorList_scalar_Scalar
-void cpp_torch_namespace__foreach_sub__self_TensorList_scalar_Scalar(XPtrTorchTensorList self, XPtrTorchScalar scalar);
+void cpp_torch_namespace__foreach_sub__self_TensorList_scalar_Scalar(XPtrTorchTensorList self, TorchScalarArgument scalar);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_sub__self_TensorList_scalar_Scalar(SEXP selfSEXP, SEXP scalarSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scalar(scalarSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scalar(scalarSEXP);
     cpp_torch_namespace__foreach_sub__self_TensorList_scalar_Scalar(self, scalar);
     return R_NilValue;
 END_RCPP
 }
 // cpp_torch_namespace__foreach_sub_self_TensorList_other_TensorList
-XPtrTorchTensorList cpp_torch_namespace__foreach_sub_self_TensorList_other_TensorList(XPtrTorchTensorList self, XPtrTorchTensorList other, XPtrTorchScalar alpha);
+XPtrTorchTensorList cpp_torch_namespace__foreach_sub_self_TensorList_other_TensorList(XPtrTorchTensorList self, XPtrTorchTensorList other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_sub_self_TensorList_other_TensorList(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__foreach_sub_self_TensorList_other_TensorList(self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace__foreach_sub__self_TensorList_other_TensorList
-void cpp_torch_namespace__foreach_sub__self_TensorList_other_TensorList(XPtrTorchTensorList self, XPtrTorchTensorList other, XPtrTorchScalar alpha);
+void cpp_torch_namespace__foreach_sub__self_TensorList_other_TensorList(XPtrTorchTensorList self, XPtrTorchTensorList other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_sub__self_TensorList_other_TensorList(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     cpp_torch_namespace__foreach_sub__self_TensorList_other_TensorList(self, other, alpha);
     return R_NilValue;
 END_RCPP
@@ -27708,22 +27708,22 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_mul_self_TensorList_scalar_Scalar
-XPtrTorchTensorList cpp_torch_namespace__foreach_mul_self_TensorList_scalar_Scalar(XPtrTorchTensorList self, XPtrTorchScalar scalar);
+XPtrTorchTensorList cpp_torch_namespace__foreach_mul_self_TensorList_scalar_Scalar(XPtrTorchTensorList self, TorchScalarArgument scalar);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_mul_self_TensorList_scalar_Scalar(SEXP selfSEXP, SEXP scalarSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scalar(scalarSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scalar(scalarSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__foreach_mul_self_TensorList_scalar_Scalar(self, scalar));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace__foreach_mul__self_TensorList_scalar_Scalar
-void cpp_torch_namespace__foreach_mul__self_TensorList_scalar_Scalar(XPtrTorchTensorList self, XPtrTorchScalar scalar);
+void cpp_torch_namespace__foreach_mul__self_TensorList_scalar_Scalar(XPtrTorchTensorList self, TorchScalarArgument scalar);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_mul__self_TensorList_scalar_Scalar(SEXP selfSEXP, SEXP scalarSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scalar(scalarSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scalar(scalarSEXP);
     cpp_torch_namespace__foreach_mul__self_TensorList_scalar_Scalar(self, scalar);
     return R_NilValue;
 END_RCPP
@@ -27792,22 +27792,22 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_div_self_TensorList_scalar_Scalar
-XPtrTorchTensorList cpp_torch_namespace__foreach_div_self_TensorList_scalar_Scalar(XPtrTorchTensorList self, XPtrTorchScalar scalar);
+XPtrTorchTensorList cpp_torch_namespace__foreach_div_self_TensorList_scalar_Scalar(XPtrTorchTensorList self, TorchScalarArgument scalar);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_div_self_TensorList_scalar_Scalar(SEXP selfSEXP, SEXP scalarSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scalar(scalarSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scalar(scalarSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__foreach_div_self_TensorList_scalar_Scalar(self, scalar));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace__foreach_div__self_TensorList_scalar_Scalar
-void cpp_torch_namespace__foreach_div__self_TensorList_scalar_Scalar(XPtrTorchTensorList self, XPtrTorchScalar scalar);
+void cpp_torch_namespace__foreach_div__self_TensorList_scalar_Scalar(XPtrTorchTensorList self, TorchScalarArgument scalar);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_div__self_TensorList_scalar_Scalar(SEXP selfSEXP, SEXP scalarSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scalar(scalarSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scalar(scalarSEXP);
     cpp_torch_namespace__foreach_div__self_TensorList_scalar_Scalar(self, scalar);
     return R_NilValue;
 END_RCPP
@@ -27876,22 +27876,22 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_clamp_max_self_TensorList_scalar_Scalar
-XPtrTorchTensorList cpp_torch_namespace__foreach_clamp_max_self_TensorList_scalar_Scalar(XPtrTorchTensorList self, XPtrTorchScalar scalar);
+XPtrTorchTensorList cpp_torch_namespace__foreach_clamp_max_self_TensorList_scalar_Scalar(XPtrTorchTensorList self, TorchScalarArgument scalar);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_clamp_max_self_TensorList_scalar_Scalar(SEXP selfSEXP, SEXP scalarSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scalar(scalarSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scalar(scalarSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__foreach_clamp_max_self_TensorList_scalar_Scalar(self, scalar));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace__foreach_clamp_max__self_TensorList_scalar_Scalar
-void cpp_torch_namespace__foreach_clamp_max__self_TensorList_scalar_Scalar(XPtrTorchTensorList self, XPtrTorchScalar scalar);
+void cpp_torch_namespace__foreach_clamp_max__self_TensorList_scalar_Scalar(XPtrTorchTensorList self, TorchScalarArgument scalar);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_clamp_max__self_TensorList_scalar_Scalar(SEXP selfSEXP, SEXP scalarSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scalar(scalarSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scalar(scalarSEXP);
     cpp_torch_namespace__foreach_clamp_max__self_TensorList_scalar_Scalar(self, scalar);
     return R_NilValue;
 END_RCPP
@@ -27939,22 +27939,22 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_clamp_min_self_TensorList_scalar_Scalar
-XPtrTorchTensorList cpp_torch_namespace__foreach_clamp_min_self_TensorList_scalar_Scalar(XPtrTorchTensorList self, XPtrTorchScalar scalar);
+XPtrTorchTensorList cpp_torch_namespace__foreach_clamp_min_self_TensorList_scalar_Scalar(XPtrTorchTensorList self, TorchScalarArgument scalar);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_clamp_min_self_TensorList_scalar_Scalar(SEXP selfSEXP, SEXP scalarSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scalar(scalarSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scalar(scalarSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__foreach_clamp_min_self_TensorList_scalar_Scalar(self, scalar));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace__foreach_clamp_min__self_TensorList_scalar_Scalar
-void cpp_torch_namespace__foreach_clamp_min__self_TensorList_scalar_Scalar(XPtrTorchTensorList self, XPtrTorchScalar scalar);
+void cpp_torch_namespace__foreach_clamp_min__self_TensorList_scalar_Scalar(XPtrTorchTensorList self, TorchScalarArgument scalar);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_clamp_min__self_TensorList_scalar_Scalar(SEXP selfSEXP, SEXP scalarSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scalar(scalarSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scalar(scalarSEXP);
     cpp_torch_namespace__foreach_clamp_min__self_TensorList_scalar_Scalar(self, scalar);
     return R_NilValue;
 END_RCPP
@@ -28002,22 +28002,22 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_maximum_self_TensorList_scalar_Scalar
-XPtrTorchTensorList cpp_torch_namespace__foreach_maximum_self_TensorList_scalar_Scalar(XPtrTorchTensorList self, XPtrTorchScalar scalar);
+XPtrTorchTensorList cpp_torch_namespace__foreach_maximum_self_TensorList_scalar_Scalar(XPtrTorchTensorList self, TorchScalarArgument scalar);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_maximum_self_TensorList_scalar_Scalar(SEXP selfSEXP, SEXP scalarSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scalar(scalarSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scalar(scalarSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__foreach_maximum_self_TensorList_scalar_Scalar(self, scalar));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace__foreach_maximum__self_TensorList_scalar_Scalar
-void cpp_torch_namespace__foreach_maximum__self_TensorList_scalar_Scalar(XPtrTorchTensorList self, XPtrTorchScalar scalar);
+void cpp_torch_namespace__foreach_maximum__self_TensorList_scalar_Scalar(XPtrTorchTensorList self, TorchScalarArgument scalar);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_maximum__self_TensorList_scalar_Scalar(SEXP selfSEXP, SEXP scalarSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scalar(scalarSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scalar(scalarSEXP);
     cpp_torch_namespace__foreach_maximum__self_TensorList_scalar_Scalar(self, scalar);
     return R_NilValue;
 END_RCPP
@@ -28065,22 +28065,22 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_minimum_self_TensorList_scalar_Scalar
-XPtrTorchTensorList cpp_torch_namespace__foreach_minimum_self_TensorList_scalar_Scalar(XPtrTorchTensorList self, XPtrTorchScalar scalar);
+XPtrTorchTensorList cpp_torch_namespace__foreach_minimum_self_TensorList_scalar_Scalar(XPtrTorchTensorList self, TorchScalarArgument scalar);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_minimum_self_TensorList_scalar_Scalar(SEXP selfSEXP, SEXP scalarSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scalar(scalarSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scalar(scalarSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__foreach_minimum_self_TensorList_scalar_Scalar(self, scalar));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace__foreach_minimum__self_TensorList_scalar_Scalar
-void cpp_torch_namespace__foreach_minimum__self_TensorList_scalar_Scalar(XPtrTorchTensorList self, XPtrTorchScalar scalar);
+void cpp_torch_namespace__foreach_minimum__self_TensorList_scalar_Scalar(XPtrTorchTensorList self, TorchScalarArgument scalar);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_minimum__self_TensorList_scalar_Scalar(SEXP selfSEXP, SEXP scalarSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scalar(scalarSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scalar(scalarSEXP);
     cpp_torch_namespace__foreach_minimum__self_TensorList_scalar_Scalar(self, scalar);
     return R_NilValue;
 END_RCPP
@@ -28128,14 +28128,14 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_addcdiv_self_TensorList_tensor1_TensorList_tensor2_TensorList
-XPtrTorchTensorList cpp_torch_namespace__foreach_addcdiv_self_TensorList_tensor1_TensorList_tensor2_TensorList(XPtrTorchTensorList self, XPtrTorchTensorList tensor1, XPtrTorchTensorList tensor2, XPtrTorchScalar value);
+XPtrTorchTensorList cpp_torch_namespace__foreach_addcdiv_self_TensorList_tensor1_TensorList_tensor2_TensorList(XPtrTorchTensorList self, XPtrTorchTensorList tensor1, XPtrTorchTensorList tensor2, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_addcdiv_self_TensorList_tensor1_TensorList_tensor2_TensorList(SEXP selfSEXP, SEXP tensor1SEXP, SEXP tensor2SEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type tensor1(tensor1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type tensor2(tensor2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__foreach_addcdiv_self_TensorList_tensor1_TensorList_tensor2_TensorList(self, tensor1, tensor2, value));
     return rcpp_result_gen;
 END_RCPP
@@ -28167,13 +28167,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_addcdiv__self_TensorList_tensor1_TensorList_tensor2_TensorList
-void cpp_torch_namespace__foreach_addcdiv__self_TensorList_tensor1_TensorList_tensor2_TensorList(XPtrTorchTensorList self, XPtrTorchTensorList tensor1, XPtrTorchTensorList tensor2, XPtrTorchScalar value);
+void cpp_torch_namespace__foreach_addcdiv__self_TensorList_tensor1_TensorList_tensor2_TensorList(XPtrTorchTensorList self, XPtrTorchTensorList tensor1, XPtrTorchTensorList tensor2, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_addcdiv__self_TensorList_tensor1_TensorList_tensor2_TensorList(SEXP selfSEXP, SEXP tensor1SEXP, SEXP tensor2SEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type tensor1(tensor1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type tensor2(tensor2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     cpp_torch_namespace__foreach_addcdiv__self_TensorList_tensor1_TensorList_tensor2_TensorList(self, tensor1, tensor2, value);
     return R_NilValue;
 END_RCPP
@@ -28203,14 +28203,14 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_addcmul_self_TensorList_tensor1_TensorList_tensor2_TensorList
-XPtrTorchTensorList cpp_torch_namespace__foreach_addcmul_self_TensorList_tensor1_TensorList_tensor2_TensorList(XPtrTorchTensorList self, XPtrTorchTensorList tensor1, XPtrTorchTensorList tensor2, XPtrTorchScalar value);
+XPtrTorchTensorList cpp_torch_namespace__foreach_addcmul_self_TensorList_tensor1_TensorList_tensor2_TensorList(XPtrTorchTensorList self, XPtrTorchTensorList tensor1, XPtrTorchTensorList tensor2, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_addcmul_self_TensorList_tensor1_TensorList_tensor2_TensorList(SEXP selfSEXP, SEXP tensor1SEXP, SEXP tensor2SEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type tensor1(tensor1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type tensor2(tensor2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__foreach_addcmul_self_TensorList_tensor1_TensorList_tensor2_TensorList(self, tensor1, tensor2, value));
     return rcpp_result_gen;
 END_RCPP
@@ -28242,13 +28242,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_addcmul__self_TensorList_tensor1_TensorList_tensor2_TensorList
-void cpp_torch_namespace__foreach_addcmul__self_TensorList_tensor1_TensorList_tensor2_TensorList(XPtrTorchTensorList self, XPtrTorchTensorList tensor1, XPtrTorchTensorList tensor2, XPtrTorchScalar value);
+void cpp_torch_namespace__foreach_addcmul__self_TensorList_tensor1_TensorList_tensor2_TensorList(XPtrTorchTensorList self, XPtrTorchTensorList tensor1, XPtrTorchTensorList tensor2, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_addcmul__self_TensorList_tensor1_TensorList_tensor2_TensorList(SEXP selfSEXP, SEXP tensor1SEXP, SEXP tensor2SEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type tensor1(tensor1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type tensor2(tensor2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     cpp_torch_namespace__foreach_addcmul__self_TensorList_tensor1_TensorList_tensor2_TensorList(self, tensor1, tensor2, value);
     return R_NilValue;
 END_RCPP
@@ -28548,24 +28548,24 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_lerp_self_TensorList_tensors1_TensorList_weight_Scalar
-XPtrTorchTensorList cpp_torch_namespace__foreach_lerp_self_TensorList_tensors1_TensorList_weight_Scalar(XPtrTorchTensorList self, XPtrTorchTensorList tensors1, XPtrTorchScalar weight);
+XPtrTorchTensorList cpp_torch_namespace__foreach_lerp_self_TensorList_tensors1_TensorList_weight_Scalar(XPtrTorchTensorList self, XPtrTorchTensorList tensors1, TorchScalarArgument weight);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_lerp_self_TensorList_tensors1_TensorList_weight_Scalar(SEXP selfSEXP, SEXP tensors1SEXP, SEXP weightSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type tensors1(tensors1SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type weight(weightSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type weight(weightSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__foreach_lerp_self_TensorList_tensors1_TensorList_weight_Scalar(self, tensors1, weight));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace__foreach_lerp__self_TensorList_tensors1_TensorList_weight_Scalar
-void cpp_torch_namespace__foreach_lerp__self_TensorList_tensors1_TensorList_weight_Scalar(XPtrTorchTensorList self, XPtrTorchTensorList tensors1, XPtrTorchScalar weight);
+void cpp_torch_namespace__foreach_lerp__self_TensorList_tensors1_TensorList_weight_Scalar(XPtrTorchTensorList self, XPtrTorchTensorList tensors1, TorchScalarArgument weight);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_lerp__self_TensorList_tensors1_TensorList_weight_Scalar(SEXP selfSEXP, SEXP tensors1SEXP, SEXP weightSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type tensors1(tensors1SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type weight(weightSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type weight(weightSEXP);
     cpp_torch_namespace__foreach_lerp__self_TensorList_tensors1_TensorList_weight_Scalar(self, tensors1, weight);
     return R_NilValue;
 END_RCPP
@@ -28718,24 +28718,24 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_norm_self_TensorList
-XPtrTorchTensorList cpp_torch_namespace__foreach_norm_self_TensorList(XPtrTorchTensorList self, XPtrTorchScalar ord, XPtrTorchoptional_scalar_type dtype);
+XPtrTorchTensorList cpp_torch_namespace__foreach_norm_self_TensorList(XPtrTorchTensorList self, TorchScalarArgument ord, XPtrTorchoptional_scalar_type dtype);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_norm_self_TensorList(SEXP selfSEXP, SEXP ordSEXP, SEXP dtypeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type ord(ordSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type ord(ordSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_scalar_type >::type dtype(dtypeSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__foreach_norm_self_TensorList(self, ord, dtype));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace__foreach_powsum_self_TensorList
-XPtrTorchTensorList cpp_torch_namespace__foreach_powsum_self_TensorList(XPtrTorchTensorList self, XPtrTorchScalar ord, XPtrTorchoptional_scalar_type dtype);
+XPtrTorchTensorList cpp_torch_namespace__foreach_powsum_self_TensorList(XPtrTorchTensorList self, TorchScalarArgument ord, XPtrTorchoptional_scalar_type dtype);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_powsum_self_TensorList(SEXP selfSEXP, SEXP ordSEXP, SEXP dtypeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type ord(ordSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type ord(ordSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_scalar_type >::type dtype(dtypeSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__foreach_powsum_self_TensorList(self, ord, dtype));
     return rcpp_result_gen;
@@ -28753,12 +28753,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_pow_self_TensorList_exponent_Scalar
-XPtrTorchTensorList cpp_torch_namespace__foreach_pow_self_TensorList_exponent_Scalar(XPtrTorchTensorList self, XPtrTorchScalar exponent);
+XPtrTorchTensorList cpp_torch_namespace__foreach_pow_self_TensorList_exponent_Scalar(XPtrTorchTensorList self, TorchScalarArgument exponent);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_pow_self_TensorList_exponent_Scalar(SEXP selfSEXP, SEXP exponentSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type exponent(exponentSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type exponent(exponentSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__foreach_pow_self_TensorList_exponent_Scalar(self, exponent));
     return rcpp_result_gen;
 END_RCPP
@@ -28775,11 +28775,11 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_pow_self_Scalar_exponent_TensorList
-XPtrTorchTensorList cpp_torch_namespace__foreach_pow_self_Scalar_exponent_TensorList(XPtrTorchScalar self, XPtrTorchTensorList exponent);
+XPtrTorchTensorList cpp_torch_namespace__foreach_pow_self_Scalar_exponent_TensorList(TorchScalarArgument self, XPtrTorchTensorList exponent);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_pow_self_Scalar_exponent_TensorList(SEXP selfSEXP, SEXP exponentSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type exponent(exponentSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__foreach_pow_self_Scalar_exponent_TensorList(self, exponent));
     return rcpp_result_gen;
@@ -28796,11 +28796,11 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_pow__self_TensorList_exponent_Scalar
-void cpp_torch_namespace__foreach_pow__self_TensorList_exponent_Scalar(XPtrTorchTensorList self, XPtrTorchScalar exponent);
+void cpp_torch_namespace__foreach_pow__self_TensorList_exponent_Scalar(XPtrTorchTensorList self, TorchScalarArgument exponent);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_pow__self_TensorList_exponent_Scalar(SEXP selfSEXP, SEXP exponentSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type exponent(exponentSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type exponent(exponentSEXP);
     cpp_torch_namespace__foreach_pow__self_TensorList_exponent_Scalar(self, exponent);
     return R_NilValue;
 END_RCPP
@@ -29106,11 +29106,11 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_bucketize_self_Scalar_boundaries_Tensor
-XPtrTorchTensor cpp_torch_namespace_bucketize_self_Scalar_boundaries_Tensor(XPtrTorchScalar self, XPtrTorchTensor boundaries, XPtrTorchbool out_int32, XPtrTorchbool right);
+XPtrTorchTensor cpp_torch_namespace_bucketize_self_Scalar_boundaries_Tensor(TorchScalarArgument self, XPtrTorchTensor boundaries, XPtrTorchbool out_int32, XPtrTorchbool right);
 RcppExport SEXP _torch_cpp_torch_namespace_bucketize_self_Scalar_boundaries_Tensor(SEXP selfSEXP, SEXP boundariesSEXP, SEXP out_int32SEXP, SEXP rightSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type boundaries(boundariesSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type out_int32(out_int32SEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type right(rightSEXP);
@@ -29150,12 +29150,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_searchsorted_sorted_sequence_Tensor_self_Scalar
-XPtrTorchTensor cpp_torch_namespace_searchsorted_sorted_sequence_Tensor_self_Scalar(XPtrTorchTensor sorted_sequence, XPtrTorchScalar self, XPtrTorchbool out_int32, XPtrTorchbool right, XPtrTorchoptional_string_view side, XPtrTorchOptionalTensor sorter);
+XPtrTorchTensor cpp_torch_namespace_searchsorted_sorted_sequence_Tensor_self_Scalar(XPtrTorchTensor sorted_sequence, TorchScalarArgument self, XPtrTorchbool out_int32, XPtrTorchbool right, XPtrTorchoptional_string_view side, XPtrTorchOptionalTensor sorter);
 RcppExport SEXP _torch_cpp_torch_namespace_searchsorted_sorted_sequence_Tensor_self_Scalar(SEXP sorted_sequenceSEXP, SEXP selfSEXP, SEXP out_int32SEXP, SEXP rightSEXP, SEXP sideSEXP, SEXP sorterSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type sorted_sequence(sorted_sequenceSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type out_int32(out_int32SEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type right(rightSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_string_view >::type side(sideSEXP);
@@ -29165,13 +29165,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_searchsorted_out_out_Tensor_sorted_sequence_Tensor_self_Scalar
-XPtrTorchTensor cpp_torch_namespace_searchsorted_out_out_Tensor_sorted_sequence_Tensor_self_Scalar(XPtrTorchTensor out, XPtrTorchTensor sorted_sequence, XPtrTorchScalar self, XPtrTorchbool out_int32, XPtrTorchbool right, XPtrTorchoptional_string_view side, XPtrTorchOptionalTensor sorter);
+XPtrTorchTensor cpp_torch_namespace_searchsorted_out_out_Tensor_sorted_sequence_Tensor_self_Scalar(XPtrTorchTensor out, XPtrTorchTensor sorted_sequence, TorchScalarArgument self, XPtrTorchbool out_int32, XPtrTorchbool right, XPtrTorchoptional_string_view side, XPtrTorchOptionalTensor sorter);
 RcppExport SEXP _torch_cpp_torch_namespace_searchsorted_out_out_Tensor_sorted_sequence_Tensor_self_Scalar(SEXP outSEXP, SEXP sorted_sequenceSEXP, SEXP selfSEXP, SEXP out_int32SEXP, SEXP rightSEXP, SEXP sideSEXP, SEXP sorterSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type sorted_sequence(sorted_sequenceSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type out_int32(out_int32SEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type right(rightSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_string_view >::type side(sideSEXP);
@@ -29297,15 +29297,15 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_multi_margin_loss_out_out_Tensor_self_Tensor_target_Tensor
-XPtrTorchTensor cpp_torch_namespace_multi_margin_loss_out_out_Tensor_self_Tensor_target_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor target, XPtrTorchScalar p, XPtrTorchScalar margin, XPtrTorchOptionalTensor weight, XPtrTorchint64_t reduction);
+XPtrTorchTensor cpp_torch_namespace_multi_margin_loss_out_out_Tensor_self_Tensor_target_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor target, TorchScalarArgument p, TorchScalarArgument margin, XPtrTorchOptionalTensor weight, XPtrTorchint64_t reduction);
 RcppExport SEXP _torch_cpp_torch_namespace_multi_margin_loss_out_out_Tensor_self_Tensor_target_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP targetSEXP, SEXP pSEXP, SEXP marginSEXP, SEXP weightSEXP, SEXP reductionSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type target(targetSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type p(pSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type margin(marginSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type p(pSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type margin(marginSEXP);
     Rcpp::traits::input_parameter< XPtrTorchOptionalTensor >::type weight(weightSEXP);
     Rcpp::traits::input_parameter< XPtrTorchint64_t >::type reduction(reductionSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_multi_margin_loss_out_out_Tensor_self_Tensor_target_Tensor(out, self, target, p, margin, weight, reduction));
@@ -29313,14 +29313,14 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_multi_margin_loss_self_Tensor_target_Tensor
-XPtrTorchTensor cpp_torch_namespace_multi_margin_loss_self_Tensor_target_Tensor(XPtrTorchTensor self, XPtrTorchTensor target, XPtrTorchScalar p, XPtrTorchScalar margin, XPtrTorchOptionalTensor weight, XPtrTorchint64_t reduction);
+XPtrTorchTensor cpp_torch_namespace_multi_margin_loss_self_Tensor_target_Tensor(XPtrTorchTensor self, XPtrTorchTensor target, TorchScalarArgument p, TorchScalarArgument margin, XPtrTorchOptionalTensor weight, XPtrTorchint64_t reduction);
 RcppExport SEXP _torch_cpp_torch_namespace_multi_margin_loss_self_Tensor_target_Tensor(SEXP selfSEXP, SEXP targetSEXP, SEXP pSEXP, SEXP marginSEXP, SEXP weightSEXP, SEXP reductionSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type target(targetSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type p(pSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type margin(marginSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type p(pSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type margin(marginSEXP);
     Rcpp::traits::input_parameter< XPtrTorchOptionalTensor >::type weight(weightSEXP);
     Rcpp::traits::input_parameter< XPtrTorchint64_t >::type reduction(reductionSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_multi_margin_loss_self_Tensor_target_Tensor(self, target, p, margin, weight, reduction));
@@ -29328,7 +29328,7 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_multi_margin_loss_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_target_Tensor_p_Scalar_margin_Scalar
-XPtrTorchTensor cpp_torch_namespace_multi_margin_loss_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_target_Tensor_p_Scalar_margin_Scalar(XPtrTorchTensor grad_input, XPtrTorchTensor grad_output, XPtrTorchTensor self, XPtrTorchTensor target, XPtrTorchScalar p, XPtrTorchScalar margin, XPtrTorchOptionalTensor weight, XPtrTorchint64_t reduction);
+XPtrTorchTensor cpp_torch_namespace_multi_margin_loss_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_target_Tensor_p_Scalar_margin_Scalar(XPtrTorchTensor grad_input, XPtrTorchTensor grad_output, XPtrTorchTensor self, XPtrTorchTensor target, TorchScalarArgument p, TorchScalarArgument margin, XPtrTorchOptionalTensor weight, XPtrTorchint64_t reduction);
 RcppExport SEXP _torch_cpp_torch_namespace_multi_margin_loss_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_target_Tensor_p_Scalar_margin_Scalar(SEXP grad_inputSEXP, SEXP grad_outputSEXP, SEXP selfSEXP, SEXP targetSEXP, SEXP pSEXP, SEXP marginSEXP, SEXP weightSEXP, SEXP reductionSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -29336,8 +29336,8 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type grad_output(grad_outputSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type target(targetSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type p(pSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type margin(marginSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type p(pSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type margin(marginSEXP);
     Rcpp::traits::input_parameter< XPtrTorchOptionalTensor >::type weight(weightSEXP);
     Rcpp::traits::input_parameter< XPtrTorchint64_t >::type reduction(reductionSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_multi_margin_loss_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_target_Tensor_p_Scalar_margin_Scalar(grad_input, grad_output, self, target, p, margin, weight, reduction));
@@ -29345,15 +29345,15 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_multi_margin_loss_backward_grad_output_Tensor_self_Tensor_target_Tensor_p_Scalar_margin_Scalar
-XPtrTorchTensor cpp_torch_namespace_multi_margin_loss_backward_grad_output_Tensor_self_Tensor_target_Tensor_p_Scalar_margin_Scalar(XPtrTorchTensor grad_output, XPtrTorchTensor self, XPtrTorchTensor target, XPtrTorchScalar p, XPtrTorchScalar margin, XPtrTorchOptionalTensor weight, XPtrTorchint64_t reduction);
+XPtrTorchTensor cpp_torch_namespace_multi_margin_loss_backward_grad_output_Tensor_self_Tensor_target_Tensor_p_Scalar_margin_Scalar(XPtrTorchTensor grad_output, XPtrTorchTensor self, XPtrTorchTensor target, TorchScalarArgument p, TorchScalarArgument margin, XPtrTorchOptionalTensor weight, XPtrTorchint64_t reduction);
 RcppExport SEXP _torch_cpp_torch_namespace_multi_margin_loss_backward_grad_output_Tensor_self_Tensor_target_Tensor_p_Scalar_margin_Scalar(SEXP grad_outputSEXP, SEXP selfSEXP, SEXP targetSEXP, SEXP pSEXP, SEXP marginSEXP, SEXP weightSEXP, SEXP reductionSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type grad_output(grad_outputSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type target(targetSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type p(pSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type margin(marginSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type p(pSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type margin(marginSEXP);
     Rcpp::traits::input_parameter< XPtrTorchOptionalTensor >::type weight(weightSEXP);
     Rcpp::traits::input_parameter< XPtrTorchint64_t >::type reduction(reductionSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_multi_margin_loss_backward_grad_output_Tensor_self_Tensor_target_Tensor_p_Scalar_margin_Scalar(grad_output, self, target, p, margin, weight, reduction));
@@ -29803,42 +29803,42 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_elu_out_out_Tensor_self_Tensor
-XPtrTorchTensor cpp_torch_namespace_elu_out_out_Tensor_self_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar alpha, XPtrTorchScalar scale, XPtrTorchScalar input_scale);
+XPtrTorchTensor cpp_torch_namespace_elu_out_out_Tensor_self_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument alpha, TorchScalarArgument scale, TorchScalarArgument input_scale);
 RcppExport SEXP _torch_cpp_torch_namespace_elu_out_out_Tensor_self_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP alphaSEXP, SEXP scaleSEXP, SEXP input_scaleSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scale(scaleSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type input_scale(input_scaleSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scale(scaleSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type input_scale(input_scaleSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_elu_out_out_Tensor_self_Tensor(out, self, alpha, scale, input_scale));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_elu_self_Tensor
-XPtrTorchTensor cpp_torch_namespace_elu_self_Tensor(XPtrTorchTensor self, XPtrTorchScalar alpha, XPtrTorchScalar scale, XPtrTorchScalar input_scale);
+XPtrTorchTensor cpp_torch_namespace_elu_self_Tensor(XPtrTorchTensor self, TorchScalarArgument alpha, TorchScalarArgument scale, TorchScalarArgument input_scale);
 RcppExport SEXP _torch_cpp_torch_namespace_elu_self_Tensor(SEXP selfSEXP, SEXP alphaSEXP, SEXP scaleSEXP, SEXP input_scaleSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scale(scaleSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type input_scale(input_scaleSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scale(scaleSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type input_scale(input_scaleSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_elu_self_Tensor(self, alpha, scale, input_scale));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_elu_backward_out_grad_input_Tensor_grad_output_Tensor_alpha_Scalar_scale_Scalar_input_scale_Scalar_is_result_bool_self_or_result_Tensor
-XPtrTorchTensor cpp_torch_namespace_elu_backward_out_grad_input_Tensor_grad_output_Tensor_alpha_Scalar_scale_Scalar_input_scale_Scalar_is_result_bool_self_or_result_Tensor(XPtrTorchTensor grad_input, XPtrTorchTensor grad_output, XPtrTorchScalar alpha, XPtrTorchScalar scale, XPtrTorchScalar input_scale, XPtrTorchbool is_result, XPtrTorchTensor self_or_result);
+XPtrTorchTensor cpp_torch_namespace_elu_backward_out_grad_input_Tensor_grad_output_Tensor_alpha_Scalar_scale_Scalar_input_scale_Scalar_is_result_bool_self_or_result_Tensor(XPtrTorchTensor grad_input, XPtrTorchTensor grad_output, TorchScalarArgument alpha, TorchScalarArgument scale, TorchScalarArgument input_scale, XPtrTorchbool is_result, XPtrTorchTensor self_or_result);
 RcppExport SEXP _torch_cpp_torch_namespace_elu_backward_out_grad_input_Tensor_grad_output_Tensor_alpha_Scalar_scale_Scalar_input_scale_Scalar_is_result_bool_self_or_result_Tensor(SEXP grad_inputSEXP, SEXP grad_outputSEXP, SEXP alphaSEXP, SEXP scaleSEXP, SEXP input_scaleSEXP, SEXP is_resultSEXP, SEXP self_or_resultSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type grad_input(grad_inputSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type grad_output(grad_outputSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scale(scaleSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type input_scale(input_scaleSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scale(scaleSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type input_scale(input_scaleSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type is_result(is_resultSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self_or_result(self_or_resultSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_elu_backward_out_grad_input_Tensor_grad_output_Tensor_alpha_Scalar_scale_Scalar_input_scale_Scalar_is_result_bool_self_or_result_Tensor(grad_input, grad_output, alpha, scale, input_scale, is_result, self_or_result));
@@ -29846,14 +29846,14 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_elu_backward_grad_output_Tensor_alpha_Scalar_scale_Scalar_input_scale_Scalar_is_result_bool_self_or_result_Tensor
-XPtrTorchTensor cpp_torch_namespace_elu_backward_grad_output_Tensor_alpha_Scalar_scale_Scalar_input_scale_Scalar_is_result_bool_self_or_result_Tensor(XPtrTorchTensor grad_output, XPtrTorchScalar alpha, XPtrTorchScalar scale, XPtrTorchScalar input_scale, XPtrTorchbool is_result, XPtrTorchTensor self_or_result);
+XPtrTorchTensor cpp_torch_namespace_elu_backward_grad_output_Tensor_alpha_Scalar_scale_Scalar_input_scale_Scalar_is_result_bool_self_or_result_Tensor(XPtrTorchTensor grad_output, TorchScalarArgument alpha, TorchScalarArgument scale, TorchScalarArgument input_scale, XPtrTorchbool is_result, XPtrTorchTensor self_or_result);
 RcppExport SEXP _torch_cpp_torch_namespace_elu_backward_grad_output_Tensor_alpha_Scalar_scale_Scalar_input_scale_Scalar_is_result_bool_self_or_result_Tensor(SEXP grad_outputSEXP, SEXP alphaSEXP, SEXP scaleSEXP, SEXP input_scaleSEXP, SEXP is_resultSEXP, SEXP self_or_resultSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type grad_output(grad_outputSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scale(scaleSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type input_scale(input_scaleSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scale(scaleSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type input_scale(input_scaleSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type is_result(is_resultSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self_or_result(self_or_resultSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_elu_backward_grad_output_Tensor_alpha_Scalar_scale_Scalar_input_scale_Scalar_is_result_bool_self_or_result_Tensor(grad_output, alpha, scale, input_scale, is_result, self_or_result));
@@ -29861,14 +29861,14 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_elu__self_Tensor
-XPtrTorchTensor cpp_torch_namespace_elu__self_Tensor(XPtrTorchTensor self, XPtrTorchScalar alpha, XPtrTorchScalar scale, XPtrTorchScalar input_scale);
+XPtrTorchTensor cpp_torch_namespace_elu__self_Tensor(XPtrTorchTensor self, TorchScalarArgument alpha, TorchScalarArgument scale, TorchScalarArgument input_scale);
 RcppExport SEXP _torch_cpp_torch_namespace_elu__self_Tensor(SEXP selfSEXP, SEXP alphaSEXP, SEXP scaleSEXP, SEXP input_scaleSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scale(scaleSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type input_scale(input_scaleSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scale(scaleSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type input_scale(input_scaleSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_elu__self_Tensor(self, alpha, scale, input_scale));
     return rcpp_result_gen;
 END_RCPP
@@ -30004,65 +30004,65 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_hardtanh_out_out_Tensor_self_Tensor
-XPtrTorchTensor cpp_torch_namespace_hardtanh_out_out_Tensor_self_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar min_val, XPtrTorchScalar max_val);
+XPtrTorchTensor cpp_torch_namespace_hardtanh_out_out_Tensor_self_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument min_val, TorchScalarArgument max_val);
 RcppExport SEXP _torch_cpp_torch_namespace_hardtanh_out_out_Tensor_self_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP min_valSEXP, SEXP max_valSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type min_val(min_valSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type max_val(max_valSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type min_val(min_valSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type max_val(max_valSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_hardtanh_out_out_Tensor_self_Tensor(out, self, min_val, max_val));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_hardtanh_self_Tensor
-XPtrTorchTensor cpp_torch_namespace_hardtanh_self_Tensor(XPtrTorchTensor self, XPtrTorchScalar min_val, XPtrTorchScalar max_val);
+XPtrTorchTensor cpp_torch_namespace_hardtanh_self_Tensor(XPtrTorchTensor self, TorchScalarArgument min_val, TorchScalarArgument max_val);
 RcppExport SEXP _torch_cpp_torch_namespace_hardtanh_self_Tensor(SEXP selfSEXP, SEXP min_valSEXP, SEXP max_valSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type min_val(min_valSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type max_val(max_valSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type min_val(min_valSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type max_val(max_valSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_hardtanh_self_Tensor(self, min_val, max_val));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_hardtanh_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_min_val_Scalar_max_val_Scalar
-XPtrTorchTensor cpp_torch_namespace_hardtanh_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_min_val_Scalar_max_val_Scalar(XPtrTorchTensor grad_input, XPtrTorchTensor grad_output, XPtrTorchTensor self, XPtrTorchScalar min_val, XPtrTorchScalar max_val);
+XPtrTorchTensor cpp_torch_namespace_hardtanh_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_min_val_Scalar_max_val_Scalar(XPtrTorchTensor grad_input, XPtrTorchTensor grad_output, XPtrTorchTensor self, TorchScalarArgument min_val, TorchScalarArgument max_val);
 RcppExport SEXP _torch_cpp_torch_namespace_hardtanh_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_min_val_Scalar_max_val_Scalar(SEXP grad_inputSEXP, SEXP grad_outputSEXP, SEXP selfSEXP, SEXP min_valSEXP, SEXP max_valSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type grad_input(grad_inputSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type grad_output(grad_outputSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type min_val(min_valSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type max_val(max_valSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type min_val(min_valSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type max_val(max_valSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_hardtanh_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_min_val_Scalar_max_val_Scalar(grad_input, grad_output, self, min_val, max_val));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_hardtanh_backward_grad_output_Tensor_self_Tensor_min_val_Scalar_max_val_Scalar
-XPtrTorchTensor cpp_torch_namespace_hardtanh_backward_grad_output_Tensor_self_Tensor_min_val_Scalar_max_val_Scalar(XPtrTorchTensor grad_output, XPtrTorchTensor self, XPtrTorchScalar min_val, XPtrTorchScalar max_val);
+XPtrTorchTensor cpp_torch_namespace_hardtanh_backward_grad_output_Tensor_self_Tensor_min_val_Scalar_max_val_Scalar(XPtrTorchTensor grad_output, XPtrTorchTensor self, TorchScalarArgument min_val, TorchScalarArgument max_val);
 RcppExport SEXP _torch_cpp_torch_namespace_hardtanh_backward_grad_output_Tensor_self_Tensor_min_val_Scalar_max_val_Scalar(SEXP grad_outputSEXP, SEXP selfSEXP, SEXP min_valSEXP, SEXP max_valSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type grad_output(grad_outputSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type min_val(min_valSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type max_val(max_valSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type min_val(min_valSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type max_val(max_valSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_hardtanh_backward_grad_output_Tensor_self_Tensor_min_val_Scalar_max_val_Scalar(grad_output, self, min_val, max_val));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_hardtanh__self_Tensor
-XPtrTorchTensor cpp_torch_namespace_hardtanh__self_Tensor(XPtrTorchTensor self, XPtrTorchScalar min_val, XPtrTorchScalar max_val);
+XPtrTorchTensor cpp_torch_namespace_hardtanh__self_Tensor(XPtrTorchTensor self, TorchScalarArgument min_val, TorchScalarArgument max_val);
 RcppExport SEXP _torch_cpp_torch_namespace_hardtanh__self_Tensor(SEXP selfSEXP, SEXP min_valSEXP, SEXP max_valSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type min_val(min_valSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type max_val(max_valSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type min_val(min_valSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type max_val(max_valSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_hardtanh__self_Tensor(self, min_val, max_val));
     return rcpp_result_gen;
 END_RCPP
@@ -30110,62 +30110,62 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_leaky_relu_out_out_Tensor_self_Tensor
-XPtrTorchTensor cpp_torch_namespace_leaky_relu_out_out_Tensor_self_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar negative_slope);
+XPtrTorchTensor cpp_torch_namespace_leaky_relu_out_out_Tensor_self_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument negative_slope);
 RcppExport SEXP _torch_cpp_torch_namespace_leaky_relu_out_out_Tensor_self_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP negative_slopeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type negative_slope(negative_slopeSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type negative_slope(negative_slopeSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_leaky_relu_out_out_Tensor_self_Tensor(out, self, negative_slope));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_leaky_relu_self_Tensor
-XPtrTorchTensor cpp_torch_namespace_leaky_relu_self_Tensor(XPtrTorchTensor self, XPtrTorchScalar negative_slope);
+XPtrTorchTensor cpp_torch_namespace_leaky_relu_self_Tensor(XPtrTorchTensor self, TorchScalarArgument negative_slope);
 RcppExport SEXP _torch_cpp_torch_namespace_leaky_relu_self_Tensor(SEXP selfSEXP, SEXP negative_slopeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type negative_slope(negative_slopeSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type negative_slope(negative_slopeSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_leaky_relu_self_Tensor(self, negative_slope));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_leaky_relu_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_negative_slope_Scalar_self_is_result_bool
-XPtrTorchTensor cpp_torch_namespace_leaky_relu_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_negative_slope_Scalar_self_is_result_bool(XPtrTorchTensor grad_input, XPtrTorchTensor grad_output, XPtrTorchTensor self, XPtrTorchScalar negative_slope, XPtrTorchbool self_is_result);
+XPtrTorchTensor cpp_torch_namespace_leaky_relu_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_negative_slope_Scalar_self_is_result_bool(XPtrTorchTensor grad_input, XPtrTorchTensor grad_output, XPtrTorchTensor self, TorchScalarArgument negative_slope, XPtrTorchbool self_is_result);
 RcppExport SEXP _torch_cpp_torch_namespace_leaky_relu_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_negative_slope_Scalar_self_is_result_bool(SEXP grad_inputSEXP, SEXP grad_outputSEXP, SEXP selfSEXP, SEXP negative_slopeSEXP, SEXP self_is_resultSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type grad_input(grad_inputSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type grad_output(grad_outputSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type negative_slope(negative_slopeSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type negative_slope(negative_slopeSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type self_is_result(self_is_resultSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_leaky_relu_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_negative_slope_Scalar_self_is_result_bool(grad_input, grad_output, self, negative_slope, self_is_result));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_leaky_relu_backward_grad_output_Tensor_self_Tensor_negative_slope_Scalar_self_is_result_bool
-XPtrTorchTensor cpp_torch_namespace_leaky_relu_backward_grad_output_Tensor_self_Tensor_negative_slope_Scalar_self_is_result_bool(XPtrTorchTensor grad_output, XPtrTorchTensor self, XPtrTorchScalar negative_slope, XPtrTorchbool self_is_result);
+XPtrTorchTensor cpp_torch_namespace_leaky_relu_backward_grad_output_Tensor_self_Tensor_negative_slope_Scalar_self_is_result_bool(XPtrTorchTensor grad_output, XPtrTorchTensor self, TorchScalarArgument negative_slope, XPtrTorchbool self_is_result);
 RcppExport SEXP _torch_cpp_torch_namespace_leaky_relu_backward_grad_output_Tensor_self_Tensor_negative_slope_Scalar_self_is_result_bool(SEXP grad_outputSEXP, SEXP selfSEXP, SEXP negative_slopeSEXP, SEXP self_is_resultSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type grad_output(grad_outputSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type negative_slope(negative_slopeSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type negative_slope(negative_slopeSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type self_is_result(self_is_resultSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_leaky_relu_backward_grad_output_Tensor_self_Tensor_negative_slope_Scalar_self_is_result_bool(grad_output, self, negative_slope, self_is_result));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_leaky_relu__self_Tensor
-XPtrTorchTensor cpp_torch_namespace_leaky_relu__self_Tensor(XPtrTorchTensor self, XPtrTorchScalar negative_slope);
+XPtrTorchTensor cpp_torch_namespace_leaky_relu__self_Tensor(XPtrTorchTensor self, TorchScalarArgument negative_slope);
 RcppExport SEXP _torch_cpp_torch_namespace_leaky_relu__self_Tensor(SEXP selfSEXP, SEXP negative_slopeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type negative_slope(negative_slopeSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type negative_slope(negative_slopeSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_leaky_relu__self_Tensor(self, negative_slope));
     return rcpp_result_gen;
 END_RCPP
@@ -30239,15 +30239,15 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_rrelu_with_noise_out_out_Tensor_self_Tensor_noise_Tensor
-XPtrTorchTensor cpp_torch_namespace_rrelu_with_noise_out_out_Tensor_self_Tensor_noise_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor noise, XPtrTorchScalar lower, XPtrTorchScalar upper, XPtrTorchbool training, XPtrTorchOptionalGenerator generator);
+XPtrTorchTensor cpp_torch_namespace_rrelu_with_noise_out_out_Tensor_self_Tensor_noise_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor noise, TorchScalarArgument lower, TorchScalarArgument upper, XPtrTorchbool training, XPtrTorchOptionalGenerator generator);
 RcppExport SEXP _torch_cpp_torch_namespace_rrelu_with_noise_out_out_Tensor_self_Tensor_noise_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP noiseSEXP, SEXP lowerSEXP, SEXP upperSEXP, SEXP trainingSEXP, SEXP generatorSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type noise(noiseSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type lower(lowerSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type upper(upperSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type lower(lowerSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type upper(upperSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type training(trainingSEXP);
     Rcpp::traits::input_parameter< XPtrTorchOptionalGenerator >::type generator(generatorSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_rrelu_with_noise_out_out_Tensor_self_Tensor_noise_Tensor(out, self, noise, lower, upper, training, generator));
@@ -30255,14 +30255,14 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_rrelu_with_noise_self_Tensor_noise_Tensor
-XPtrTorchTensor cpp_torch_namespace_rrelu_with_noise_self_Tensor_noise_Tensor(XPtrTorchTensor self, XPtrTorchTensor noise, XPtrTorchScalar lower, XPtrTorchScalar upper, XPtrTorchbool training, XPtrTorchOptionalGenerator generator);
+XPtrTorchTensor cpp_torch_namespace_rrelu_with_noise_self_Tensor_noise_Tensor(XPtrTorchTensor self, XPtrTorchTensor noise, TorchScalarArgument lower, TorchScalarArgument upper, XPtrTorchbool training, XPtrTorchOptionalGenerator generator);
 RcppExport SEXP _torch_cpp_torch_namespace_rrelu_with_noise_self_Tensor_noise_Tensor(SEXP selfSEXP, SEXP noiseSEXP, SEXP lowerSEXP, SEXP upperSEXP, SEXP trainingSEXP, SEXP generatorSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type noise(noiseSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type lower(lowerSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type upper(upperSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type lower(lowerSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type upper(upperSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type training(trainingSEXP);
     Rcpp::traits::input_parameter< XPtrTorchOptionalGenerator >::type generator(generatorSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_rrelu_with_noise_self_Tensor_noise_Tensor(self, noise, lower, upper, training, generator));
@@ -30270,15 +30270,15 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_rrelu_with_noise_backward_grad_output_Tensor_self_Tensor_noise_Tensor_lower_Scalar_upper_Scalar_training_bool_self_is_result_bool
-XPtrTorchTensor cpp_torch_namespace_rrelu_with_noise_backward_grad_output_Tensor_self_Tensor_noise_Tensor_lower_Scalar_upper_Scalar_training_bool_self_is_result_bool(XPtrTorchTensor grad_output, XPtrTorchTensor self, XPtrTorchTensor noise, XPtrTorchScalar lower, XPtrTorchScalar upper, XPtrTorchbool training, XPtrTorchbool self_is_result);
+XPtrTorchTensor cpp_torch_namespace_rrelu_with_noise_backward_grad_output_Tensor_self_Tensor_noise_Tensor_lower_Scalar_upper_Scalar_training_bool_self_is_result_bool(XPtrTorchTensor grad_output, XPtrTorchTensor self, XPtrTorchTensor noise, TorchScalarArgument lower, TorchScalarArgument upper, XPtrTorchbool training, XPtrTorchbool self_is_result);
 RcppExport SEXP _torch_cpp_torch_namespace_rrelu_with_noise_backward_grad_output_Tensor_self_Tensor_noise_Tensor_lower_Scalar_upper_Scalar_training_bool_self_is_result_bool(SEXP grad_outputSEXP, SEXP selfSEXP, SEXP noiseSEXP, SEXP lowerSEXP, SEXP upperSEXP, SEXP trainingSEXP, SEXP self_is_resultSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type grad_output(grad_outputSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type noise(noiseSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type lower(lowerSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type upper(upperSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type lower(lowerSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type upper(upperSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type training(trainingSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type self_is_result(self_is_resultSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_rrelu_with_noise_backward_grad_output_Tensor_self_Tensor_noise_Tensor_lower_Scalar_upper_Scalar_training_bool_self_is_result_bool(grad_output, self, noise, lower, upper, training, self_is_result));
@@ -30286,14 +30286,14 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_rrelu_with_noise__self_Tensor_noise_Tensor
-XPtrTorchTensor cpp_torch_namespace_rrelu_with_noise__self_Tensor_noise_Tensor(XPtrTorchTensor self, XPtrTorchTensor noise, XPtrTorchScalar lower, XPtrTorchScalar upper, XPtrTorchbool training, XPtrTorchOptionalGenerator generator);
+XPtrTorchTensor cpp_torch_namespace_rrelu_with_noise__self_Tensor_noise_Tensor(XPtrTorchTensor self, XPtrTorchTensor noise, TorchScalarArgument lower, TorchScalarArgument upper, XPtrTorchbool training, XPtrTorchOptionalGenerator generator);
 RcppExport SEXP _torch_cpp_torch_namespace_rrelu_with_noise__self_Tensor_noise_Tensor(SEXP selfSEXP, SEXP noiseSEXP, SEXP lowerSEXP, SEXP upperSEXP, SEXP trainingSEXP, SEXP generatorSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type noise(noiseSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type lower(lowerSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type upper(upperSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type lower(lowerSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type upper(upperSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type training(trainingSEXP);
     Rcpp::traits::input_parameter< XPtrTorchOptionalGenerator >::type generator(generatorSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_rrelu_with_noise__self_Tensor_noise_Tensor(self, noise, lower, upper, training, generator));
@@ -30301,101 +30301,101 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_softplus_out_out_Tensor_self_Tensor
-XPtrTorchTensor cpp_torch_namespace_softplus_out_out_Tensor_self_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar beta, XPtrTorchScalar threshold);
+XPtrTorchTensor cpp_torch_namespace_softplus_out_out_Tensor_self_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument beta, TorchScalarArgument threshold);
 RcppExport SEXP _torch_cpp_torch_namespace_softplus_out_out_Tensor_self_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP betaSEXP, SEXP thresholdSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type threshold(thresholdSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type threshold(thresholdSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_softplus_out_out_Tensor_self_Tensor(out, self, beta, threshold));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_softplus_self_Tensor
-XPtrTorchTensor cpp_torch_namespace_softplus_self_Tensor(XPtrTorchTensor self, XPtrTorchScalar beta, XPtrTorchScalar threshold);
+XPtrTorchTensor cpp_torch_namespace_softplus_self_Tensor(XPtrTorchTensor self, TorchScalarArgument beta, TorchScalarArgument threshold);
 RcppExport SEXP _torch_cpp_torch_namespace_softplus_self_Tensor(SEXP selfSEXP, SEXP betaSEXP, SEXP thresholdSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type threshold(thresholdSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type threshold(thresholdSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_softplus_self_Tensor(self, beta, threshold));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_softplus_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_beta_Scalar_threshold_Scalar
-XPtrTorchTensor cpp_torch_namespace_softplus_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_beta_Scalar_threshold_Scalar(XPtrTorchTensor grad_input, XPtrTorchTensor grad_output, XPtrTorchTensor self, XPtrTorchScalar beta, XPtrTorchScalar threshold);
+XPtrTorchTensor cpp_torch_namespace_softplus_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_beta_Scalar_threshold_Scalar(XPtrTorchTensor grad_input, XPtrTorchTensor grad_output, XPtrTorchTensor self, TorchScalarArgument beta, TorchScalarArgument threshold);
 RcppExport SEXP _torch_cpp_torch_namespace_softplus_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_beta_Scalar_threshold_Scalar(SEXP grad_inputSEXP, SEXP grad_outputSEXP, SEXP selfSEXP, SEXP betaSEXP, SEXP thresholdSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type grad_input(grad_inputSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type grad_output(grad_outputSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type threshold(thresholdSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type threshold(thresholdSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_softplus_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_beta_Scalar_threshold_Scalar(grad_input, grad_output, self, beta, threshold));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_softplus_backward_grad_output_Tensor_self_Tensor_beta_Scalar_threshold_Scalar
-XPtrTorchTensor cpp_torch_namespace_softplus_backward_grad_output_Tensor_self_Tensor_beta_Scalar_threshold_Scalar(XPtrTorchTensor grad_output, XPtrTorchTensor self, XPtrTorchScalar beta, XPtrTorchScalar threshold);
+XPtrTorchTensor cpp_torch_namespace_softplus_backward_grad_output_Tensor_self_Tensor_beta_Scalar_threshold_Scalar(XPtrTorchTensor grad_output, XPtrTorchTensor self, TorchScalarArgument beta, TorchScalarArgument threshold);
 RcppExport SEXP _torch_cpp_torch_namespace_softplus_backward_grad_output_Tensor_self_Tensor_beta_Scalar_threshold_Scalar(SEXP grad_outputSEXP, SEXP selfSEXP, SEXP betaSEXP, SEXP thresholdSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type grad_output(grad_outputSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type threshold(thresholdSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type threshold(thresholdSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_softplus_backward_grad_output_Tensor_self_Tensor_beta_Scalar_threshold_Scalar(grad_output, self, beta, threshold));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_softshrink_out_out_Tensor_self_Tensor
-XPtrTorchTensor cpp_torch_namespace_softshrink_out_out_Tensor_self_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar lambd);
+XPtrTorchTensor cpp_torch_namespace_softshrink_out_out_Tensor_self_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument lambd);
 RcppExport SEXP _torch_cpp_torch_namespace_softshrink_out_out_Tensor_self_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP lambdSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type lambd(lambdSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type lambd(lambdSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_softshrink_out_out_Tensor_self_Tensor(out, self, lambd));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_softshrink_self_Tensor
-XPtrTorchTensor cpp_torch_namespace_softshrink_self_Tensor(XPtrTorchTensor self, XPtrTorchScalar lambd);
+XPtrTorchTensor cpp_torch_namespace_softshrink_self_Tensor(XPtrTorchTensor self, TorchScalarArgument lambd);
 RcppExport SEXP _torch_cpp_torch_namespace_softshrink_self_Tensor(SEXP selfSEXP, SEXP lambdSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type lambd(lambdSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type lambd(lambdSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_softshrink_self_Tensor(self, lambd));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_softshrink_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_lambd_Scalar
-XPtrTorchTensor cpp_torch_namespace_softshrink_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_lambd_Scalar(XPtrTorchTensor grad_input, XPtrTorchTensor grad_output, XPtrTorchTensor self, XPtrTorchScalar lambd);
+XPtrTorchTensor cpp_torch_namespace_softshrink_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_lambd_Scalar(XPtrTorchTensor grad_input, XPtrTorchTensor grad_output, XPtrTorchTensor self, TorchScalarArgument lambd);
 RcppExport SEXP _torch_cpp_torch_namespace_softshrink_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_lambd_Scalar(SEXP grad_inputSEXP, SEXP grad_outputSEXP, SEXP selfSEXP, SEXP lambdSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type grad_input(grad_inputSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type grad_output(grad_outputSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type lambd(lambdSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type lambd(lambdSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_softshrink_backward_out_grad_input_Tensor_grad_output_Tensor_self_Tensor_lambd_Scalar(grad_input, grad_output, self, lambd));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_softshrink_backward_grad_output_Tensor_self_Tensor_lambd_Scalar
-XPtrTorchTensor cpp_torch_namespace_softshrink_backward_grad_output_Tensor_self_Tensor_lambd_Scalar(XPtrTorchTensor grad_output, XPtrTorchTensor self, XPtrTorchScalar lambd);
+XPtrTorchTensor cpp_torch_namespace_softshrink_backward_grad_output_Tensor_self_Tensor_lambd_Scalar(XPtrTorchTensor grad_output, XPtrTorchTensor self, TorchScalarArgument lambd);
 RcppExport SEXP _torch_cpp_torch_namespace_softshrink_backward_grad_output_Tensor_self_Tensor_lambd_Scalar(SEXP grad_outputSEXP, SEXP selfSEXP, SEXP lambdSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type grad_output(grad_outputSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type lambd(lambdSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type lambd(lambdSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_softshrink_backward_grad_output_Tensor_self_Tensor_lambd_Scalar(grad_output, self, lambd));
     return rcpp_result_gen;
 END_RCPP
@@ -33149,23 +33149,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_xlog1py_self_Scalar_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_xlog1py_self_Scalar_other_Tensor(XPtrTorchScalar self, XPtrTorchTensor other);
+XPtrTorchTensor cpp_torch_namespace_special_xlog1py_self_Scalar_other_Tensor(TorchScalarArgument self, XPtrTorchTensor other);
 RcppExport SEXP _torch_cpp_torch_namespace_special_xlog1py_self_Scalar_other_Tensor(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_xlog1py_self_Scalar_other_Tensor(self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_xlog1py_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_xlog1py_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_special_xlog1py_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_special_xlog1py_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_xlog1py_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -33183,25 +33183,25 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_xlog1py_out_out_Tensor_self_Scalar_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_xlog1py_out_out_Tensor_self_Scalar_other_Tensor(XPtrTorchTensor out, XPtrTorchScalar self, XPtrTorchTensor other);
+XPtrTorchTensor cpp_torch_namespace_special_xlog1py_out_out_Tensor_self_Scalar_other_Tensor(XPtrTorchTensor out, TorchScalarArgument self, XPtrTorchTensor other);
 RcppExport SEXP _torch_cpp_torch_namespace_special_xlog1py_out_out_Tensor_self_Scalar_other_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_xlog1py_out_out_Tensor_self_Scalar_other_Tensor(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_xlog1py_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_xlog1py_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_special_xlog1py_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_special_xlog1py_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_xlog1py_out_out_Tensor_self_Tensor_other_Scalar(out, self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -33218,23 +33218,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_xlogy_self_Scalar_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_xlogy_self_Scalar_other_Tensor(XPtrTorchScalar self, XPtrTorchTensor other);
+XPtrTorchTensor cpp_torch_namespace_special_xlogy_self_Scalar_other_Tensor(TorchScalarArgument self, XPtrTorchTensor other);
 RcppExport SEXP _torch_cpp_torch_namespace_special_xlogy_self_Scalar_other_Tensor(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_xlogy_self_Scalar_other_Tensor(self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_xlogy_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_xlogy_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_special_xlogy_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_special_xlogy_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_xlogy_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -33252,25 +33252,25 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_xlogy_out_out_Tensor_self_Scalar_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_xlogy_out_out_Tensor_self_Scalar_other_Tensor(XPtrTorchTensor out, XPtrTorchScalar self, XPtrTorchTensor other);
+XPtrTorchTensor cpp_torch_namespace_special_xlogy_out_out_Tensor_self_Scalar_other_Tensor(XPtrTorchTensor out, TorchScalarArgument self, XPtrTorchTensor other);
 RcppExport SEXP _torch_cpp_torch_namespace_special_xlogy_out_out_Tensor_self_Scalar_other_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_xlogy_out_out_Tensor_self_Scalar_other_Tensor(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_xlogy_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_xlogy_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_special_xlogy_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_special_xlogy_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_xlogy_out_out_Tensor_self_Tensor_other_Scalar(out, self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -33287,23 +33287,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_zeta_self_Scalar_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_zeta_self_Scalar_other_Tensor(XPtrTorchScalar self, XPtrTorchTensor other);
+XPtrTorchTensor cpp_torch_namespace_special_zeta_self_Scalar_other_Tensor(TorchScalarArgument self, XPtrTorchTensor other);
 RcppExport SEXP _torch_cpp_torch_namespace_special_zeta_self_Scalar_other_Tensor(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_zeta_self_Scalar_other_Tensor(self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_zeta_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_zeta_self_Tensor_other_Scalar(XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_special_zeta_self_Tensor_other_Scalar(XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_special_zeta_self_Tensor_other_Scalar(SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_zeta_self_Tensor_other_Scalar(self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -33321,25 +33321,25 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_zeta_out_out_Tensor_self_Scalar_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_zeta_out_out_Tensor_self_Scalar_other_Tensor(XPtrTorchTensor out, XPtrTorchScalar self, XPtrTorchTensor other);
+XPtrTorchTensor cpp_torch_namespace_special_zeta_out_out_Tensor_self_Scalar_other_Tensor(XPtrTorchTensor out, TorchScalarArgument self, XPtrTorchTensor other);
 RcppExport SEXP _torch_cpp_torch_namespace_special_zeta_out_out_Tensor_self_Scalar_other_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_zeta_out_out_Tensor_self_Scalar_other_Tensor(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_zeta_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_zeta_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_special_zeta_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_special_zeta_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_zeta_out_out_Tensor_self_Tensor_other_Scalar(out, self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -35053,12 +35053,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_linalg_vector_norm_self_Tensor
-XPtrTorchTensor cpp_torch_namespace_linalg_vector_norm_self_Tensor(XPtrTorchTensor self, XPtrTorchScalar ord, XPtrTorchOptionalIndexIntArrayRef dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype);
+XPtrTorchTensor cpp_torch_namespace_linalg_vector_norm_self_Tensor(XPtrTorchTensor self, TorchScalarArgument ord, XPtrTorchOptionalIndexIntArrayRef dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype);
 RcppExport SEXP _torch_cpp_torch_namespace_linalg_vector_norm_self_Tensor(SEXP selfSEXP, SEXP ordSEXP, SEXP dimSEXP, SEXP keepdimSEXP, SEXP dtypeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type ord(ordSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type ord(ordSEXP);
     Rcpp::traits::input_parameter< XPtrTorchOptionalIndexIntArrayRef >::type dim(dimSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type keepdim(keepdimSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_scalar_type >::type dtype(dtypeSEXP);
@@ -35067,13 +35067,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_linalg_vector_norm_out_out_Tensor_self_Tensor
-XPtrTorchTensor cpp_torch_namespace_linalg_vector_norm_out_out_Tensor_self_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar ord, XPtrTorchOptionalIndexIntArrayRef dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype);
+XPtrTorchTensor cpp_torch_namespace_linalg_vector_norm_out_out_Tensor_self_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument ord, XPtrTorchOptionalIndexIntArrayRef dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype);
 RcppExport SEXP _torch_cpp_torch_namespace_linalg_vector_norm_out_out_Tensor_self_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP ordSEXP, SEXP dimSEXP, SEXP keepdimSEXP, SEXP dtypeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type ord(ordSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type ord(ordSEXP);
     Rcpp::traits::input_parameter< XPtrTorchOptionalIndexIntArrayRef >::type dim(dimSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type keepdim(keepdimSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_scalar_type >::type dtype(dtypeSEXP);
@@ -35082,12 +35082,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_linalg__powsum_self_Tensor
-XPtrTorchTensor cpp_torch_namespace_linalg__powsum_self_Tensor(XPtrTorchTensor self, XPtrTorchScalar ord, XPtrTorchOptionalIndexIntArrayRef dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype);
+XPtrTorchTensor cpp_torch_namespace_linalg__powsum_self_Tensor(XPtrTorchTensor self, TorchScalarArgument ord, XPtrTorchOptionalIndexIntArrayRef dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype);
 RcppExport SEXP _torch_cpp_torch_namespace_linalg__powsum_self_Tensor(SEXP selfSEXP, SEXP ordSEXP, SEXP dimSEXP, SEXP keepdimSEXP, SEXP dtypeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type ord(ordSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type ord(ordSEXP);
     Rcpp::traits::input_parameter< XPtrTorchOptionalIndexIntArrayRef >::type dim(dimSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type keepdim(keepdimSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_scalar_type >::type dtype(dtypeSEXP);
@@ -35096,12 +35096,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_linalg_matrix_norm_self_Tensor_ord_Scalar
-XPtrTorchTensor cpp_torch_namespace_linalg_matrix_norm_self_Tensor_ord_Scalar(XPtrTorchTensor self, XPtrTorchScalar ord, XPtrTorchIndexIntArrayRef dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype);
+XPtrTorchTensor cpp_torch_namespace_linalg_matrix_norm_self_Tensor_ord_Scalar(XPtrTorchTensor self, TorchScalarArgument ord, XPtrTorchIndexIntArrayRef dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype);
 RcppExport SEXP _torch_cpp_torch_namespace_linalg_matrix_norm_self_Tensor_ord_Scalar(SEXP selfSEXP, SEXP ordSEXP, SEXP dimSEXP, SEXP keepdimSEXP, SEXP dtypeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type ord(ordSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type ord(ordSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIndexIntArrayRef >::type dim(dimSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type keepdim(keepdimSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_scalar_type >::type dtype(dtypeSEXP);
@@ -35110,13 +35110,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_linalg_matrix_norm_out_out_Tensor_self_Tensor_ord_Scalar
-XPtrTorchTensor cpp_torch_namespace_linalg_matrix_norm_out_out_Tensor_self_Tensor_ord_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar ord, XPtrTorchIndexIntArrayRef dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype);
+XPtrTorchTensor cpp_torch_namespace_linalg_matrix_norm_out_out_Tensor_self_Tensor_ord_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument ord, XPtrTorchIndexIntArrayRef dim, XPtrTorchbool keepdim, XPtrTorchoptional_scalar_type dtype);
 RcppExport SEXP _torch_cpp_torch_namespace_linalg_matrix_norm_out_out_Tensor_self_Tensor_ord_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP ordSEXP, SEXP dimSEXP, SEXP keepdimSEXP, SEXP dtypeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type ord(ordSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type ord(ordSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIndexIntArrayRef >::type dim(dimSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type keepdim(keepdimSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_scalar_type >::type dtype(dtypeSEXP);
@@ -35732,13 +35732,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__test_serialization_subcmul_self_Tensor_other_Tensor
-XPtrTorchTensor cpp_torch_namespace__test_serialization_subcmul_self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace__test_serialization_subcmul_self_Tensor_other_Tensor(XPtrTorchTensor self, XPtrTorchTensor other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace__test_serialization_subcmul_self_Tensor_other_Tensor(SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__test_serialization_subcmul_self_Tensor_other_Tensor(self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
@@ -37146,23 +37146,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_chebyshev_polynomial_t_x_Scalar_n_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_t_x_Scalar_n_Tensor(XPtrTorchScalar x, XPtrTorchTensor n);
+XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_t_x_Scalar_n_Tensor(TorchScalarArgument x, XPtrTorchTensor n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_chebyshev_polynomial_t_x_Scalar_n_Tensor(SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type x(xSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type x(xSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_chebyshev_polynomial_t_x_Scalar_n_Tensor(x, n));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_chebyshev_polynomial_t_x_Tensor_n_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_t_x_Tensor_n_Scalar(XPtrTorchTensor x, XPtrTorchScalar n);
+XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_t_x_Tensor_n_Scalar(XPtrTorchTensor x, TorchScalarArgument n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_chebyshev_polynomial_t_x_Tensor_n_Scalar(SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type x(xSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type n(nSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_chebyshev_polynomial_t_x_Tensor_n_Scalar(x, n));
     return rcpp_result_gen;
 END_RCPP
@@ -37180,25 +37180,25 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_chebyshev_polynomial_t_out_out_Tensor_x_Scalar_n_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_t_out_out_Tensor_x_Scalar_n_Tensor(XPtrTorchTensor out, XPtrTorchScalar x, XPtrTorchTensor n);
+XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_t_out_out_Tensor_x_Scalar_n_Tensor(XPtrTorchTensor out, TorchScalarArgument x, XPtrTorchTensor n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_chebyshev_polynomial_t_out_out_Tensor_x_Scalar_n_Tensor(SEXP outSEXP, SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type x(xSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type x(xSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_chebyshev_polynomial_t_out_out_Tensor_x_Scalar_n_Tensor(out, x, n));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_chebyshev_polynomial_t_out_out_Tensor_x_Tensor_n_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_t_out_out_Tensor_x_Tensor_n_Scalar(XPtrTorchTensor out, XPtrTorchTensor x, XPtrTorchScalar n);
+XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_t_out_out_Tensor_x_Tensor_n_Scalar(XPtrTorchTensor out, XPtrTorchTensor x, TorchScalarArgument n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_chebyshev_polynomial_t_out_out_Tensor_x_Tensor_n_Scalar(SEXP outSEXP, SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type x(xSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type n(nSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_chebyshev_polynomial_t_out_out_Tensor_x_Tensor_n_Scalar(out, x, n));
     return rcpp_result_gen;
 END_RCPP
@@ -37215,23 +37215,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_chebyshev_polynomial_u_x_Scalar_n_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_u_x_Scalar_n_Tensor(XPtrTorchScalar x, XPtrTorchTensor n);
+XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_u_x_Scalar_n_Tensor(TorchScalarArgument x, XPtrTorchTensor n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_chebyshev_polynomial_u_x_Scalar_n_Tensor(SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type x(xSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type x(xSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_chebyshev_polynomial_u_x_Scalar_n_Tensor(x, n));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_chebyshev_polynomial_u_x_Tensor_n_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_u_x_Tensor_n_Scalar(XPtrTorchTensor x, XPtrTorchScalar n);
+XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_u_x_Tensor_n_Scalar(XPtrTorchTensor x, TorchScalarArgument n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_chebyshev_polynomial_u_x_Tensor_n_Scalar(SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type x(xSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type n(nSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_chebyshev_polynomial_u_x_Tensor_n_Scalar(x, n));
     return rcpp_result_gen;
 END_RCPP
@@ -37249,25 +37249,25 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_chebyshev_polynomial_u_out_out_Tensor_x_Scalar_n_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_u_out_out_Tensor_x_Scalar_n_Tensor(XPtrTorchTensor out, XPtrTorchScalar x, XPtrTorchTensor n);
+XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_u_out_out_Tensor_x_Scalar_n_Tensor(XPtrTorchTensor out, TorchScalarArgument x, XPtrTorchTensor n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_chebyshev_polynomial_u_out_out_Tensor_x_Scalar_n_Tensor(SEXP outSEXP, SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type x(xSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type x(xSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_chebyshev_polynomial_u_out_out_Tensor_x_Scalar_n_Tensor(out, x, n));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_chebyshev_polynomial_u_out_out_Tensor_x_Tensor_n_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_u_out_out_Tensor_x_Tensor_n_Scalar(XPtrTorchTensor out, XPtrTorchTensor x, XPtrTorchScalar n);
+XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_u_out_out_Tensor_x_Tensor_n_Scalar(XPtrTorchTensor out, XPtrTorchTensor x, TorchScalarArgument n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_chebyshev_polynomial_u_out_out_Tensor_x_Tensor_n_Scalar(SEXP outSEXP, SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type x(xSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type n(nSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_chebyshev_polynomial_u_out_out_Tensor_x_Tensor_n_Scalar(out, x, n));
     return rcpp_result_gen;
 END_RCPP
@@ -37284,23 +37284,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_chebyshev_polynomial_v_x_Scalar_n_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_v_x_Scalar_n_Tensor(XPtrTorchScalar x, XPtrTorchTensor n);
+XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_v_x_Scalar_n_Tensor(TorchScalarArgument x, XPtrTorchTensor n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_chebyshev_polynomial_v_x_Scalar_n_Tensor(SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type x(xSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type x(xSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_chebyshev_polynomial_v_x_Scalar_n_Tensor(x, n));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_chebyshev_polynomial_v_x_Tensor_n_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_v_x_Tensor_n_Scalar(XPtrTorchTensor x, XPtrTorchScalar n);
+XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_v_x_Tensor_n_Scalar(XPtrTorchTensor x, TorchScalarArgument n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_chebyshev_polynomial_v_x_Tensor_n_Scalar(SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type x(xSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type n(nSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_chebyshev_polynomial_v_x_Tensor_n_Scalar(x, n));
     return rcpp_result_gen;
 END_RCPP
@@ -37318,25 +37318,25 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_chebyshev_polynomial_v_out_out_Tensor_x_Scalar_n_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_v_out_out_Tensor_x_Scalar_n_Tensor(XPtrTorchTensor out, XPtrTorchScalar x, XPtrTorchTensor n);
+XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_v_out_out_Tensor_x_Scalar_n_Tensor(XPtrTorchTensor out, TorchScalarArgument x, XPtrTorchTensor n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_chebyshev_polynomial_v_out_out_Tensor_x_Scalar_n_Tensor(SEXP outSEXP, SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type x(xSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type x(xSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_chebyshev_polynomial_v_out_out_Tensor_x_Scalar_n_Tensor(out, x, n));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_chebyshev_polynomial_v_out_out_Tensor_x_Tensor_n_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_v_out_out_Tensor_x_Tensor_n_Scalar(XPtrTorchTensor out, XPtrTorchTensor x, XPtrTorchScalar n);
+XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_v_out_out_Tensor_x_Tensor_n_Scalar(XPtrTorchTensor out, XPtrTorchTensor x, TorchScalarArgument n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_chebyshev_polynomial_v_out_out_Tensor_x_Tensor_n_Scalar(SEXP outSEXP, SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type x(xSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type n(nSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_chebyshev_polynomial_v_out_out_Tensor_x_Tensor_n_Scalar(out, x, n));
     return rcpp_result_gen;
 END_RCPP
@@ -37353,23 +37353,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_chebyshev_polynomial_w_x_Scalar_n_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_w_x_Scalar_n_Tensor(XPtrTorchScalar x, XPtrTorchTensor n);
+XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_w_x_Scalar_n_Tensor(TorchScalarArgument x, XPtrTorchTensor n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_chebyshev_polynomial_w_x_Scalar_n_Tensor(SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type x(xSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type x(xSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_chebyshev_polynomial_w_x_Scalar_n_Tensor(x, n));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_chebyshev_polynomial_w_x_Tensor_n_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_w_x_Tensor_n_Scalar(XPtrTorchTensor x, XPtrTorchScalar n);
+XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_w_x_Tensor_n_Scalar(XPtrTorchTensor x, TorchScalarArgument n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_chebyshev_polynomial_w_x_Tensor_n_Scalar(SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type x(xSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type n(nSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_chebyshev_polynomial_w_x_Tensor_n_Scalar(x, n));
     return rcpp_result_gen;
 END_RCPP
@@ -37387,25 +37387,25 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_chebyshev_polynomial_w_out_out_Tensor_x_Scalar_n_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_w_out_out_Tensor_x_Scalar_n_Tensor(XPtrTorchTensor out, XPtrTorchScalar x, XPtrTorchTensor n);
+XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_w_out_out_Tensor_x_Scalar_n_Tensor(XPtrTorchTensor out, TorchScalarArgument x, XPtrTorchTensor n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_chebyshev_polynomial_w_out_out_Tensor_x_Scalar_n_Tensor(SEXP outSEXP, SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type x(xSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type x(xSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_chebyshev_polynomial_w_out_out_Tensor_x_Scalar_n_Tensor(out, x, n));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_chebyshev_polynomial_w_out_out_Tensor_x_Tensor_n_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_w_out_out_Tensor_x_Tensor_n_Scalar(XPtrTorchTensor out, XPtrTorchTensor x, XPtrTorchScalar n);
+XPtrTorchTensor cpp_torch_namespace_special_chebyshev_polynomial_w_out_out_Tensor_x_Tensor_n_Scalar(XPtrTorchTensor out, XPtrTorchTensor x, TorchScalarArgument n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_chebyshev_polynomial_w_out_out_Tensor_x_Tensor_n_Scalar(SEXP outSEXP, SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type x(xSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type n(nSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_chebyshev_polynomial_w_out_out_Tensor_x_Tensor_n_Scalar(out, x, n));
     return rcpp_result_gen;
 END_RCPP
@@ -37422,23 +37422,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_hermite_polynomial_h_x_Scalar_n_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_hermite_polynomial_h_x_Scalar_n_Tensor(XPtrTorchScalar x, XPtrTorchTensor n);
+XPtrTorchTensor cpp_torch_namespace_special_hermite_polynomial_h_x_Scalar_n_Tensor(TorchScalarArgument x, XPtrTorchTensor n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_hermite_polynomial_h_x_Scalar_n_Tensor(SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type x(xSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type x(xSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_hermite_polynomial_h_x_Scalar_n_Tensor(x, n));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_hermite_polynomial_h_x_Tensor_n_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_hermite_polynomial_h_x_Tensor_n_Scalar(XPtrTorchTensor x, XPtrTorchScalar n);
+XPtrTorchTensor cpp_torch_namespace_special_hermite_polynomial_h_x_Tensor_n_Scalar(XPtrTorchTensor x, TorchScalarArgument n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_hermite_polynomial_h_x_Tensor_n_Scalar(SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type x(xSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type n(nSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_hermite_polynomial_h_x_Tensor_n_Scalar(x, n));
     return rcpp_result_gen;
 END_RCPP
@@ -37456,25 +37456,25 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_hermite_polynomial_h_out_out_Tensor_x_Scalar_n_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_hermite_polynomial_h_out_out_Tensor_x_Scalar_n_Tensor(XPtrTorchTensor out, XPtrTorchScalar x, XPtrTorchTensor n);
+XPtrTorchTensor cpp_torch_namespace_special_hermite_polynomial_h_out_out_Tensor_x_Scalar_n_Tensor(XPtrTorchTensor out, TorchScalarArgument x, XPtrTorchTensor n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_hermite_polynomial_h_out_out_Tensor_x_Scalar_n_Tensor(SEXP outSEXP, SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type x(xSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type x(xSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_hermite_polynomial_h_out_out_Tensor_x_Scalar_n_Tensor(out, x, n));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_hermite_polynomial_h_out_out_Tensor_x_Tensor_n_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_hermite_polynomial_h_out_out_Tensor_x_Tensor_n_Scalar(XPtrTorchTensor out, XPtrTorchTensor x, XPtrTorchScalar n);
+XPtrTorchTensor cpp_torch_namespace_special_hermite_polynomial_h_out_out_Tensor_x_Tensor_n_Scalar(XPtrTorchTensor out, XPtrTorchTensor x, TorchScalarArgument n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_hermite_polynomial_h_out_out_Tensor_x_Tensor_n_Scalar(SEXP outSEXP, SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type x(xSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type n(nSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_hermite_polynomial_h_out_out_Tensor_x_Tensor_n_Scalar(out, x, n));
     return rcpp_result_gen;
 END_RCPP
@@ -37491,23 +37491,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_hermite_polynomial_he_x_Scalar_n_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_hermite_polynomial_he_x_Scalar_n_Tensor(XPtrTorchScalar x, XPtrTorchTensor n);
+XPtrTorchTensor cpp_torch_namespace_special_hermite_polynomial_he_x_Scalar_n_Tensor(TorchScalarArgument x, XPtrTorchTensor n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_hermite_polynomial_he_x_Scalar_n_Tensor(SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type x(xSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type x(xSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_hermite_polynomial_he_x_Scalar_n_Tensor(x, n));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_hermite_polynomial_he_x_Tensor_n_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_hermite_polynomial_he_x_Tensor_n_Scalar(XPtrTorchTensor x, XPtrTorchScalar n);
+XPtrTorchTensor cpp_torch_namespace_special_hermite_polynomial_he_x_Tensor_n_Scalar(XPtrTorchTensor x, TorchScalarArgument n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_hermite_polynomial_he_x_Tensor_n_Scalar(SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type x(xSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type n(nSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_hermite_polynomial_he_x_Tensor_n_Scalar(x, n));
     return rcpp_result_gen;
 END_RCPP
@@ -37525,25 +37525,25 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_hermite_polynomial_he_out_out_Tensor_x_Scalar_n_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_hermite_polynomial_he_out_out_Tensor_x_Scalar_n_Tensor(XPtrTorchTensor out, XPtrTorchScalar x, XPtrTorchTensor n);
+XPtrTorchTensor cpp_torch_namespace_special_hermite_polynomial_he_out_out_Tensor_x_Scalar_n_Tensor(XPtrTorchTensor out, TorchScalarArgument x, XPtrTorchTensor n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_hermite_polynomial_he_out_out_Tensor_x_Scalar_n_Tensor(SEXP outSEXP, SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type x(xSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type x(xSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_hermite_polynomial_he_out_out_Tensor_x_Scalar_n_Tensor(out, x, n));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_hermite_polynomial_he_out_out_Tensor_x_Tensor_n_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_hermite_polynomial_he_out_out_Tensor_x_Tensor_n_Scalar(XPtrTorchTensor out, XPtrTorchTensor x, XPtrTorchScalar n);
+XPtrTorchTensor cpp_torch_namespace_special_hermite_polynomial_he_out_out_Tensor_x_Tensor_n_Scalar(XPtrTorchTensor out, XPtrTorchTensor x, TorchScalarArgument n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_hermite_polynomial_he_out_out_Tensor_x_Tensor_n_Scalar(SEXP outSEXP, SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type x(xSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type n(nSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_hermite_polynomial_he_out_out_Tensor_x_Tensor_n_Scalar(out, x, n));
     return rcpp_result_gen;
 END_RCPP
@@ -37560,23 +37560,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_laguerre_polynomial_l_x_Scalar_n_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_laguerre_polynomial_l_x_Scalar_n_Tensor(XPtrTorchScalar x, XPtrTorchTensor n);
+XPtrTorchTensor cpp_torch_namespace_special_laguerre_polynomial_l_x_Scalar_n_Tensor(TorchScalarArgument x, XPtrTorchTensor n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_laguerre_polynomial_l_x_Scalar_n_Tensor(SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type x(xSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type x(xSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_laguerre_polynomial_l_x_Scalar_n_Tensor(x, n));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_laguerre_polynomial_l_x_Tensor_n_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_laguerre_polynomial_l_x_Tensor_n_Scalar(XPtrTorchTensor x, XPtrTorchScalar n);
+XPtrTorchTensor cpp_torch_namespace_special_laguerre_polynomial_l_x_Tensor_n_Scalar(XPtrTorchTensor x, TorchScalarArgument n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_laguerre_polynomial_l_x_Tensor_n_Scalar(SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type x(xSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type n(nSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_laguerre_polynomial_l_x_Tensor_n_Scalar(x, n));
     return rcpp_result_gen;
 END_RCPP
@@ -37594,25 +37594,25 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_laguerre_polynomial_l_out_out_Tensor_x_Scalar_n_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_laguerre_polynomial_l_out_out_Tensor_x_Scalar_n_Tensor(XPtrTorchTensor out, XPtrTorchScalar x, XPtrTorchTensor n);
+XPtrTorchTensor cpp_torch_namespace_special_laguerre_polynomial_l_out_out_Tensor_x_Scalar_n_Tensor(XPtrTorchTensor out, TorchScalarArgument x, XPtrTorchTensor n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_laguerre_polynomial_l_out_out_Tensor_x_Scalar_n_Tensor(SEXP outSEXP, SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type x(xSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type x(xSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_laguerre_polynomial_l_out_out_Tensor_x_Scalar_n_Tensor(out, x, n));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_laguerre_polynomial_l_out_out_Tensor_x_Tensor_n_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_laguerre_polynomial_l_out_out_Tensor_x_Tensor_n_Scalar(XPtrTorchTensor out, XPtrTorchTensor x, XPtrTorchScalar n);
+XPtrTorchTensor cpp_torch_namespace_special_laguerre_polynomial_l_out_out_Tensor_x_Tensor_n_Scalar(XPtrTorchTensor out, XPtrTorchTensor x, TorchScalarArgument n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_laguerre_polynomial_l_out_out_Tensor_x_Tensor_n_Scalar(SEXP outSEXP, SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type x(xSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type n(nSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_laguerre_polynomial_l_out_out_Tensor_x_Tensor_n_Scalar(out, x, n));
     return rcpp_result_gen;
 END_RCPP
@@ -37629,23 +37629,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_legendre_polynomial_p_x_Scalar_n_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_legendre_polynomial_p_x_Scalar_n_Tensor(XPtrTorchScalar x, XPtrTorchTensor n);
+XPtrTorchTensor cpp_torch_namespace_special_legendre_polynomial_p_x_Scalar_n_Tensor(TorchScalarArgument x, XPtrTorchTensor n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_legendre_polynomial_p_x_Scalar_n_Tensor(SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type x(xSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type x(xSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_legendre_polynomial_p_x_Scalar_n_Tensor(x, n));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_legendre_polynomial_p_x_Tensor_n_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_legendre_polynomial_p_x_Tensor_n_Scalar(XPtrTorchTensor x, XPtrTorchScalar n);
+XPtrTorchTensor cpp_torch_namespace_special_legendre_polynomial_p_x_Tensor_n_Scalar(XPtrTorchTensor x, TorchScalarArgument n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_legendre_polynomial_p_x_Tensor_n_Scalar(SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type x(xSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type n(nSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_legendre_polynomial_p_x_Tensor_n_Scalar(x, n));
     return rcpp_result_gen;
 END_RCPP
@@ -37663,25 +37663,25 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_legendre_polynomial_p_out_out_Tensor_x_Scalar_n_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_legendre_polynomial_p_out_out_Tensor_x_Scalar_n_Tensor(XPtrTorchTensor out, XPtrTorchScalar x, XPtrTorchTensor n);
+XPtrTorchTensor cpp_torch_namespace_special_legendre_polynomial_p_out_out_Tensor_x_Scalar_n_Tensor(XPtrTorchTensor out, TorchScalarArgument x, XPtrTorchTensor n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_legendre_polynomial_p_out_out_Tensor_x_Scalar_n_Tensor(SEXP outSEXP, SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type x(xSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type x(xSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_legendre_polynomial_p_out_out_Tensor_x_Scalar_n_Tensor(out, x, n));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_legendre_polynomial_p_out_out_Tensor_x_Tensor_n_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_legendre_polynomial_p_out_out_Tensor_x_Tensor_n_Scalar(XPtrTorchTensor out, XPtrTorchTensor x, XPtrTorchScalar n);
+XPtrTorchTensor cpp_torch_namespace_special_legendre_polynomial_p_out_out_Tensor_x_Tensor_n_Scalar(XPtrTorchTensor out, XPtrTorchTensor x, TorchScalarArgument n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_legendre_polynomial_p_out_out_Tensor_x_Tensor_n_Scalar(SEXP outSEXP, SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type x(xSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type n(nSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_legendre_polynomial_p_out_out_Tensor_x_Tensor_n_Scalar(out, x, n));
     return rcpp_result_gen;
 END_RCPP
@@ -37824,23 +37824,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_shifted_chebyshev_polynomial_t_x_Scalar_n_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_t_x_Scalar_n_Tensor(XPtrTorchScalar x, XPtrTorchTensor n);
+XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_t_x_Scalar_n_Tensor(TorchScalarArgument x, XPtrTorchTensor n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_shifted_chebyshev_polynomial_t_x_Scalar_n_Tensor(SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type x(xSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type x(xSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_shifted_chebyshev_polynomial_t_x_Scalar_n_Tensor(x, n));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_shifted_chebyshev_polynomial_t_x_Tensor_n_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_t_x_Tensor_n_Scalar(XPtrTorchTensor x, XPtrTorchScalar n);
+XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_t_x_Tensor_n_Scalar(XPtrTorchTensor x, TorchScalarArgument n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_shifted_chebyshev_polynomial_t_x_Tensor_n_Scalar(SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type x(xSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type n(nSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_shifted_chebyshev_polynomial_t_x_Tensor_n_Scalar(x, n));
     return rcpp_result_gen;
 END_RCPP
@@ -37858,25 +37858,25 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_shifted_chebyshev_polynomial_t_out_out_Tensor_x_Scalar_n_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_t_out_out_Tensor_x_Scalar_n_Tensor(XPtrTorchTensor out, XPtrTorchScalar x, XPtrTorchTensor n);
+XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_t_out_out_Tensor_x_Scalar_n_Tensor(XPtrTorchTensor out, TorchScalarArgument x, XPtrTorchTensor n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_shifted_chebyshev_polynomial_t_out_out_Tensor_x_Scalar_n_Tensor(SEXP outSEXP, SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type x(xSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type x(xSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_shifted_chebyshev_polynomial_t_out_out_Tensor_x_Scalar_n_Tensor(out, x, n));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_shifted_chebyshev_polynomial_t_out_out_Tensor_x_Tensor_n_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_t_out_out_Tensor_x_Tensor_n_Scalar(XPtrTorchTensor out, XPtrTorchTensor x, XPtrTorchScalar n);
+XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_t_out_out_Tensor_x_Tensor_n_Scalar(XPtrTorchTensor out, XPtrTorchTensor x, TorchScalarArgument n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_shifted_chebyshev_polynomial_t_out_out_Tensor_x_Tensor_n_Scalar(SEXP outSEXP, SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type x(xSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type n(nSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_shifted_chebyshev_polynomial_t_out_out_Tensor_x_Tensor_n_Scalar(out, x, n));
     return rcpp_result_gen;
 END_RCPP
@@ -37893,23 +37893,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_shifted_chebyshev_polynomial_u_x_Scalar_n_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_u_x_Scalar_n_Tensor(XPtrTorchScalar x, XPtrTorchTensor n);
+XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_u_x_Scalar_n_Tensor(TorchScalarArgument x, XPtrTorchTensor n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_shifted_chebyshev_polynomial_u_x_Scalar_n_Tensor(SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type x(xSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type x(xSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_shifted_chebyshev_polynomial_u_x_Scalar_n_Tensor(x, n));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_shifted_chebyshev_polynomial_u_x_Tensor_n_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_u_x_Tensor_n_Scalar(XPtrTorchTensor x, XPtrTorchScalar n);
+XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_u_x_Tensor_n_Scalar(XPtrTorchTensor x, TorchScalarArgument n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_shifted_chebyshev_polynomial_u_x_Tensor_n_Scalar(SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type x(xSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type n(nSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_shifted_chebyshev_polynomial_u_x_Tensor_n_Scalar(x, n));
     return rcpp_result_gen;
 END_RCPP
@@ -37927,25 +37927,25 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_shifted_chebyshev_polynomial_u_out_out_Tensor_x_Scalar_n_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_u_out_out_Tensor_x_Scalar_n_Tensor(XPtrTorchTensor out, XPtrTorchScalar x, XPtrTorchTensor n);
+XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_u_out_out_Tensor_x_Scalar_n_Tensor(XPtrTorchTensor out, TorchScalarArgument x, XPtrTorchTensor n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_shifted_chebyshev_polynomial_u_out_out_Tensor_x_Scalar_n_Tensor(SEXP outSEXP, SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type x(xSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type x(xSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_shifted_chebyshev_polynomial_u_out_out_Tensor_x_Scalar_n_Tensor(out, x, n));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_shifted_chebyshev_polynomial_u_out_out_Tensor_x_Tensor_n_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_u_out_out_Tensor_x_Tensor_n_Scalar(XPtrTorchTensor out, XPtrTorchTensor x, XPtrTorchScalar n);
+XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_u_out_out_Tensor_x_Tensor_n_Scalar(XPtrTorchTensor out, XPtrTorchTensor x, TorchScalarArgument n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_shifted_chebyshev_polynomial_u_out_out_Tensor_x_Tensor_n_Scalar(SEXP outSEXP, SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type x(xSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type n(nSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_shifted_chebyshev_polynomial_u_out_out_Tensor_x_Tensor_n_Scalar(out, x, n));
     return rcpp_result_gen;
 END_RCPP
@@ -37962,23 +37962,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_shifted_chebyshev_polynomial_v_x_Scalar_n_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_v_x_Scalar_n_Tensor(XPtrTorchScalar x, XPtrTorchTensor n);
+XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_v_x_Scalar_n_Tensor(TorchScalarArgument x, XPtrTorchTensor n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_shifted_chebyshev_polynomial_v_x_Scalar_n_Tensor(SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type x(xSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type x(xSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_shifted_chebyshev_polynomial_v_x_Scalar_n_Tensor(x, n));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_shifted_chebyshev_polynomial_v_x_Tensor_n_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_v_x_Tensor_n_Scalar(XPtrTorchTensor x, XPtrTorchScalar n);
+XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_v_x_Tensor_n_Scalar(XPtrTorchTensor x, TorchScalarArgument n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_shifted_chebyshev_polynomial_v_x_Tensor_n_Scalar(SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type x(xSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type n(nSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_shifted_chebyshev_polynomial_v_x_Tensor_n_Scalar(x, n));
     return rcpp_result_gen;
 END_RCPP
@@ -37996,25 +37996,25 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_shifted_chebyshev_polynomial_v_out_out_Tensor_x_Scalar_n_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_v_out_out_Tensor_x_Scalar_n_Tensor(XPtrTorchTensor out, XPtrTorchScalar x, XPtrTorchTensor n);
+XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_v_out_out_Tensor_x_Scalar_n_Tensor(XPtrTorchTensor out, TorchScalarArgument x, XPtrTorchTensor n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_shifted_chebyshev_polynomial_v_out_out_Tensor_x_Scalar_n_Tensor(SEXP outSEXP, SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type x(xSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type x(xSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_shifted_chebyshev_polynomial_v_out_out_Tensor_x_Scalar_n_Tensor(out, x, n));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_shifted_chebyshev_polynomial_v_out_out_Tensor_x_Tensor_n_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_v_out_out_Tensor_x_Tensor_n_Scalar(XPtrTorchTensor out, XPtrTorchTensor x, XPtrTorchScalar n);
+XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_v_out_out_Tensor_x_Tensor_n_Scalar(XPtrTorchTensor out, XPtrTorchTensor x, TorchScalarArgument n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_shifted_chebyshev_polynomial_v_out_out_Tensor_x_Tensor_n_Scalar(SEXP outSEXP, SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type x(xSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type n(nSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_shifted_chebyshev_polynomial_v_out_out_Tensor_x_Tensor_n_Scalar(out, x, n));
     return rcpp_result_gen;
 END_RCPP
@@ -38031,23 +38031,23 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_shifted_chebyshev_polynomial_w_x_Scalar_n_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_w_x_Scalar_n_Tensor(XPtrTorchScalar x, XPtrTorchTensor n);
+XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_w_x_Scalar_n_Tensor(TorchScalarArgument x, XPtrTorchTensor n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_shifted_chebyshev_polynomial_w_x_Scalar_n_Tensor(SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type x(xSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type x(xSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_shifted_chebyshev_polynomial_w_x_Scalar_n_Tensor(x, n));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_shifted_chebyshev_polynomial_w_x_Tensor_n_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_w_x_Tensor_n_Scalar(XPtrTorchTensor x, XPtrTorchScalar n);
+XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_w_x_Tensor_n_Scalar(XPtrTorchTensor x, TorchScalarArgument n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_shifted_chebyshev_polynomial_w_x_Tensor_n_Scalar(SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type x(xSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type n(nSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_shifted_chebyshev_polynomial_w_x_Tensor_n_Scalar(x, n));
     return rcpp_result_gen;
 END_RCPP
@@ -38065,25 +38065,25 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_special_shifted_chebyshev_polynomial_w_out_out_Tensor_x_Scalar_n_Tensor
-XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_w_out_out_Tensor_x_Scalar_n_Tensor(XPtrTorchTensor out, XPtrTorchScalar x, XPtrTorchTensor n);
+XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_w_out_out_Tensor_x_Scalar_n_Tensor(XPtrTorchTensor out, TorchScalarArgument x, XPtrTorchTensor n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_shifted_chebyshev_polynomial_w_out_out_Tensor_x_Scalar_n_Tensor(SEXP outSEXP, SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type x(xSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type x(xSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_shifted_chebyshev_polynomial_w_out_out_Tensor_x_Scalar_n_Tensor(out, x, n));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_special_shifted_chebyshev_polynomial_w_out_out_Tensor_x_Tensor_n_Scalar
-XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_w_out_out_Tensor_x_Tensor_n_Scalar(XPtrTorchTensor out, XPtrTorchTensor x, XPtrTorchScalar n);
+XPtrTorchTensor cpp_torch_namespace_special_shifted_chebyshev_polynomial_w_out_out_Tensor_x_Tensor_n_Scalar(XPtrTorchTensor out, XPtrTorchTensor x, TorchScalarArgument n);
 RcppExport SEXP _torch_cpp_torch_namespace_special_shifted_chebyshev_polynomial_w_out_out_Tensor_x_Tensor_n_Scalar(SEXP outSEXP, SEXP xSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type x(xSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type n(nSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_special_shifted_chebyshev_polynomial_w_out_out_Tensor_x_Tensor_n_Scalar(out, x, n));
     return rcpp_result_gen;
 END_RCPP
@@ -38523,27 +38523,27 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__add_relu_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace__add_relu_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace__add_relu_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace__add_relu_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__add_relu_out_out_Tensor_self_Tensor_other_Scalar(out, self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_add_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_add_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_add_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_add_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_add_out_out_Tensor_self_Tensor_other_Scalar(out, self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
@@ -38715,14 +38715,14 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_constant_pad_nd_out_out_Tensor_self_Tensor_pad_IntArrayRef
-XPtrTorchTensor cpp_torch_namespace_constant_pad_nd_out_out_Tensor_self_Tensor_pad_IntArrayRef(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchIntArrayRef pad, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_namespace_constant_pad_nd_out_out_Tensor_self_Tensor_pad_IntArrayRef(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchIntArrayRef pad, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_namespace_constant_pad_nd_out_out_Tensor_self_Tensor_pad_IntArrayRef(SEXP outSEXP, SEXP selfSEXP, SEXP padSEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIntArrayRef >::type pad(padSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_constant_pad_nd_out_out_Tensor_self_Tensor_pad_IntArrayRef(out, self, pad, value));
     return rcpp_result_gen;
 END_RCPP
@@ -39162,25 +39162,25 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_div_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_div_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_div_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_div_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_div_out_out_Tensor_self_Tensor_other_Scalar(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_div_out_out_Tensor_self_Tensor_other_Scalar_rounding_mode_c10string_view
-XPtrTorchTensor cpp_torch_namespace_div_out_out_Tensor_self_Tensor_other_Scalar_rounding_mode_c10string_view(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other, XPtrTorchoptional_string_view rounding_mode);
+XPtrTorchTensor cpp_torch_namespace_div_out_out_Tensor_self_Tensor_other_Scalar_rounding_mode_c10string_view(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other, XPtrTorchoptional_string_view rounding_mode);
 RcppExport SEXP _torch_cpp_torch_namespace_div_out_out_Tensor_self_Tensor_other_Scalar_rounding_mode_c10string_view(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP, SEXP rounding_modeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_string_view >::type rounding_mode(rounding_modeSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_div_out_out_Tensor_self_Tensor_other_Scalar_rounding_mode_c10string_view(out, self, other, rounding_mode));
     return rcpp_result_gen;
@@ -39362,14 +39362,14 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_new_full_out_out_Tensor_self_Tensor_size_IntArrayRef_fill_value_Scalar
-XPtrTorchTensor cpp_torch_namespace_new_full_out_out_Tensor_self_Tensor_size_IntArrayRef_fill_value_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchIntArrayRef size, XPtrTorchScalar fill_value);
+XPtrTorchTensor cpp_torch_namespace_new_full_out_out_Tensor_self_Tensor_size_IntArrayRef_fill_value_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchIntArrayRef size, TorchScalarArgument fill_value);
 RcppExport SEXP _torch_cpp_torch_namespace_new_full_out_out_Tensor_self_Tensor_size_IntArrayRef_fill_value_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP sizeSEXP, SEXP fill_valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIntArrayRef >::type size(sizeSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type fill_value(fill_valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type fill_value(fill_valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_new_full_out_out_Tensor_self_Tensor_size_IntArrayRef_fill_value_Scalar(out, self, size, fill_value));
     return rcpp_result_gen;
 END_RCPP
@@ -39515,13 +39515,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_fill_out_out_Tensor_self_Tensor_value_Scalar
-XPtrTorchTensor cpp_torch_namespace_fill_out_out_Tensor_self_Tensor_value_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_namespace_fill_out_out_Tensor_self_Tensor_value_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_namespace_fill_out_out_Tensor_self_Tensor_value_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_fill_out_out_Tensor_self_Tensor_value_Scalar(out, self, value));
     return rcpp_result_gen;
 END_RCPP
@@ -39539,25 +39539,25 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_floor_divide_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_floor_divide_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_floor_divide_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_floor_divide_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_floor_divide_out_out_Tensor_self_Tensor_other_Scalar(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_full_like_out_out_Tensor_self_Tensor_fill_value_Scalar
-XPtrTorchTensor cpp_torch_namespace_full_like_out_out_Tensor_self_Tensor_fill_value_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar fill_value, XPtrTorchoptional_memory_format memory_format);
+XPtrTorchTensor cpp_torch_namespace_full_like_out_out_Tensor_self_Tensor_fill_value_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument fill_value, XPtrTorchoptional_memory_format memory_format);
 RcppExport SEXP _torch_cpp_torch_namespace_full_like_out_out_Tensor_self_Tensor_fill_value_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP fill_valueSEXP, SEXP memory_formatSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type fill_value(fill_valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type fill_value(fill_valueSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_memory_format >::type memory_format(memory_formatSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_full_like_out_out_Tensor_self_Tensor_fill_value_Scalar(out, self, fill_value, memory_format));
     return rcpp_result_gen;
@@ -40480,13 +40480,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_mul_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_mul_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace_mul_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace_mul_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_mul_out_out_Tensor_self_Tensor_other_Scalar(out, self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -40797,12 +40797,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_scalar_tensor_out_out_Tensor_s_Scalar
-XPtrTorchTensor cpp_torch_namespace_scalar_tensor_out_out_Tensor_s_Scalar(XPtrTorchTensor out, XPtrTorchScalar s);
+XPtrTorchTensor cpp_torch_namespace_scalar_tensor_out_out_Tensor_s_Scalar(XPtrTorchTensor out, TorchScalarArgument s);
 RcppExport SEXP _torch_cpp_torch_namespace_scalar_tensor_out_out_Tensor_s_Scalar(SEXP outSEXP, SEXP sSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type s(sSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type s(sSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_scalar_tensor_out_out_Tensor_s_Scalar(out, s));
     return rcpp_result_gen;
 END_RCPP
@@ -41002,13 +41002,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_celu_out_out_Tensor_self_Tensor
-XPtrTorchTensor cpp_torch_namespace_celu_out_out_Tensor_self_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_celu_out_out_Tensor_self_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_celu_out_out_Tensor_self_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_celu_out_out_Tensor_self_Tensor(out, self, alpha));
     return rcpp_result_gen;
 END_RCPP
@@ -41634,13 +41634,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_native_norm_out_out_Tensor_self_Tensor_p_Scalar
-XPtrTorchTensor cpp_torch_namespace_native_norm_out_out_Tensor_self_Tensor_p_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar p);
+XPtrTorchTensor cpp_torch_namespace_native_norm_out_out_Tensor_self_Tensor_p_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument p);
 RcppExport SEXP _torch_cpp_torch_namespace_native_norm_out_out_Tensor_self_Tensor_p_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP pSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type p(pSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type p(pSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_native_norm_out_out_Tensor_self_Tensor_p_Scalar(out, self, p));
     return rcpp_result_gen;
 END_RCPP
@@ -41831,13 +41831,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_norm_out_out_Tensor_self_Tensor_p_Scalar
-XPtrTorchTensor cpp_torch_namespace_norm_out_out_Tensor_self_Tensor_p_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar p);
+XPtrTorchTensor cpp_torch_namespace_norm_out_out_Tensor_self_Tensor_p_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument p);
 RcppExport SEXP _torch_cpp_torch_namespace_norm_out_out_Tensor_self_Tensor_p_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP pSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type p(pSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type p(pSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_norm_out_out_Tensor_self_Tensor_p_Scalar(out, self, p));
     return rcpp_result_gen;
 END_RCPP
@@ -41924,46 +41924,46 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_sub_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_sub_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_sub_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_sub_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_sub_out_out_Tensor_self_Tensor_other_Scalar(out, self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_rsub_out_out_Tensor_self_Tensor_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_rsub_out_out_Tensor_self_Tensor_other_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_rsub_out_out_Tensor_self_Tensor_other_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_rsub_out_out_Tensor_self_Tensor_other_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_rsub_out_out_Tensor_self_Tensor_other_Tensor(out, self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_rsub_out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace_rsub_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace_rsub_out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace_rsub_out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_rsub_out_out_Tensor_self_Tensor_other_Scalar(out, self, other, alpha));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace__sparse_addmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor
-XPtrTorchTensor cpp_torch_namespace__sparse_addmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, XPtrTorchScalar beta, XPtrTorchScalar alpha);
+XPtrTorchTensor cpp_torch_namespace__sparse_addmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor mat1, XPtrTorchTensor mat2, TorchScalarArgument beta, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace__sparse_addmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP mat1SEXP, SEXP mat2SEXP, SEXP betaSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -41971,8 +41971,8 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat1(mat1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mat2(mat2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace__sparse_addmm_out_out_Tensor_self_Tensor_mat1_Tensor_mat2_Tensor(out, self, mat1, mat2, beta, alpha));
     return rcpp_result_gen;
 END_RCPP
@@ -42831,14 +42831,14 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_masked_fill_out_out_Tensor_self_Tensor_mask_Tensor_value_Scalar
-XPtrTorchTensor cpp_torch_namespace_masked_fill_out_out_Tensor_self_Tensor_mask_Tensor_value_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor mask, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_namespace_masked_fill_out_out_Tensor_self_Tensor_mask_Tensor_value_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor mask, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_namespace_masked_fill_out_out_Tensor_self_Tensor_mask_Tensor_value_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP maskSEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type mask(maskSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_masked_fill_out_out_Tensor_self_Tensor_mask_Tensor_value_Scalar(out, self, mask, value));
     return rcpp_result_gen;
 END_RCPP
@@ -42912,7 +42912,7 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_index_fill_out_out_Tensor_self_Tensor_dim_int64_t_index_Tensor_value_Scalar
-XPtrTorchTensor cpp_torch_namespace_index_fill_out_out_Tensor_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, XPtrTorchScalar value);
+XPtrTorchTensor cpp_torch_namespace_index_fill_out_out_Tensor_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchindex_int64_t dim, XPtrTorchIndexTensor index, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_namespace_index_fill_out_out_Tensor_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP dimSEXP, SEXP indexSEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -42920,7 +42920,7 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchindex_int64_t >::type dim(dimSEXP);
     Rcpp::traits::input_parameter< XPtrTorchIndexTensor >::type index(indexSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_index_fill_out_out_Tensor_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(out, self, dim, index, value));
     return rcpp_result_gen;
 END_RCPP
@@ -42940,49 +42940,49 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_bitwise_and_out_out_Tensor_self_Scalar_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_bitwise_and_out_out_Tensor_self_Scalar_other_Tensor(XPtrTorchTensor out, XPtrTorchScalar self, XPtrTorchTensor other);
+XPtrTorchTensor cpp_torch_namespace_bitwise_and_out_out_Tensor_self_Scalar_other_Tensor(XPtrTorchTensor out, TorchScalarArgument self, XPtrTorchTensor other);
 RcppExport SEXP _torch_cpp_torch_namespace_bitwise_and_out_out_Tensor_self_Scalar_other_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_bitwise_and_out_out_Tensor_self_Scalar_other_Tensor(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_bitwise_or_out_out_Tensor_self_Scalar_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_bitwise_or_out_out_Tensor_self_Scalar_other_Tensor(XPtrTorchTensor out, XPtrTorchScalar self, XPtrTorchTensor other);
+XPtrTorchTensor cpp_torch_namespace_bitwise_or_out_out_Tensor_self_Scalar_other_Tensor(XPtrTorchTensor out, TorchScalarArgument self, XPtrTorchTensor other);
 RcppExport SEXP _torch_cpp_torch_namespace_bitwise_or_out_out_Tensor_self_Scalar_other_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_bitwise_or_out_out_Tensor_self_Scalar_other_Tensor(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace_bitwise_xor_out_out_Tensor_self_Scalar_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_bitwise_xor_out_out_Tensor_self_Scalar_other_Tensor(XPtrTorchTensor out, XPtrTorchScalar self, XPtrTorchTensor other);
+XPtrTorchTensor cpp_torch_namespace_bitwise_xor_out_out_Tensor_self_Scalar_other_Tensor(XPtrTorchTensor out, TorchScalarArgument self, XPtrTorchTensor other);
 RcppExport SEXP _torch_cpp_torch_namespace_bitwise_xor_out_out_Tensor_self_Scalar_other_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_bitwise_xor_out_out_Tensor_self_Scalar_other_Tensor(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace___lshift___out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace___lshift___out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace___lshift___out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace___lshift___out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace___lshift___out_out_Tensor_self_Tensor_other_Scalar(out, self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -43000,25 +43000,25 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_bitwise_left_shift_out_out_Tensor_self_Scalar_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_bitwise_left_shift_out_out_Tensor_self_Scalar_other_Tensor(XPtrTorchTensor out, XPtrTorchScalar self, XPtrTorchTensor other);
+XPtrTorchTensor cpp_torch_namespace_bitwise_left_shift_out_out_Tensor_self_Scalar_other_Tensor(XPtrTorchTensor out, TorchScalarArgument self, XPtrTorchTensor other);
 RcppExport SEXP _torch_cpp_torch_namespace_bitwise_left_shift_out_out_Tensor_self_Scalar_other_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_bitwise_left_shift_out_out_Tensor_self_Scalar_other_Tensor(out, self, other));
     return rcpp_result_gen;
 END_RCPP
 }
 // cpp_torch_namespace___rshift___out_out_Tensor_self_Tensor_other_Scalar
-XPtrTorchTensor cpp_torch_namespace___rshift___out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchScalar other);
+XPtrTorchTensor cpp_torch_namespace___rshift___out_out_Tensor_self_Tensor_other_Scalar(XPtrTorchTensor out, XPtrTorchTensor self, TorchScalarArgument other);
 RcppExport SEXP _torch_cpp_torch_namespace___rshift___out_out_Tensor_self_Tensor_other_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type other(otherSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace___rshift___out_out_Tensor_self_Tensor_other_Scalar(out, self, other));
     return rcpp_result_gen;
 END_RCPP
@@ -43036,12 +43036,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_bitwise_right_shift_out_out_Tensor_self_Scalar_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_bitwise_right_shift_out_out_Tensor_self_Scalar_other_Tensor(XPtrTorchTensor out, XPtrTorchScalar self, XPtrTorchTensor other);
+XPtrTorchTensor cpp_torch_namespace_bitwise_right_shift_out_out_Tensor_self_Scalar_other_Tensor(XPtrTorchTensor out, TorchScalarArgument self, XPtrTorchTensor other);
 RcppExport SEXP _torch_cpp_torch_namespace_bitwise_right_shift_out_out_Tensor_self_Scalar_other_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_bitwise_right_shift_out_out_Tensor_self_Scalar_other_Tensor(out, self, other));
     return rcpp_result_gen;
@@ -43304,14 +43304,14 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_dist_out_out_Tensor_self_Tensor_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_dist_out_out_Tensor_self_Tensor_other_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor other, XPtrTorchScalar p);
+XPtrTorchTensor cpp_torch_namespace_dist_out_out_Tensor_self_Tensor_other_Tensor(XPtrTorchTensor out, XPtrTorchTensor self, XPtrTorchTensor other, TorchScalarArgument p);
 RcppExport SEXP _torch_cpp_torch_namespace_dist_out_out_Tensor_self_Tensor_other_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP, SEXP pSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type p(pSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type p(pSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_dist_out_out_Tensor_self_Tensor_other_Tensor(out, self, other, p));
     return rcpp_result_gen;
 END_RCPP
@@ -43360,12 +43360,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_remainder_out_out_Tensor_self_Scalar_other_Tensor
-XPtrTorchTensor cpp_torch_namespace_remainder_out_out_Tensor_self_Scalar_other_Tensor(XPtrTorchTensor out, XPtrTorchScalar self, XPtrTorchTensor other);
+XPtrTorchTensor cpp_torch_namespace_remainder_out_out_Tensor_self_Scalar_other_Tensor(XPtrTorchTensor out, TorchScalarArgument self, XPtrTorchTensor other);
 RcppExport SEXP _torch_cpp_torch_namespace_remainder_out_out_Tensor_self_Scalar_other_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_remainder_out_out_Tensor_self_Scalar_other_Tensor(out, self, other));
     return rcpp_result_gen;
@@ -43456,24 +43456,24 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_add_out_out_TensorList_self_TensorList_scalar_Scalar
-void cpp_torch_namespace__foreach_add_out_out_TensorList_self_TensorList_scalar_Scalar(XPtrTorchTensorList out, XPtrTorchTensorList self, XPtrTorchScalar scalar);
+void cpp_torch_namespace__foreach_add_out_out_TensorList_self_TensorList_scalar_Scalar(XPtrTorchTensorList out, XPtrTorchTensorList self, TorchScalarArgument scalar);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_add_out_out_TensorList_self_TensorList_scalar_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP scalarSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scalar(scalarSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scalar(scalarSEXP);
     cpp_torch_namespace__foreach_add_out_out_TensorList_self_TensorList_scalar_Scalar(out, self, scalar);
     return R_NilValue;
 END_RCPP
 }
 // cpp_torch_namespace__foreach_add_out_out_TensorList_self_TensorList_other_TensorList
-void cpp_torch_namespace__foreach_add_out_out_TensorList_self_TensorList_other_TensorList(XPtrTorchTensorList out, XPtrTorchTensorList self, XPtrTorchTensorList other, XPtrTorchScalar alpha);
+void cpp_torch_namespace__foreach_add_out_out_TensorList_self_TensorList_other_TensorList(XPtrTorchTensorList out, XPtrTorchTensorList self, XPtrTorchTensorList other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_add_out_out_TensorList_self_TensorList_other_TensorList(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     cpp_torch_namespace__foreach_add_out_out_TensorList_self_TensorList_other_TensorList(out, self, other, alpha);
     return R_NilValue;
 END_RCPP
@@ -43490,36 +43490,36 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_add_out_out_TensorList_self_TensorList_other_Tensor
-void cpp_torch_namespace__foreach_add_out_out_TensorList_self_TensorList_other_Tensor(XPtrTorchTensorList out, XPtrTorchTensorList self, XPtrTorchTensor other, XPtrTorchScalar alpha);
+void cpp_torch_namespace__foreach_add_out_out_TensorList_self_TensorList_other_Tensor(XPtrTorchTensorList out, XPtrTorchTensorList self, XPtrTorchTensor other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_add_out_out_TensorList_self_TensorList_other_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     cpp_torch_namespace__foreach_add_out_out_TensorList_self_TensorList_other_Tensor(out, self, other, alpha);
     return R_NilValue;
 END_RCPP
 }
 // cpp_torch_namespace__foreach_sub_out_out_TensorList_self_TensorList_scalar_Scalar
-void cpp_torch_namespace__foreach_sub_out_out_TensorList_self_TensorList_scalar_Scalar(XPtrTorchTensorList out, XPtrTorchTensorList self, XPtrTorchScalar scalar);
+void cpp_torch_namespace__foreach_sub_out_out_TensorList_self_TensorList_scalar_Scalar(XPtrTorchTensorList out, XPtrTorchTensorList self, TorchScalarArgument scalar);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_sub_out_out_TensorList_self_TensorList_scalar_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP scalarSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scalar(scalarSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scalar(scalarSEXP);
     cpp_torch_namespace__foreach_sub_out_out_TensorList_self_TensorList_scalar_Scalar(out, self, scalar);
     return R_NilValue;
 END_RCPP
 }
 // cpp_torch_namespace__foreach_sub_out_out_TensorList_self_TensorList_other_TensorList
-void cpp_torch_namespace__foreach_sub_out_out_TensorList_self_TensorList_other_TensorList(XPtrTorchTensorList out, XPtrTorchTensorList self, XPtrTorchTensorList other, XPtrTorchScalar alpha);
+void cpp_torch_namespace__foreach_sub_out_out_TensorList_self_TensorList_other_TensorList(XPtrTorchTensorList out, XPtrTorchTensorList self, XPtrTorchTensorList other, TorchScalarArgument alpha);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_sub_out_out_TensorList_self_TensorList_other_TensorList(SEXP outSEXP, SEXP selfSEXP, SEXP otherSEXP, SEXP alphaSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type other(otherSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type alpha(alphaSEXP);
     cpp_torch_namespace__foreach_sub_out_out_TensorList_self_TensorList_other_TensorList(out, self, other, alpha);
     return R_NilValue;
 END_RCPP
@@ -43536,12 +43536,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_mul_out_out_TensorList_self_TensorList_scalar_Scalar
-void cpp_torch_namespace__foreach_mul_out_out_TensorList_self_TensorList_scalar_Scalar(XPtrTorchTensorList out, XPtrTorchTensorList self, XPtrTorchScalar scalar);
+void cpp_torch_namespace__foreach_mul_out_out_TensorList_self_TensorList_scalar_Scalar(XPtrTorchTensorList out, XPtrTorchTensorList self, TorchScalarArgument scalar);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_mul_out_out_TensorList_self_TensorList_scalar_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP scalarSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scalar(scalarSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scalar(scalarSEXP);
     cpp_torch_namespace__foreach_mul_out_out_TensorList_self_TensorList_scalar_Scalar(out, self, scalar);
     return R_NilValue;
 END_RCPP
@@ -43580,12 +43580,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_div_out_out_TensorList_self_TensorList_scalar_Scalar
-void cpp_torch_namespace__foreach_div_out_out_TensorList_self_TensorList_scalar_Scalar(XPtrTorchTensorList out, XPtrTorchTensorList self, XPtrTorchScalar scalar);
+void cpp_torch_namespace__foreach_div_out_out_TensorList_self_TensorList_scalar_Scalar(XPtrTorchTensorList out, XPtrTorchTensorList self, TorchScalarArgument scalar);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_div_out_out_TensorList_self_TensorList_scalar_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP scalarSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scalar(scalarSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scalar(scalarSEXP);
     cpp_torch_namespace__foreach_div_out_out_TensorList_self_TensorList_scalar_Scalar(out, self, scalar);
     return R_NilValue;
 END_RCPP
@@ -43624,12 +43624,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_clamp_max_out_out_TensorList_self_TensorList_scalar_Scalar
-void cpp_torch_namespace__foreach_clamp_max_out_out_TensorList_self_TensorList_scalar_Scalar(XPtrTorchTensorList out, XPtrTorchTensorList self, XPtrTorchScalar scalar);
+void cpp_torch_namespace__foreach_clamp_max_out_out_TensorList_self_TensorList_scalar_Scalar(XPtrTorchTensorList out, XPtrTorchTensorList self, TorchScalarArgument scalar);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_clamp_max_out_out_TensorList_self_TensorList_scalar_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP scalarSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scalar(scalarSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scalar(scalarSEXP);
     cpp_torch_namespace__foreach_clamp_max_out_out_TensorList_self_TensorList_scalar_Scalar(out, self, scalar);
     return R_NilValue;
 END_RCPP
@@ -43657,12 +43657,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_clamp_min_out_out_TensorList_self_TensorList_scalar_Scalar
-void cpp_torch_namespace__foreach_clamp_min_out_out_TensorList_self_TensorList_scalar_Scalar(XPtrTorchTensorList out, XPtrTorchTensorList self, XPtrTorchScalar scalar);
+void cpp_torch_namespace__foreach_clamp_min_out_out_TensorList_self_TensorList_scalar_Scalar(XPtrTorchTensorList out, XPtrTorchTensorList self, TorchScalarArgument scalar);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_clamp_min_out_out_TensorList_self_TensorList_scalar_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP scalarSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scalar(scalarSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scalar(scalarSEXP);
     cpp_torch_namespace__foreach_clamp_min_out_out_TensorList_self_TensorList_scalar_Scalar(out, self, scalar);
     return R_NilValue;
 END_RCPP
@@ -43690,12 +43690,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_maximum_out_out_TensorList_self_TensorList_scalar_Scalar
-void cpp_torch_namespace__foreach_maximum_out_out_TensorList_self_TensorList_scalar_Scalar(XPtrTorchTensorList out, XPtrTorchTensorList self, XPtrTorchScalar scalar);
+void cpp_torch_namespace__foreach_maximum_out_out_TensorList_self_TensorList_scalar_Scalar(XPtrTorchTensorList out, XPtrTorchTensorList self, TorchScalarArgument scalar);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_maximum_out_out_TensorList_self_TensorList_scalar_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP scalarSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scalar(scalarSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scalar(scalarSEXP);
     cpp_torch_namespace__foreach_maximum_out_out_TensorList_self_TensorList_scalar_Scalar(out, self, scalar);
     return R_NilValue;
 END_RCPP
@@ -43723,12 +43723,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_minimum_out_out_TensorList_self_TensorList_scalar_Scalar
-void cpp_torch_namespace__foreach_minimum_out_out_TensorList_self_TensorList_scalar_Scalar(XPtrTorchTensorList out, XPtrTorchTensorList self, XPtrTorchScalar scalar);
+void cpp_torch_namespace__foreach_minimum_out_out_TensorList_self_TensorList_scalar_Scalar(XPtrTorchTensorList out, XPtrTorchTensorList self, TorchScalarArgument scalar);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_minimum_out_out_TensorList_self_TensorList_scalar_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP scalarSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type scalar(scalarSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type scalar(scalarSEXP);
     cpp_torch_namespace__foreach_minimum_out_out_TensorList_self_TensorList_scalar_Scalar(out, self, scalar);
     return R_NilValue;
 END_RCPP
@@ -43756,14 +43756,14 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_addcdiv_out_out_TensorList_self_TensorList_tensor1_TensorList_tensor2_TensorList
-void cpp_torch_namespace__foreach_addcdiv_out_out_TensorList_self_TensorList_tensor1_TensorList_tensor2_TensorList(XPtrTorchTensorList out, XPtrTorchTensorList self, XPtrTorchTensorList tensor1, XPtrTorchTensorList tensor2, XPtrTorchScalar value);
+void cpp_torch_namespace__foreach_addcdiv_out_out_TensorList_self_TensorList_tensor1_TensorList_tensor2_TensorList(XPtrTorchTensorList out, XPtrTorchTensorList self, XPtrTorchTensorList tensor1, XPtrTorchTensorList tensor2, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_addcdiv_out_out_TensorList_self_TensorList_tensor1_TensorList_tensor2_TensorList(SEXP outSEXP, SEXP selfSEXP, SEXP tensor1SEXP, SEXP tensor2SEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type tensor1(tensor1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type tensor2(tensor2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     cpp_torch_namespace__foreach_addcdiv_out_out_TensorList_self_TensorList_tensor1_TensorList_tensor2_TensorList(out, self, tensor1, tensor2, value);
     return R_NilValue;
 END_RCPP
@@ -43795,14 +43795,14 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_addcmul_out_out_TensorList_self_TensorList_tensor1_TensorList_tensor2_TensorList
-void cpp_torch_namespace__foreach_addcmul_out_out_TensorList_self_TensorList_tensor1_TensorList_tensor2_TensorList(XPtrTorchTensorList out, XPtrTorchTensorList self, XPtrTorchTensorList tensor1, XPtrTorchTensorList tensor2, XPtrTorchScalar value);
+void cpp_torch_namespace__foreach_addcmul_out_out_TensorList_self_TensorList_tensor1_TensorList_tensor2_TensorList(XPtrTorchTensorList out, XPtrTorchTensorList self, XPtrTorchTensorList tensor1, XPtrTorchTensorList tensor2, TorchScalarArgument value);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_addcmul_out_out_TensorList_self_TensorList_tensor1_TensorList_tensor2_TensorList(SEXP outSEXP, SEXP selfSEXP, SEXP tensor1SEXP, SEXP tensor2SEXP, SEXP valueSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type tensor1(tensor1SEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type tensor2(tensor2SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type value(valueSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type value(valueSEXP);
     cpp_torch_namespace__foreach_addcmul_out_out_TensorList_self_TensorList_tensor1_TensorList_tensor2_TensorList(out, self, tensor1, tensor2, value);
     return R_NilValue;
 END_RCPP
@@ -43976,13 +43976,13 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_lerp_out_out_TensorList_self_TensorList_tensors1_TensorList_weight_Scalar
-void cpp_torch_namespace__foreach_lerp_out_out_TensorList_self_TensorList_tensors1_TensorList_weight_Scalar(XPtrTorchTensorList out, XPtrTorchTensorList self, XPtrTorchTensorList tensors1, XPtrTorchScalar weight);
+void cpp_torch_namespace__foreach_lerp_out_out_TensorList_self_TensorList_tensors1_TensorList_weight_Scalar(XPtrTorchTensorList out, XPtrTorchTensorList self, XPtrTorchTensorList tensors1, TorchScalarArgument weight);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_lerp_out_out_TensorList_self_TensorList_tensors1_TensorList_weight_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP tensors1SEXP, SEXP weightSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type tensors1(tensors1SEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type weight(weightSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type weight(weightSEXP);
     cpp_torch_namespace__foreach_lerp_out_out_TensorList_self_TensorList_tensors1_TensorList_weight_Scalar(out, self, tensors1, weight);
     return R_NilValue;
 END_RCPP
@@ -44070,24 +44070,24 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_norm_out_out_TensorList_self_TensorList
-void cpp_torch_namespace__foreach_norm_out_out_TensorList_self_TensorList(XPtrTorchTensorList out, XPtrTorchTensorList self, XPtrTorchScalar ord, XPtrTorchoptional_scalar_type dtype);
+void cpp_torch_namespace__foreach_norm_out_out_TensorList_self_TensorList(XPtrTorchTensorList out, XPtrTorchTensorList self, TorchScalarArgument ord, XPtrTorchoptional_scalar_type dtype);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_norm_out_out_TensorList_self_TensorList(SEXP outSEXP, SEXP selfSEXP, SEXP ordSEXP, SEXP dtypeSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type ord(ordSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type ord(ordSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_scalar_type >::type dtype(dtypeSEXP);
     cpp_torch_namespace__foreach_norm_out_out_TensorList_self_TensorList(out, self, ord, dtype);
     return R_NilValue;
 END_RCPP
 }
 // cpp_torch_namespace__foreach_powsum_out_out_TensorList_self_TensorList
-void cpp_torch_namespace__foreach_powsum_out_out_TensorList_self_TensorList(XPtrTorchTensorList out, XPtrTorchTensorList self, XPtrTorchScalar ord, XPtrTorchoptional_scalar_type dtype);
+void cpp_torch_namespace__foreach_powsum_out_out_TensorList_self_TensorList(XPtrTorchTensorList out, XPtrTorchTensorList self, TorchScalarArgument ord, XPtrTorchoptional_scalar_type dtype);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_powsum_out_out_TensorList_self_TensorList(SEXP outSEXP, SEXP selfSEXP, SEXP ordSEXP, SEXP dtypeSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type ord(ordSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type ord(ordSEXP);
     Rcpp::traits::input_parameter< XPtrTorchoptional_scalar_type >::type dtype(dtypeSEXP);
     cpp_torch_namespace__foreach_powsum_out_out_TensorList_self_TensorList(out, self, ord, dtype);
     return R_NilValue;
@@ -44105,12 +44105,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace__foreach_pow_out_out_TensorList_self_TensorList_exponent_Scalar
-void cpp_torch_namespace__foreach_pow_out_out_TensorList_self_TensorList_exponent_Scalar(XPtrTorchTensorList out, XPtrTorchTensorList self, XPtrTorchScalar exponent);
+void cpp_torch_namespace__foreach_pow_out_out_TensorList_self_TensorList_exponent_Scalar(XPtrTorchTensorList out, XPtrTorchTensorList self, TorchScalarArgument exponent);
 RcppExport SEXP _torch_cpp_torch_namespace__foreach_pow_out_out_TensorList_self_TensorList_exponent_Scalar(SEXP outSEXP, SEXP selfSEXP, SEXP exponentSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type out(outSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensorList >::type self(selfSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type exponent(exponentSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type exponent(exponentSEXP);
     cpp_torch_namespace__foreach_pow_out_out_TensorList_self_TensorList_exponent_Scalar(out, self, exponent);
     return R_NilValue;
 END_RCPP
@@ -44280,12 +44280,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_bucketize_out_out_Tensor_self_Scalar_boundaries_Tensor
-XPtrTorchTensor cpp_torch_namespace_bucketize_out_out_Tensor_self_Scalar_boundaries_Tensor(XPtrTorchTensor out, XPtrTorchScalar self, XPtrTorchTensor boundaries, XPtrTorchbool out_int32, XPtrTorchbool right);
+XPtrTorchTensor cpp_torch_namespace_bucketize_out_out_Tensor_self_Scalar_boundaries_Tensor(XPtrTorchTensor out, TorchScalarArgument self, XPtrTorchTensor boundaries, XPtrTorchbool out_int32, XPtrTorchbool right);
 RcppExport SEXP _torch_cpp_torch_namespace_bucketize_out_out_Tensor_self_Scalar_boundaries_Tensor(SEXP outSEXP, SEXP selfSEXP, SEXP boundariesSEXP, SEXP out_int32SEXP, SEXP rightSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type out(outSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type self(selfSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type boundaries(boundariesSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type out_int32(out_int32SEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type right(rightSEXP);
@@ -44336,14 +44336,14 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_rrelu_with_noise_functional_self_Tensor_noise_Tensor
-Rcpp::List cpp_torch_namespace_rrelu_with_noise_functional_self_Tensor_noise_Tensor(XPtrTorchTensor self, XPtrTorchTensor noise, XPtrTorchScalar lower, XPtrTorchScalar upper, XPtrTorchbool training, XPtrTorchOptionalGenerator generator);
+Rcpp::List cpp_torch_namespace_rrelu_with_noise_functional_self_Tensor_noise_Tensor(XPtrTorchTensor self, XPtrTorchTensor noise, TorchScalarArgument lower, TorchScalarArgument upper, XPtrTorchbool training, XPtrTorchOptionalGenerator generator);
 RcppExport SEXP _torch_cpp_torch_namespace_rrelu_with_noise_functional_self_Tensor_noise_Tensor(SEXP selfSEXP, SEXP noiseSEXP, SEXP lowerSEXP, SEXP upperSEXP, SEXP trainingSEXP, SEXP generatorSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type noise(noiseSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type lower(lowerSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type upper(upperSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type lower(lowerSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type upper(upperSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type training(trainingSEXP);
     Rcpp::traits::input_parameter< XPtrTorchOptionalGenerator >::type generator(generatorSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_rrelu_with_noise_functional_self_Tensor_noise_Tensor(self, noise, lower, upper, training, generator));
@@ -44351,7 +44351,7 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_torch_namespace_rrelu_with_noise_backward_out_out_Tensor_grad_output_Tensor_self_Tensor_noise_Tensor_lower_Scalar_upper_Scalar_training_bool_self_is_result_bool
-XPtrTorchTensor cpp_torch_namespace_rrelu_with_noise_backward_out_out_Tensor_grad_output_Tensor_self_Tensor_noise_Tensor_lower_Scalar_upper_Scalar_training_bool_self_is_result_bool(XPtrTorchTensor out, XPtrTorchTensor grad_output, XPtrTorchTensor self, XPtrTorchTensor noise, XPtrTorchScalar lower, XPtrTorchScalar upper, XPtrTorchbool training, XPtrTorchbool self_is_result);
+XPtrTorchTensor cpp_torch_namespace_rrelu_with_noise_backward_out_out_Tensor_grad_output_Tensor_self_Tensor_noise_Tensor_lower_Scalar_upper_Scalar_training_bool_self_is_result_bool(XPtrTorchTensor out, XPtrTorchTensor grad_output, XPtrTorchTensor self, XPtrTorchTensor noise, TorchScalarArgument lower, TorchScalarArgument upper, XPtrTorchbool training, XPtrTorchbool self_is_result);
 RcppExport SEXP _torch_cpp_torch_namespace_rrelu_with_noise_backward_out_out_Tensor_grad_output_Tensor_self_Tensor_noise_Tensor_lower_Scalar_upper_Scalar_training_bool_self_is_result_bool(SEXP outSEXP, SEXP grad_outputSEXP, SEXP selfSEXP, SEXP noiseSEXP, SEXP lowerSEXP, SEXP upperSEXP, SEXP trainingSEXP, SEXP self_is_resultSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -44359,8 +44359,8 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type grad_output(grad_outputSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type self(selfSEXP);
     Rcpp::traits::input_parameter< XPtrTorchTensor >::type noise(noiseSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type lower(lowerSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchScalar >::type upper(upperSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type lower(lowerSEXP);
+    Rcpp::traits::input_parameter< TorchScalarArgument >::type upper(upperSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type training(trainingSEXP);
     Rcpp::traits::input_parameter< XPtrTorchbool >::type self_is_result(self_is_resultSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_torch_namespace_rrelu_with_noise_backward_out_out_Tensor_grad_output_Tensor_self_Tensor_noise_Tensor_lower_Scalar_upper_Scalar_training_bool_self_is_result_bool(out, grad_output, self, noise, lower, upper, training, self_is_result));

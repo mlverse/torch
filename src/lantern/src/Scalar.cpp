@@ -1,4 +1,6 @@
 #include <iostream>
+#include <new>
+#include <cstdint>
 
 #define LANTERN_BUILD
 
@@ -22,6 +24,34 @@ void *_lantern_Scalar(void *value, const char *type) {
 
   return make_raw::Scalar(out);
   LANTERN_FUNCTION_END
+}
+
+// Only primitive values are constructed in caller-owned storage. Check size
+// and alignment at runtime instead of exposing LibTorch's Scalar layout.
+bool _lantern_Scalar_construct(void* storage, size_t size,
+    LanternScalarKind kind, int64_t integer, double real) {
+  LANTERN_FUNCTION_START
+  if (!storage || size < sizeof(torch::Scalar) ||
+      reinterpret_cast<std::uintptr_t>(storage) % alignof(torch::Scalar) != 0) {
+    return false;
+  }
+  switch (kind) {
+    case LanternScalarKind::Integer:
+      new (storage) torch::Scalar(static_cast<int>(integer));
+      return true;
+    case LanternScalarKind::Double:
+      new (storage) torch::Scalar(real);
+      return true;
+    case LanternScalarKind::Logical:
+      new (storage) torch::Scalar(integer != 0);
+      return true;
+  }
+  return false;
+  LANTERN_FUNCTION_END_RET(false)
+}
+
+void _lantern_Scalar_destroy(void* storage) {
+  static_cast<torch::Scalar*>(storage)->~Scalar();
 }
 
 void *_lantern_Scalar_dtype(void *self) {

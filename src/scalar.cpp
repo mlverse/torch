@@ -2,36 +2,58 @@
 
 // [[Rcpp::export]]
 XPtrTorchScalar cpp_torch_scalar(SEXP x) {
-  XPtrTorchScalar out;
-  std::string type;
-
-  int i;
-  double d;
-  bool b;
-
   switch (TYPEOF(x)) {
-    case INTSXP:
-      i = Rcpp::as<int>(x);
-      type = "int";
-      out = lantern_Scalar((void*)(&i), type.c_str());
-      break;
-    case REALSXP:
-      d = Rcpp::as<double>(x);
-      type = "double";
-      out = lantern_Scalar((void*)(&d), type.c_str());
-      break;
-    case LGLSXP:
-      b = Rcpp::as<bool>(x);
-      type = "bool";
-      out = lantern_Scalar((void*)(&b), type.c_str());
-      break;
+    case INTSXP: {
+      int i = Rcpp::as<int>(x);
+      return XPtrTorchScalar(lantern_Scalar(&i, "int"));
+    }
+    case REALSXP: {
+      double d = Rcpp::as<double>(x);
+      return XPtrTorchScalar(lantern_Scalar(&d, "double"));
+    }
+    case LGLSXP: {
+      bool b = Rcpp::as<bool>(x);
+      return XPtrTorchScalar(lantern_Scalar(&b, "bool"));
+    }
     case CHARSXP:
       Rcpp::stop("strings are not handled yet");
     default:
       Rcpp::stop("not handled");
   }
+}
 
-  return XPtrTorchScalar(out);
+TorchScalarArgument::TorchScalarArgument(SEXP x) {
+  int type = TYPEOF(x);
+  if ((type == INTSXP || type == REALSXP || type == LGLSXP) && XLENGTH(x) == 1) {
+    switch (type) {
+      case INTSXP:
+        initialize(LanternScalarKind::Integer, INTEGER_ELT(x, 0), 0);
+        return;
+      case REALSXP:
+        initialize(LanternScalarKind::Double, 0, REAL_ELT(x, 0));
+        return;
+      case LGLSXP:
+        initialize(LanternScalarKind::Logical, LOGICAL_ELT(x, 0) != 0, 0);
+        return;
+    }
+  }
+
+  // Preserve ordinary ownership for explicit scalar objects, tensor-derived
+  // scalars, and all other existing conversion/error cases.
+  owner_ = from_sexp_scalar(x);
+  ptr_ = owner_.get();
+}
+
+void TorchScalarArgument::initialize(LanternScalarKind kind,
+                                    std::int64_t integer, double real) {
+  if (!lantern_Scalar_construct(storage_, sizeof(storage_), kind, integer, real)) {
+    Rcpp::stop("Lantern scalar storage size or alignment is insufficient.");
+  }
+  ptr_ = storage_;
+}
+
+TorchScalarArgument::~TorchScalarArgument() {
+  if (ptr_ == storage_) lantern_Scalar_destroy(ptr_);
 }
 
 // [[Rcpp::export]]

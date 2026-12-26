@@ -245,7 +245,7 @@ cpp_parameter_type <- function(argument) {
   }
 
   if (argument$dynamic_type == "Scalar" && !argument$is_nullable) {
-    declaration <- "XPtrTorchScalar"
+    declaration <- "TorchScalarArgument"
   }
 
   if (argument$dynamic_type == "Scalar" && argument$is_nullable) {

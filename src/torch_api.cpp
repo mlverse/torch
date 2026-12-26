@@ -283,7 +283,10 @@ SEXP operator_sexp_scalar(const XPtrTorchScalar* self) {
 
 XPtrTorchScalar from_sexp_scalar(SEXP x) {
   if (TYPEOF(x) == EXTPTRSXP && Rf_inherits(x, "torch_scalar")) {
-    auto out = Rcpp::as<Rcpp::XPtr<XPtrTorchScalar>>(x);
+    auto* out = static_cast<XPtrTorchScalar*>(R_ExternalPtrAddr(x));
+    if (!out) {
+      Rcpp::stop("external pointer is not valid");
+    }
     return XPtrTorchScalar(out->get_shared());
   }
 
@@ -320,8 +323,8 @@ XPtrTorchoptional_scalar from_sexp_optional_scalar(SEXP x) {
     return XPtrTorchoptional_scalar(lantern_optional_scalar(nullptr));
   }
 
-  return XPtrTorchoptional_scalar(
-      lantern_optional_scalar(Rcpp::as<XPtrTorchScalar>(x).get()));
+  TorchScalarArgument scalar(x);
+  return XPtrTorchoptional_scalar(lantern_optional_scalar(scalar.get()));
 }
 
 void delete_optional_scalar(void* x) { lantern_optional_scalar_delete(x); }

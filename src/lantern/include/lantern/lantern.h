@@ -104,6 +104,8 @@ extern "C"
 {
 #endif
 
+enum class LanternScalarKind : int32_t { Integer, Double, Logical };
+
 enum IValue_types {
     IValueBlobType,
     IValueBoolType,
@@ -345,6 +347,10 @@ LANTERN_OPTIONAL_DECLS(string_view)
   HOST_API int64_t lantern_TensorList_size(void *self) {LANTERN_CHECK_LOADED int64_t ret = _lantern_TensorList_size(self); LANTERN_HOST_HANDLER return ret;}
   LANTERN_API void *(LANTERN_PTR _lantern_Scalar)(void *value, const char *type);
   HOST_API void * lantern_Scalar(void *value, const char *type) {LANTERN_CHECK_LOADED void * ret = _lantern_Scalar(value, type); LANTERN_HOST_HANDLER return ret;}
+  LANTERN_API bool(LANTERN_PTR _lantern_Scalar_construct)(void *storage, size_t size, LanternScalarKind kind, int64_t integer, double real);
+  HOST_API bool lantern_Scalar_construct(void *storage, size_t size, LanternScalarKind kind, int64_t integer, double real) {LANTERN_CHECK_LOADED bool ret = _lantern_Scalar_construct(storage, size, kind, integer, real); LANTERN_HOST_HANDLER return ret;}
+  LANTERN_API void(LANTERN_PTR _lantern_Scalar_destroy)(void *storage);
+  HOST_API void lantern_Scalar_destroy(void *storage) {_lantern_Scalar_destroy(storage);}
   LANTERN_API void *(LANTERN_PTR _lantern_vector_get)(void *x, int i);
   HOST_API void * lantern_vector_get(void *x, int i) {LANTERN_CHECK_LOADED void * ret = _lantern_vector_get(x, i); LANTERN_HOST_HANDLER return ret;}
   LANTERN_API void *(LANTERN_PTR _lantern_int64_t)(int64_t x);
@@ -10471,6 +10477,8 @@ static bool lanternInitManualSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_TensorList_at);
   LOAD_SYMBOL(_lantern_TensorList_size);
   LOAD_SYMBOL(_lantern_Scalar);
+  LOAD_SYMBOL(_lantern_Scalar_construct);
+  LOAD_SYMBOL(_lantern_Scalar_destroy);
   LOAD_SYMBOL(_lantern_vector_get);
   LOAD_SYMBOL(_lantern_int64_t);
   LOAD_SYMBOL(_lantern_bool);
@@ -14491,16 +14499,16 @@ static bool lanternInitAutogenSymbols(std::string *pError)
 
 bool lanternInit(const std::string &libPath, std::string *pError)
 {
+  lantern_loaded = false;
   if (!lanternLoadLibrary(libPath, pError))
     return false;
-
-  lantern_loaded = true;
 
   if (!lanternInitManualSymbols(pError))
     return false;
   if (!lanternInitAutogenSymbols(pError))
     return false;
 
+  lantern_loaded = true;
   return true;
 }
 

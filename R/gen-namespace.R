@@ -2,7 +2,7 @@
 
 #' @rdname torch___and__
 torch___and__ <- function(self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace___and___self_Tensor_other_Scalar(self, other)
 } else {
   cpp_torch_namespace___and___self_Tensor_other_Tensor(self, other)
@@ -12,7 +12,7 @@ torch___and__ <- function(self, other) {
 
 #' @rdname torch___lshift__
 torch___lshift__ <- function(self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace___lshift___self_Tensor_other_Scalar(self, other)
 } else {
   cpp_torch_namespace___lshift___self_Tensor_other_Tensor(self, other)
@@ -22,7 +22,7 @@ torch___lshift__ <- function(self, other) {
 
 #' @rdname torch___lshift___out
 torch___lshift___out <- function(out, self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace___lshift___out_out_Tensor_self_Tensor_other_Scalar(out, self, other)
 } else {
   cpp_torch_namespace___lshift___out_out_Tensor_self_Tensor_other_Tensor(out, self, other)
@@ -32,7 +32,7 @@ torch___lshift___out <- function(out, self, other) {
 
 #' @rdname torch___or__
 torch___or__ <- function(self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace___or___self_Tensor_other_Scalar(self, other)
 } else {
   cpp_torch_namespace___or___self_Tensor_other_Tensor(self, other)
@@ -42,7 +42,7 @@ torch___or__ <- function(self, other) {
 
 #' @rdname torch___rshift__
 torch___rshift__ <- function(self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace___rshift___self_Tensor_other_Scalar(self, other)
 } else {
   cpp_torch_namespace___rshift___self_Tensor_other_Tensor(self, other)
@@ -52,7 +52,7 @@ torch___rshift__ <- function(self, other) {
 
 #' @rdname torch___rshift___out
 torch___rshift___out <- function(out, self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace___rshift___out_out_Tensor_self_Tensor_other_Scalar(out, self, other)
 } else {
   cpp_torch_namespace___rshift___out_out_Tensor_self_Tensor_other_Tensor(out, self, other)
@@ -62,7 +62,7 @@ torch___rshift___out <- function(out, self, other) {
 
 #' @rdname torch___xor__
 torch___xor__ <- function(self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace___xor___self_Tensor_other_Scalar(self, other)
 } else {
   cpp_torch_namespace___xor___self_Tensor_other_Tensor(self, other)
@@ -126,7 +126,7 @@ torch__add_batch_dim <- function(self, batch_dim, level) {
 
 #' @rdname torch__add_relu
 torch__add_relu <- function(self, other, alpha = 1L) {
-  if (is_tensor_dispatch(other)) {
+  if (inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other))) {
   cpp_torch_namespace__add_relu_self_Tensor_other_Tensor(self, other, alpha)
 } else {
   cpp_torch_namespace__add_relu_self_Tensor_other_Scalar(self, other, alpha)
@@ -136,7 +136,7 @@ torch__add_relu <- function(self, other, alpha = 1L) {
 
 #' @rdname torch__add_relu_
 torch__add_relu_ <- function(self, other, alpha = 1L) {
-  if (is_tensor_dispatch(other)) {
+  if (inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other))) {
   cpp_torch_namespace__add_relu__self_Tensor_other_Tensor(self, other, alpha)
 } else {
   cpp_torch_namespace__add_relu__self_Tensor_other_Scalar(self, other, alpha)
@@ -146,7 +146,7 @@ torch__add_relu_ <- function(self, other, alpha = 1L) {
 
 #' @rdname torch__add_relu_out
 torch__add_relu_out <- function(out, self, other, alpha = 1L) {
-  if (is_tensor_dispatch(other)) {
+  if (inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other))) {
   cpp_torch_namespace__add_relu_out_out_Tensor_self_Tensor_other_Tensor(out, self, other, alpha)
 } else {
   cpp_torch_namespace__add_relu_out_out_Tensor_self_Tensor_other_Scalar(out, self, other, alpha)
@@ -4242,7 +4242,7 @@ torch_adaptive_max_pool3d_out <- function(out, indices, self, output_size) {
 
 #' @rdname torch_add
 torch_add <- function(self, other, alpha = 1L) {
-  if (is_tensor_dispatch(other)) {
+  if (inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other))) {
   cpp_torch_namespace_add_self_Tensor_other_Tensor(self, other, alpha)
 } else {
   cpp_torch_namespace_add_self_Tensor_other_Scalar(self, other, alpha)
@@ -4252,7 +4252,7 @@ torch_add <- function(self, other, alpha = 1L) {
 
 #' @rdname torch_add_out
 torch_add_out <- function(out, self, other, alpha = 1L) {
-  if (is_tensor_dispatch(other)) {
+  if (inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other))) {
   cpp_torch_namespace_add_out_out_Tensor_self_Tensor_other_Tensor(out, self, other, alpha)
 } else {
   cpp_torch_namespace_add_out_out_Tensor_self_Tensor_other_Scalar(out, self, other, alpha)
@@ -5162,7 +5162,7 @@ torch_broadcast_to <- function(self, size) {
 
 #' @rdname torch_bucketize
 torch_bucketize <- function(self, boundaries, out_int32 = FALSE, right = FALSE) {
-  if (is_tensor_dispatch(self)) {
+  if (inherits(self, 'torch_tensor') || (is.atomic(self) && (!is.object(self) || !inherits(self, 'torch_scalar')) && length(self) != 1L && !is.null(self))) {
   cpp_torch_namespace_bucketize_self_Tensor_boundaries_Tensor(self, boundaries, out_int32, right)
 } else {
   cpp_torch_namespace_bucketize_self_Scalar_boundaries_Tensor(self, boundaries, out_int32, right)
@@ -5172,7 +5172,7 @@ torch_bucketize <- function(self, boundaries, out_int32 = FALSE, right = FALSE) 
 
 #' @rdname torch_bucketize_out
 torch_bucketize_out <- function(out, self, boundaries, out_int32 = FALSE, right = FALSE) {
-  if (is_tensor_dispatch(self)) {
+  if (inherits(self, 'torch_tensor') || (is.atomic(self) && (!is.object(self) || !inherits(self, 'torch_scalar')) && length(self) != 1L && !is.null(self))) {
   cpp_torch_namespace_bucketize_out_out_Tensor_self_Tensor_boundaries_Tensor(out, self, boundaries, out_int32, right)
 } else {
   cpp_torch_namespace_bucketize_out_out_Tensor_self_Scalar_boundaries_Tensor(out, self, boundaries, out_int32, right)
@@ -5344,7 +5344,7 @@ torch_clamp_ <- function(self, min = NULL, max = NULL) {
 
 #' @rdname torch_clamp_max
 torch_clamp_max <- function(self, max) {
-  if (!is_tensor_dispatch(max)) {
+  if (!(inherits(max, 'torch_tensor') || (is.atomic(max) && (!is.object(max) || !inherits(max, 'torch_scalar')) && length(max) != 1L && !is.null(max)))) {
   cpp_torch_namespace_clamp_max_self_Tensor_max_Scalar(self, max)
 } else {
   cpp_torch_namespace_clamp_max_self_Tensor_max_Tensor(self, max)
@@ -5354,7 +5354,7 @@ torch_clamp_max <- function(self, max) {
 
 #' @rdname torch_clamp_max_
 torch_clamp_max_ <- function(self, max) {
-  if (!is_tensor_dispatch(max)) {
+  if (!(inherits(max, 'torch_tensor') || (is.atomic(max) && (!is.object(max) || !inherits(max, 'torch_scalar')) && length(max) != 1L && !is.null(max)))) {
   cpp_torch_namespace_clamp_max__self_Tensor_max_Scalar(self, max)
 } else {
   cpp_torch_namespace_clamp_max__self_Tensor_max_Tensor(self, max)
@@ -5364,7 +5364,7 @@ torch_clamp_max_ <- function(self, max) {
 
 #' @rdname torch_clamp_max_out
 torch_clamp_max_out <- function(out, self, max) {
-  if (!is_tensor_dispatch(max)) {
+  if (!(inherits(max, 'torch_tensor') || (is.atomic(max) && (!is.object(max) || !inherits(max, 'torch_scalar')) && length(max) != 1L && !is.null(max)))) {
   cpp_torch_namespace_clamp_max_out_out_Tensor_self_Tensor_max_Scalar(out, self, max)
 } else {
   cpp_torch_namespace_clamp_max_out_out_Tensor_self_Tensor_max_Tensor(out, self, max)
@@ -5374,7 +5374,7 @@ torch_clamp_max_out <- function(out, self, max) {
 
 #' @rdname torch_clamp_min
 torch_clamp_min <- function(self, min) {
-  if (!is_tensor_dispatch(min)) {
+  if (!(inherits(min, 'torch_tensor') || (is.atomic(min) && (!is.object(min) || !inherits(min, 'torch_scalar')) && length(min) != 1L && !is.null(min)))) {
   cpp_torch_namespace_clamp_min_self_Tensor_min_Scalar(self, min)
 } else {
   cpp_torch_namespace_clamp_min_self_Tensor_min_Tensor(self, min)
@@ -5384,7 +5384,7 @@ torch_clamp_min <- function(self, min) {
 
 #' @rdname torch_clamp_min_
 torch_clamp_min_ <- function(self, min) {
-  if (!is_tensor_dispatch(min)) {
+  if (!(inherits(min, 'torch_tensor') || (is.atomic(min) && (!is.object(min) || !inherits(min, 'torch_scalar')) && length(min) != 1L && !is.null(min)))) {
   cpp_torch_namespace_clamp_min__self_Tensor_min_Scalar(self, min)
 } else {
   cpp_torch_namespace_clamp_min__self_Tensor_min_Tensor(self, min)
@@ -5394,7 +5394,7 @@ torch_clamp_min_ <- function(self, min) {
 
 #' @rdname torch_clamp_min_out
 torch_clamp_min_out <- function(out, self, min) {
-  if (!is_tensor_dispatch(min)) {
+  if (!(inherits(min, 'torch_tensor') || (is.atomic(min) && (!is.object(min) || !inherits(min, 'torch_scalar')) && length(min) != 1L && !is.null(min)))) {
   cpp_torch_namespace_clamp_min_out_out_Tensor_self_Tensor_min_Scalar(out, self, min)
 } else {
   cpp_torch_namespace_clamp_min_out_out_Tensor_self_Tensor_min_Tensor(out, self, min)
@@ -5698,7 +5698,7 @@ torch_copy_sparse_to_sparse_out <- function(out, self, src, non_blocking = FALSE
 
 #' @rdname torch_copysign
 torch_copysign <- function(self, other) {
-  if (is_tensor_dispatch(other)) {
+  if (inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other))) {
   cpp_torch_namespace_copysign_self_Tensor_other_Tensor(self, other)
 } else {
   cpp_torch_namespace_copysign_self_Tensor_other_Scalar(self, other)
@@ -5708,7 +5708,7 @@ torch_copysign <- function(self, other) {
 
 #' @rdname torch_copysign_out
 torch_copysign_out <- function(out, self, other) {
-  if (is_tensor_dispatch(other)) {
+  if (inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other))) {
   cpp_torch_namespace_copysign_out_out_Tensor_self_Tensor_other_Tensor(out, self, other)
 } else {
   cpp_torch_namespace_copysign_out_out_Tensor_self_Tensor_other_Scalar(out, self, other)
@@ -6412,7 +6412,7 @@ torch_empty_strided_out <- function(out, size, stride) {
 
 #' @rdname torch_eq
 torch_eq <- function(self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace_eq_self_Tensor_other_Scalar(self, other)
 } else {
   cpp_torch_namespace_eq_self_Tensor_other_Tensor(self, other)
@@ -6422,7 +6422,7 @@ torch_eq <- function(self, other) {
 
 #' @rdname torch_eq_out
 torch_eq_out <- function(out, self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace_eq_out_out_Tensor_self_Tensor_other_Scalar(out, self, other)
 } else {
   cpp_torch_namespace_eq_out_out_Tensor_self_Tensor_other_Tensor(out, self, other)
@@ -6942,7 +6942,7 @@ torch_fft_rfftn_out <- function(out, self, s = NULL, dim = NULL, norm = NULL) {
 
 #' @rdname torch_fill
 torch_fill <- function(self, value) {
-  if (!is_tensor_dispatch(value)) {
+  if (!(inherits(value, 'torch_tensor') || (is.atomic(value) && (!is.object(value) || !inherits(value, 'torch_scalar')) && length(value) != 1L && !is.null(value)))) {
   cpp_torch_namespace_fill_self_Tensor_value_Scalar(self, value)
 } else {
   cpp_torch_namespace_fill_self_Tensor_value_Tensor(self, value)
@@ -6952,7 +6952,7 @@ torch_fill <- function(self, value) {
 
 #' @rdname torch_fill_
 torch_fill_ <- function(self, value) {
-  if (!is_tensor_dispatch(value)) {
+  if (!(inherits(value, 'torch_tensor') || (is.atomic(value) && (!is.object(value) || !inherits(value, 'torch_scalar')) && length(value) != 1L && !is.null(value)))) {
   cpp_torch_namespace_fill__self_Tensor_value_Scalar(self, value)
 } else {
   cpp_torch_namespace_fill__self_Tensor_value_Tensor(self, value)
@@ -6962,7 +6962,7 @@ torch_fill_ <- function(self, value) {
 
 #' @rdname torch_fill_out
 torch_fill_out <- function(out, self, value) {
-  if (!is_tensor_dispatch(value)) {
+  if (!(inherits(value, 'torch_tensor') || (is.atomic(value) && (!is.object(value) || !inherits(value, 'torch_scalar')) && length(value) != 1L && !is.null(value)))) {
   cpp_torch_namespace_fill_out_out_Tensor_self_Tensor_value_Scalar(out, self, value)
 } else {
   cpp_torch_namespace_fill_out_out_Tensor_self_Tensor_value_Tensor(out, self, value)
@@ -7050,7 +7050,7 @@ torch_floor_ <- function(self) {
 
 #' @rdname torch_floor_divide
 torch_floor_divide <- function(self, other) {
-  if (is_tensor_dispatch(other)) {
+  if (inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other))) {
   cpp_torch_namespace_floor_divide_self_Tensor_other_Tensor(self, other)
 } else {
   cpp_torch_namespace_floor_divide_self_Tensor_other_Scalar(self, other)
@@ -7060,7 +7060,7 @@ torch_floor_divide <- function(self, other) {
 
 #' @rdname torch_floor_divide_out
 torch_floor_divide_out <- function(out, self, other) {
-  if (is_tensor_dispatch(other)) {
+  if (inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other))) {
   cpp_torch_namespace_floor_divide_out_out_Tensor_self_Tensor_other_Tensor(out, self, other)
 } else {
   cpp_torch_namespace_floor_divide_out_out_Tensor_self_Tensor_other_Scalar(out, self, other)
@@ -7100,7 +7100,7 @@ torch_fmin_out <- function(out, self, other) {
 
 #' @rdname torch_fmod
 torch_fmod <- function(self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace_fmod_self_Tensor_other_Scalar(self, other)
 } else {
   cpp_torch_namespace_fmod_self_Tensor_other_Tensor(self, other)
@@ -7110,7 +7110,7 @@ torch_fmod <- function(self, other) {
 
 #' @rdname torch_fmod_out
 torch_fmod_out <- function(out, self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace_fmod_out_out_Tensor_self_Tensor_other_Scalar(out, self, other)
 } else {
   cpp_torch_namespace_fmod_out_out_Tensor_self_Tensor_other_Tensor(out, self, other)
@@ -7288,7 +7288,7 @@ torch_gcd_out <- function(out, self, other) {
 
 #' @rdname torch_ge
 torch_ge <- function(self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace_ge_self_Tensor_other_Scalar(self, other)
 } else {
   cpp_torch_namespace_ge_self_Tensor_other_Tensor(self, other)
@@ -7298,7 +7298,7 @@ torch_ge <- function(self, other) {
 
 #' @rdname torch_ge_out
 torch_ge_out <- function(out, self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace_ge_out_out_Tensor_self_Tensor_other_Scalar(out, self, other)
 } else {
   cpp_torch_namespace_ge_out_out_Tensor_self_Tensor_other_Tensor(out, self, other)
@@ -7428,7 +7428,7 @@ torch_gradient <- function(self, spacing = NULL, dim = NULL, edge_order = 1L) {
 
 #' @rdname torch_greater
 torch_greater <- function(self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace_greater_self_Tensor_other_Scalar(self, other)
 } else {
   cpp_torch_namespace_greater_self_Tensor_other_Tensor(self, other)
@@ -7438,7 +7438,7 @@ torch_greater <- function(self, other) {
 
 #' @rdname torch_greater_equal
 torch_greater_equal <- function(self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace_greater_equal_self_Tensor_other_Scalar(self, other)
 } else {
   cpp_torch_namespace_greater_equal_self_Tensor_other_Tensor(self, other)
@@ -7448,7 +7448,7 @@ torch_greater_equal <- function(self, other) {
 
 #' @rdname torch_greater_equal_out
 torch_greater_equal_out <- function(out, self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace_greater_equal_out_out_Tensor_self_Tensor_other_Scalar(out, self, other)
 } else {
   cpp_torch_namespace_greater_equal_out_out_Tensor_self_Tensor_other_Tensor(out, self, other)
@@ -7458,7 +7458,7 @@ torch_greater_equal_out <- function(out, self, other) {
 
 #' @rdname torch_greater_out
 torch_greater_out <- function(out, self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace_greater_out_out_Tensor_self_Tensor_other_Scalar(out, self, other)
 } else {
   cpp_torch_namespace_greater_out_out_Tensor_self_Tensor_other_Tensor(out, self, other)
@@ -7540,7 +7540,7 @@ torch_gru_cell <- function(input, hx, w_ih, w_hh, b_ih = list(), b_hh = list()) 
 
 #' @rdname torch_gt
 torch_gt <- function(self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace_gt_self_Tensor_other_Scalar(self, other)
 } else {
   cpp_torch_namespace_gt_self_Tensor_other_Tensor(self, other)
@@ -7550,7 +7550,7 @@ torch_gt <- function(self, other) {
 
 #' @rdname torch_gt_out
 torch_gt_out <- function(out, self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace_gt_out_out_Tensor_self_Tensor_other_Scalar(out, self, other)
 } else {
   cpp_torch_namespace_gt_out_out_Tensor_self_Tensor_other_Tensor(out, self, other)
@@ -7914,7 +7914,7 @@ torch_index_copy_out <- function(out, self, dim, index, source) {
 
 #' @rdname torch_index_fill
 torch_index_fill <- function(self, dim, index, value) {
-  if (!is_tensor_dispatch(value)) {
+  if (!(inherits(value, 'torch_tensor') || (is.atomic(value) && (!is.object(value) || !inherits(value, 'torch_scalar')) && length(value) != 1L && !is.null(value)))) {
   cpp_torch_namespace_index_fill_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(self, dim, index, value)
 } else {
   cpp_torch_namespace_index_fill_self_Tensor_dim_int64_t_index_Tensor_value_Tensor(self, dim, index, value)
@@ -7924,7 +7924,7 @@ torch_index_fill <- function(self, dim, index, value) {
 
 #' @rdname torch_index_fill_out
 torch_index_fill_out <- function(out, self, dim, index, value) {
-  if (!is_tensor_dispatch(value)) {
+  if (!(inherits(value, 'torch_tensor') || (is.atomic(value) && (!is.object(value) || !inherits(value, 'torch_scalar')) && length(value) != 1L && !is.null(value)))) {
   cpp_torch_namespace_index_fill_out_out_Tensor_self_Tensor_dim_int64_t_index_Tensor_value_Scalar(out, self, dim, index, value)
 } else {
   cpp_torch_namespace_index_fill_out_out_Tensor_self_Tensor_dim_int64_t_index_Tensor_value_Tensor(out, self, dim, index, value)
@@ -8276,7 +8276,7 @@ torch_ldexp_out <- function(out, self, other) {
 
 #' @rdname torch_le
 torch_le <- function(self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace_le_self_Tensor_other_Scalar(self, other)
 } else {
   cpp_torch_namespace_le_self_Tensor_other_Tensor(self, other)
@@ -8286,7 +8286,7 @@ torch_le <- function(self, other) {
 
 #' @rdname torch_le_out
 torch_le_out <- function(out, self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace_le_out_out_Tensor_self_Tensor_other_Scalar(out, self, other)
 } else {
   cpp_torch_namespace_le_out_out_Tensor_self_Tensor_other_Tensor(out, self, other)
@@ -8326,7 +8326,7 @@ torch_leaky_relu_out <- function(out, self, negative_slope = 0.01) {
 
 #' @rdname torch_lerp
 torch_lerp <- function(self, end, weight) {
-  if (!is_tensor_dispatch(weight)) {
+  if (!(inherits(weight, 'torch_tensor') || (is.atomic(weight) && (!is.object(weight) || !inherits(weight, 'torch_scalar')) && length(weight) != 1L && !is.null(weight)))) {
   cpp_torch_namespace_lerp_self_Tensor_end_Tensor_weight_Scalar(self, end, weight)
 } else {
   cpp_torch_namespace_lerp_self_Tensor_end_Tensor_weight_Tensor(self, end, weight)
@@ -8336,7 +8336,7 @@ torch_lerp <- function(self, end, weight) {
 
 #' @rdname torch_lerp_out
 torch_lerp_out <- function(out, self, end, weight) {
-  if (!is_tensor_dispatch(weight)) {
+  if (!(inherits(weight, 'torch_tensor') || (is.atomic(weight) && (!is.object(weight) || !inherits(weight, 'torch_scalar')) && length(weight) != 1L && !is.null(weight)))) {
   cpp_torch_namespace_lerp_out_out_Tensor_self_Tensor_end_Tensor_weight_Scalar(out, self, end, weight)
 } else {
   cpp_torch_namespace_lerp_out_out_Tensor_self_Tensor_end_Tensor_weight_Tensor(out, self, end, weight)
@@ -8346,7 +8346,7 @@ torch_lerp_out <- function(out, self, end, weight) {
 
 #' @rdname torch_less
 torch_less <- function(self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace_less_self_Tensor_other_Scalar(self, other)
 } else {
   cpp_torch_namespace_less_self_Tensor_other_Tensor(self, other)
@@ -8356,7 +8356,7 @@ torch_less <- function(self, other) {
 
 #' @rdname torch_less_equal
 torch_less_equal <- function(self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace_less_equal_self_Tensor_other_Scalar(self, other)
 } else {
   cpp_torch_namespace_less_equal_self_Tensor_other_Tensor(self, other)
@@ -8366,7 +8366,7 @@ torch_less_equal <- function(self, other) {
 
 #' @rdname torch_less_equal_out
 torch_less_equal_out <- function(out, self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace_less_equal_out_out_Tensor_self_Tensor_other_Scalar(out, self, other)
 } else {
   cpp_torch_namespace_less_equal_out_out_Tensor_self_Tensor_other_Tensor(out, self, other)
@@ -8376,7 +8376,7 @@ torch_less_equal_out <- function(out, self, other) {
 
 #' @rdname torch_less_out
 torch_less_out <- function(out, self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace_less_out_out_Tensor_self_Tensor_other_Scalar(out, self, other)
 } else {
   cpp_torch_namespace_less_out_out_Tensor_self_Tensor_other_Tensor(out, self, other)
@@ -9274,7 +9274,7 @@ torch_lstm_mps_backward_out <- function(out0, out1, out2, grad_y, grad_hy, grad_
 
 #' @rdname torch_lt
 torch_lt <- function(self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace_lt_self_Tensor_other_Scalar(self, other)
 } else {
   cpp_torch_namespace_lt_self_Tensor_other_Tensor(self, other)
@@ -9284,7 +9284,7 @@ torch_lt <- function(self, other) {
 
 #' @rdname torch_lt_out
 torch_lt_out <- function(out, self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace_lt_out_out_Tensor_self_Tensor_other_Scalar(out, self, other)
 } else {
   cpp_torch_namespace_lt_out_out_Tensor_self_Tensor_other_Tensor(out, self, other)
@@ -9324,7 +9324,7 @@ torch_margin_ranking_loss <- function(input1, input2, target, margin = 0L, reduc
 
 #' @rdname torch_masked_fill
 torch_masked_fill <- function(self, mask, value) {
-  if (!is_tensor_dispatch(value)) {
+  if (!(inherits(value, 'torch_tensor') || (is.atomic(value) && (!is.object(value) || !inherits(value, 'torch_scalar')) && length(value) != 1L && !is.null(value)))) {
   cpp_torch_namespace_masked_fill_self_Tensor_mask_Tensor_value_Scalar(self, mask, value)
 } else {
   cpp_torch_namespace_masked_fill_self_Tensor_mask_Tensor_value_Tensor(self, mask, value)
@@ -9334,7 +9334,7 @@ torch_masked_fill <- function(self, mask, value) {
 
 #' @rdname torch_masked_fill_out
 torch_masked_fill_out <- function(out, self, mask, value) {
-  if (!is_tensor_dispatch(value)) {
+  if (!(inherits(value, 'torch_tensor') || (is.atomic(value) && (!is.object(value) || !inherits(value, 'torch_scalar')) && length(value) != 1L && !is.null(value)))) {
   cpp_torch_namespace_masked_fill_out_out_Tensor_self_Tensor_mask_Tensor_value_Scalar(out, self, mask, value)
 } else {
   cpp_torch_namespace_masked_fill_out_out_Tensor_self_Tensor_mask_Tensor_value_Tensor(out, self, mask, value)
@@ -10022,7 +10022,7 @@ torch_msort_out <- function(out, self) {
 
 #' @rdname torch_mul
 torch_mul <- function(self, other) {
-  if (is_tensor_dispatch(other)) {
+  if (inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other))) {
   cpp_torch_namespace_mul_self_Tensor_other_Tensor(self, other)
 } else {
   cpp_torch_namespace_mul_self_Tensor_other_Scalar(self, other)
@@ -10032,7 +10032,7 @@ torch_mul <- function(self, other) {
 
 #' @rdname torch_mul_out
 torch_mul_out <- function(out, self, other) {
-  if (is_tensor_dispatch(other)) {
+  if (inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other))) {
   cpp_torch_namespace_mul_out_out_Tensor_self_Tensor_other_Tensor(out, self, other)
 } else {
   cpp_torch_namespace_mul_out_out_Tensor_self_Tensor_other_Scalar(out, self, other)
@@ -10114,7 +10114,7 @@ torch_multinomial_out <- function(out, self, num_samples, replacement = FALSE, g
 
 #' @rdname torch_multiply
 torch_multiply <- function(self, other) {
-  if (is_tensor_dispatch(other)) {
+  if (inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other))) {
   cpp_torch_namespace_multiply_self_Tensor_other_Tensor(self, other)
 } else {
   cpp_torch_namespace_multiply_self_Tensor_other_Scalar(self, other)
@@ -10352,7 +10352,7 @@ torch_native_norm_out <- function(out, self, p = 2L, dim, keepdim, dtype) {
 
 #' @rdname torch_ne
 torch_ne <- function(self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace_ne_self_Tensor_other_Scalar(self, other)
 } else {
   cpp_torch_namespace_ne_self_Tensor_other_Tensor(self, other)
@@ -10362,7 +10362,7 @@ torch_ne <- function(self, other) {
 
 #' @rdname torch_ne_out
 torch_ne_out <- function(out, self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace_ne_out_out_Tensor_self_Tensor_other_Scalar(out, self, other)
 } else {
   cpp_torch_namespace_ne_out_out_Tensor_self_Tensor_other_Tensor(out, self, other)
@@ -10594,7 +10594,7 @@ torch_normal_out <- function(out, self, mean = 0L, size, std = 1L, generator = N
 
 #' @rdname torch_not_equal
 torch_not_equal <- function(self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace_not_equal_self_Tensor_other_Scalar(self, other)
 } else {
   cpp_torch_namespace_not_equal_self_Tensor_other_Tensor(self, other)
@@ -10604,7 +10604,7 @@ torch_not_equal <- function(self, other) {
 
 #' @rdname torch_not_equal_out
 torch_not_equal_out <- function(out, self, other) {
-  if (!is_tensor_dispatch(other)) {
+  if (!(inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other)))) {
   cpp_torch_namespace_not_equal_out_out_Tensor_self_Tensor_other_Scalar(out, self, other)
 } else {
   cpp_torch_namespace_not_equal_out_out_Tensor_self_Tensor_other_Tensor(out, self, other)
@@ -11622,7 +11622,7 @@ torch_rsqrt_out <- function(out, self) {
 
 #' @rdname torch_rsub
 torch_rsub <- function(self, other, alpha = 1L) {
-  if (is_tensor_dispatch(other)) {
+  if (inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other))) {
   cpp_torch_namespace_rsub_self_Tensor_other_Tensor(self, other, alpha)
 } else {
   cpp_torch_namespace_rsub_self_Tensor_other_Scalar(self, other, alpha)
@@ -11632,7 +11632,7 @@ torch_rsub <- function(self, other, alpha = 1L) {
 
 #' @rdname torch_rsub_out
 torch_rsub_out <- function(out, self, other, alpha = 1L) {
-  if (is_tensor_dispatch(other)) {
+  if (inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other))) {
   cpp_torch_namespace_rsub_out_out_Tensor_self_Tensor_other_Tensor(out, self, other, alpha)
 } else {
   cpp_torch_namespace_rsub_out_out_Tensor_self_Tensor_other_Scalar(out, self, other, alpha)
@@ -11696,7 +11696,7 @@ torch_scatter_reduce_out <- function(out, self, dim, index, src, reduce, include
 
 #' @rdname torch_searchsorted
 torch_searchsorted <- function(sorted_sequence, self, out_int32 = FALSE, right = FALSE, side = NULL, sorter = list()) {
-  if (is_tensor_dispatch(self)) {
+  if (inherits(self, 'torch_tensor') || (is.atomic(self) && (!is.object(self) || !inherits(self, 'torch_scalar')) && length(self) != 1L && !is.null(self))) {
   cpp_torch_namespace_searchsorted_sorted_sequence_Tensor_self_Tensor(sorted_sequence, self, out_int32, right, side, sorter)
 } else {
   cpp_torch_namespace_searchsorted_sorted_sequence_Tensor_self_Scalar(sorted_sequence, self, out_int32, right, side, sorter)
@@ -11706,7 +11706,7 @@ torch_searchsorted <- function(sorted_sequence, self, out_int32 = FALSE, right =
 
 #' @rdname torch_searchsorted_out
 torch_searchsorted_out <- function(out, sorted_sequence, self, out_int32 = FALSE, right = FALSE, side = NULL, sorter = list()) {
-  if (is_tensor_dispatch(self)) {
+  if (inherits(self, 'torch_tensor') || (is.atomic(self) && (!is.object(self) || !inherits(self, 'torch_scalar')) && length(self) != 1L && !is.null(self))) {
   cpp_torch_namespace_searchsorted_out_out_Tensor_sorted_sequence_Tensor_self_Tensor(out, sorted_sequence, self, out_int32, right, side, sorter)
 } else {
   cpp_torch_namespace_searchsorted_out_out_Tensor_sorted_sequence_Tensor_self_Scalar(out, sorted_sequence, self, out_int32, right, side, sorter)
@@ -13090,7 +13090,7 @@ torch_stride <- function(self, dim) {
 
 #' @rdname torch_sub
 torch_sub <- function(self, other, alpha = 1L) {
-  if (is_tensor_dispatch(other)) {
+  if (inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other))) {
   cpp_torch_namespace_sub_self_Tensor_other_Tensor(self, other, alpha)
 } else {
   cpp_torch_namespace_sub_self_Tensor_other_Scalar(self, other, alpha)
@@ -13100,7 +13100,7 @@ torch_sub <- function(self, other, alpha = 1L) {
 
 #' @rdname torch_sub_out
 torch_sub_out <- function(out, self, other, alpha = 1L) {
-  if (is_tensor_dispatch(other)) {
+  if (inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other))) {
   cpp_torch_namespace_sub_out_out_Tensor_self_Tensor_other_Tensor(out, self, other, alpha)
 } else {
   cpp_torch_namespace_sub_out_out_Tensor_self_Tensor_other_Scalar(out, self, other, alpha)
@@ -13110,7 +13110,7 @@ torch_sub_out <- function(out, self, other, alpha = 1L) {
 
 #' @rdname torch_subtract
 torch_subtract <- function(self, other, alpha = 1L) {
-  if (is_tensor_dispatch(other)) {
+  if (inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other))) {
   cpp_torch_namespace_subtract_self_Tensor_other_Tensor(self, other, alpha)
 } else {
   cpp_torch_namespace_subtract_self_Tensor_other_Scalar(self, other, alpha)
@@ -13480,7 +13480,7 @@ torch_triu_out <- function(out, self, diagonal = 0L) {
 
 #' @rdname torch_true_divide
 torch_true_divide <- function(self, other) {
-  if (is_tensor_dispatch(other)) {
+  if (inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other))) {
   cpp_torch_namespace_true_divide_self_Tensor_other_Tensor(self, other)
 } else {
   cpp_torch_namespace_true_divide_self_Tensor_other_Scalar(self, other)
@@ -13970,7 +13970,7 @@ torch_xlogy <- function(self, other) {
 
 #' @rdname torch_xlogy_
 torch_xlogy_ <- function(self, other) {
-  if (is_tensor_dispatch(other)) {
+  if (inherits(other, 'torch_tensor') || (is.atomic(other) && (!is.object(other) || !inherits(other, 'torch_scalar')) && length(other) != 1L && !is.null(other))) {
   cpp_torch_namespace_xlogy__self_Tensor_other_Tensor(self, other)
 } else {
   cpp_torch_namespace_xlogy__self_Tensor_other_Scalar(self, other)
