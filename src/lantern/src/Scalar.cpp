@@ -1,10 +1,13 @@
 #include <iostream>
+#include <new>
+#include <cstdint>
 
 #define LANTERN_BUILD
 
 #include <torch/torch.h>
 
 #include "lantern/lantern.h"
+#include "lantern/scalar_argument.h"
 #include "utils.hpp"
 
 void *_lantern_Scalar(void *value, const char *type) {
@@ -23,6 +26,40 @@ void *_lantern_Scalar(void *value, const char *type) {
   return make_raw::Scalar(out);
   LANTERN_FUNCTION_END
 }
+
+// Only primitive values are constructed in caller-owned storage. Check size
+// and alignment at runtime instead of exposing LibTorch's Scalar layout.
+extern "C" {
+#ifdef _WIN32
+__declspec(dllexport)
+#endif
+bool _lantern_scalar_construct_v1(void* storage, std::size_t size,
+    lantern_scalar_argument::Kind kind, std::int64_t integer, double real) {
+  if (!storage || size < sizeof(torch::Scalar) ||
+      reinterpret_cast<std::uintptr_t>(storage) % alignof(torch::Scalar) != 0) {
+    return false;
+  }
+  switch (kind) {
+    case lantern_scalar_argument::Kind::Integer:
+      new (storage) torch::Scalar(static_cast<int>(integer));
+      return true;
+    case lantern_scalar_argument::Kind::Double:
+      new (storage) torch::Scalar(real);
+      return true;
+    case lantern_scalar_argument::Kind::Logical:
+      new (storage) torch::Scalar(integer != 0);
+      return true;
+  }
+  return false;
+}
+
+#ifdef _WIN32
+__declspec(dllexport)
+#endif
+void _lantern_scalar_destroy_v1(void* storage) {
+  static_cast<torch::Scalar*>(storage)->~Scalar();
+}
+}  // extern "C"
 
 void *_lantern_Scalar_dtype(void *self) {
   LANTERN_FUNCTION_START

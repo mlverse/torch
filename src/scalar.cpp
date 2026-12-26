@@ -2,36 +2,79 @@
 
 // [[Rcpp::export]]
 XPtrTorchScalar cpp_torch_scalar(SEXP x) {
-  XPtrTorchScalar out;
-  std::string type;
-
-  int i;
-  double d;
-  bool b;
-
   switch (TYPEOF(x)) {
-    case INTSXP:
-      i = Rcpp::as<int>(x);
-      type = "int";
-      out = lantern_Scalar((void*)(&i), type.c_str());
-      break;
-    case REALSXP:
-      d = Rcpp::as<double>(x);
-      type = "double";
-      out = lantern_Scalar((void*)(&d), type.c_str());
-      break;
-    case LGLSXP:
-      b = Rcpp::as<bool>(x);
-      type = "bool";
-      out = lantern_Scalar((void*)(&b), type.c_str());
-      break;
+    case INTSXP: {
+      int i = Rcpp::as<int>(x);
+      return XPtrTorchScalar(lantern_Scalar(&i, "int"));
+    }
+    case REALSXP: {
+      double d = Rcpp::as<double>(x);
+      return XPtrTorchScalar(lantern_Scalar(&d, "double"));
+    }
+    case LGLSXP: {
+      bool b = Rcpp::as<bool>(x);
+      return XPtrTorchScalar(lantern_Scalar(&b, "bool"));
+    }
     case CHARSXP:
       Rcpp::stop("strings are not handled yet");
     default:
       Rcpp::stop("not handled");
   }
+}
 
-  return XPtrTorchScalar(out);
+TorchScalarArgument::TorchScalarArgument(SEXP x) {
+  int type = TYPEOF(x);
+  if ((type == INTSXP || type == REALSXP || type == LGLSXP) && XLENGTH(x) == 1) {
+    switch (type) {
+      case INTSXP:
+        initialize(lantern_scalar_argument::Kind::Integer, INTEGER_ELT(x, 0), 0);
+        return;
+      case REALSXP:
+        initialize(lantern_scalar_argument::Kind::Double, 0, REAL_ELT(x, 0));
+        return;
+      case LGLSXP:
+        initialize(lantern_scalar_argument::Kind::Logical, LOGICAL_ELT(x, 0) != 0, 0);
+        return;
+    }
+  }
+
+  // Preserve ordinary ownership for explicit scalar objects, tensor-derived
+  // scalars, and all other existing conversion/error cases.
+  owner_ = from_sexp_scalar(x);
+  ptr_ = owner_.get();
+}
+
+void TorchScalarArgument::initialize(lantern_scalar_argument::Kind kind,
+                                    std::int64_t integer, double real) {
+  if (construct_scalar_argument) {
+    check_lantern_loaded();
+    if (construct_scalar_argument(storage_, sizeof(storage_), kind, integer, real)) {
+      ptr_ = storage_;
+      destroy_ = destroy_scalar_argument;
+      return;
+    }
+  }
+
+  switch (kind) {
+    case lantern_scalar_argument::Kind::Integer: {
+      int i = static_cast<int>(integer);
+      ptr_ = lantern_Scalar(&i, "int");
+      break;
+    }
+    case lantern_scalar_argument::Kind::Double:
+      ptr_ = lantern_Scalar(&real, "double");
+      break;
+    case lantern_scalar_argument::Kind::Logical: {
+      bool b = integer != 0;
+      ptr_ = lantern_Scalar(&b, "bool");
+      break;
+    }
+  }
+  destroy_ = delete_scalar;
+}
+
+TorchScalarArgument::~TorchScalarArgument() {
+  if (destroy_) destroy_(ptr_);
 }
 
 // [[Rcpp::export]]

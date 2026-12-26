@@ -440,12 +440,19 @@ r_type_check <- function(target_type, all_types, arg_r_name) {
   pair <- sort(all_types)
   key <- paste(pair, collapse = "|")
 
-  # Scalar | Tensor — the dominant case (229 functions)
-  if (key == "Scalar|Tensor") {
+  # These pairs have the same dispatch priority. Inline the common case to
+  # avoid an R helper call and R class checks on ordinary scalar values.
+  if (key %in% c("Scalar|Tensor", "Tensor|double")) {
+    check <- glue::glue(
+      "inherits({arg_r_name}, 'torch_tensor') || ",
+      "(is.atomic({arg_r_name}) && ",
+      "(!is.object({arg_r_name}) || !inherits({arg_r_name}, 'torch_scalar')) && ",
+      "length({arg_r_name}) != 1L && !is.null({arg_r_name}))"
+    )
     if (target_type == "Tensor")
-      return(glue::glue("is_tensor_dispatch({arg_r_name})"))
+      return(check)
     else
-      return(glue::glue("!is_tensor_dispatch({arg_r_name})"))
+      return(glue::glue("!({check})"))
   }
 
   # Dimname | int64_t
@@ -454,14 +461,6 @@ r_type_check <- function(target_type, all_types, arg_r_name) {
       return(glue::glue("is.character({arg_r_name})"))
     else
       return(glue::glue("!is.character({arg_r_name})"))
-  }
-
-  # Tensor | double
-  if (key == "Tensor|double") {
-    if (target_type == "Tensor")
-      return(glue::glue("is_tensor_dispatch({arg_r_name})"))
-    else
-      return(glue::glue("!is_tensor_dispatch({arg_r_name})"))
   }
 
   # DimnameList | IntArrayRef
