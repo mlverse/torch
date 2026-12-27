@@ -105,6 +105,7 @@ extern "C"
 #endif
 
 enum class LanternScalarKind : int32_t { Integer, Double, Logical };
+enum class LanternRStorageType : int32_t { Raw, Integer, Logical, Double, Integer64, Complex };
 
 enum IValue_types {
     IValueBlobType,
@@ -2405,6 +2406,27 @@ HOST_API void* lantern_from_blob(void* data, int64_t *sizes, size_t sizes_size,
   void* ret = _lantern_from_blob(data, sizes, sizes_size, strides, strides_size, options);
   LANTERN_HOST_HANDLER;
   return ret;
+}
+
+LANTERN_API void* (LANTERN_PTR _lantern_Tensor_from_r_array)(void* data, const int64_t* sizes, size_t ndim, LanternRStorageType storage, void* dtype, void* device, bool requires_grad, bool pin_memory);
+HOST_API void* lantern_Tensor_from_r_array(void* data, const int64_t* sizes, size_t ndim, LanternRStorageType storage, void* dtype, void* device, bool requires_grad, bool pin_memory) {
+  LANTERN_CHECK_LOADED
+  void* ret = _lantern_Tensor_from_r_array(data, sizes, ndim, storage, dtype, device, requires_grad, pin_memory);
+  LANTERN_HOST_HANDLER
+  return ret;
+}
+LANTERN_API LanternRStorageType (LANTERN_PTR _lantern_Tensor_r_storage_type)(void* self);
+HOST_API LanternRStorageType lantern_Tensor_r_storage_type(void* self) {
+  LANTERN_CHECK_LOADED
+  auto ret = _lantern_Tensor_r_storage_type(self);
+  LANTERN_HOST_HANDLER
+  return ret;
+}
+LANTERN_API void (LANTERN_PTR _lantern_Tensor_copy_to_r_array)(void* self, void* data);
+HOST_API void lantern_Tensor_copy_to_r_array(void* self, void* data) {
+  LANTERN_CHECK_LOADED
+  _lantern_Tensor_copy_to_r_array(self, data);
+  LANTERN_HOST_HANDLER
 }
 
 LANTERN_API int (LANTERN_PTR _lantern_string_size) (void* self);
@@ -10418,6 +10440,9 @@ static bool lanternInitManualSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_Device_type);
   LOAD_SYMBOL(_lantern_Device_index);
   LOAD_SYMBOL(_lantern_from_blob);
+  LOAD_SYMBOL(_lantern_Tensor_from_r_array);
+  LOAD_SYMBOL(_lantern_Tensor_r_storage_type);
+  LOAD_SYMBOL(_lantern_Tensor_copy_to_r_array);
   LOAD_SYMBOL(_lantern_Tensor_StreamInsertion);
   LOAD_SYMBOL(_lantern_TensorOptions);
   LOAD_SYMBOL(_lantern_TensorOptions_dtype);

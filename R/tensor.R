@@ -411,30 +411,7 @@ as_array_impl <- function(x) {
     x <- x$cpu()
   }
 
-  if (x$is_complex()) {
-    out <- complex(
-      real = as.array(x$real),
-      imaginary = as.array(x$imag)
-    )
-    dim(out) <- dim(x)
-    return(out)
-  }
-
-  a <- cpp_as_array(x)
-
-  if (length(a$dim) <= 1L) {
-    out <- a$vec
-  } else if (length(a$dim) == 2L) {
-    out <- t(matrix(a$vec, ncol = a$dim[1], nrow = a$dim[2]))
-  } else {
-    out <- aperm(array(a$vec, dim = rev(a$dim)), seq(length(a$dim), 1))
-  }
-
-  if (x$dtype == torch_long() && !inherits(out, "integer64")) {
-    class(out) <- c(class(out), "integer64")
-  }
-
-  out
+  cpp_as_array(x)
 }
 
 #' @export
