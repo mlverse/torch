@@ -43,6 +43,6 @@ A$det()
 A$det()$log()
 }
 #> torch_tensor
-#> nan
+#> 0.15636242926120758
 #> [ CPUFloatType{} ]
 ```

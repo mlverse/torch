@@ -90,7 +90,7 @@ a <- torch_randn(2, 2)
 linalg_eigvalsh(a)
 }
 #> torch_tensor
-#> -1.1979
-#>  0.8689
+#>  0.9659
+#>  2.2754
 #> [ CPUFloatType{2} ]
 ```

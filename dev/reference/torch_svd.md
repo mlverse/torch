@@ -86,6 +86,6 @@ v = out[[3]]
 torch_dist(a_big, torch_matmul(torch_matmul(u, torch_diag_embed(s)), v$transpose(-2, -1)))
 }
 #> torch_tensor
-#> 2.2419958440877963e-06
+#> 1.8163460708819912e-06
 #> [ CPUFloatType{} ]
 ```

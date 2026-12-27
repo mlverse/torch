@@ -73,7 +73,7 @@ linalg_slogdet(a)
 #> 
 #> [[2]]
 #> torch_tensor
-#> -0.7234103679656982
+#> -1.0886447429656982
 #> [ CPUFloatType{} ]
 #> 
 ```

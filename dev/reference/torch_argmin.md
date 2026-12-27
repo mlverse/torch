@@ -49,9 +49,9 @@ a
 torch_argmin(a, dim=1)
 }
 #> torch_tensor
-#>  1
 #>  2
 #>  3
+#>  1
 #>  1
 #> [ CPULongType{4} ]
 ```

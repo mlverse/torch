@@ -59,7 +59,7 @@ a
 torch_prod(a, 1)
 }
 #> torch_tensor
-#>  0.0044
-#>  0.1476
+#>  0.4575
+#> -0.0893
 #> [ CPUFloatType{2} ]
 ```

@@ -31,9 +31,9 @@ a
 torch_floor(a)
 }
 #> torch_tensor
-#>  0
 #> -1
 #> -1
-#> -1
+#> -2
+#>  2
 #> [ CPUFloatType{4} ]
 ```
