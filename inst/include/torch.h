@@ -31,6 +31,7 @@
 #endif
 #define LANTERN_HEADERS_ONLY
 #include "lantern/lantern.h"
+#include "torch_scalar_argument.h"
 
 #ifdef FALSE
 #undef FALSE

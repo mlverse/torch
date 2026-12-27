@@ -360,8 +360,6 @@ XPtrTorchTensor Tensor_slice(XPtrTorchTensor self, Rcpp::Environment e,
   return out;
 }
 
-XPtrTorchScalar cpp_torch_scalar(SEXP x);
-
 // [[Rcpp::export]]
 void Tensor_slice_put(XPtrTorchTensor self, Rcpp::Environment e,
                       SEXP rhs, Rcpp::List mask) {
@@ -380,8 +378,8 @@ void Tensor_slice_put(XPtrTorchTensor self, Rcpp::Environment e,
   if ((TYPEOF(rhs) == REALSXP || TYPEOF(rhs) == INTSXP ||
        TYPEOF(rhs) == LGLSXP || TYPEOF(rhs) == STRSXP) &&
       LENGTH(rhs) == 1) {
-    auto s = cpp_torch_scalar(rhs);
-    lantern_Tensor_index_put_scalar_(self.get(), index.get(), s.get());
+    TorchScalarArgument scalar(rhs);
+    lantern_Tensor_index_put_scalar_(self.get(), index.get(), scalar.get());
     return;
   }
 
