@@ -1,3 +1,7 @@
+#include <algorithm>
+#include <cstring>
+#include <cstddef>
+#include <type_traits>
 #include <iostream>
 #include <mutex>
 #include <regex>
@@ -5,6 +9,7 @@
 
 #define LANTERN_BUILD
 
+#include <ATen/TracerMode.h>
 #include <torch/torch.h>
 
 #include "lantern/lantern.h"
@@ -29,6 +34,148 @@ void *_lantern_from_blob(void *data, int64_t *sizes, size_t sizes_size,
     ));
   }
   LANTERN_FUNCTION_END
+}
+
+namespace {
+// R complex vectors use two doubles per element, in real/imaginary order.
+// Copy bytes rather than borrowing R storage, which may have a smaller
+// alignment requirement than c10::complex<double>.
+using ComplexDouble = c10::complex<double>;
+static_assert(std::is_trivially_copyable_v<ComplexDouble>);
+static_assert(sizeof(ComplexDouble) == 2 * sizeof(double));
+static_assert(offsetof(ComplexDouble, real_) == 0);
+static_assert(offsetof(ComplexDouble, imag_) == sizeof(double));
+
+// R stores arrays in column-major order, including arrays with singleton and
+// empty dimensions. Use a strided view only for the duration of the copy.
+std::vector<int64_t> r_array_strides(at::IntArrayRef sizes) {
+  std::vector<int64_t> strides(sizes.size());
+  int64_t stride = 1;
+  for (size_t i = 0; i < sizes.size(); ++i) {
+    strides[i] = stride;
+    stride *= sizes[i];
+  }
+  return strides;
+}
+
+at::ScalarType r_storage_dtype(LanternRStorageType storage) {
+  switch (storage) {
+    case LanternRStorageType::Raw: return torch::kUInt8;
+    case LanternRStorageType::Integer:
+    case LanternRStorageType::Logical: return torch::kInt32;
+    case LanternRStorageType::Double: return torch::kFloat64;
+    case LanternRStorageType::Integer64: return torch::kInt64;
+    case LanternRStorageType::Complex: return torch::kComplexDouble;
+  }
+  TORCH_CHECK(false, "Unsupported R storage type");
+}
+
+at::ScalarType r_default_dtype(LanternRStorageType storage) {
+  switch (storage) {
+    case LanternRStorageType::Integer: return torch::kInt64;
+    case LanternRStorageType::Logical: return torch::kBool;
+    case LanternRStorageType::Double: return torch::kFloat32;
+    case LanternRStorageType::Complex: return torch::kComplexFloat;
+    default: return r_storage_dtype(storage);
+  }
+}
+
+LanternRStorageType tensor_r_storage_type(const torch::Tensor& tensor) {
+  if (tensor.is_complex()) return LanternRStorageType::Complex;
+  switch (tensor.scalar_type()) {
+    case torch::kUInt8: return LanternRStorageType::Raw;
+    case torch::kInt32: return LanternRStorageType::Integer;
+    case torch::kBool: return LanternRStorageType::Logical;
+    case torch::kFloat64:
+    case torch::kFloat32:
+    case torch::kFloat16: return LanternRStorageType::Double;
+    case torch::kInt64: return LanternRStorageType::Integer64;
+    default: TORCH_CHECK(false, "dtype '", c10::toString(tensor.scalar_type()), "' not handled");
+  }
+}
+}  // namespace
+
+void* _lantern_Tensor_from_r_array(void* data, const int64_t* sizes,
+    size_t ndim, LanternRStorageType storage, void* dtype, void* device,
+    bool requires_grad, bool pin_memory) {
+  LANTERN_FUNCTION_START
+  auto shape = at::IntArrayRef(sizes, ndim);
+  auto strides = r_array_strides(shape);
+  auto source_options = torch::TensorOptions().dtype(r_storage_dtype(storage)).device(torch::kCPU);
+  auto source = [&]() {
+    if (storage == LanternRStorageType::Complex) {
+      // Capture the initialized buffer as a constant. The tracer cannot see memcpy.
+      at::tracer::impl::NoTracerDispatchMode guard;
+      auto buffer = torch::empty_strided(shape, strides, source_options);
+      if (buffer.numel() > 0) {
+        std::memcpy(buffer.data_ptr(), data, buffer.numel() * sizeof(ComplexDouble));
+      }
+      return buffer;
+    }
+    return torch::from_blob(data, shape, strides, source_options);
+  }();
+  auto options = torch::TensorOptions().dtype(
+      dtype ? from_raw::Dtype(dtype) : r_default_dtype(storage))
+      .pinned_memory(pin_memory);
+  if (device) options = options.device(from_raw::Device(device));
+
+  // PyTorch's contiguous transpose and integer conversion kernels are faster
+  // in separate passes for strided int32 input on CPU.
+  if (!source.is_contiguous() && source.scalar_type() == torch::kInt32 &&
+      options.dtype() != source.dtype() && options.device().is_cpu()) {
+    auto result = source.contiguous().to(options);
+    return make_raw::Tensor(result.set_requires_grad(requires_grad));
+  }
+
+  // One synchronous copy combines dtype conversion and layout conversion.
+  // Force a copy even if the source is already contiguous and has the same
+  // dtype, because the R buffer may be modified or collected after returning.
+  bool copy = storage != LanternRStorageType::Complex || !source.is_contiguous();
+  auto result = source.to(options, false, copy, torch::MemoryFormat::Contiguous);
+  return make_raw::Tensor(result.set_requires_grad(requires_grad));
+  LANTERN_FUNCTION_END
+}
+
+LanternRStorageType _lantern_Tensor_r_storage_type(void* self) {
+  LANTERN_FUNCTION_START
+  return tensor_r_storage_type(from_raw::Tensor(self));
+  LANTERN_FUNCTION_END_RET(LanternRStorageType::Double)
+}
+
+void _lantern_Tensor_copy_to_r_array(void* self, void* data) {
+  LANTERN_FUNCTION_START
+  auto& source = from_raw::Tensor(self);
+  if (source.numel() == 0) return;
+  auto storage = tensor_r_storage_type(source);
+  auto strides = r_array_strides(source.sizes());
+  auto size = source.numel();
+  bool column_contiguous = source.device().is_cpu() && !source.is_neg() && !source.is_conj();
+  for (int64_t i = 0; column_contiguous && i < source.dim(); ++i) {
+    if (source.size(i) > 1 && source.stride(i) != strides[i]) column_contiguous = false;
+  }
+  if (column_contiguous) {
+    if (r_storage_dtype(storage) == source.scalar_type()) {
+      std::memcpy(data, source.const_data_ptr(), size * source.element_size());
+      return;
+    }
+    if (source.scalar_type() == torch::kFloat32) {
+      auto* input = source.const_data_ptr<float>();
+      std::transform(input, input + size, static_cast<double*>(data),
+                     [](float value) { return static_cast<double>(value); });
+      return;
+    }
+  }
+  auto options = torch::TensorOptions().dtype(r_storage_dtype(storage)).device(torch::kCPU);
+  torch::NoGradGuard guard;
+  if (storage == LanternRStorageType::Complex) {
+    auto buffer = torch::empty_strided(source.sizes(), strides, options);
+    buffer.copy_(source, false);
+    std::memcpy(data, buffer.const_data_ptr(), size * sizeof(ComplexDouble));
+    return;
+  }
+  auto destination = torch::from_blob(data, source.sizes(), strides, options);
+  destination.copy_(source, false);
+  LANTERN_FUNCTION_END_VOID
 }
 
 void _lantern_buffer_from_tensor (void* tensor, void* buffer, int n) {

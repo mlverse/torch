@@ -50595,7 +50595,7 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_as_array
-Rcpp::List cpp_as_array(Rcpp::XPtr<torch::Tensor> x);
+SEXP cpp_as_array(Rcpp::XPtr<torch::Tensor> x);
 RcppExport SEXP _torch_cpp_as_array(SEXP xSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;

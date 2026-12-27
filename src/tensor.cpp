@@ -1,5 +1,7 @@
 
 #include <torch.h>
+#include <optional>
+#include <cstddef>
 
 // [[Rcpp::export]]
 void cpp_torch_tensor_print(torch::Tensor x, int n) {
@@ -228,142 +230,56 @@ Rcpp::XPtr<XPtrTorchDtype> cpp_torch_tensor_dtype(torch::Tensor x) {
   return make_xptr<XPtrTorchDtype>(out);
 }
 
-std::vector<int64_t> stride_from_dim(std::vector<int64_t> x) {
-  auto ret = std::vector<int64_t>(x.size());
-  ret[0] = 1;
-  for (size_t i = 1; i < x.size(); i++) {
-    ret[i] = ret[i - 1] * x[i - 1];
-  }
-  return ret;
-}
-
-torch::Tensor create_tensor_from_atomic(SEXP x, torch::Dtype cdtype) {
-  torch::TensorOptions options = lantern_TensorOptions();
-  options = lantern_TensorOptions_dtype(options.get(), cdtype.get());
-
-  auto d = Rcpp::as<Rcpp::Nullable<std::vector<int64_t>>>(
-      Rf_getAttrib(x, R_DimSymbol));
-  auto dim = d.isNotNull() ? Rcpp::as<std::vector<int64_t>>(d)
-                           : std::vector<int64_t>(1, LENGTH(x));
-  auto strides = stride_from_dim(dim);
-
-  torch::Tensor tensor = [&]() {
-    if (TYPEOF(x) == NILSXP) {
-      return lantern_from_blob(nullptr, &dim[0], dim.size(), &strides[0],
-      strides.size(), options.get());  
-    }
-
-    return lantern_from_blob(r_dataptr_ro(x), &dim[0], dim.size(), &strides[0],
-    strides.size(), options.get());
-  }();
-      
-  if (dim.size() == 1) {
-    // if we have a 1-dim vector contigous doesn't trigger a copy, and
-    // would be unexpected.
-    tensor = lantern_Tensor_clone(tensor.get());
-  }
-  tensor = lantern_Tensor_contiguous(tensor.get());
-
-  return tensor;
-}
-
 torch::Tensor create_tensor_from_tensor(SEXP x) {
   torch::Tensor tensor = lantern_Tensor_clone(Rcpp::as<torch::Tensor>(x).get());
   return lantern_detach_tensor(tensor.get());
-}
-
-torch::Tensor create_tensor_from_any(SEXP x, torch::Dtype cdtype) {
-  switch (TYPEOF(x)) {
-  case EXTPTRSXP: {
-    return create_tensor_from_tensor(x);
-  }
-  case CPLXSXP: {
-    Rcpp::Function f = Rcpp::Environment::namespace_env("torch").find("tensor_to_complex");
-    return Rcpp::as<torch::Tensor>(f(x));
-  }
-  default: {
-    return create_tensor_from_atomic(x, cdtype);
-  }
-  }
 }
 
 // [[Rcpp::export]]
 torch::Tensor torch_tensor_cpp(SEXP x, Rcpp::Nullable<torch::Dtype> dtype,
                                Rcpp::Nullable<torch::Device> device,
                                bool requires_grad, bool pin_memory) {
-  torch::Dtype cdtype;
-  torch::Dtype final_type;
+  std::optional<torch::Dtype> requested_dtype;
+  if (dtype.isNotNull()) requested_dtype.emplace(Rcpp::as<torch::Dtype>(dtype));
+  std::optional<torch::Device> requested_device;
+  if (device.isNotNull()) requested_device.emplace(Rcpp::as<torch::Device>(device));
 
+  if (TYPEOF(x) == EXTPTRSXP) {
+    if (!Rf_inherits(x, "torch_tensor")) Rcpp::stop("R type not handled");
+    auto tensor = create_tensor_from_tensor(x);
+    auto final_type = requested_dtype ? *requested_dtype
+        : torch::Dtype(lantern_Tensor_dtype(tensor.get()));
+    torch::TensorOptions options = lantern_TensorOptions();
+    options = lantern_TensorOptions_dtype(options.get(), final_type.get());
+    if (requested_device) options = lantern_TensorOptions_device(options.get(), requested_device->get());
+    options = lantern_TensorOptions_pinned_memory(options.get(), pin_memory);
+    tensor = lantern_Tensor_to(tensor.get(), options.get());
+    return lantern_Tensor_set_requires_grad(tensor.get(), requires_grad);
+  }
+
+  static_assert(sizeof(Rcomplex) == 2 * sizeof(double));
+  static_assert(offsetof(Rcomplex, r) == 0);
+  static_assert(offsetof(Rcomplex, i) == sizeof(double));
+
+  LanternRStorageType storage;
   switch (TYPEOF(x)) {
-    case INTSXP: {
-      cdtype = lantern_Dtype_int32();
-      final_type = dtype.isNull() ? torch::Dtype(lantern_Dtype_int64())
-                                  : Rcpp::as<torch::Dtype>(dtype);
-      break;
-    }
-    case REALSXP: {
-      auto is_int64 = Rf_inherits(x, "integer64");
-      cdtype = is_int64 ? lantern_Dtype_int64() : lantern_Dtype_float64();
-      if (dtype.isNull()) {
-        final_type = is_int64 ? lantern_Dtype_int64() : lantern_Dtype_float32();
-      } else {
-        final_type = Rcpp::as<torch::Dtype>(dtype);
-      }
-      break;
-    }
-    case LGLSXP: {
-      cdtype = lantern_Dtype_int32();
-      final_type = dtype.isNull() ? torch::Dtype(lantern_Dtype_bool())
-                                  : Rcpp::as<torch::Dtype>(dtype);
-      break;
-    }
-    case EXTPTRSXP: {
-      if (Rf_inherits(x, "torch_tensor")) {
-        cdtype = lantern_Tensor_dtype(Rcpp::as<torch::Tensor>(x).get());
-        final_type = dtype.isNull() ? cdtype : Rcpp::as<torch::Dtype>(dtype);
-        break;
-      }
-    }
-    case CPLXSXP: {
-      cdtype = lantern_Dtype_cdouble();
-      final_type = dtype.isNull() ? torch::Dtype(lantern_Dtype_cfloat())
-        : Rcpp::as<torch::Dtype>(dtype);
-      break;
-    }
-    case NILSXP: {
-      cdtype = lantern_Dtype_bool();
-      final_type = dtype.isNull() ? torch::Dtype(lantern_Dtype_bool())
-        : Rcpp::as<torch::Dtype>(dtype);
-      break;
-    }
-    case RAWSXP: {
-      cdtype = lantern_Dtype_byte();
-      final_type = dtype.isNull() ? torch::Dtype(lantern_Dtype_byte())
-        : Rcpp::as<torch::Dtype>(dtype);
-      break;
-    }
-    default: {
-      Rcpp::stop("R type not handled");
-    }
+    case INTSXP: storage = LanternRStorageType::Integer; break;
+    case REALSXP: storage = Rf_inherits(x, "integer64") ? LanternRStorageType::Integer64 : LanternRStorageType::Double; break;
+    case LGLSXP:
+    case NILSXP: storage = LanternRStorageType::Logical; break;
+    case RAWSXP: storage = LanternRStorageType::Raw; break;
+    case CPLXSXP: storage = LanternRStorageType::Complex; break;
+    default: Rcpp::stop("R type not handled");
   }
-
-  // We now create the first tensor wrapping the R object. Here we use `cdtype`
-  // For example when the SEXP is a logical vector, it actually store values as
-  // int32 so we first create a int32 tensor and then cast to a boolean.
-  auto tensor = create_tensor_from_any(x, cdtype);
-
-  // We will now cast to the final options.
-  torch::TensorOptions options = lantern_TensorOptions();
-  options = lantern_TensorOptions_dtype(options.get(), final_type.get());
-  if (device.isNotNull()) {
-    options = lantern_TensorOptions_device(
-        options.get(), Rcpp::as<torch::Device>(device).get());
-  }
-  options = lantern_TensorOptions_pinned_memory(options.get(), pin_memory);
-  tensor = lantern_Tensor_to(tensor.get(), options.get());
-  tensor = lantern_Tensor_set_requires_grad(tensor.get(), requires_grad);
-
-  return tensor;
+  SEXP dim = Rf_getAttrib(x, R_DimSymbol);
+  auto sizes = Rf_isNull(dim)
+      ? std::vector<int64_t>{Rf_isNull(x) ? 0 : XLENGTH(x)}
+      : Rcpp::as<std::vector<int64_t>>(dim);
+  void* data = Rf_isNull(x) ? nullptr : r_dataptr_ro(x);
+  return lantern_Tensor_from_r_array(data, sizes.data(), sizes.size(), storage,
+      requested_dtype ? requested_dtype->get() : nullptr,
+      requested_device ? requested_device->get() : nullptr,
+      requires_grad, pin_memory);
 }
 
 Rcpp::IntegerVector tensor_dimensions(torch::Tensor x) {
@@ -375,90 +291,38 @@ Rcpp::IntegerVector tensor_dimensions(torch::Tensor x) {
   return dimensions;
 }
 
-Rcpp::List tensor_to_r_array_double(torch::Tensor x) {
-  torch::Tensor ten = lantern_Tensor_contiguous(x.get());
-  auto d_ptr = lantern_Tensor_data_ptr_double(ten.get());
-  Rcpp::Vector<REALSXP> vec(d_ptr, d_ptr + lantern_Tensor_numel(ten.get()));
-  return Rcpp::List::create(Rcpp::Named("vec") = vec,
-                            Rcpp::Named("dim") = tensor_dimensions(x));
-}
-
-Rcpp::List tensor_to_r_array_uint8_t(torch::Tensor x) {
-  torch::Tensor ten = lantern_Tensor_contiguous(x.get());
-  auto d_ptr = lantern_Tensor_data_ptr_uint8_t(ten.get());
-  Rcpp::Vector<RAWSXP> vec(d_ptr, d_ptr + lantern_Tensor_numel(ten.get()));
-  return Rcpp::List::create(Rcpp::Named("vec") = vec,
-                            Rcpp::Named("dim") = tensor_dimensions(x));
-}
-
-Rcpp::List tensor_to_r_array_int32_t(torch::Tensor x) {
-  torch::Tensor ten = lantern_Tensor_contiguous(x.get());
-  auto d_ptr = lantern_Tensor_data_ptr_int32_t(ten.get());
-  Rcpp::Vector<INTSXP> vec(d_ptr, d_ptr + lantern_Tensor_numel(ten.get()));
-  return Rcpp::List::create(Rcpp::Named("vec") = vec,
-                            Rcpp::Named("dim") = tensor_dimensions(x));
-}
-
-Rcpp::List tensor_to_r_array_int64_t(torch::Tensor x) {
-  torch::Tensor ten = lantern_Tensor_contiguous(x.get());
-  auto d_ptr = lantern_Tensor_data_ptr_int64_t(ten.get());
-
-  int64_t len = lantern_Tensor_numel(ten.get());
-  Rcpp::NumericVector vec(len);  // storage vehicle we return them in
-
-  // transfers values 'keeping bits' but changing type
-  // using reinterpret_cast would get us a warning
-  std::memcpy(&(vec[0]), d_ptr, len * sizeof(double));
-
-  vec.attr("class") = "integer64";
-  return Rcpp::List::create(Rcpp::Named("vec") = vec,
-                            Rcpp::Named("dim") = tensor_dimensions(x));
-}
-
-Rcpp::List tensor_to_r_array_bool(torch::Tensor x) {
-  torch::Tensor ten = lantern_Tensor_contiguous(x.get());
-  auto d_ptr = lantern_Tensor_data_ptr_bool(ten.get());
-  Rcpp::Vector<LGLSXP> vec(d_ptr, d_ptr + lantern_Tensor_numel(ten.get()));
-  return Rcpp::List::create(Rcpp::Named("vec") = vec,
-                            Rcpp::Named("dim") = tensor_dimensions(x));
-}
-
 // [[Rcpp::export]]
-Rcpp::List cpp_as_array(Rcpp::XPtr<torch::Tensor> x) {
-  
-  std::string dtype = torch::string(lantern_Dtype_type(XPtrTorchDtype(lantern_Tensor_dtype(x->get())).get()));
-  
-  if (dtype == "Byte") {
-    return tensor_to_r_array_uint8_t(*x.get());
+SEXP cpp_as_array(Rcpp::XPtr<torch::Tensor> x) {
+  auto storage = lantern_Tensor_r_storage_type(x->get());
+  SEXPTYPE type;
+  switch (storage) {
+    case LanternRStorageType::Raw: type = RAWSXP; break;
+    case LanternRStorageType::Integer: type = INTSXP; break;
+    case LanternRStorageType::Logical: type = LGLSXP; break;
+    case LanternRStorageType::Complex: type = CPLXSXP; break;
+    case LanternRStorageType::Double:
+    case LanternRStorageType::Integer64: type = REALSXP; break;
+    default: Rcpp::stop("Unsupported R storage type");
   }
+  auto length = lantern_Tensor_numel(x->get());
+  Rcpp::Shield<SEXP> out(Rf_allocVector(type, length));
+  if (length > 0) lantern_Tensor_copy_to_r_array(x->get(), r_dataptr(out));
 
-  if (dtype == "Int") {
-    return tensor_to_r_array_int32_t(*x.get());
+  auto dims = tensor_dimensions(*x.get());
+  if (dims.size() > 1 || storage == LanternRStorageType::Complex) {
+    Rf_setAttrib(out, R_DimSymbol, dims);
   }
-
-  if (dtype == "Bool") {
-    return tensor_to_r_array_bool(*x.get());
+  if (storage == LanternRStorageType::Integer64) {
+    if (dims.size() == 2) {
+      Rf_setAttrib(out, R_ClassSymbol, Rcpp::CharacterVector::create("matrix", "array", "integer64"));
+    } else if (dims.size() > 2) {
+      Rf_setAttrib(out, R_ClassSymbol, Rcpp::CharacterVector::create("array", "integer64"));
+    } else {
+      Rf_setAttrib(out, R_ClassSymbol, Rcpp::CharacterVector::create("integer64"));
+    }
   }
-
-  if (dtype == "Double") {
-    return tensor_to_r_array_double(*x.get());
-  }
-
-  if (dtype == "Long") {
-    return tensor_to_r_array_int64_t(*x.get());
-  }
-
-  torch::TensorOptions options = lantern_TensorOptions();
-
-  if (dtype == "Float" || dtype == "Half") {
-    options = lantern_TensorOptions_dtype(
-        options.get(), XPtrTorchDtype(lantern_Dtype_float64()).get());
-    return tensor_to_r_array_double(
-        torch::Tensor(lantern_Tensor_to(x->get(), options.get())));
-  }
-
-  Rcpp::stop("dtype '" + dtype + "' not handled");
-};
+  return out;
+}
 
 // [[Rcpp::export(rng = false)]]
 int cpp_tensor_element_size(Rcpp::XPtr<torch::Tensor> x) {

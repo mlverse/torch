@@ -785,3 +785,56 @@ test_that("tensor metadata inspection does not initialize or modify R's RNG", {
   expect_false(seed_created)
   expect_identical(seed_after, seed_before)
 })
+
+test_that("atomic tensor construction owns its storage even for singleton arrays", {
+  for (shape in list(c(6), c(1, 6), c(6, 1), c(2, 3))) {
+    data <- array(as.double(seq_len(prod(shape))), shape)
+    tensor <- torch_tensor(data, dtype = torch_double())
+    expect_true(tensor$is_contiguous())
+    expected <- if (length(shape) == 1) as.vector(data) else data
+    expect_equal(as_array(tensor), expected)
+    tensor$fill_(0)
+    expect_equal(as.vector(data), as.double(seq_len(prod(shape))))
+  }
+})
+
+test_that("array conversion preserves layout and storage types", {
+  dimensions <- c(2L, 3L, 4L)
+  data <- array(seq_len(prod(dimensions)), dimensions)
+  for (dtype in list(torch_float(), torch_double(), torch_int(), torch_long())) {
+    tensor <- torch_tensor(data, dtype = dtype)
+    expect_equal(as_array(tensor), data)
+    expect_equal(as_array(tensor$permute(c(3, 1, 2))), aperm(data, c(3, 1, 2)))
+  }
+  logical_data <- array(rep(c(TRUE, FALSE), 12), dimensions)
+  expect_identical(as_array(torch_tensor(logical_data)), logical_data)
+  raw_data <- array(as.raw(seq_len(24)), dimensions)
+  expect_identical(as_array(torch_tensor(raw_data)), raw_data)
+  expect_identical(as_array(torch_empty(c(0, 3))), array(numeric(), c(0, 3)))
+  expect_identical(as_array(torch_tensor(NULL)), logical())
+  expect_identical(as_array(torch_tensor(1)$squeeze()), 1)
+})
+
+test_that("integer64 array conversion preserves the underlying bits and class", {
+  values <- bit64::as.integer64(c("9007199254740993", "-9007199254740993", "0", "1"))
+  tensor <- torch_tensor(values)$reshape(c(2, 2))
+  converted <- as.integer64(tensor)
+  expect_identical(class(converted), c("matrix", "array", "integer64"))
+  expect_identical(dim(converted), c(2L, 2L))
+  expect_identical(as.character(converted), as.character(values[c(1, 3, 2, 4)]))
+  expect_identical(as.integer64(torch_tensor(values)), values)
+})
+
+test_that("complex arrays preserve values, dimensions and ownership", {
+  data <- array(complex(real = 1:6, imaginary = 7:12), c(2, 3))
+  for (dtype in list(torch_cfloat(), torch_cdouble())) {
+    tensor <- torch_tensor(data, dtype = dtype)
+    expect_true(tensor$is_contiguous())
+    expect_identical(as_array(tensor), data)
+    expect_identical(as_array(tensor$t()), t(data))
+    expect_identical(as_array(tensor$conj()), Conj(data))
+    tensor$fill_(0)
+    expect_identical(data, array(complex(real = 1:6, imaginary = 7:12), c(2, 3)))
+  }
+  expect_identical(as_array(torch_tensor(c(1+2i, 3+4i))), array(c(1+2i, 3+4i), 2))
+})
