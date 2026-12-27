@@ -43,6 +43,6 @@ torch_dist(x, y, 0)
 torch_dist(x, y, 1)
 }
 #> torch_tensor
-#> 6.221064567565918
+#> 4.4272990226745605
 #> [ CPUFloatType{} ]
 ```

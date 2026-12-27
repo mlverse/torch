@@ -52,8 +52,8 @@ torch_argmax(a, dim=1)
 }
 #> torch_tensor
 #>  4
-#>  4
 #>  2
-#>  4
+#>  1
+#>  3
 #> [ CPULongType{4} ]
 ```

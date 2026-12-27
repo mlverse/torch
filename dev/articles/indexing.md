@@ -179,8 +179,8 @@ Consider a matrix:
 x <- torch_randn(2, 3)
 x
 #> torch_tensor
-#> -0.3509  0.5173  1.0750
-#>  0.6038 -2.5944 -0.5458
+#>  1.8769  0.1616 -0.3739
+#> -0.5268 -1.1452  0.3182
 #> [ CPUFloatType{2,3} ]
 ```
 
@@ -190,9 +190,9 @@ The following syntax will give you the first row:
 
 x[1,]
 #> torch_tensor
-#> -0.3509
-#>  0.5173
-#>  1.0750
+#>  1.8769
+#>  0.1616
+#> -0.3739
 #> [ CPUFloatType{3} ]
 ```
 
@@ -202,8 +202,8 @@ And this would give you the first 2 columns:
 
 x[,1:2]
 #> torch_tensor
-#> -0.3509  0.5173
-#>  0.6038 -2.5944
+#>  1.8769  0.1616
+#> -0.5268 -1.1452
 #> [ CPUFloatType{2,2} ]
 ```
 
@@ -298,8 +298,8 @@ indexing.
 x <- torch_randn(4,4)
 x[c(1,3), c(1,3)]
 #> torch_tensor
-#> -0.9654  0.5917
-#> -0.2249 -2.4538
+#>  1.7383 -0.0422
+#>  0.1071  0.3806
 #> [ CPUFloatType{2,2} ]
 ```
 
@@ -309,8 +309,8 @@ You can also use boolean vectors, for example:
 
 x[c(TRUE, FALSE, TRUE, FALSE), c(TRUE, FALSE, TRUE, FALSE)]
 #> torch_tensor
-#> -0.9654  0.5917
-#> -0.2249 -2.4538
+#>  1.7383 -0.0422
+#>  0.1071  0.3806
 #> [ CPUFloatType{2,2} ]
 ```
 

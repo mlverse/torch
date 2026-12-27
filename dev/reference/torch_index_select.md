@@ -51,8 +51,8 @@ torch_index_select(x, 1, indices)
 torch_index_select(x, 2, indices)
 }
 #> torch_tensor
-#>  2.0556  0.4999
-#>  0.4505 -1.3024
-#> -0.0431 -0.6218
+#>  1.0896  0.5919
+#>  1.1188 -0.9130
+#> -0.8025  1.0249
 #> [ CPUFloatType{3,2} ]
 ```

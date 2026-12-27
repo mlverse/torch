@@ -88,13 +88,13 @@ out
 }
 #> $L
 #> torch_tensor
-#>  0.6720  0.0000
-#>  0.2528  0.6673
+#>  0.9714  0.0000
+#> -1.6788  0.1516
 #> [ CPUFloatType{2,2} ]
 #> 
 #> $info
 #> torch_tensor
-#> 0
+#> 2
 #> [ CPUIntType{} ]
 #> 
 ```

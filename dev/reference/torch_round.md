@@ -37,7 +37,7 @@ torch_round(a)
 #> torch_tensor
 #>  1
 #> -0
-#> -0
-#> -0
+#>  2
+#> -1
 #> [ CPUFloatType{4} ]
 ```
