@@ -525,3 +525,13 @@ test_that("can define the same method during difference trace-jitting passes (#1
   nj2 <- expect_error(withr::with_seed(1, jit_trace(n, x)), regexp = NA)
   expect_equal(n(x), n(x))
 })
+
+test_that("traced complex constants retain their values", {
+  input <- torch_zeros(2)
+  for (dtype in list(torch_cfloat(), torch_cdouble())) {
+    fn <- function(x) x + torch_tensor(c(1+2i, 3+4i), dtype = dtype)
+    traced <- jit_trace(fn, input)
+    expect_equal_to_tensor(traced(input), fn(input))
+    expect_equal_to_tensor(traced(input + 1), fn(input + 1))
+  }
+})

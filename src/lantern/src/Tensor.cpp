@@ -9,6 +9,7 @@
 
 #define LANTERN_BUILD
 
+#include <ATen/TracerMode.h>
 #include <torch/torch.h>
 
 #include "lantern/lantern.h"
@@ -103,6 +104,8 @@ void* _lantern_Tensor_from_r_array(void* data, const int64_t* sizes,
   auto source_options = torch::TensorOptions().dtype(r_storage_dtype(storage)).device(torch::kCPU);
   auto source = [&]() {
     if (storage == LanternRStorageType::Complex) {
+      // Capture the initialized buffer as a constant. The tracer cannot see memcpy.
+      at::tracer::impl::NoTracerDispatchMode guard;
       auto buffer = torch::empty_strided(shape, strides, source_options);
       if (buffer.numel() > 0) {
         std::memcpy(buffer.data_ptr(), data, buffer.numel() * sizeof(ComplexDouble));

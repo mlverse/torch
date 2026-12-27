@@ -477,13 +477,6 @@ Tensor$set("active", "ptr", function() {
   self
 })
 
-tensor_to_complex <- function(x) {
-  torch_complex(
-    torch_tensor(Re(x), dtype = torch_double()),
-    torch_tensor(Im(x), dtype = torch_double())
-  )
-}
-
 #' Creates a tensor from a buffer of memory
 #'
 #' It creates a tensor without taking ownership of the memory it points to.
