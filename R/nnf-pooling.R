@@ -229,7 +229,7 @@ nnf_adaptive_max_pool3d <- function(input, output_size, return_indices = FALSE) 
 #'
 #' @export
 nnf_adaptive_avg_pool1d <- function(input, output_size) {
-  torch_adaptive_avg_pool1d(input, output_size)
+  torch_adaptive_avg_pool1d(adaptive_avg_pool_input(input), output_size)
 }
 
 #' Adaptive_avg_pool2d
@@ -255,7 +255,22 @@ nnf_adaptive_avg_pool2d <- function(input, output_size) {
 #'
 #' @export
 nnf_adaptive_avg_pool3d <- function(input, output_size) {
-  torch_adaptive_avg_pool3d(input, output_size)
+  torch_adaptive_avg_pool3d(adaptive_avg_pool_input(input), output_size)
+}
+
+adaptive_avg_pool_input <- function(input) {
+  if (input$is_cuda && input$is_contiguous()) {
+    shape <- input$shape
+    if (any(shape == 1)) {
+      # CUDA adaptive pooling kernels can use singleton strides to advance
+      # between planes, even when the tensor is considered contiguous.
+      strides <- rev(cumprod(c(1, rev(pmax(shape[-1], 1)))))
+      if (any(input$stride() != strides)) {
+        input <- input$clone(memory_format = torch_contiguous_format())
+      }
+    }
+  }
+  input
 }
 
 unpool_output_size <- function(input, kernel_size, stride, padding, output_size) {
