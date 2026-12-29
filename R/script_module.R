@@ -262,12 +262,7 @@ ScriptMethod <- R7Class(
 )
 
 new_script_method <- function(ptr) {
-  f <- function(...) {
-    out <- cpp_jit_script_method_call(ptr, list(...))
-    # calling the traced function always returns a stack
-    # with a single element.
-    out[[1]]
-  }
+  f <- script_callable(ptr, cpp_jit_script_method_call)
   class(f) <- c("script_method")
   attr(f, "method") <- ptr
   f

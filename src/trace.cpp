@@ -11,9 +11,9 @@ void maybe_resume_longjump();
 Rcpp::XPtr<XPtrTorchFunctionPtr> cpp_trace_function(
     Rcpp::Function fn, XPtrTorchStack inputs,
     XPtrTorchCompilationUnit compilation_unit, XPtrTorchstring name,
-    bool strict = true, XPtrTorchScriptModule module = R_NilValue,
-    bool should_mangle = true, bool manage_memory = true) {
-
+    torch::vector::string argument_names, bool strict = true,
+    XPtrTorchScriptModule module = R_NilValue, bool should_mangle = true,
+    bool manage_memory = true) {
   // to create a qualified name, the module must be present.
   // if we don't qualify the names, calling jit_save will fail,
   // when calling it on jit-traced modules
@@ -55,9 +55,10 @@ Rcpp::XPtr<XPtrTorchFunctionPtr> cpp_trace_function(
 
   void* tr_fn_ptr;
   try {
-    tr_fn_ptr = lantern_trace_fn(traceable_fn.get(), inputs.get(),
-                                 compilation_unit.get(), strict, module.get(),
-                                 name.get(), should_mangle, qualified_name);
+    tr_fn_ptr = lantern_trace_fn_with_names(
+        traceable_fn.get(), inputs.get(), compilation_unit.get(), strict,
+        module.get(), name.get(), should_mangle, qualified_name,
+        argument_names.get());
   } catch (const std::exception& e) {
     maybe_resume_longjump();
     Rcpp::stop(std::string(e.what()) + std::string(": ") + error);
@@ -87,6 +88,14 @@ XPtrTorchStack cpp_call_traced_fn(Rcpp::XPtr<XPtrTorchFunctionPtr> fn,
                                   XPtrTorchStack inputs) {
   XPtrTorchStack out = lantern_call_traced_fn(fn->get(), inputs.get());
   return out;
+}
+
+// [[Rcpp::export]]
+XPtrTorchStack cpp_jit_call_named(Rcpp::XPtr<XPtrTorch> fn,
+                                  XPtrTorchStack inputs,
+                                  torch::vector::string names) {
+  return lantern_jit_call_named(fn->get(), inputs.get(), names.get(),
+                                fn.inherits("torch_script_method"));
 }
 
 // [[Rcpp::export]]

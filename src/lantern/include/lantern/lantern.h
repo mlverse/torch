@@ -829,11 +829,11 @@ HOST_API void* lantern_create_traceable_fun (void *(*r_caller)(void *, void *), 
   return ret;
 }
 
-LANTERN_API void* (LANTERN_PTR _lantern_trace_fn) (void* fn, void* inputs, void* compilation_unit, bool strict, void* module, void* name, bool should_mangle, bool qualified_name);
-HOST_API void* lantern_trace_fn (void* fn, void* inputs, void* compilation_unit, bool strict, void* module, void* name, bool should_mangle, bool qualified_name)
+LANTERN_API void* (LANTERN_PTR _lantern_trace_fn_with_names) (void* fn, void* inputs, void* compilation_unit, bool strict, void* module, void* name, bool should_mangle, bool qualified_name, void* argument_names);
+HOST_API void* lantern_trace_fn_with_names (void* fn, void* inputs, void* compilation_unit, bool strict, void* module, void* name, bool should_mangle, bool qualified_name, void* argument_names)
 {
   LANTERN_CHECK_LOADED
-  void* ret = _lantern_trace_fn(fn, inputs, compilation_unit, strict, module, name, should_mangle, qualified_name);
+  void* ret = _lantern_trace_fn_with_names(fn, inputs, compilation_unit, strict, module, name, should_mangle, qualified_name, argument_names);
   LANTERN_HOST_HANDLER;
   return ret;
 }
@@ -843,6 +843,15 @@ HOST_API void* lantern_call_traced_fn(void* fn, void* inputs)
 {
   LANTERN_CHECK_LOADED
   void* ret = _lantern_call_traced_fn(fn, inputs);
+  LANTERN_HOST_HANDLER;
+  return ret;
+}
+
+LANTERN_API void* (LANTERN_PTR _lantern_jit_call_named) (void* fn, void* inputs, void* names, bool is_method);
+HOST_API void* lantern_jit_call_named(void* fn, void* inputs, void* names, bool is_method)
+{
+  LANTERN_CHECK_LOADED
+  void* ret = _lantern_jit_call_named(fn, inputs, names, is_method);
   LANTERN_HOST_HANDLER;
   return ret;
 }
@@ -10623,7 +10632,8 @@ static bool lanternInitManualSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_Stack_new);
   LOAD_SYMBOL(_lantern_Stack_size);
   LOAD_SYMBOL(_lantern_create_traceable_fun);
-  LOAD_SYMBOL(_lantern_trace_fn);
+  LOAD_SYMBOL(_lantern_trace_fn_with_names);
+  LOAD_SYMBOL(_lantern_jit_call_named);
   LOAD_SYMBOL(_lantern_CompilationUnit_new);
   LOAD_SYMBOL(_lantern_CompilationUnit_delete);
   LOAD_SYMBOL(_lantern_call_traced_fn);

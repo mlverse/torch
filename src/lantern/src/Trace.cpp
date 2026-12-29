@@ -3,6 +3,8 @@
 #include <torch/script.h>  // One-stop header.
 #include <torch/torch.h>
 
+#include <unordered_set>
+
 #include "lantern/lantern.h"
 #include "utils.hpp"
 
@@ -33,9 +35,38 @@ void* _lantern_create_traceable_fun(void* (*r_caller)(void*, void*), void* fn) {
   LANTERN_FUNCTION_END;
 }
 
-void* _lantern_trace_fn(void* fn, void* inputs, void* compilation_unit,
-                        bool strict, void* module, void* name,
-                        bool should_mangle, bool qualified_name) {
+// TorchScript writes methods as Python source. It cannot parse R names like
+// x.y and can silently rename e.g. class to class0, shadowing another input.
+static std::string method_input_name(const std::string& name, size_t pos = 0) {
+  // Give unnamed ... inputs distinct names that R callers cannot match.
+  if (name.empty()) return "__r_pos_" + std::to_string(pos);
+
+  static const std::unordered_set<std::string> reserved = {
+      "False",     "None",     "True",      "and",    "as",       "assert",
+      "async",     "await",    "break",     "class",  "continue", "def",
+      "del",       "elif",     "else",      "except", "finally",  "for",
+      "from",      "global",   "if",        "import", "in",       "is",
+      "lambda",    "nonlocal", "not",       "or",     "pass",     "raise",
+      "return",    "try",      "while",     "with",   "yield",    "self",
+      "CONSTANTS", "ops",      "__torch__", "torch",  "Ellipsis", "NoneType",
+      "_"};
+  constexpr auto identifier_chars =
+      "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_";
+  if (!name.starts_with("__r_") && !reserved.contains(name) &&
+      name.find_first_of("0123456789") != 0 &&
+      name.find_first_not_of(identifier_chars) == std::string::npos)
+    return name;
+
+  // Escape the prefix itself as well so distinct names stay distinct.
+  std::string escaped = "__r";
+  for (unsigned char c : name) escaped += "_" + std::to_string(c);
+  return escaped;
+}
+
+void* _lantern_trace_fn_with_names(void* fn, void* inputs,
+                                   void* compilation_unit, bool strict,
+                                   void* module, void* name, bool should_mangle,
+                                   bool qualified_name, void* argument_names) {
   LANTERN_FUNCTION_START;
   std::function<Stack(Stack)> fn_ =
       *reinterpret_cast<std::function<Stack(Stack)>*>(fn);
@@ -46,8 +77,12 @@ void* _lantern_trace_fn(void* fn, void* inputs, void* compilation_unit,
   std::function<std::string(const torch::autograd::Variable&)> var_fn =
       [](const torch::autograd::Variable& x) { return ""; };
 
-  auto traced =
-      torch::jit::tracer::trace(inputs_, fn_, var_fn, strict, false, module_);
+  const auto& keys = from_raw::vector::string(argument_names);
+  auto names = keys;
+  for (size_t i = 0; i < names.size(); ++i)
+    names[i] = method_input_name(keys[i], i);
+  auto traced = torch::jit::tracer::trace(inputs_, fn_, var_fn, strict, false,
+                                          module_, names);
 
   const auto name2 = qualified_name
     ? QualifiedName(*module_->type()->name(), name_)
@@ -56,6 +91,15 @@ void* _lantern_trace_fn(void* fn, void* inputs, void* compilation_unit,
   auto tr_fn =
       from_raw::CompilationUnit(compilation_unit)
           .create_function(name2, std::get<0>(traced)->graph, should_mangle);
+
+  // Standalone functions can use the original names in their call schema.
+  if (!module_) {
+    const auto& schema = tr_fn->getSchema();
+    auto args = schema.arguments();
+    for (size_t i = 0; i < args.size(); ++i)
+      args[i] = c10::Argument(keys[i], args[i].type());
+    tr_fn->setSchema(schema.cloneWithArguments(std::move(args)));
+  }
 
   return (void*)tr_fn;
   LANTERN_FUNCTION_END;
@@ -74,10 +118,58 @@ void* _lantern_call_traced_fn(void* fn, void* inputs) {
   LANTERN_FUNCTION_END
 }
 
+void* _lantern_jit_call_named(void* fn, void* inputs, void* names,
+                              bool is_method) {
+  LANTERN_FUNCTION_START
+  auto* method = is_method ? static_cast<Method*>(fn) : nullptr;
+  auto& function = method ? method->function() : *static_cast<Function*>(fn);
+  const auto& schema = function.getSchema();
+  const auto& values = *static_cast<Stack*>(inputs);
+  const auto& keys = from_raw::vector::string(names);
+
+  // R matches names first, then fills the remaining slots in order. A
+  // method's first argument (self) is already bound by TorchScript.
+  Kwargs kwargs;
+  for (size_t i = 0; i < keys.size(); ++i) {
+    if (keys[i].empty()) continue;
+    const auto key = is_method ? method_input_name(keys[i]) : keys[i];
+    auto index = schema.argumentIndexWithName(key);
+    if (!index || (is_method && *index == 0))
+      throw std::invalid_argument("Unknown argument '" + keys[i] + "'.");
+    if (!kwargs.emplace(key, values[i]).second)
+      throw std::invalid_argument("Duplicate argument '" + keys[i] + "'.");
+  }
+
+  const auto& args = schema.arguments();
+  Stack positional;
+  size_t pos = is_method ? 1 : 0;
+  for (size_t i = 0; i < keys.size(); ++i) {
+    if (!keys[i].empty()) continue;
+    // TorchScript needs a contiguous positional prefix before any keywords.
+    while (pos < args.size()) {
+      auto named = kwargs.extract(args[pos].name());
+      if (!named) break;
+      positional.push_back(std::move(named.mapped()));
+      ++pos;
+    }
+    if (pos == args.size()) throw std::invalid_argument("Too many arguments.");
+    positional.push_back(values[i]);
+    ++pos;
+  }
+
+  auto out = method ? (*method)(std::move(positional), kwargs)
+                    : function(std::move(positional), kwargs);
+  return make_ptr<Stack>(Stack{out});
+  LANTERN_FUNCTION_END
+}
+
 void addFunctionToModule(Module& module, const GraphFunction* func) {
   LANTERN_FUNCTION_START
   // Make a graph with a fake self argument
   auto graph = func->graph()->copy();
+  const auto& args = func->getSchema().arguments();
+  for (size_t i = 0; i < args.size(); ++i)
+    graph->inputs()[i]->setDebugName(method_input_name(args[i].name(), i));
   auto v = graph->insertInput(0, "self");
   v->setType(module._ivalue()->type());
   const auto name = QualifiedName(*module.type()->name(), "forward");
