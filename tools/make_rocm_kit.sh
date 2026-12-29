@@ -298,7 +298,7 @@ if [[ -f "$LIBTORCH_DIR/lib/libtorch_hip.so" ]]; then
     read -r -a KIT_D < <(sed -n 's/^CXX_DEFINES = //p' "$FLAGS_MAKE") || true
     read -r -a KIT_I < <(sed -n 's/^CXX_INCLUDES = //p' "$FLAGS_MAKE") || true
     KIT_STD="$(sed -n 's/^CXX_FLAGS = //p' "$FLAGS_MAKE" | grep -o -- '-std=[a-z0-9+]*' | head -n1 || true)"
-    if g++ "${KIT_D[@]}" "${KIT_I[@]}" ${KIT_STD:+"$KIT_STD"} -fsyntax-only "$KIT_PROBE_FILE" \
+    if g++ "${KIT_D[@]}" "${KIT_I[@]}" ${KIT_STD:+"$KIT_STD"} -fsyntax-only "$KIT_PROBE_FILE" -std=c++20 \
          2>"$BUILD_DIR/hip-compat/flags-probe.log"; then
       echo "    flags probe: torch cuda-header closure compiles with the REAL lantern flags (ok)"
     else
