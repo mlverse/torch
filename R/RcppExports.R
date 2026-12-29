@@ -16641,8 +16641,8 @@ cpp_torch_tensor_list <- function(x) {
     .Call(`_torch_cpp_torch_tensor_list`, x)
 }
 
-cpp_trace_function <- function(fn, inputs, compilation_unit, name, strict = TRUE, module = NULL, should_mangle = TRUE, manage_memory = TRUE) {
-    .Call(`_torch_cpp_trace_function`, fn, inputs, compilation_unit, name, strict, module, should_mangle, manage_memory)
+cpp_trace_function <- function(fn, inputs, compilation_unit, name, argument_names, strict = TRUE, module = NULL, should_mangle = TRUE, manage_memory = TRUE) {
+    .Call(`_torch_cpp_trace_function`, fn, inputs, compilation_unit, name, argument_names, strict, module, should_mangle, manage_memory)
 }
 
 cpp_save_traced_fn <- function(fn, filename) {
@@ -16655,6 +16655,10 @@ cpp_jit_compilation_unit <- function() {
 
 cpp_call_traced_fn <- function(fn, inputs) {
     .Call(`_torch_cpp_call_traced_fn`, fn, inputs)
+}
+
+cpp_jit_call_named <- function(fn, inputs, names) {
+    .Call(`_torch_cpp_jit_call_named`, fn, inputs, names)
 }
 
 cpp_traced_fn_graph_print <- function(fn) {

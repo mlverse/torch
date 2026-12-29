@@ -11,8 +11,8 @@ jit_trace_module(mod, ..., strict = TRUE, respect_mode = TRUE)
 in inputs. The given methods will be compiled as a part of a single ScriptModule.}
 
 \item{...}{A named list containing sample inputs indexed by method names
-in mod. The inputs will be passed to methods whose names correspond to inputs
-keys while tracing. \code{list('forward'=example_forward_input, 'method2'=example_method2_input)}.}
+in mod. Within each method's list, inputs are matched to the method's
+arguments by name and position, e.g. \code{forward = list(b = b, a = a)}.}
 
 \item{strict}{run the tracer in a strict mode or not (default: \code{TRUE}). Only
 turn this off when you want the tracer to record your mutable container types

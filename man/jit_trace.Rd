@@ -16,8 +16,9 @@ that module.}
 tracing. The resulting trace can be run with inputs of different types and
 shapes assuming the traced operations support those types and shapes.
 \code{example_inputs} may also be a single Tensor in which case it is automatically
-wrapped in a list. Note that \code{...} \strong{can not} be named, and the order is
-respected.}
+wrapped in a list. Pass the example inputs by position. When calling the
+resulting trace, you can use positions or exact argument names. Unnamed
+inputs captured by \code{...} remain positional.}
 
 \item{strict}{run the tracer in a strict mode or not (default: \code{TRUE}). Only
 turn this off when you want the tracer to record your mutable container types

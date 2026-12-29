@@ -41,8 +41,9 @@
 #'   tracing. The resulting trace can be run with inputs of different types and
 #'   shapes assuming the traced operations support those types and shapes.
 #'   `example_inputs` may also be a single Tensor in which case it is automatically
-#'   wrapped in a list. Note that `...` **can not** be named, and the order is
-#'   respected.
+#'   wrapped in a list. Pass the example inputs by position. When calling the
+#'   resulting trace, you can use positions or exact argument names. Unnamed
+#'   inputs captured by `...` remain positional.
 #' @param strict run the tracer in a strict mode or not (default: `TRUE`). Only
 #'   turn this off when you want the tracer to record your mutable container types
 #'   (currently list/dict) and you are sure that the container you are using in
@@ -69,7 +70,7 @@
 #' tr_fn(input)
 #' @export
 jit_trace <- function(func, ..., strict = TRUE, respect_mode = TRUE) {
-  rlang::check_dots_unnamed() # we do not support named arguments
+  rlang::check_dots_unnamed()
 
   if (inherits(func, "nn_module")) {
     if (inherits(func, "nn_module_generator")) {
@@ -88,13 +89,14 @@ jit_trace <- function(func, ..., strict = TRUE, respect_mode = TRUE) {
   if (!rlang::is_closure(func)) {
     value_error("jit_trace needs a function or nn_module.")
   }
-  tr_fn <- make_traceable_fn(func)
-
-  ptr <- cpp_trace_function(tr_fn, list(...), .compilation_unit, strict, name = "name")
+  ptr <- trace_function(func, list(...), strict, "name")
   new_script_function(ptr)
 }
 
 #' Loads a `script_function` or `script_module` previously saved with `jit_save`
+#'
+#' @details Pass arguments by position for older traces that did not record
+#'   argument names.
 #'
 #' @param path a path to a `script_function` or `script_module` serialized with
 #'   [jit_save()].
@@ -211,15 +213,21 @@ GraphFunction <- R6::R6Class(
   )
 )
 
-new_script_function <- function(ptr) {
-  f <- function(...) {
+script_callable <- function(ptr, call) {
+  function(...) {
     inputs <- list(...)
-    out <- cpp_call_traced_fn(ptr, inputs)
-    # calling the traced function always returns a stack
-    # with a single element.
+    out <- if (is.null(names(inputs))) {
+      call(ptr, inputs)
+    } else {
+      cpp_jit_call_named(ptr, inputs, names(inputs))
+    }
+    # TorchScript returns a stack with a single element.
     out[[1]]
-
   }
+}
+
+new_script_function <- function(ptr) {
+  f <- script_callable(ptr, cpp_call_traced_fn)
   class(f) <- "script_function"
   attr(f, "ScriptFunction") <- ScriptFunction$new(ptr = ptr)
   f
@@ -235,13 +243,26 @@ print.script_function <- function(x, ...) {
   attr(x, "ScriptFunction")[[name]]
 }
 
-# Wraps a function in an R function that takes the inputs as
-# a torch::jit::Stack ptr and returns a torch::jit::Stack ptr.
-make_traceable_fn <- function(fn) {
-  function(inputs) {
-    out <- do.call(fn, inputs)
-    list(out)
-  }
+trace_function <- function(fn, inputs, strict, name, module = NULL) {
+  # Match the example call before converting it to a positional stack. This
+  # leaves out unsupplied defaults and keeps unnamed ... inputs positional.
+  call <- as.call(c(list(quote(fn)), inputs))
+  inputs <- as.list(match.call(fn, call))[-1L]
+  args <- rlang::names2(inputs)
+
+  cpp_trace_function(
+    fn = function(values) {
+      names(values) <- args
+      list(do.call(fn, values))
+    },
+    inputs = inputs,
+    compilation_unit = .compilation_unit,
+    name = name,
+    argument_names = args,
+    strict = strict,
+    module = module,
+    manage_memory = is.null(module)
+  )
 }
 
 
@@ -309,8 +330,8 @@ create_script_module <- function(mod) {
 #' @param mod A torch `nn_module()`  containing methods whose names are specified
 #'   in inputs. The given methods will be compiled as a part of a single ScriptModule.
 #' @param ... A named list containing sample inputs indexed by method names
-#'   in mod. The inputs will be passed to methods whose names correspond to inputs
-#'   keys while tracing. `list('forward'=example_forward_input, 'method2'=example_method2_input)`.
+#'   in mod. Within each method's list, inputs are matched to the method's
+#'   arguments by name and position, e.g. `forward = list(b = b, a = a)`.
 #' @inheritParams jit_trace
 #'
 #' @examples
@@ -338,14 +359,15 @@ jit_trace_module <- function(mod, ..., strict = TRUE, respect_mode = TRUE) {
   on.exit({mod$train(was_training)}, add = TRUE)
 
   module <- create_script_module(mod)
-
+  module_ptr <- module$..ptr..()
 
   if ("evalforward" %in% names(inputs) || "trainforward" %in% names(inputs)) {
     value_error("Methods `evalforward` and `trainforward` are reserved.")
   }
 
   for (name in names(inputs)) {
-    if (!rlang::is_closure(mod[[name]])) {
+    method <- mod[[name]]
+    if (!rlang::is_closure(method)) {
       value_error("Method '{name}' does not exist in `mod` and therefore can't be traced.")
     }
 
@@ -354,46 +376,17 @@ jit_trace_module <- function(mod, ..., strict = TRUE, respect_mode = TRUE) {
       inp <- list(inp)
     }
     if (name == "forward" && respect_mode) {
-      tr_fn <- make_traceable_fn(mod[[name]])
       mod$train()
-      ptr_train <- cpp_trace_function(
-        fn = tr_fn,
-        inputs = inp,
-        compilation_unit = .compilation_unit,
-        strict = strict,
-        module = module$..ptr..(),
-        name = "trainforward",
-        should_mangle = TRUE,
-        manage_memory = FALSE
-      )
+      ptr_train <- trace_function(method, inp, strict, "trainforward", module_ptr)
       mod$eval()
-      ptr_eval <- cpp_trace_function(
-        fn = tr_fn,
-        inputs = inp,
-        compilation_unit = .compilation_unit,
-        strict = strict,
-        module = module$..ptr..(),
-        name = "evalforward",
-        should_mangle = TRUE,
-        manage_memory = FALSE
-      )
-      cpp_jit_script_module_add_method(module$..ptr..(), ptr_eval)
-      cpp_jit_script_module_add_method(module$..ptr..(), ptr_train)
-      list_output = is.list(with_no_grad(do.call(mod[[name]], inp)))
+      ptr_eval <- trace_function(method, inp, strict, "evalforward", module_ptr)
+      cpp_jit_script_module_add_method(module_ptr, ptr_eval)
+      cpp_jit_script_module_add_method(module_ptr, ptr_train)
+      list_output = is.list(with_no_grad(do.call(method, inp)))
     } else {
       mod$train(was_training)
-      tr_fn <- make_traceable_fn(mod[[name]])
-      ptr <- cpp_trace_function(
-        fn = tr_fn,
-        inputs = inp,
-        compilation_unit = .compilation_unit,
-        strict = strict,
-        module = module$..ptr..(),
-        name = name,
-        should_mangle = TRUE,
-        manage_memory = FALSE
-      )
-      cpp_jit_script_module_add_method(module$..ptr..(), ptr)
+      ptr <- trace_function(method, inp, strict, name, module_ptr)
+      cpp_jit_script_module_add_method(module_ptr, ptr)
     }
   }
   module$.__enclos_env__$private$.update_forward(respect_mode)

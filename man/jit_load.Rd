@@ -15,3 +15,7 @@ jit_load(path, ...)
 \description{
 Loads a \code{script_function} or \code{script_module} previously saved with \code{jit_save}
 }
+\details{
+Pass arguments by position for older traces that did not record
+argument names.
+}

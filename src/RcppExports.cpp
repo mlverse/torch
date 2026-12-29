@@ -50826,8 +50826,8 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_trace_function
-Rcpp::XPtr<XPtrTorchFunctionPtr> cpp_trace_function(Rcpp::Function fn, XPtrTorchStack inputs, XPtrTorchCompilationUnit compilation_unit, XPtrTorchstring name, bool strict, XPtrTorchScriptModule module, bool should_mangle, bool manage_memory);
-RcppExport SEXP _torch_cpp_trace_function(SEXP fnSEXP, SEXP inputsSEXP, SEXP compilation_unitSEXP, SEXP nameSEXP, SEXP strictSEXP, SEXP moduleSEXP, SEXP should_mangleSEXP, SEXP manage_memorySEXP) {
+Rcpp::XPtr<XPtrTorchFunctionPtr> cpp_trace_function(Rcpp::Function fn, XPtrTorchStack inputs, XPtrTorchCompilationUnit compilation_unit, XPtrTorchstring name, torch::vector::string argument_names, bool strict, XPtrTorchScriptModule module, bool should_mangle, bool manage_memory);
+RcppExport SEXP _torch_cpp_trace_function(SEXP fnSEXP, SEXP inputsSEXP, SEXP compilation_unitSEXP, SEXP nameSEXP, SEXP argument_namesSEXP, SEXP strictSEXP, SEXP moduleSEXP, SEXP should_mangleSEXP, SEXP manage_memorySEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -50835,11 +50835,12 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< XPtrTorchStack >::type inputs(inputsSEXP);
     Rcpp::traits::input_parameter< XPtrTorchCompilationUnit >::type compilation_unit(compilation_unitSEXP);
     Rcpp::traits::input_parameter< XPtrTorchstring >::type name(nameSEXP);
+    Rcpp::traits::input_parameter< torch::vector::string >::type argument_names(argument_namesSEXP);
     Rcpp::traits::input_parameter< bool >::type strict(strictSEXP);
     Rcpp::traits::input_parameter< XPtrTorchScriptModule >::type module(moduleSEXP);
     Rcpp::traits::input_parameter< bool >::type should_mangle(should_mangleSEXP);
     Rcpp::traits::input_parameter< bool >::type manage_memory(manage_memorySEXP);
-    rcpp_result_gen = Rcpp::wrap(cpp_trace_function(fn, inputs, compilation_unit, name, strict, module, should_mangle, manage_memory));
+    rcpp_result_gen = Rcpp::wrap(cpp_trace_function(fn, inputs, compilation_unit, name, argument_names, strict, module, should_mangle, manage_memory));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -50873,6 +50874,19 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< Rcpp::XPtr<XPtrTorchFunctionPtr> >::type fn(fnSEXP);
     Rcpp::traits::input_parameter< XPtrTorchStack >::type inputs(inputsSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_call_traced_fn(fn, inputs));
+    return rcpp_result_gen;
+END_RCPP
+}
+// cpp_jit_call_named
+XPtrTorchStack cpp_jit_call_named(Rcpp::XPtr<XPtrTorch> fn, XPtrTorchStack inputs, torch::vector::string names);
+RcppExport SEXP _torch_cpp_jit_call_named(SEXP fnSEXP, SEXP inputsSEXP, SEXP namesSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::XPtr<XPtrTorch> >::type fn(fnSEXP);
+    Rcpp::traits::input_parameter< XPtrTorchStack >::type inputs(inputsSEXP);
+    Rcpp::traits::input_parameter< torch::vector::string >::type names(namesSEXP);
+    rcpp_result_gen = Rcpp::wrap(cpp_jit_call_named(fn, inputs, names));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -55231,10 +55245,11 @@ static const R_CallMethodDef CallEntries[] = {
     {"_torch_cpp_method_Tensor_is_sparse_csr", (DL_FUNC) &_torch_cpp_method_Tensor_is_sparse_csr, 1},
     {"_torch_torch_tensor_free", (DL_FUNC) &_torch_torch_tensor_free, 1},
     {"_torch_cpp_torch_tensor_list", (DL_FUNC) &_torch_cpp_torch_tensor_list, 1},
-    {"_torch_cpp_trace_function", (DL_FUNC) &_torch_cpp_trace_function, 8},
+    {"_torch_cpp_trace_function", (DL_FUNC) &_torch_cpp_trace_function, 9},
     {"_torch_cpp_save_traced_fn", (DL_FUNC) &_torch_cpp_save_traced_fn, 2},
     {"_torch_cpp_jit_compilation_unit", (DL_FUNC) &_torch_cpp_jit_compilation_unit, 0},
     {"_torch_cpp_call_traced_fn", (DL_FUNC) &_torch_cpp_call_traced_fn, 2},
+    {"_torch_cpp_jit_call_named", (DL_FUNC) &_torch_cpp_jit_call_named, 3},
     {"_torch_cpp_traced_fn_graph_print", (DL_FUNC) &_torch_cpp_traced_fn_graph_print, 1},
     {"_torch_cpp_jit_load", (DL_FUNC) &_torch_cpp_jit_load, 1},
     {"_torch_cpp_call_jit_script", (DL_FUNC) &_torch_cpp_call_jit_script, 2},

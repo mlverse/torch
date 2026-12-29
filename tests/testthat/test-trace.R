@@ -130,6 +130,67 @@ test_that("fn can take more than 1 argument", {
   )
 })
 
+test_that("traced functions and modules match named and positional arguments", {
+  f <- function(a, b) a * 10 + b
+  a <- torch_tensor(1)
+  b <- torch_tensor(2)
+  mod <- nn_module(forward = f)()
+  expected <- f(a, b)
+
+  for (traced in list(jit_trace(f, a, b), jit_trace(mod, a, b))) {
+    expect_equal_to_tensor(traced(b = b, a = a), expected)
+    expect_equal_to_tensor(traced(b = b, a), expected)
+    expect_equal_to_tensor(traced(b, a = a), expected)
+    expect_equal_to_tensor(traced(b, a), f(b, a))
+    expect_error(traced(ty.po = a, b = b), "Unknown argument 'ty.po'", fixed = TRUE)
+    expect_error(traced(a = a, a = b), "Duplicate argument 'a'", fixed = TRUE)
+  }
+})
+
+test_that("saved functions retain argument names that TorchScript would change", {
+  a <- torch_tensor(1)
+  b <- torch_tensor(2)
+  path <- tempfile(fileext = ".pt")
+
+  f <- function(x.y, b) x.y * 10 + b
+  jit_save(jit_trace(f, a, b), path)
+  expect_equal_to_tensor(jit_load(path)(b = b, x.y = a), f(a, b))
+
+  # TorchScript would rename ops to ops0, swapping the two inputs.
+  cu <- jit_compile("
+  def f(ops, ops0):
+    return ops * 10 + ops0
+  ")
+  jit_save(cu$f, path)
+  expect_equal_to_tensor(jit_load(path)(a, ops0 = b), cu$f(a, b))
+})
+
+test_that("traced methods match arguments against their own signatures", {
+  # Reversing these example tensors would make the matrix product invalid.
+  a <- torch_ones(1, 2)
+  b <- torch_ones(2, 3)
+  mod <- nn_module(
+    forward = function(a, b) torch_matmul(a, b),
+    other = function(x, scale = 10, y) torch_matmul(x, y) * scale
+  )()
+  traced <- jit_trace_module(
+    mod, forward = list(b = b, a = a), other = list(a, y = b), respect_mode = FALSE
+  )
+  expect_equal_to_tensor(traced(a, b), mod(a, b))
+  traced <- jit_unserialize(jit_serialize(traced))
+  expect_equal_to_tensor(traced(b = b, a = a), mod(a, b))
+  expect_equal_to_tensor(traced$other(y = b, x = a), mod$other(a, y = b))
+})
+
+test_that("tracing only names the inputs supplied to the tracer", {
+  a <- torch_tensor(1)
+  b <- torch_tensor(2)
+  f <- function(a, ..., scale = 10) a * scale + ..1
+  traced <- jit_trace(f, a, b)
+  expect_equal_to_tensor(traced(b, a = a), f(a, b))
+  expect_error(traced(a, scale = b), "scale")
+})
+
 test_that("can have named inputs and outputs", {
   fn <- function(x) {
     list(x = x$t1, y = x$t2)

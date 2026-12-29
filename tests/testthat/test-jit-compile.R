@@ -18,6 +18,18 @@ test_that("jit compile works", {
   )
 })
 
+test_that("compiled functions match names and keep omitted defaults", {
+  cu <- jit_compile("
+  def f(a: Tensor, b: Tensor, scale: int = 10, offset: int = 0):
+    return a * scale + b + offset
+  ")
+  a <- torch_tensor(1)
+  b <- torch_tensor(2)
+  expect_equal_to_tensor(cu$f(b = b, a = a), cu$f(a, b))
+  expect_equal_to_tensor(cu$f(a, b, offset = jit_scalar(1L)), cu$f(a, b) + 1)
+  expect_error(cu$f(a, typo = b), "typo")
+})
+
 test_that("function are alive even if compilation unit dies", {
   comp <- jit_compile("
   def fn (x):
