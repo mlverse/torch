@@ -760,6 +760,7 @@ test_that("a blob is on the CPU whatever the current device is", {
 })
 
 test_that("the caller keeps a blob when the tensor can't be created", {
+  testthat::local_edition(3)
   local_blob_lib()
   blob <- blob_call("blob_new", 1)
   null <- blob_call("blob_null")
@@ -769,19 +770,23 @@ test_that("the caller keeps a blob when the tensor can't be created", {
     torch_tensor_from_blob(data, context, deleter, shape, dtype = "float64", ...)
   }
 
-  expect_error(from_blob(shape = -1), "non-negative whole numbers")
-  expect_error(from_blob(shape = 1.5), "non-negative whole numbers")
-  expect_error(from_blob(strides = c(1, 1)), "same length")
-  expect_error(from_blob(data = 1), "must be external pointers")
-  expect_error(from_blob(data = null), "`data` is a NULL pointer")
-  expect_error(from_blob(context = null), "`context` is a NULL pointer")
-  expect_error(from_blob(deleter = null), "`deleter` is a NULL pointer")
-  expect_error(from_blob(shape = c(2^40, 2^40)), "overflow")
+  expect_snapshot(from_blob(shape = -1), error = TRUE)
+  expect_snapshot(from_blob(shape = 1.5), error = TRUE)
+  expect_snapshot(from_blob(strides = c(1, 1)), error = TRUE)
+  expect_snapshot(from_blob(data = 1), error = TRUE)
+  expect_snapshot(from_blob(data = null), error = TRUE)
+  expect_snapshot(from_blob(context = null), error = TRUE)
+  expect_snapshot(from_blob(deleter = null), error = TRUE)
+  expect_snapshot(
+    from_blob(shape = c(2^40, 2^40)),
+    error = TRUE,
+    transform = function(lines) lines[1:2]
+  )
   expect_false(blob_call("blob_is_null", blob[[2]]))
   expect_equal(blob_released(), released)
 
   x <- from_blob()
-  expect_error(from_blob(), "already taken ownership")
+  expect_snapshot(from_blob(), error = TRUE)
   expect_equal(as.numeric(x), 1)
 })
 
