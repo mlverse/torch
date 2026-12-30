@@ -1,5 +1,8 @@
 # torch (development version)
 
+- Add experimental support for AMD GPU ROCm 10.0 on Linux x86_64, with the
+  LibTorch 2.15.0 `+rocm10.0` archive and matching Lantern build kit. Set
+  `CUDA=rocm10.0` to install the corresponding backend. (#1498)
 - Updated to LibTorch 2.15.0. Linux GPU builds support CUDA 12.8, 12.9, and 13.2. Windows GPU builds
   target CUDA 13.2. Building Lantern from source requires a C++20 compiler and
   CMake 3.27 or newer.

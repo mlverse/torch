@@ -3,11 +3,14 @@
 #define LANTERN_BUILD
 
 #include "lantern/lantern.h"
-#ifdef __NVCC__
+#if defined(__NVCC__) || defined(LANTERN_HIP)
 #include <ATen/cuda/CUDAContext.h>
 #include <ATen/cuda/detail/CUDAHooks.h>
 #include <c10/cuda/CUDACachingAllocator.h>
 #include <torch/csrc/cuda/memory_snapshot.h>
+#endif
+#ifdef LANTERN_HIP
+#include <hip/hip_runtime_api.h>   /* hipRuntimeGetVersion; the wheel's libamdhip64 exports it */
 #endif
 #include <torch/torch.h>
 
@@ -45,13 +48,13 @@ void _lantern_cuda_synchronize (int device_index) {
 
 void* _lantern_cuda_get_device_capability(int64_t device) {
   LANTERN_FUNCTION_START
-#ifdef __NVCC__
+#if defined(__NVCC__) || defined(LANTERN_HIP)
   cudaDeviceProp* devprop = at::cuda::getDeviceProperties(device);
   std::vector<int64_t> cap = {devprop->major, devprop->minor};
   return make_raw::vector::int64_t(cap);
 #else
   throw std::runtime_error(
-      "`cuda_get_device` is only supported on CUDA runtimes.");
+      "`cuda_get_device` is only supported on CUDA or HIP (ROCm) runtimes.");
 #endif
   LANTERN_FUNCTION_END
 }
@@ -66,7 +69,7 @@ bool _lantern_cudnn_is_available() {
 
 void* _lantern_cuda_device_stats(int64_t device) {
   LANTERN_FUNCTION_START
-#ifdef __NVCC__
+#if defined(__NVCC__) || defined(LANTERN_HIP)
   auto stats = c10::cuda::CUDACachingAllocator::getDeviceStats(device);
   std::vector<int64_t> results;
   results.push_back(stats.num_alloc_retries);
@@ -190,31 +193,35 @@ void* _lantern_cuda_device_stats(int64_t device) {
   return make_raw::vector::int64_t(results);
 #else
   throw std::runtime_error(
-      "`cuda_device_stats` is only supported on CUDA runtimes.");
+      "`cuda_device_stats` is only supported on CUDA or HIP (ROCm) runtimes.");
 #endif
   LANTERN_FUNCTION_END
 }
 
 int _lantern_cuda_get_runtime_version() {
   LANTERN_FUNCTION_START
-#ifdef __NVCC__
+#if defined(__NVCC__) || defined(LANTERN_HIP)
   int runtimeVersion;
+#if defined(LANTERN_HIP)
+  (void)hipRuntimeGetVersion(&runtimeVersion);   /* HIP/ROCm: same C ABI family */
+#else
   cudaRuntimeGetVersion(&runtimeVersion);
+#endif
   return runtimeVersion;
 #else
   throw std::runtime_error(
-      "`cuda_device_stats` is only supported on CUDA runtimes.");
+      "`cuda_runtime_version` is only supported on CUDA or HIP (ROCm) runtimes.");
 #endif
   LANTERN_FUNCTION_END
 }
 
 void _lantern_cuda_empty_cache () {
   LANTERN_FUNCTION_START
-#ifdef __NVCC__
+#if defined(__NVCC__) || defined(LANTERN_HIP)
   c10::cuda::CUDACachingAllocator::emptyCache();
 #else
   throw std::runtime_error(
-      "`cuda_empty_cache` is only supported on CUDA runtimes.");
+      "`cuda_empty_cache` is only supported on CUDA or HIP (ROCm) runtimes.");
 #endif
   LANTERN_FUNCTION_END_VOID
 }
@@ -239,25 +246,25 @@ void* _lantern_cuda_get_rng_state (int device) {
 
 void _lantern_cuda_record_memory_history(void* enabled, void* context, void* stacks, size_t max_entries) {
   LANTERN_FUNCTION_START
-#ifdef __NVCC__
+#if defined(__NVCC__) || defined(LANTERN_HIP)
   auto enabled_str = enabled ? from_raw::string(enabled) : std::string();
   auto context_str = context ? from_raw::string(context) : std::string();
   auto stacks_str  = from_raw::string(stacks);
   torch::cuda::_record_memory_history(enabled ? std::make_optional(enabled_str) : std::nullopt, context ? std::make_optional(context_str) : std::nullopt, stacks_str, max_entries);
 #else
   throw std::runtime_error(
-      "`cuda_record_memory_history` is only supported on CUDA runtimes.");
+      "`cuda_record_memory_history` is only supported on CUDA or HIP (ROCm) runtimes.");
 #endif
   LANTERN_FUNCTION_END_VOID
 }
 
 void* _lantern_cuda_memory_snapshot() {
   LANTERN_FUNCTION_START
-#ifdef __NVCC__
+#if defined(__NVCC__) || defined(LANTERN_HIP)
   return make_raw::string(torch::cuda::_memory_snapshot_pickled());
 #else
   throw std::runtime_error(
-      "`cuda_memory_snapshot` is only supported on CUDA runtimes.");
+      "`cuda_memory_snapshot` is only supported on CUDA or HIP (ROCm) runtimes.");
 #endif
   LANTERN_FUNCTION_END
 }
