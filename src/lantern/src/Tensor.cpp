@@ -31,6 +31,43 @@ void *_lantern_from_blob(void *data, int64_t *sizes, size_t sizes_size,
   LANTERN_FUNCTION_END
 }
 
+namespace {
+struct BlobOwner {
+  void *context;
+  void (*deleter)(void *);
+  // Set once creating the tensor can't fail anymore: until then the caller
+  // keeps the ownership.
+  bool owned = false;
+
+  ~BlobOwner() {
+    if (owned) deleter(context);
+  }
+};
+}  // namespace
+
+void *_lantern_from_blob_owned(void *data, int64_t *sizes, size_t sizes_size,
+                               int64_t *strides, size_t strides_size,
+                               void *options, void *context,
+                               void (*deleter)(void *)) {
+  LANTERN_FUNCTION_START
+  auto owner = std::make_shared<BlobOwner>(BlobOwner{context, deleter});
+  // Destroying the storage destroys this function, and the owner with it.
+  auto release = [owner](void *) {};
+  auto size = torch::IntArrayRef(sizes, sizes_size);
+  auto opts = from_raw::TensorOptions(options);
+
+  auto tensor =
+      strides_size == 0
+          ? torch::from_blob(data, size, release, opts)
+          : torch::from_blob(data, size,
+                             torch::IntArrayRef(strides, strides_size),
+                             release, opts);
+  void *out = make_raw::Tensor(tensor);
+  owner->owned = true;
+  return out;
+  LANTERN_FUNCTION_END
+}
+
 void _lantern_buffer_from_tensor (void* tensor, void* buffer, int n) {
   LANTERN_FUNCTION_START
   auto t = from_raw::Tensor(tensor);

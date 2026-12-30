@@ -1,6 +1,8 @@
 
 #include <torch.h>
 
+#include <algorithm>
+
 // [[Rcpp::export]]
 void cpp_torch_tensor_print(torch::Tensor x, int n) {
   const char* s = lantern_Tensor_StreamInsertion(x.get());
@@ -98,6 +100,41 @@ torch::Tensor cpp_tensor_from_buffer(const SEXP& data, std::vector<int64_t> shap
     0,
     options.get()
   );
+}
+
+// [[Rcpp::export]]
+torch::Tensor cpp_tensor_from_blob(SEXP data, SEXP context, SEXP deleter,
+                                   std::vector<int64_t> shape,
+                                   std::vector<int64_t> strides,
+                                   XPtrTorchTensorOptions options) {
+  for (SEXP x : {data, context, deleter}) {
+    if (TYPEOF(x) != EXTPTRSXP) {
+      Rcpp::stop("`data`, `context` and `deleter` must be external pointers.");
+    }
+  }
+  void* data_ptr = R_ExternalPtrAddr(data);
+  void* context_ptr = R_ExternalPtrAddr(context);
+  auto deleter_fn =
+      reinterpret_cast<void (*)(void*)>(R_ExternalPtrAddrFn(deleter));
+
+  bool empty = std::find(shape.begin(), shape.end(), 0) != shape.end();
+  if (data_ptr == nullptr && !empty) {
+    Rcpp::stop("`data` is a NULL pointer.");
+  }
+  if (context_ptr == nullptr) {
+    Rcpp::stop(
+        "`context` is a NULL pointer. Has a tensor already taken ownership?");
+  }
+  if (deleter_fn == nullptr) {
+    Rcpp::stop("`deleter` is a NULL pointer.");
+  }
+
+  void* out = lantern_from_blob_owned(
+      data_ptr, shape.data(), shape.size(), strides.data(), strides.size(),
+      options.get(), context_ptr, deleter_fn);
+  // The tensor owns the context from here, even if wrapping it below fails.
+  R_ClearExternalPtr(context);
+  return torch::Tensor(out);
 }
 
 // [[Rcpp::export]]

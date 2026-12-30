@@ -531,6 +531,67 @@ buffer_from_torch_tensor <- function(tensor) {
   cpp_buffer_from_tensor(tensor)
 }
 
+#' Creates a tensor that owns foreign memory
+#'
+#' Wraps memory allocated outside of torch, without copying it, and hands its
+#' ownership to the tensor's storage. The memory is released when the last tensor
+#' that uses the storage is destroyed, so views and other tensors derived from the
+#' result remain valid after the result itself is gone. This is meant for packages
+#' that provide memory from C, such as a shared memory mapping. To borrow the
+#' memory of an R vector use [torch_tensor_from_buffer()].
+#'
+#' @section Ownership:
+#' `deleter` points to a C function with signature `void (*)(void *context)`,
+#' stored in an external pointer created by `R_MakeExternalPtrFn()`.
+#'
+#' * On success, the tensor owns the context: `context` is cleared, and `deleter`
+#'   is called exactly once with the address that it held.
+#' * On error, `context` is either left untouched and still owned by the caller, or
+#'   already cleared and released by `deleter`. A finalizer on `context` that
+#'   releases a non-`NULL` address, and ignores a `NULL` one, is thus always
+#'   correct.
+#' * `deleter` can run in any thread, and during garbage collection. It must not
+#'   call the R API and must not throw a C++ exception.
+#' * `deleter` can run in a forked process that inherited the tensor. It isn't
+#'   guaranteed to run for tensors that are alive when the process exits.
+#' * The library that contains `deleter` must stay loaded while the storage is
+#'   alive.
+#'
+#' @param data An external pointer to the first element, in CPU memory. It must be
+#'   aligned for `dtype`, and valid for all elements reachable by `shape` and
+#'   `strides`, which can't be checked. In-place operations write to this memory.
+#' @param context An external pointer to the object that keeps `data` alive. The
+#'   address can't be `NULL`.
+#' @param deleter An external pointer to the C function that releases `context`.
+#' @param shape The shape of the resulting tensor.
+#' @param dtype A torch data type for the resulting tensor.
+#' @param strides The number of elements to step in each dimension. The default,
+#'   `NULL`, is a contiguous tensor in row-major order.
+#'
+#' @seealso [torch_tensor_from_buffer()] to borrow the memory of an R vector.
+#'
+#' @export
+torch_tensor_from_blob <- function(data, context, deleter, shape,
+                                   dtype = "float", strides = NULL) {
+  check_blob_dims(shape, "shape")
+  if (!is.null(strides)) {
+    check_blob_dims(strides, "strides")
+    if (length(strides) != length(shape)) {
+      value_error("`strides` and `shape` must have the same length.")
+    }
+  }
+  cpp_tensor_from_blob(
+    data, context, deleter, shape, as.numeric(strides),
+    list(dtype = dtype, device = "cpu")
+  )
+}
+
+check_blob_dims <- function(x, arg) {
+  if (!is.numeric(x) || !all(is.finite(x)) || any(x < 0 | x != trunc(x))) {
+    value_error("`{arg}` must be a vector of non-negative whole numbers.")
+  }
+}
+
 #' @export
 #' @importFrom utils head
 head.torch_tensor <- function(x, n = 6, ...) {

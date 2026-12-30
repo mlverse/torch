@@ -2407,6 +2407,18 @@ HOST_API void* lantern_from_blob(void* data, int64_t *sizes, size_t sizes_size,
   return ret;
 }
 
+LANTERN_API void* (LANTERN_PTR _lantern_from_blob_owned) (void* data, int64_t *sizes, size_t sizes_size,
+                          int64_t* strides, size_t strides_size, void* options,
+                          void* context, void (*deleter)(void*));
+HOST_API void* lantern_from_blob_owned(void* data, int64_t *sizes, size_t sizes_size,
+                          int64_t* strides, size_t strides_size, void* options,
+                          void* context, void (*deleter)(void*)) {
+  LANTERN_CHECK_LOADED
+  void* ret = _lantern_from_blob_owned(data, sizes, sizes_size, strides, strides_size, options, context, deleter);
+  LANTERN_HOST_HANDLER;
+  return ret;
+}
+
 LANTERN_API int (LANTERN_PTR _lantern_string_size) (void* self);
 HOST_API int lantern_string_size (void* self)
 {
@@ -10418,6 +10430,7 @@ static bool lanternInitManualSymbols(std::string *pError)
   LOAD_SYMBOL(_lantern_Device_type);
   LOAD_SYMBOL(_lantern_Device_index);
   LOAD_SYMBOL(_lantern_from_blob);
+  LOAD_SYMBOL(_lantern_from_blob_owned);
   LOAD_SYMBOL(_lantern_Tensor_StreamInsertion);
   LOAD_SYMBOL(_lantern_TensorOptions);
   LOAD_SYMBOL(_lantern_TensorOptions_dtype);

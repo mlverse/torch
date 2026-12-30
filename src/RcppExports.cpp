@@ -50512,6 +50512,22 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// cpp_tensor_from_blob
+torch::Tensor cpp_tensor_from_blob(SEXP data, SEXP context, SEXP deleter, std::vector<int64_t> shape, std::vector<int64_t> strides, XPtrTorchTensorOptions options);
+RcppExport SEXP _torch_cpp_tensor_from_blob(SEXP dataSEXP, SEXP contextSEXP, SEXP deleterSEXP, SEXP shapeSEXP, SEXP stridesSEXP, SEXP optionsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type data(dataSEXP);
+    Rcpp::traits::input_parameter< SEXP >::type context(contextSEXP);
+    Rcpp::traits::input_parameter< SEXP >::type deleter(deleterSEXP);
+    Rcpp::traits::input_parameter< std::vector<int64_t> >::type shape(shapeSEXP);
+    Rcpp::traits::input_parameter< std::vector<int64_t> >::type strides(stridesSEXP);
+    Rcpp::traits::input_parameter< XPtrTorchTensorOptions >::type options(optionsSEXP);
+    rcpp_result_gen = Rcpp::wrap(cpp_tensor_from_blob(data, context, deleter, shape, strides, options));
+    return rcpp_result_gen;
+END_RCPP
+}
 // cpp_buffer_from_tensor
 SEXP cpp_buffer_from_tensor(torch::Tensor data);
 RcppExport SEXP _torch_cpp_buffer_from_tensor(SEXP dataSEXP) {
@@ -55203,6 +55219,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"_torch_cpp_Storage_data_ptr", (DL_FUNC) &_torch_cpp_Storage_data_ptr, 1},
     {"_torch_cpp_torch_tensor_print", (DL_FUNC) &_torch_cpp_torch_tensor_print, 2},
     {"_torch_cpp_tensor_from_buffer", (DL_FUNC) &_torch_cpp_tensor_from_buffer, 3},
+    {"_torch_cpp_tensor_from_blob", (DL_FUNC) &_torch_cpp_tensor_from_blob, 6},
     {"_torch_cpp_buffer_from_tensor", (DL_FUNC) &_torch_cpp_buffer_from_tensor, 1},
     {"_torch_cpp_tensor_to_shm", (DL_FUNC) &_torch_cpp_tensor_to_shm, 1},
     {"_torch_cpp_tensor_from_shm", (DL_FUNC) &_torch_cpp_tensor_from_shm, 4},
