@@ -681,6 +681,115 @@ test_that("can create tensor from a buffer", {
   expect_equal(as.numeric(y), x)
 })
 
+test_that("tensors derived from a blob keep its memory alive", {
+  local_blob_lib()
+  blob <- blob_call("blob_new", as.numeric(1:12))
+  x <- torch_tensor_from_blob(
+    blob[[1]], blob[[2]], blob[[3]],
+    shape = c(3, 4), dtype = "float64"
+  )
+  expect_true(blob_call("blob_is_null", blob[[2]]))
+  expect_equal(as.matrix(x), matrix(1:12, nrow = 3, byrow = TRUE))
+
+  row <- x[2, ]
+  transposed <- row$view(c(2, 2))$t()
+  released <- blob_released()
+  rm(x, row)
+  expect_equal(blob_released(), released)
+  expect_equal(as.matrix(transposed), matrix(5:8, nrow = 2))
+
+  rm(transposed)
+  expect_equal(blob_released(), released + 1L)
+  rm(blob)
+  expect_equal(blob_released(), released + 1L)
+})
+
+test_that("a blob can be released outside of the R thread", {
+  local_blob_lib()
+  blob <- blob_call("blob_new", c(1, 2, 3))
+  x <- torch_tensor_from_blob(
+    blob[[1]], blob[[2]], blob[[3]],
+    shape = 3, dtype = "float64"
+  )
+  blob_call("blob_hold", x)
+  released <- blob_released()
+  rm(x)
+  expect_equal(blob_released(), released)
+  expect_true(blob_call("blob_drop_in_thread"))
+  expect_equal(blob_released(), released + 1L)
+})
+
+test_that("a blob can have strides", {
+  local_blob_lib()
+  blob <- blob_call("blob_new", as.numeric(1:6))
+  x <- torch_tensor_from_blob(
+    blob[[1]], blob[[2]], blob[[3]],
+    shape = c(2, 3), dtype = "float64", strides = c(1, 2)
+  )
+  expect_equal(as.matrix(x), matrix(1:6, nrow = 2))
+  x$add_(1)
+  expect_equal(as.matrix(x), matrix(2:7, nrow = 2))
+})
+
+test_that("empty and zero-dimensional blobs are released", {
+  local_blob_lib()
+  numel <- function(shape) {
+    blob <- blob_call("blob_new", 1)
+    x <- torch_tensor_from_blob(
+      blob[[1]], blob[[2]], blob[[3]],
+      shape = shape, dtype = "float64"
+    )
+    x$numel()
+  }
+  released <- blob_released()
+  expect_equal(numel(integer()), 1)
+  expect_equal(numel(c(0, 3)), 0)
+  expect_equal(blob_released(), released + 2L)
+})
+
+test_that("a blob is on the CPU whatever the current device is", {
+  local_blob_lib()
+  blob <- blob_call("blob_new", 1)
+  with_device(device = "meta", {
+    x <- torch_tensor_from_blob(
+      blob[[1]], blob[[2]], blob[[3]],
+      shape = 1, dtype = "float64"
+    )
+  })
+  expect_equal(x$device$type, "cpu")
+})
+
+test_that("the caller keeps a blob when the tensor can't be created", {
+  testthat::local_edition(3)
+  local_blob_lib()
+  blob <- blob_call("blob_new", 1)
+  null <- blob_call("blob_null")
+  released <- blob_released()
+  from_blob <- function(data = blob[[1]], context = blob[[2]],
+                        deleter = blob[[3]], shape = 1, ...) {
+    torch_tensor_from_blob(data, context, deleter, shape, dtype = "float64", ...)
+  }
+
+  expect_snapshot(from_blob(shape = -1), error = TRUE)
+  expect_snapshot(from_blob(shape = 1.5), error = TRUE)
+  expect_snapshot(from_blob(strides = c(1, 1)), error = TRUE)
+  expect_snapshot(from_blob(data = 1), error = TRUE)
+  expect_snapshot(from_blob(data = null), error = TRUE)
+  expect_snapshot(from_blob(context = null), error = TRUE)
+  expect_snapshot(from_blob(deleter = null), error = TRUE)
+  expect_snapshot(
+    from_blob(shape = c(2^40, 2^40)),
+    error = TRUE,
+    transform = function(lines) lines[1:2]
+  )
+  expect_false(blob_call("blob_is_null", blob[[2]]))
+  expect_equal(blob_released(), released)
+
+  x <- from_blob()
+  expect_snapshot(from_blob(), error = TRUE)
+  expect_equal(as.numeric(x), 1)
+})
+
 test_that("can create a buffer from a tensor", {
   x <- torch_randn(10, 10)
   y <- buffer_from_torch_tensor(x)

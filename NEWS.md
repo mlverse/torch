@@ -59,6 +59,9 @@
   last class could not be ignored at all. Passing `0` is now an error instead of silently
   ignoring the first class. The default `-100`, and any other negative sentinel, is
   unaffected. The documented target range was corrected to \eqn{1 \leq target \leq C}.
+- Added `torch_tensor_from_blob()`, which lets other packages create tensors that own
+  memory allocated outside of torch. The memory is released once the tensor and all tensors
+  derived from it are destroyed. (#1551)
 
 # torch 0.17.0
 

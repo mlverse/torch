@@ -279,3 +279,75 @@
       ℹ Use `$real` or `$imag` to print the contents of this tensor.
       [ CPUComplexFloatType{10} ][ grad_fn = <MulBackward0> ]
 
+# the caller keeps a blob when the tensor can't be created
+
+    Code
+      from_blob(shape = -1)
+    Condition
+      Error in `value_error()`:
+      ! `shape` must be a vector of non-negative whole numbers.
+
+---
+
+    Code
+      from_blob(shape = 1.5)
+    Condition
+      Error in `value_error()`:
+      ! `shape` must be a vector of non-negative whole numbers.
+
+---
+
+    Code
+      from_blob(strides = c(1, 1))
+    Condition
+      Error in `value_error()`:
+      ! `strides` and `shape` must have the same length.
+
+---
+
+    Code
+      from_blob(data = 1)
+    Condition
+      Error:
+      ! `data`, `context` and `deleter` must be external pointers.
+
+---
+
+    Code
+      from_blob(data = null)
+    Condition
+      Error:
+      ! `data` is a NULL pointer.
+
+---
+
+    Code
+      from_blob(context = null)
+    Condition
+      Error:
+      ! `context` is a NULL pointer. Has a tensor already taken ownership?
+
+---
+
+    Code
+      from_blob(deleter = null)
+    Condition
+      Error:
+      ! `deleter` is a NULL pointer.
+
+---
+
+    Code
+      from_blob(shape = c(2^40, 2^40))
+    Condition
+      Error:
+      ! numel: integer multiplication overflow
+
+---
+
+    Code
+      from_blob()
+    Condition
+      Error:
+      ! `context` is a NULL pointer. Has a tensor already taken ownership?
+

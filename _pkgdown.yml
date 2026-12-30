@@ -81,6 +81,7 @@ reference:
       - torch_zeros
       - matches("torch_.*_like")
       - as_array
+      - torch_tensor_from_blob
       - torch_tensor_from_buffer
   - title: Tensor attributes
     contents:

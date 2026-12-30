@@ -16529,6 +16529,10 @@ cpp_tensor_from_buffer <- function(data, shape, options) {
     .Call(`_torch_cpp_tensor_from_buffer`, data, shape, options)
 }
 
+cpp_tensor_from_blob <- function(data, context, deleter, shape, strides, options) {
+    .Call(`_torch_cpp_tensor_from_blob`, data, context, deleter, shape, strides, options)
+}
+
 cpp_buffer_from_tensor <- function(data) {
     .Call(`_torch_cpp_buffer_from_tensor`, data)
 }
