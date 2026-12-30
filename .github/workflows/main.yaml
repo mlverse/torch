@@ -149,7 +149,7 @@ jobs:
         uses: astral-sh/setup-uv@v7
 
       - name: Install torch
-        run: Rscript -e "install.packages('pak'); pak::local_install()"
+        run: Rscript -e "install.packages('pak'); pak::local_install(); pak::pak('shikokuchuo/mizu')"
 
       - name: Run CPU cache benchmark
         run: |
@@ -158,10 +158,10 @@ jobs:
           bash bench/benchmark_cpu_cache/run.sh 2>&1 | tee -a $GITHUB_STEP_SUMMARY
           echo '```' >> $GITHUB_STEP_SUMMARY
 
-      - name: Run SHM dataloader benchmark
+      - name: Run dataloader transport benchmark
         run: |
-          echo '## SHM Dataloader Benchmark' >> $GITHUB_STEP_SUMMARY
-          Rscript bench/bench-shm.R 2>&1 | tee -a $GITHUB_STEP_SUMMARY
+          echo '## Dataloader Transport Benchmark' >> $GITHUB_STEP_SUMMARY
+          Rscript bench/bench-mizu.R 2>&1 | tee -a $GITHUB_STEP_SUMMARY
 
   pkgdown:
     # Publish and test the same Lantern build before deploying documentation.

@@ -57,7 +57,10 @@ Suggests:
     palmerpenguins,
     mvtnorm,
     numDeriv,
-    katex
+    katex,
+    mizu (>= 0.1.1.9000)
+Remotes:
+    shikokuchuo/mizu
 VignetteBuilder: knitr
 Collate:
     'R7.R'
@@ -177,6 +180,7 @@ Collate:
     'type-info.R'
     'utils-data-collate.R'
     'utils-data-dataloader.R'
+    'utils-data-dataloader-mizu.R'
     'utils-data-enum.R'
     'utils-data-fetcher.R'
     'utils-data-sampler.R'

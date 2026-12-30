@@ -52,9 +52,12 @@
 - Fixed a crash in `buffer_from_torch_tensor()` for tensors larger than 2 GB. (#1549)
 - Fixed `torch_load()` returning the wrong tensors for a list or module that mixes complex tensors with
   other dtypes, and loading complex tensors whose values could later change. (#1549)
-- Multi-worker dataloaders now use POSIX shared memory for tensor transfer on
-  Unix systems, resulting in up to 2x faster data loading. To revert to the
-  previous behavior, set `options(torch.dataloader_use_shm = FALSE)`. (#1456)
+- Multi-worker dataloaders now transfer batches through shared memory when the optional mizu package is
+  installed, and otherwise serialize them as before. Set `options(torch.dataloader_use_mizu = FALSE)` to
+  always serialize. (#1456)
+- Multi-worker dataloaders now return character vectors, factors, data frames and classed lists unchanged,
+  raise errors from `worker_init_fn` instead of ignoring them, and work again with
+  `options(torch.dataloader_use_socket_con = TRUE)`.
 - On Windows, the install lib directory is now prepended to `PATH` at load so
   cuDNN's lazily-loaded sub-DLLs (e.g. `cudnn_graph64_9.dll`) resolve; cuDNN-backed
   CUDA ops previously failed with "Could not locate cudnn_graph64_9.dll".

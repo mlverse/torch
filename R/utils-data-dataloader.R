@@ -95,7 +95,17 @@ dataloader_next <- function(iter, completed = NULL) {
 #'   global environment.
 #' - the `worker_init` function is ran with an `id` argument.
 #' - the dataset fetcher is copied to the worker.
-#' 
+#'
+#' If a compatible version of the mizu package is installed, it runs the workers
+#' and transfers batches through shared memory. Otherwise, batches are
+#' serialized and sent through a pipe. Both return the same values, except that
+#' mizu can't transfer a tensor held in an environment, a closure or an
+#' attribute, such as those of an [nn_module()]; this is an error.
+#'
+#' Set `options(torch.dataloader_use_mizu = FALSE)` to always serialize batches,
+#' for example if shared memory is too small, as `/dev/shm` often is in
+#' containers. Set it to `TRUE` to get an error when mizu is not available.
+#'
 #' @seealso [dataset()], [sampler()]
 #'
 #'
@@ -201,6 +211,10 @@ DataLoader <- R6::R6Class(
       if (self$.dataset_kind == "map") {
         if (self$num_workers == 0) {
           return(SingleProcessDataLoaderIter$new(self))
+        }
+
+        if (!use_socket_con() && use_mizu()) {
+          return(MizuDataLoaderIter$new(self))
         }
 
         MultiProcessingDataLoaderIter$new(self)
@@ -363,7 +377,7 @@ MultiProcessingDataLoaderIter <- R6::R6Class(
       }
 
       worker_config <- function(id, num_workers, seed, init_fn, globals,
-                                packages, socket_port = NULL, use_shm = FALSE) {
+                                packages, socket_port = NULL) {
         library(torch)
         .worker_info <<- list(
           id = id,
@@ -406,8 +420,6 @@ MultiProcessingDataLoaderIter <- R6::R6Class(
             }
           }
         }
-
-        .use_shm <<- use_shm
       }
 
       fetcher <- self$.dataset_fetcher$fetch
@@ -425,8 +437,7 @@ MultiProcessingDataLoaderIter <- R6::R6Class(
             init_fn = self$.worker_init_fn,
             globals = self$.worker_globals,
             packages = self$.worker_packages,
-            socket_port = worker$port,
-            use_shm = worker$using_shm
+            socket_port = worker$port
           )
         )
         
@@ -439,8 +450,8 @@ MultiProcessingDataLoaderIter <- R6::R6Class(
         
         worker$session$poll_process(-1)
         status <- worker$session$read() ## just so the worker is marked as idle
-        if (status$code != 200) {
-          runtime_error("Failed starting the worker.")
+        if (status$code != 200 || !is.null(status$error)) {
+          abort_callr_error("Failed starting the worker.", status$error)
         }
 
         # move fetcher to each session
@@ -466,11 +477,11 @@ MultiProcessingDataLoaderIter <- R6::R6Class(
       # send task to the worker
       if (coro::is_exhausted(index)) {
         worker$session$call(function() {
-          torch:::to_exportable_tensor(coro::exhausted(), .socket_con, .use_shm)
+          torch:::to_exportable_tensor(coro::exhausted(), .socket_con)
         })
       } else {
         worker$session$call(function(index) {
-          torch:::to_exportable_tensor(fetcher(index), .socket_con, .use_shm)
+          torch:::to_exportable_tensor(fetcher(index), .socket_con)
         }, list(index = index))
       }
 
@@ -483,81 +494,10 @@ MultiProcessingDataLoaderIter <- R6::R6Class(
       task <- private$tasks[[1]]
       private$tasks <- private$tasks[-1]
 
-      if (task$using_shm) {
-        # SHM path: tensor data is in shared memory, only a small
-        # reference comes through callr's pipe.
-        p <- task$session$poll_process(timeout = self$.timeout)
-        if (p == "timeout") {
-          runtime_error("dataloader worker timed out.")
-        }
-        result <- task$session$read()
-        if (!is.null(result$error)) {
-          if (packageVersion("callr") >= "3.7.1") {
-            rlang::abort(
-              "Error when getting dataset item.",
-              parent = result$error,
-              class = "runtime_error"
-            )
-          } else {
-            runtime_error(result$error$message)
-          }
-        }
-        from_exportable_tensor(result$result)
-      } else if (!task$using_socket_con) {
-        # wait for the process to be ready
-        p <- task$session$poll_process(timeout = self$.timeout)
-        if (p == "timeout") {
-          runtime_error("dataloader worker timed out.")
-        }
-        # read results
-        result <- task$session$read() 
-        
-        # Raise error that might have happened in the subprocess.
-        if (!is.null(result$error)) {
-          if (packageVersion("callr") >= "3.7.1") {
-            rlang::abort(
-              "Error when getting dataset item.", 
-              parent = result$error, 
-              class = "runtime_error"
-            )
-          } else {
-            runtime_error(result$error$message)  
-          }
-        }
-        
-        data <- result$result
-        from_exportable_tensor(data)
+      if (task$using_socket_con) {
+        private$read_socket(task)
       } else {
-        
-        socket_select_timeout <- 0.1
-        time_passed <- 0
-        while(!socketSelect(list(task$con), timeout = socket_select_timeout)) {
-          result <- task$session$read()
-          
-          # no result means that the process is still runing, ie, no error
-          # happened.
-          if (!is.null(result)) {
-            # the $error field is not NULL means that an error hapened in the
-            # worker.
-            if (!is.null(result$error)) {
-              runtime_error(result$error$message)
-            } else {
-              # if no error happened and we got a result, it means that the socket
-              # conection is now ready for read. so we avoid reaching timeout.
-              next
-            }
-          }
-          # timeout for the dataloader is in milliseconds.
-          time_passed <- time_passed + socket_select_timeout
-          if (self$.timeout > 0 && (time_passed*1000) > self$.timeout) {
-            runtime_error("dataloader worker timed out.")
-          }
-        }
-        
-        out <- from_exportable_tensor(task$con)
-        # we have to read so the worker becomes idle
-        result <- task$session$read() 
-        out
+        private$read_pipe(task)
       }
     },
     .next_data = function() {
@@ -584,20 +524,45 @@ MultiProcessingDataLoaderIter <- R6::R6Class(
   ),
   private = list(
     tasks = list(),
-    finalize = function() {
-      # Drain any prefetched tasks so their SHM segments are cleaned up.
-      # Wait indefinitely (-1) — the worker will finish or die when the
-      # session is closed. A timeout would leak SHM segments.
-      for (task in private$tasks) {
-        tryCatch({
-          task$session$poll_process(timeout = -1)
-          result <- task$session$read()
-          if (!is.null(result$result)) {
-            shm_unlink_recursive(result$result)
-          }
-        }, error = function(e) NULL)
+    read_pipe = function(task) {
+      if (task$session$poll_process(timeout = self$.timeout) == "timeout") {
+        runtime_error("dataloader worker timed out.")
       }
-      private$tasks <- list()
+      result <- task$session$read()
+      if (!is.null(result$error)) {
+        abort_callr_error("Error when getting dataset item.", result$error)
+      }
+      from_exportable_tensor(result$result)
+    },
+    read_socket = function(task) {
+      socket_select_timeout <- 0.1
+      time_passed <- 0
+      while (!socketSelect(list(task$con), timeout = socket_select_timeout)) {
+        # Without an error, either the process is still running or the socket is
+        # now ready to read.
+        result <- task$session$read()
+        if (!is.null(result$error)) {
+          abort_callr_error("Error when getting dataset item.", result$error)
+        }
+        if (!is.null(result)) next
+
+        # timeout for the dataloader is in milliseconds.
+        time_passed <- time_passed + socket_select_timeout
+        if (self$.timeout > 0 && (time_passed * 1000) > self$.timeout) {
+          runtime_error("dataloader worker timed out.")
+        }
+      }
+
+      data <- from_exportable_tensor(task$con)
+      # The worker takes its next task only once its result has been read, which
+      # can arrive after the data does.
+      if (task$session$get_state() == "busy") {
+        task$session$poll_process(-1)
+        task$session$read()
+      }
+      data
+    },
+    finalize = function() {
       lapply(private$workers, function(x) {
         x$close_socket_con()
       })
@@ -630,130 +595,87 @@ as_iterator.dataloader <- function(x) {
   })
 }
 
-# takes a tensor and saves it's state in a field so we can
-# reconstruct it after transfering via futures
-to_exportable_tensor <- function(x, con, use_shm = FALSE) {
-  if (use_shm) {
-    result <- tryCatch(tensors_to_shared(x), error = function(e) NULL)
-    if (!is.null(result)) return(result)
-    # SHM failed (e.g. /dev/shm full in Docker) — fall back to serialization
+abort_callr_error <- function(message, error) {
+  if (utils::packageVersion("callr") < "3.7.1") {
+    runtime_error(error$message)
   }
+  abort_worker_error(message, error)
+}
+
+abort_worker_error <- function(message, parent, ...) {
+  rlang::abort(c(message, ...), parent = parent, class = "runtime_error")
+}
+
+# Takes the tensors out of a batch, each distinct one once, and leaves a
+# reference at every place it occurs. The rest of the batch can then cross to
+# another process as an ordinary R object.
+pack_batch <- function(x) {
+  ids <- new.env(parent = emptyenv())
+  tensors <- list()
+
+  pack <- function(x) {
+    if (is_torch_tensor(x)) {
+      key <- xptr_address(x)
+      if (is.null(ids[[key]])) {
+        id <- length(tensors) + 1L
+        tensors[[id]] <<- x$cpu()
+        ids[[key]] <- id
+      }
+      return(structure(list(id = ids[[key]]), class = "torch_tensor_ref"))
+    }
+    map_list(x, pack)
+  }
+
+  value <- pack(x)
+  list(value = value, tensors = tensors)
+}
+
+unpack_batch <- function(value, tensors) {
+  unpack <- function(x) {
+    if (inherits(x, "torch_tensor_ref")) {
+      return(tensors[[x$id]])
+    }
+    map_list(x, unpack)
+  }
+  unpack(value)
+}
+
+map_list <- function(x, f) {
+  if (typeof(x) != "list") {
+    return(x)
+  }
+  # `lapply()` on a classed list can dispatch: elements of a `numeric_version`
+  # are themselves `numeric_version` lists, without end.
+  out <- lapply(unclass(x), f)
+  attributes(out) <- attributes(x)
+  out
+}
+
+to_exportable_tensor <- function(x, con = NULL) {
+  # `torch_save()` has methods that restore the tensors held by these objects.
+  if (!inherits(x, c("nn_module", "dataset"))) {
+    batch <- pack_batch(x)
+    x <- list(value = serialize(batch$value, NULL), tensors = batch$tensors)
+  }
+  payload <- torch_serialize(x)
   if (is.null(con)) {
-    return(tensor_to_raw_vector(x))
+    return(payload)
   }
-  torch_save(x, path = con)
+  # `torch_load()` probes the format of its input, which a socket cannot rewind,
+  # so the payload is framed by `serialize()`.
+  serialize(payload, con)
   TRUE
 }
 
 from_exportable_tensor <- function(x) {
-  if (coro::is_exhausted(x)) return(x)
-  # tensors_from_shared is a no-op for non-shared objects
-  x <- tensors_from_shared(x)
-  if (is.raw(x) || inherits(x, "connection")) {
-    if (!inherits(x, "connection")) {
-      con <- rawConnection(x)
-      on.exit({close(con)})
-    } else {
-      con <- x
-    }
-    return(torch_load(con))
+  if (inherits(x, "connection")) {
+    x <- unserialize(x)
   }
-  # Non-tensor, non-serialized payload (e.g. from a custom collate_fn
-  # that returns scalars, character vectors, etc.) — pass through as-is.
-  x
-}
-
-# Map C++ dtype names to names accepted by torch_tensor_from_buffer / dtype_from_string.
-# Most match with tolower(), but a few have different canonical names.
-dtype_to_shm_string <- function(dtype) {
-  s <- tolower(as.character(dtype))
-  switch(s,
-    "char" = "int8",
-    "byte" = "uint8",
-    "complexfloat" = "cfloat",
-    "complexdouble" = "cdouble",
-    s
-  )
-}
-
-# Convert batch tensors to POSIX shared memory for IPC.
-# Single memcpy: tensor data -> SHM. Called in the worker process.
-# Memoizes by data pointer so tensors sharing storage produce the same
-# SHM descriptor, preserving aliasing through the roundtrip.
-tensors_to_shared <- function(x) {
-  memo <- new.env(parent = emptyenv())
-  to_shared <- function(x) {
-    if (is_torch_tensor(x)) {
-      key <- xptr_address(x)
-      if (!is.null(memo[[key]])) return(memo[[key]])
-      t <- x$cpu()$contiguous()
-      shm <- cpp_tensor_to_shm(t)
-      result <- structure(
-        list(name = shm$name, nbytes = shm$nbytes,
-             shape = t$shape, dtype = dtype_to_shm_string(t$dtype),
-             requires_grad = t$requires_grad),
-        class = "torch_shared_tensor"
-      )
-      memo[[key]] <- result
-      return(result)
-    }
-    if (is.list(x)) {
-      out <- lapply(x, to_shared)
-      attributes(out) <- attributes(x)
-      return(out)
-    }
-    x
+  x <- torch_load(x)
+  if (inherits(x, c("nn_module", "dataset"))) {
+    return(x)
   }
-  if (coro::is_exhausted(x)) return(x)
-  tryCatch(to_shared(x), error = function(e) {
-    # Clean up any SHM segments created before the failure
-    for (key in ls(memo)) {
-      nm <- memo[[key]]$name
-      if (nzchar(nm)) tryCatch(cpp_shm_unlink(nm), error = function(e2) NULL)
-    }
-    stop(e)
-  })
-}
-
-# Reconstruct tensors from POSIX shared memory.
-# Memoizes by SHM name so duplicate references reconstruct to the same
-# tensor, preserving storage sharing from the original batch.
-tensors_from_shared <- function(x) {
-  memo <- new.env(parent = emptyenv())
-  from_shared <- function(x) {
-    if (inherits(x, "torch_shared_tensor")) {
-      if (x$nbytes == 0) {
-        t <- torch_tensor(numeric(0), dtype = x$dtype)$reshape(x$shape)
-        if (isTRUE(x$requires_grad)) t <- t$requires_grad_(TRUE)
-        return(t)
-      }
-      key <- x$name
-      if (!is.null(memo[[key]])) return(memo[[key]])
-      t <- cpp_tensor_from_shm(x$name, x$nbytes, x$shape, list(dtype = x$dtype))
-      if (isTRUE(x$requires_grad)) t <- t$requires_grad_(TRUE)
-      memo[[key]] <- t
-      return(t)
-    }
-    if (is.list(x)) {
-      out <- lapply(x, from_shared)
-      attributes(out) <- attributes(x)
-      return(out)
-    }
-    x
-  }
-  if (coro::is_exhausted(x)) return(x)
-  from_shared(x)
-}
-
-# Unlink SHM segments from a shared result without mapping them.
-# Used during cleanup of prefetched but unconsumed tasks.
-shm_unlink_recursive <- function(x) {
-  if (inherits(x, "torch_shared_tensor")) {
-    if (nzchar(x$name)) cpp_shm_unlink(x$name)
-  } else if (is.list(x)) {
-    lapply(x, shm_unlink_recursive)
-  }
-  invisible(NULL)
+  unpack_batch(unserialize(x$value), x$tensors)
 }
 
 walk_fields <- function(env, nms, func) {
@@ -798,34 +720,48 @@ r_session <- R6::R6Class(
     con = NULL,
     session = NULL,
     using_socket_con = FALSE,
-    using_shm = FALSE,
     initialize = function() {
       if (use_socket_con()) {
-        self$port <- parallelly::freePort()
+        listener <- listen_on_free_port()
+        self$port <- listener$port
+        private$server <- listener$server
         self$using_socket_con <- TRUE
-      } else if (use_shm()) {
-        self$using_shm <- TRUE
       }
       self$session <- callr::r_session$new()
     },
     setup_socket_con = function() {
-      self$con <- socketConnection(
-        port = self$port, server = TRUE, 
-        blocking = TRUE, open = "a+b")
+      self$con <- socketAccept(private$server, blocking = TRUE, open = "a+b")
+      close(private$server)
+      private$server <- NULL
     },
     close_socket_con = function() {
-      if (self$using_socket_con) {
-        try(close(self$con), silent = TRUE)
-        self$con <- NULL
+      for (con in list(self$con, private$server)) {
+        if (!is.null(con)) try(close(con), silent = TRUE)
       }
+      self$con <- NULL
+      private$server <- NULL
     }
+  ),
+  private = list(
+    server = NULL
   )
 )
 
-use_socket_con <- function() {
-  getOption("torch.dataloader_use_socket_con", FALSE)
+# Starts from a port that depends on the process rather than on a random one, so
+# that the seeds of the workers stay reproducible.
+listen_on_free_port <- function() {
+  for (port in 11000L + (Sys.getpid() + 0:999) %% 1000L) {
+    server <- tryCatch(
+      suppressWarnings(serverSocket(port)),
+      error = function(e) NULL
+    )
+    if (!is.null(server)) {
+      return(list(port = port, server = server))
+    }
+  }
+  runtime_error("Could not find a free port for the dataloader workers.")
 }
 
-use_shm <- function() {
-  getOption("torch.dataloader_use_shm", .Platform$OS.type != "windows")
+use_socket_con <- function() {
+  getOption("torch.dataloader_use_socket_con", FALSE)
 }

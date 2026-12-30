@@ -97,6 +97,16 @@ global environment.
 \item the \code{worker_init} function is ran with an \code{id} argument.
 \item the dataset fetcher is copied to the worker.
 }
+
+If a compatible version of the mizu package is installed, it runs the workers
+and transfers batches through shared memory. Otherwise, batches are
+serialized and sent through a pipe. Both return the same values, except that
+mizu can't transfer a tensor held in an environment, a closure or an
+attribute, such as those of an \code{\link[=nn_module]{nn_module()}}; this is an error.
+
+Set \code{options(torch.dataloader_use_mizu = FALSE)} to always serialize batches,
+for example if shared memory is too small, as \verb{/dev/shm} often is in
+containers. Set it to \code{TRUE} to get an error when mizu is not available.
 }
 
 \seealso{
