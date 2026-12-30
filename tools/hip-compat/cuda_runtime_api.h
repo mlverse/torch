@@ -9,9 +9,11 @@
  * c10/cuda/CUDACachingAllocator.h + their c10/cuda closure). */
 #include <hip/hip_runtime_api.h>
 
-using cudaError_t    = hipError_t;
-using cudaStream_t   = hipStream_t;
-using cudaEvent_t    = hipEvent_t;
+using cudaError_t  = hipError_t;
+using cudaStream_t = hipStream_t;
+using cudaEvent_t  = hipEvent_t;
+using cudaGraph_t  = hipGraph_t;
+using cudaHostFn_t = hipHostFn_t;
 using cudaMemcpyKind = hipMemcpyKind;
 using cudaDeviceProp = hipDeviceProp_t;
 using cudaStreamCaptureMode   = hipStreamCaptureMode;
@@ -22,6 +24,7 @@ using cudaStreamCaptureStatus = hipStreamCaptureStatus;
 #define cudaStreamCaptureStatusNone hipStreamCaptureStatusNone
 #define cudaStreamCaptureStatusActive hipStreamCaptureStatusActive
 #define cudaStreamCaptureStatusInvalidated hipStreamCaptureStatusInvalidated
+#define cudaStreamGetCaptureInfo_v2 hipStreamGetCaptureInfo_v2
 #define cudaGetLastError hipGetLastError
 #define cudaGetErrorString hipGetErrorString
 #define cudaGetDevice hipGetDevice

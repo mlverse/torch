@@ -158,15 +158,11 @@ LANTERN_SRC="${LANTERN_ARG:-$TREE/src/lantern}"
 if [[ -n "$UNPATCH" ]]; then
   strip_hip_shim "$LANTERN_SRC/CMakeLists.txt"
   echo "hip-shim block removed from $LANTERN_SRC/CMakeLists.txt (backup: CMakeLists.txt.orig-make-rocm-kit)"
-  # restore the patched Cuda.cpp + strip the R/cuda.R block
+  # restore the patched Cuda.cpp
   if [[ -f "$LANTERN_SRC/src/Cuda.cpp.orig-make-rocm-kit" ]]; then
     mv -f "$LANTERN_SRC/src/Cuda.cpp.orig-make-rocm-kit" "$LANTERN_SRC/src/Cuda.cpp"
     rm -f "$LANTERN_SRC/src/Cuda.cpp.kit-applied"
     echo "restored $LANTERN_SRC/src/Cuda.cpp from the kit backup"
-  fi
-  if grep -qF -- "$MARK_R_A" "$TREE/R/cuda.R" 2>/dev/null; then
-    strip_cuda_r_block "$TREE/R/cuda.R"
-    echo "cuda-hip-rocm block removed from $TREE/R/cuda.R"
   fi
   exit 0
 fi
@@ -252,9 +248,8 @@ unset -v CUDA CUDA_HOME CUDA_PATH TORCH_CUDA_ARCH_LIST 2>/dev/null || true
 
 # Enable the real cuda_* implementations for the ROCm wheel BEFORE cmake
 # compiles them (Cuda.cpp source patch; the LANTERN_HIP define comes from the
-# shim below), and the R-side cuda_* fixes (marked block appended to R/cuda.R).
+# shim below).
 patch_cuda_hip
-apply_cuda_r_block
 # Stage the cuda->HIP compat headers for the torch include closure (the
 # unguarded <cuda_runtime_api.h>/<cusparse.h>/... includes).
 ensure_hip_compat
@@ -268,7 +263,8 @@ cmake -S "$LANTERN_SRC" -B "$BUILD_DIR" \
       -DCMAKE_BUILD_TYPE=Release \
       -DTORCH_PATH="$LIBTORCH_DIR" \
       -DCMAKE_BUILD_RPATH="$LIBTORCH_DIR/lib" \
-      -DCMAKE_INSTALL_RPATH="$LIBTORCH_DIR/lib"
+      -DCMAKE_INSTALL_RPATH="$LIBTORCH_DIR/lib" \
+      -DCMAKE_CXX_STANDARD=20
 # Fail fast when the compat injection did not land (a silent miss would
 # resurface as the uchar1/dim3 conflict storm at 51%). ROCm-wheel trees only.
 if [[ -f "$LIBTORCH_DIR/lib/libtorch_hip.so" ]]; then
@@ -298,7 +294,7 @@ if [[ -f "$LIBTORCH_DIR/lib/libtorch_hip.so" ]]; then
     read -r -a KIT_D < <(sed -n 's/^CXX_DEFINES = //p' "$FLAGS_MAKE") || true
     read -r -a KIT_I < <(sed -n 's/^CXX_INCLUDES = //p' "$FLAGS_MAKE") || true
     KIT_STD="$(sed -n 's/^CXX_FLAGS = //p' "$FLAGS_MAKE" | grep -o -- '-std=[a-z0-9+]*' | head -n1 || true)"
-    if g++ "${KIT_D[@]}" "${KIT_I[@]}" ${KIT_STD:+"$KIT_STD"} -fsyntax-only "$KIT_PROBE_FILE" -std=c++20 \
+    if g++ "${KIT_D[@]}" "${KIT_I[@]}" ${KIT_STD:+"$KIT_STD"} -fsyntax-only "$KIT_PROBE_FILE" \
          2>"$BUILD_DIR/hip-compat/flags-probe.log"; then
       echo "    flags probe: torch cuda-header closure compiles with the REAL lantern flags (ok)"
     else
@@ -434,7 +430,7 @@ make_rocm_kit.sh -- build OK, artifacts aligned and audited.
   Check with: ./tools/make_rocm_kit.sh --doctor   (section [install])
 
   staged tree is hermetic (DT_RPATH=\$ORIGIN); the source patches live in
-  src/lantern/src/Cuda.cpp and R/cuda.R (remove with --unpatch).
+  src/lantern/src/Cuda.cpp.
 
   Full notes (load-time, failure handling, Path A/B, startup prompt, GPU ISA):
     tools/README-rocm.md

@@ -168,4 +168,15 @@ if(TARGET lantern AND EXISTS "${TORCH_PATH}/lib/libtorch_hip.so" AND EXISTS "${T
   target_compile_definitions(lantern PRIVATE USE_ROCM)
   message(STATUS "[hip-shim] cuda->HIP compat headers first on the include path: ${TORCH_PATH}/../hip-compat (+ USE_ROCM)")
 endif()
+# Force the cuda->HIP alias header in BEFORE any torch header. src/Cuda.cpp
+# includes ATen/cuda/CUDAContext.h first; under USE_ROCM that chain reaches
+# c10/cuda/CUDAGraphsC10Utils.h, which uses raw cuda* names (cudaGraph_t,
+# cudaHostFn_t, cudaStreamGetCaptureInfo_v2). The hip-compat dir being first
+# on the include path is not enough: nothing has included a shim yet at that
+# point. The flags probe passes only because compat-probe.cpp includes the
+# shims itself before the torch closure.
+if(TARGET lantern AND EXISTS "${TORCH_PATH}/../hip-compat/cuda_runtime_api.h")
+  target_compile_options(lantern PRIVATE -include "${TORCH_PATH}/../hip-compat/cuda_runtime_api.h")
+  message(STATUS "[hip-shim] alias header force-included first: ${TORCH_PATH}/../hip-compat/cuda_runtime_api.h")
+endif()
 # <<< hip-shim-rocm

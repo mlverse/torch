@@ -117,8 +117,7 @@ ensure_hip_compat() {
   # wheel's c10/cuda/ subdir layout.
   local hdr src_hdr
   local -a hdrs=(cuda.h cuda_runtime_api.h cuda_runtime.h library_types.h
-                 cublas_v2.h cublasLt.h cusparse.h cusolverDn.h
-                 c10/cuda/CUDACachingAllocator.h)
+                 cublas_v2.h cublasLt.h cusparse.h cusolverDn.h)
   for hdr in "${hdrs[@]}"; do
     src_hdr="$SCRIPT_DIR/hip-compat/$hdr"
     [[ -f "$src_hdr" ]] || die "compat shim missing: $src_hdr (tools/hip-compat/ ships with the kit)"
@@ -285,8 +284,7 @@ EOF
   local _ti
   for _ti in ATen/cuda/CUDAContext.h ATen/cuda/detail/CUDAHooks.h \
              ATen/cuda/Exceptions.h \
-             c10/cuda/CUDAFunctions.h c10/cuda/CUDAStream.h \
-             c10/cuda/CUDACachingAllocator.h; do
+             c10/cuda/CUDAFunctions.h c10/cuda/CUDAStream.h; do
     [[ -f "$LIBTORCH_DIR/include/$_ti" ]] && echo "#include <$_ti>" >> "$probe"
   done
   # The two alias/macro sites beyond the base probe: Exceptions.h declares
@@ -605,20 +603,6 @@ strip_cuda_r_block() {
       while (n > 0 && buf[n] == "") { delete buf[n]; n-- }
       for (i = 1; i <= NR; i++) if (i in buf) print buf[i]
     }' "$f" > "$tmp" && mv "$tmp" "$f"
-}
-
-apply_cuda_r_block() {
-  local f="$TREE/R/cuda.R"
-  [[ -f "$LIBTORCH_DIR/lib/libtorch_hip.so" ]] || { echo "    [patch] not a ROCm wheel staging -- R/cuda.R untouched"; return 0; }
-  [[ -f "$f" ]] || { warn "R/cuda.R not found -- R-side cuda_* fixes skipped"; return 0; }
-  strip_cuda_r_block "$f"
-  # The R block lives in tools/cuda-hip-rocm.R (versioned, parseable).
-  cat "$SCRIPT_DIR/cuda-hip-rocm.R" >> "$f"
-  echo "    [patch] R/cuda.R: cuda-hip-rocm block appended (cuda_synchronize default device + HIP runtime-version decode)"
-  if command -v Rscript >/dev/null 2>&1; then
-    Rscript --vanilla -e "invisible(parse('$f'))" 2>/dev/null \
-      || warn "R/cuda.R does not PARSE after the patch -- run: Rscript -e \"parse('$f')\""
-  fi
 }
 
 # --- bridge for the hipified nvrtc loader ------------------------------------
