@@ -432,3 +432,19 @@ test_that("can load a scalar tensor", {
   y <- torch_load(k)
   expect_true(torch_allclose(x, y))
 })
+
+test_that("saving a view keeps its values", {
+  x <- torch_arange(1, 12)$reshape(c(4, 3))
+
+  expect_equal_to_tensor(torch_load(torch_serialize(x[3:4, ])), x[3:4, ])
+  expect_equal_to_tensor(torch_load(torch_serialize(x$t())), x$t())
+
+  y <- torch_load(torch_serialize(list(a = x[3:4, ], b = x$t())))
+  expect_equal_to_tensor(y$a, x[3:4, ])
+  expect_equal_to_tensor(y$b, x$t())
+
+  module <- nn_linear(3, 2, bias = FALSE)
+  with_no_grad(module$weight$set_data(x[3:4, ]))
+  module <- torch_load(torch_serialize(module))
+  expect_equal_to_tensor(module$weight, x[3:4, ])
+})

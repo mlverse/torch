@@ -813,6 +813,26 @@ test_that("scalar tensors work with multiworker dataloader", {
   expect_true(is_torch_tensor(batch))
 })
 
+test_that("views keep their values through multiworker dataloader", {
+  if (cuda_is_available()) skip_on_os("windows")
+
+  ds <- dataset(
+    initialize = function() {},
+    .getbatch = function(index) {
+      x <- torch_arange(1, 12)$reshape(c(4, 3))
+      list(rows = x[3:4, ], transposed = x$t())
+    },
+    .length = function() { 2 }
+  )
+
+  iter <- dataloader_make_iter(dataloader(ds(), num_workers = 1))
+  batch <- dataloader_next(iter)
+
+  x <- torch_arange(1, 12)$reshape(c(4, 3))
+  expect_equal_to_tensor(batch$rows, x[3:4, ])
+  expect_equal_to_tensor(batch$transposed, x$t())
+})
+
 test_that("aliased non-contiguous views preserve sharing through multiworker", {
   if (cuda_is_available()) skip_on_os("windows")
 

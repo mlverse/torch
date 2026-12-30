@@ -31,11 +31,12 @@ void *_lantern_from_blob(void *data, int64_t *sizes, size_t sizes_size,
   LANTERN_FUNCTION_END
 }
 
-void _lantern_buffer_from_tensor (void* tensor, void* buffer, int n) {
+void _lantern_buffer_from_tensor (void* tensor, void* buffer, int64_t n) {
   LANTERN_FUNCTION_START
-  auto t = from_raw::Tensor(tensor);
-  auto data_ptr = t.storage().data_ptr().get();
-  memcpy(buffer, data_ptr, n);
+  // A view can start part way into its storage, have any strides, and have a
+  // pending conjugation or negation, so its storage is not its values.
+  auto t = from_raw::Tensor(tensor).resolve_conj().resolve_neg().contiguous();
+  memcpy(buffer, t.data_ptr(), static_cast<size_t>(n));
   LANTERN_FUNCTION_END_VOID
 }
 

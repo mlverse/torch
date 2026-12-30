@@ -688,6 +688,28 @@ test_that("can create a buffer from a tensor", {
   expect_true(torch_allclose(x, z))
 })
 
+test_that("a buffer has the values of a view, not of its storage", {
+  x <- torch_arange(1, 12)$reshape(c(4, 3))
+  views <- list(
+    rows = x[3:4, ],
+    columns = x[, 2:3],
+    step = x[seq(1, 4, by = 2), ],
+    transposed = x$t(),
+    expanded = x[1, ]$expand(c(2, 3)),
+    scalar = x[4, 3],
+    empty = x[3:4, ]$narrow(1, 1, 0),
+    negated = torch_complex(x, x)$conj()$imag
+  )
+  for (view in views) {
+    y <- torch_tensor_from_buffer(buffer_from_torch_tensor(view), view$shape)
+    expect_equal_to_tensor(y, view)
+  }
+
+  z <- torch_complex(x, x)$conj()
+  y <- torch_tensor_from_buffer(buffer_from_torch_tensor(z), z$shape, "cfloat")
+  expect_equal_to_tensor(y$imag, -x)
+})
+
 test_that("can copy a mps tensor", {
   skip_if_not_m1_mac()
   x <- array(runif(100), dim = c(10, 10))
