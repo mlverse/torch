@@ -18,7 +18,13 @@ using cudaMemcpyKind = hipMemcpyKind;
 using cudaDeviceProp = hipDeviceProp_t;
 using cudaStreamCaptureMode   = hipStreamCaptureMode;
 using cudaStreamCaptureStatus = hipStreamCaptureStatus;
+using cudaUserObject_t = hipUserObject_t;
 
+#define cudaUserObjectCreate hipUserObjectCreate
+#define cudaUserObjectNoDestructorSync hipUserObjectNoDestructorSync
+#define cudaGraphRetainUserObject hipGraphRetainUserObject
+#define cudaGraphUserObjectMove hipGraphUserObjectMove
+#define cudaUserObjectRelease hipUserObjectRelease
 #define cudaSuccess hipSuccess
 #define cudaErrorNotReady hipErrorNotReady
 #define cudaStreamCaptureStatusNone hipStreamCaptureStatusNone
