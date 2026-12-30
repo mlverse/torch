@@ -448,3 +448,29 @@ test_that("saving a view keeps its values", {
   module <- torch_load(torch_serialize(module))
   expect_equal_to_tensor(module$weight, x[3:4, ])
 })
+
+test_that("can save a module that mixes complex and other dtypes", {
+  mixed <- nn_module(
+    initialize = function() {
+      self$a <- nn_buffer(torch_ones(3))
+      self$b <- nn_buffer(torch_tensor(c(1 + 2i, 3 - 4i), dtype = torch_cfloat()))
+      self$c <- nn_buffer(torch_zeros(5))
+    }
+  )
+  x <- mixed()$state_dict()
+  y <- torch_load(torch_serialize(mixed()))$state_dict()
+
+  expect_named(y, names(x))
+  for (nm in names(x)) {
+    expect_true(y[[nm]]$dtype == x[[nm]]$dtype)
+    expect_equal(as_array(y[[nm]]), as_array(x[[nm]]))
+  }
+})
+
+test_that("a loaded complex tensor owns its memory", {
+  values <- complex(real = 1:100, imaginary = 1)
+  x <- torch_load(torch_serialize(torch_tensor(values, dtype = torch_cdouble())))
+  gc()
+  reused <- lapply(1:500, function(i) rep(as.raw(7), 1600))
+  expect_equal(as.vector(as_array(x)), values)
+})

@@ -50,6 +50,8 @@
   values for a view of another tensor, such as a slice (`x[3:4, ]`) or a transpose (`x$t()`). This also
   affected `safetensors::safe_save_file()` and batches from multi-worker dataloaders. (#1549)
 - Fixed a crash in `buffer_from_torch_tensor()` for tensors larger than 2 GB. (#1549)
+- Fixed `torch_load()` returning the wrong tensors for a list or module that mixes complex tensors with
+  other dtypes, and loading complex tensors whose values could later change. (#1549)
 - Multi-worker dataloaders now use POSIX shared memory for tensor transfer on
   Unix systems, resulting in up to 2x faster data loading. To revert to the
   previous behavior, set `options(torch.dataloader_use_shm = FALSE)`. (#1456)
