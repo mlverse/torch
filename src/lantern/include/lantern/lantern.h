@@ -2707,8 +2707,8 @@ HOST_API void* lantern_Dtype_from_string (void* dtype_str)
   return ret;
 }
 
-LANTERN_API void (LANTERN_PTR _lantern_buffer_from_tensor) (void* tensor, void* buffer, int n);
-HOST_API void lantern_buffer_from_tensor (void* tensor, void* buffer, int n)
+LANTERN_API void (LANTERN_PTR _lantern_buffer_from_tensor) (void* tensor, void* buffer, int64_t n);
+HOST_API void lantern_buffer_from_tensor (void* tensor, void* buffer, int64_t n)
 {
   LANTERN_CHECK_LOADED
    _lantern_buffer_from_tensor(tensor, buffer, n);

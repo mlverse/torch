@@ -50523,52 +50523,6 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
-// cpp_tensor_to_shm
-Rcpp::List cpp_tensor_to_shm(torch::Tensor tensor);
-RcppExport SEXP _torch_cpp_tensor_to_shm(SEXP tensorSEXP) {
-BEGIN_RCPP
-    Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< torch::Tensor >::type tensor(tensorSEXP);
-    rcpp_result_gen = Rcpp::wrap(cpp_tensor_to_shm(tensor));
-    return rcpp_result_gen;
-END_RCPP
-}
-// cpp_tensor_from_shm
-torch::Tensor cpp_tensor_from_shm(std::string name, double nbytes_dbl, std::vector<int64_t> shape, XPtrTorchTensorOptions options);
-RcppExport SEXP _torch_cpp_tensor_from_shm(SEXP nameSEXP, SEXP nbytes_dblSEXP, SEXP shapeSEXP, SEXP optionsSEXP) {
-BEGIN_RCPP
-    Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< std::string >::type name(nameSEXP);
-    Rcpp::traits::input_parameter< double >::type nbytes_dbl(nbytes_dblSEXP);
-    Rcpp::traits::input_parameter< std::vector<int64_t> >::type shape(shapeSEXP);
-    Rcpp::traits::input_parameter< XPtrTorchTensorOptions >::type options(optionsSEXP);
-    rcpp_result_gen = Rcpp::wrap(cpp_tensor_from_shm(name, nbytes_dbl, shape, options));
-    return rcpp_result_gen;
-END_RCPP
-}
-// cpp_shm_exists
-bool cpp_shm_exists(std::string name);
-RcppExport SEXP _torch_cpp_shm_exists(SEXP nameSEXP) {
-BEGIN_RCPP
-    Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< std::string >::type name(nameSEXP);
-    rcpp_result_gen = Rcpp::wrap(cpp_shm_exists(name));
-    return rcpp_result_gen;
-END_RCPP
-}
-// cpp_shm_unlink
-void cpp_shm_unlink(std::string name);
-RcppExport SEXP _torch_cpp_shm_unlink(SEXP nameSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< std::string >::type name(nameSEXP);
-    cpp_shm_unlink(name);
-    return R_NilValue;
-END_RCPP
-}
 // cpp_torch_tensor_dtype
 Rcpp::XPtr<XPtrTorchDtype> cpp_torch_tensor_dtype(torch::Tensor x);
 RcppExport SEXP _torch_cpp_torch_tensor_dtype(SEXP xSEXP) {
@@ -55204,10 +55158,6 @@ static const R_CallMethodDef CallEntries[] = {
     {"_torch_cpp_torch_tensor_print", (DL_FUNC) &_torch_cpp_torch_tensor_print, 2},
     {"_torch_cpp_tensor_from_buffer", (DL_FUNC) &_torch_cpp_tensor_from_buffer, 3},
     {"_torch_cpp_buffer_from_tensor", (DL_FUNC) &_torch_cpp_buffer_from_tensor, 1},
-    {"_torch_cpp_tensor_to_shm", (DL_FUNC) &_torch_cpp_tensor_to_shm, 1},
-    {"_torch_cpp_tensor_from_shm", (DL_FUNC) &_torch_cpp_tensor_from_shm, 4},
-    {"_torch_cpp_shm_exists", (DL_FUNC) &_torch_cpp_shm_exists, 1},
-    {"_torch_cpp_shm_unlink", (DL_FUNC) &_torch_cpp_shm_unlink, 1},
     {"_torch_cpp_torch_tensor_dtype", (DL_FUNC) &_torch_cpp_torch_tensor_dtype, 1},
     {"_torch_torch_tensor_cpp", (DL_FUNC) &_torch_torch_tensor_cpp, 5},
     {"_torch_cpp_as_array", (DL_FUNC) &_torch_cpp_as_array, 1},
@@ -55257,7 +55207,7 @@ static const R_CallMethodDef CallEntries[] = {
 };
 
 void register_callables(DllInfo *dll);
-RcppExport void R_init_torchpkg(DllInfo *dll) {
+RcppExport void R_init_torch(DllInfo *dll) {
     R_registerRoutines(dll, NULL, CallEntries, NULL, NULL);
     R_useDynamicSymbols(dll, FALSE);
     register_callables(dll);

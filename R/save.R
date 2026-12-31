@@ -262,13 +262,13 @@ torch_load <- function(path, device = "cpu") {
   meta <- jsonlite::fromJSON(attr(safe, "metadata")[["__metadata__"]][[r_key]])
 
   special_dtype <- meta[["special_dtype"]]
-  for(i in seq_along(special_dtype)) {
-    x <- special_dtype[[i]]
-    safe[[i]] <- torch_tensor_from_buffer(
-      buffer_from_torch_tensor(safe[[i]]),
+  for (nm in names(special_dtype)) {
+    x <- special_dtype[[nm]]
+    safe[[nm]] <- torch_tensor_from_buffer(
+      buffer_from_torch_tensor(safe[[nm]]),
       shape = x$shape,
       dtype = x$dtype
-    )
+    )$clone()
   }
 
   # recover requires_grad
